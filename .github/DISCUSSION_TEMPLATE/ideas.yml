@@ -1,0 +1,15 @@
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: "무엇을 제안하는지와 그 이유를 설명합니다. 아직 채택되지 않은 제안임을 구분합니다."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected Outcome
+      description: "제안을 채택할 경우 기대되는 결과와 판단에 필요한 가치 또는 비용을 설명합니다."
+    validations:
+      required: true

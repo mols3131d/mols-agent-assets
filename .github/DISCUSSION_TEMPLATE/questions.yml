@@ -1,0 +1,13 @@
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: "답변이나 판단이 필요한 질문을 명확하게 작성합니다."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "답변에 필요한 배경, 확인한 내용과 관련 근거만 추가합니다."
