@@ -104,8 +104,8 @@ def test_generic_skill_generates_trigger_and_behavior_without_python_adapter(
     )
 
 
-@pytest.mark.parametrize("skill_name", ["mols-loops", "mols-dev-env-bootstrap-design"])
-def test_skill_fixture_projects_all_cases_through_generic_evaluator(skill_name) -> None:
+def test_skill_fixture_projects_all_cases_through_generic_evaluator() -> None:
+    skill_name = "mols-dev-env-bootstrap-design"
     fixture = json.loads(
         evaluator.fixture_path(skill_name).read_text(encoding="utf-8")
     )["cases"]
@@ -138,15 +138,15 @@ def test_generator_rejects_missing_skill_and_cross_suite_case() -> None:
     with pytest.raises(ValueError, match="belongs to behavior"):
         evaluator.generate_tests(
             {
-                "skill": "mols-loops",
+                "skill": "mols-dev-env-bootstrap-design",
                 "suite": "trigger",
-                "case_ids": ["scope-expansion-is-review-gated"],
+                "case_ids": ["portable-owner-and-update-handoff"],
                 "semantic": False,
             }
         )
 
 
-def test_trigger_contract_uses_selected_skill_name_not_mols_loops() -> None:
+def test_trigger_contract_uses_selected_skill_name_not_hardcoded() -> None:
     case = {
         "expected_selection": {
             "selected_skills": ["example-skill"],
@@ -171,13 +171,13 @@ def test_trigger_contract_uses_selected_skill_name_not_mols_loops() -> None:
 
 def test_trigger_grader_checks_exact_selected_set_and_primary() -> None:
     expected = {
-        "selected_skills": ["agent-skill-authoring", "mols-loops"],
+        "selected_skills": ["agent-skill-authoring", "example-workflow"],
         "primary_skill": "agent-skill-authoring",
     }
     passing = evaluator.assert_trigger(
         json.dumps(
             {
-                "selected_skills": ["mols-loops", "agent-skill-authoring"],
+                "selected_skills": ["example-workflow", "agent-skill-authoring"],
                 "primary_skill": "agent-skill-authoring",
             }
         ),
@@ -186,8 +186,8 @@ def test_trigger_grader_checks_exact_selected_set_and_primary() -> None:
     mismatch = evaluator.assert_trigger(
         json.dumps(
             {
-                "selected_skills": ["mols-loops", "agent-skill-authoring"],
-                "primary_skill": "mols-loops",
+                "selected_skills": ["example-workflow", "agent-skill-authoring"],
+                "primary_skill": "example-workflow",
             }
         ),
         {"vars": {"expected_selection": expected}},
@@ -231,6 +231,7 @@ def test_trigger_provider_uses_only_skill_discovery_metadata(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
+    monkeypatch.setenv("PROMPTFOO_RUNTIME_MODEL", "test-model")
     _write_generic_skill(tmp_path)
     monkeypatch.setattr(evaluator, "ROOT", tmp_path)
     captured: list[dict] = []
@@ -289,6 +290,7 @@ def test_ollama_request_respects_local_runtime_configuration(monkeypatch) -> Non
 
 
 def test_custom_provider_uses_native_timeout_before_legacy(monkeypatch) -> None:
+    monkeypatch.setenv("PROMPTFOO_RUNTIME_MODEL", "test-model")
     monkeypatch.setenv("REQUEST_TIMEOUT_MS", "250")
     monkeypatch.setenv("PROMPTFOO_RUNTIME_TIMEOUT_SECONDS", "invalid")
     observed = {}
@@ -305,6 +307,7 @@ def test_custom_provider_uses_native_timeout_before_legacy(monkeypatch) -> None:
 
 
 def test_custom_provider_rejects_bad_timeout_before_http(monkeypatch) -> None:
+    monkeypatch.setenv("PROMPTFOO_RUNTIME_MODEL", "test-model")
     monkeypatch.setenv("REQUEST_TIMEOUT_MS", "-1")
     monkeypatch.setattr(
         evaluator.request, "urlopen", lambda *args, **kwargs: pytest.fail("HTTP called")
@@ -320,6 +323,7 @@ def test_behavior_provider_uses_full_selected_skill(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
+    monkeypatch.setenv("PROMPTFOO_RUNTIME_MODEL", "test-model")
     _write_generic_skill(tmp_path)
     monkeypatch.setattr(evaluator, "ROOT", tmp_path)
     captured: list[dict] = []
@@ -348,21 +352,24 @@ def test_behavior_provider_uses_full_selected_skill(
 
 
 def test_promptfoo_configs_use_generic_skill_evaluator() -> None:
-    smoke = yaml.safe_load(
-        (CONFIG_DIR / "mols-loops-smoke.yaml").read_text(encoding="utf-8")
+    custom = yaml.safe_load(
+        (CONFIG_DIR / "mols-test-design.yaml").read_text(encoding="utf-8")
     )
-    for provider in smoke["providers"]:
+    for provider in custom["providers"]:
         assert provider["id"].endswith("skills_promptfoo.py:call_api")
-        assert provider["config"]["skill"] == "mols-loops"
-    for generated in smoke["tests"]:
+        assert provider["config"]["skill"] == "mols-test-design"
+    for generated in custom["tests"]:
         assert generated["path"].endswith("skills_promptfoo.py:generate_tests")
 
-    for name in ("mols-loops.yaml", "mols-dev-env-bootstrap-design.yaml"):
+    for name in (
+        "mols-dev-env-bootstrap-design.yaml",
+        "mols-implementation-guidance.yaml",
+    ):
         config = yaml.safe_load((CONFIG_DIR / name).read_text(encoding="utf-8"))
         assert config["prompts"] == ["file://skill-chat.json"]
         for provider in config["providers"]:
-            assert provider["id"] == "{{ env.PROMPTFOO_RUNTIME_PROVIDER }}"
-            assert "format" not in provider["config"]
+            assert provider["id"] == "repository-selected-runtime"
+            assert "config" not in provider
         for generated in config["tests"]:
             assert generated["path"].endswith(
                 "skills_promptfoo.py:generate_native_tests"
@@ -374,29 +381,42 @@ def test_promptfoo_configs_use_generic_skill_evaluator() -> None:
         assert config["commandLineOptions"]["noShare"] is True
 
 
+def test_implementation_guidance_config_generates_routing_only_cases() -> None:
+    config = yaml.safe_load(
+        (CONFIG_DIR / "mols-implementation-guidance.yaml").read_text(encoding="utf-8")
+    )
+    assert len(config["tests"]) == 1
+    generated = config["tests"][0]["config"]
+    assert generated["suite"] == "trigger"
+    assert generated["semantic"] is False
+    cases = evaluator._load_cases("mols-implementation-guidance")
+    tests = evaluator.generate_native_tests(generated)
+    assert {test["vars"]["case_id"] for test in tests} == set(cases)
+
+
 def test_native_generator_keeps_trigger_and_behavior_context_separate() -> None:
     trigger = evaluator.generate_native_tests(
         {
-            "skill": "mols-loops",
+            "skill": "mols-dev-env-bootstrap-design",
             "suite": "trigger",
-            "case_ids": ["explicit-rpi-activates"],
+            "case_ids": ["first-setup-and-repair-design"],
         }
     )[0]
     behavior = evaluator.generate_native_tests(
         {
-            "skill": "mols-loops",
+            "skill": "mols-dev-env-bootstrap-design",
             "suite": "behavior",
-            "case_ids": ["rpi-composes-with-domain-skill"],
+            "case_ids": ["portable-owner-and-update-handoff"],
             "semantic": False,
         }
     )[0]
     assert "skill-catalog" in trigger["vars"]["system"]
     assert json.dumps(evaluator.TRIGGER_RESPONSE_SCHEMA) in trigger["vars"]["system"]
-    assert "# Mols Loops" not in trigger["vars"]["system"]
-    assert "# Mols Loops" in behavior["vars"]["system"]
+    assert "# 개발환경 부트스트랩 설계" not in trigger["vars"]["system"]
+    assert "# 개발환경 부트스트랩 설계" in behavior["vars"]["system"]
     assert "Respond directly" in behavior["vars"]["system"]
-    assert trigger["providers"] == ["mols-loops-trigger"]
-    assert behavior["providers"] == ["mols-loops-behavior"]
+    assert trigger["providers"] == ["mols-dev-env-bootstrap-design-trigger"]
+    assert behavior["providers"] == ["mols-dev-env-bootstrap-design-behavior"]
 
 
 def test_native_generator_rejects_reference_loading() -> None:
@@ -406,5 +426,47 @@ def test_native_generator_rejects_reference_loading() -> None:
                 "skill": "mols-test-design",
                 "suite": "behavior",
                 "reference_paths": ["references/oracle-validation.md"],
+            }
+        )
+
+
+def test_native_generator_explicitly_omits_reference_checks_without_faking_trace() -> (
+    None
+):
+    sample = evaluator._load_cases("mols-test-design")
+    case_id = next(
+        name
+        for name, case in sample.items()
+        if case.get("expected_loaded_references") is not None
+    )
+    with pytest.raises(ValueError, match="reference-loading evaluations require"):
+        evaluator.generate_native_tests(
+            {
+                "skill": "mols-test-design",
+                "suite": "behavior",
+                "case_ids": [case_id],
+                "semantic": False,
+            }
+        )
+
+    native = evaluator.generate_native_tests(
+        {
+            "skill": "mols-test-design",
+            "suite": "behavior",
+            "case_ids": [case_id],
+            "semantic": False,
+            "omit_reference_checks": True,
+        }
+    )[0]
+    assert "expected_loaded_references" not in native["vars"]
+    assert not any(check["metric"] == "reference-loading" for check in native["assert"])
+    assert any(check["metric"] == "behavior-output" for check in native["assert"])
+
+    with pytest.raises(ValueError, match="omit_reference_checks must be a boolean"):
+        evaluator.generate_native_tests(
+            {
+                "skill": "mols-test-design",
+                "suite": "behavior",
+                "omit_reference_checks": "true",
             }
         )

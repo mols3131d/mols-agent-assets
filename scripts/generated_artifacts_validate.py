@@ -7,13 +7,18 @@ import sys
 from collections.abc import Callable, Iterable
 from pathlib import Path
 
-from scripts import generated_artifacts_sync as sync
-from scripts import catalog_indexes_generate, docs_indexes_generate
-from scripts.agent_assets import routes_distribution_generate as distribution_routes
-from scripts.agent_assets import routes_repository_generate as repository_routes
+from scripts import generated_artifacts_sync as sync, indexes_generate
 
 ROOT = sync.ROOT
-LOCAL_PROJECTION_NAMES = frozenset({"docs-indexes", "catalog-indexes", "distribution-routes"})
+# Selection logic changes affect every committed projection, but should not force
+# pre-commit generation in the local authoring path.
+_COMMON_VALIDATION_SOURCES = frozenset(
+    {
+        "scripts/generated_artifacts.py",
+        "scripts/generated_artifacts_sync.py",
+        "scripts/generated_artifacts_validate.py",
+    }
+)
 Checker = Callable[[], list[str]]
 
 
@@ -21,8 +26,12 @@ def _first_line_difference(current: str, expected: str) -> tuple[int, str, str] 
     current_lines = current.splitlines()
     expected_lines = expected.splitlines()
     for index in range(max(len(current_lines), len(expected_lines))):
-        current_line = current_lines[index] if index < len(current_lines) else "<missing>"
-        expected_line = expected_lines[index] if index < len(expected_lines) else "<missing>"
+        current_line = (
+            current_lines[index] if index < len(current_lines) else "<missing>"
+        )
+        expected_line = (
+            expected_lines[index] if index < len(expected_lines) else "<missing>"
+        )
         if current_line != expected_line:
             return index + 1, current_line, expected_line
     return None
@@ -72,7 +81,7 @@ def compare_outputs(
 
 def check_docs_indexes() -> list[str]:
     return compare_outputs(
-        docs_indexes_generate.expected_docs_indexes(),
+        indexes_generate.expected_indexes(indexes_generate.PRESETS["docs"]),
         sync._is_docs_index_output,
         show_first_difference=True,
     )
@@ -80,31 +89,15 @@ def check_docs_indexes() -> list[str]:
 
 def check_catalog_indexes() -> list[str]:
     return compare_outputs(
-        catalog_indexes_generate.expected_catalog_indexes(),
+        indexes_generate.expected_indexes(indexes_generate.PRESETS["catalog"]),
         sync._is_catalog_index_output,
         show_first_difference=True,
-    )
-
-
-def check_distribution_routes() -> list[str]:
-    return compare_outputs(
-        distribution_routes.generate(),
-        sync._is_distribution_route_output,
-    )
-
-
-def check_repository_routes() -> list[str]:
-    return compare_outputs(
-        repository_routes.generate(),
-        sync._is_repository_route_output,
     )
 
 
 CHECKERS: dict[str, Checker] = {
     "docs-indexes": check_docs_indexes,
     "catalog-indexes": check_catalog_indexes,
-    "distribution-routes": check_distribution_routes,
-    "repository-routes": check_repository_routes,
 }
 
 
@@ -142,18 +135,13 @@ def changed_paths(
 def select_for_validation(
     paths: Iterable[str] | None,
     *,
-    local_only: bool = False,
     projections: tuple[sync.Projection, ...] = sync.PROJECTIONS,
 ) -> tuple[sync.Projection, ...]:
     """Select affected projections, falling back to all when impact is unknown."""
-    selected = projections if paths is None else sync.select_projections(paths, projections)
-    if local_only:
-        selected = tuple(
-            projection
-            for projection in selected
-            if projection.name in LOCAL_PROJECTION_NAMES
-        )
-    return selected
+    affected = None if paths is None else set(paths)
+    if affected is None or affected & _COMMON_VALIDATION_SOURCES:
+        return projections
+    return sync.select_projections(affected, projections)
 
 
 def validate(
@@ -187,8 +175,9 @@ def validate(
             print(f"PASS {projection.name}")
 
     if drift_found:
-        print("Regenerate committed projections with: mise run generated sync", file=sys.stderr)
+        print(
+            "Regenerate committed projections with: mise run generated sync",
+            file=sys.stderr,
+        )
 
     return 1 if failed else 0
-
-
