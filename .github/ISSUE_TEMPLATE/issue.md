@@ -3,7 +3,7 @@ name: "Issue"
 about: "추적할 문제 또는 작업 목표를 정의합니다."
 ---
 
-(*Summary와 Desired Outcome은 필수입니다. 아래 작성 안내와 사용하지 않는 선택 섹션은 최종 본문에서 제거합니다.*)
+(*Summary와 Desired Outcome은 필수입니다. YAML frontmatter는 템플릿 선택기 설정입니다. 최종 본문에는 frontmatter, 작성 안내, 사용하지 않는 선택 섹션을 남기지 않습니다.*)
 
 ## Summary
 
