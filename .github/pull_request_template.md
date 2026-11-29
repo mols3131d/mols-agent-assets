@@ -10,7 +10,7 @@
 
 ## Tasks
 
-(*Track concrete deliverables using - [ ] and - [x]. Check only completed work. Group longer task lists under descriptive H3 headings when helpful; do not duplicate the changed-files list or commit history.*)
+(*Track concrete deliverables using - [ ] and - [x]. Check only completed work and update progress. Use ordinary bullets or prose for descriptions, not fictional tasks. Group longer task lists under descriptive H3 headings when helpful; do not duplicate the changed-files list or commit history.*)
 
 ## Checklist
 
@@ -31,7 +31,7 @@
 
 ### Verification
 
-(*State how applicable criteria were verified. When useful, add indented plain bullets under a check for method, environment, result, evidence or limitations. Link existing CI results instead of copying logs; do not claim a check passed without verification.*)
+(*State how applicable criteria were verified. Check only satisfied criteria; leave failed, pending or unverified criteria unchecked with the reason. When useful, add indented plain bullets under a check for method, environment, result, evidence or limitations. Link CI results instead of copying logs. Do not use separate status icons or invent checks when no verification applies; record the reason instead.*)
 
 - [ ] Task-specific acceptance criteria and runtime/manual behavior verified where applicable.
 
@@ -72,4 +72,4 @@
 
 (*`Refs #...`; Optional explanation of the relationship*)
 
-(*Set the author:agent label only for an agent-led PR description. Append the base/head revision in one fenced yaml block. Follow docs/development/github.md.*)
+(*Set the author:agent label only for an agent-led PR description. At the end of the body, append a single fenced yaml block with revision containing base and head as full commit SHAs for the described diff. Update both when the description is revised against a new diff. Follow the common metadata semantics in docs/development/github.md; do not duplicate the label in the body.*)
