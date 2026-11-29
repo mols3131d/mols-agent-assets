@@ -2,15 +2,15 @@
 
 ## Description
 
-(*Describe what changed and the resulting outcome; leave the problem and success criteria to Goal. Link related work when useful.*)
+(*Describe actual changes and observed outcomes with traceable evidence. Make clear what is observed and what remains uncertain. Leave the problem and success criteria to Goal. Link related work when useful.*)
 
 ## Goal
 
-(*State the problem, intended outcome, and success criteria. Avoid repeating the Tasks list.*)
+(*State the problem, intended outcome, and success criteria. Make clear what is required, optional, or still undecided. Identify assumptions that affect the goal. Avoid repeating the Tasks list.*)
 
 ## Tasks
 
-(*Track concrete deliverables using - [ ] and - [x]. Check only completed work. Group longer task lists under descriptive H3 headings when helpful; do not duplicate the changed-files list or commit history.*)
+(*Track concrete deliverables within the agreed scope using - [ ] and - [x]; keep optional proposals and unapproved follow-ups separate. Check only completed work and update progress. Use ordinary bullets or prose for descriptions, not fictional tasks. Group longer task lists under descriptive H3 headings when helpful; do not duplicate the changed-files list or commit history.*)
 
 ## Checklist
 
@@ -31,7 +31,7 @@
 
 ### Verification
 
-(*State how applicable criteria were verified. When useful, add indented plain bullets under a check for method, environment, result, evidence or limitations. Link existing CI results instead of copying logs; do not claim a check passed without verification.*)
+(*State how applicable criteria were verified. Check only satisfied criteria; leave failed, pending or unverified criteria unchecked with the reason. For material verification claims, provide or link the applicable method, environment/revision, inputs, expected and observed results, and evidence; state whether a reproduction was actually executed. Use indented plain bullets when useful. Link CI results instead of copying logs. Do not use separate status icons or invent checks when no verification applies; record the reason instead.*)
 
 - [ ] Task-specific acceptance criteria and runtime/manual behavior verified where applicable.
 
@@ -48,7 +48,7 @@
 
 ## Boundaries
 
-(*Record material exclusions, unverified work, unresolved risks, constraints, permissions, side effects, or follow-up work; use N/A when none apply.*)
+(*Record material exclusions, unverified work, assumptions, unresolved risks, constraints, permissions, side effects, or follow-up work. Distinguish proposed follow-ups from agreed work; use N/A when none apply.*)
 
 (*Optional: add useful H2 sections such as Risks, Review Focus, Compatibility, Migration, Security, or Handoff. Omit empty sections.*)
 
@@ -72,4 +72,4 @@
 
 (*`Refs #...`; Optional explanation of the relationship*)
 
-(*If an agent materially writes the PR body, append author and base/head revision in one fenced yaml block as required by docs/development/github.md.*)
+(*Set the author:agent label only for an agent-led PR description. At the end of the body, append a single fenced yaml block with revision containing base and head as full commit SHAs for the described diff. Update both when the description is revised against a new diff. Follow the common metadata semantics in docs/development/github.md; do not duplicate the label in the body.*)
