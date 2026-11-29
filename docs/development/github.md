@@ -52,7 +52,7 @@ Native Issue·PR template과 Discussion category form은 작성의 출발점입�
 
 - 결론과 판단에 필요한 근거를 우선합니다. [문서 작성 원칙](../documentation/principles.md)에 따라 확인된 사실, 불확실한 판단, 실제 요구와 선택 가능한 제안을 구분합니다.
 - GitHub UI, CI, canonical artifact가 소유한 정보는 반복하지 않습니다. 세부 작업이나 검증 체크박스는 본문 안에서 실제로 추적할 독립 조건에만 사용하며, native 상태나 checks를 대신하지 않습니다. 검증 완료는 실제 기준이 충족되었을 때만 표시하고, 중요한 실패·미검증·제약은 이유와 근거를 밝힙니다. 결함 주장에는 실제 재현 조건·기대 및 관찰 결과와 증거를, 정적 결함에는 재검증 가능한 반례 또는 위반 경로와 증거를 제시합니다. 미실행 결과나 근거가 부족한 의심을 확인된 결함처럼 쓰지 않습니다.
-- 작성 주도권은 게시 계정이나 문장 생성 도구가 아니라 내용과 판단을 실질적으로 주도한 주체로 구분합니다. Issue·PR·Discussion 본문을 agent가 주도했다면 native label `author:agent`를 설정합니다. 단순 AI 보조 작성 또는 주도권 미확인에는 설정하지 않고, 실질적 주도권이 바뀌면 갱신합니다. 이 label은 신뢰도, 승인, 코드 작성자나 실행 주체를 의미하지 않습니다. Review·Comment 때문에 상위 객체 label을 변경하지 않습니다. Native attribution을 사용하고 별도의 author YAML을 요구하지 않습니다. 실제 작성 주도권이 판단에 중요하지만 native attribution으로 구분되지 않으면 필요한 문맥에서 설명합니다.
+- 작성 주도권은 게시 계정이나 문장 생성 도구가 아니라 내용과 판단을 실질적으로 주도한 주체로 구분합니다. Issue·PR·Discussion 본문을 agent가 주도했다면 native label `agent-driven`를 설정합니다. 단순 AI 보조 작성 또는 주도권 미확인에는 설정하지 않고, 실질적 주도권이 바뀌면 갱신합니다. 이 label은 신뢰도, 승인, 코드 작성자나 실행 주체를 의미하지 않습니다. Review·Comment 때문에 상위 객체 label을 변경하지 않습니다. Native attribution을 사용하고 별도의 author YAML을 요구하지 않습니다. 실제 작성 주도권이 판단에 중요하지만 native attribution으로 구분되지 않으면 필요한 문맥에서 설명합니다.
 - Review가 native review commit만으로 재현되지 않는 기준 diff에 의존할 때는 필요한 immutable compare 또는 commit 링크를 근거에 남깁니다. PR 본문에 고정된 base/head revision block을 요구하지 않습니다.
 
 본문에는 필요한 구조만 사용합니다. 제목·표·목록·체크박스는 정보의 탐색이나 완료 추적에 실제 도움이 될 때 사용하며, 모든 객체를 고정 섹션으로 채우지 않습니다.
