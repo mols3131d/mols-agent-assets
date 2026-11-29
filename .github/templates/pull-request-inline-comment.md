@@ -24,6 +24,7 @@
 **Evidence**
 
 {% for item in evidence %}
+
 - {{ item }}
 {% endfor %}
 {% endif %}
@@ -34,10 +35,12 @@
 
 (*작성 주도권이 agent에 있는 inline review comment에는 `author`가 필요합니다. 판단 기준은 docs/development/github.md를 따릅니다.*)
 {% if author %}
+
 ```yaml
 author:
 {% for item in author %}
   - {{ item }}
 {% endfor %}
 ```
+
 {% endif %}

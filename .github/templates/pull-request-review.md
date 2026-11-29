@@ -5,10 +5,12 @@
 {{ summary }}
 
 {% if scope %}
+
 ## Scope
 
 (*일부 범위만 검토했거나 검토 기준이 달랐을 때만 작성합니다.*)
 {% for item in scope %}
+
 - {{ item }}
 {% endfor %}
 {% endif %}
@@ -26,17 +28,17 @@
 **Required Change**
 
 {% for change in finding.required_changes %}
+
 - {{ change }}
 {% endfor %}
 {% endif %}
 
-**Reproduction**
+**Reproduction:** {{ finding.reproduction }}
 
-{{ finding.reproduction }}
-
-**Evidence**
+**Evidence:**
 
 {% for item in finding.evidence %}
+
 - {{ item }}
 {% endfor %}
 
@@ -44,6 +46,7 @@
 **Location**
 
 {% for location in finding.locations %}
+
 - {{ location }}
 {% endfor %}
 {% endif %}
@@ -60,11 +63,13 @@ No findings identified in the reviewed scope.
 {% endif %}
 
 {% if validation %}
+
 ## Validation
 
 (*검증의 충족 여부를 체크박스로 표시합니다. check.passed는 검증 기준이 확인되어 충족되었을 때만 true입니다. 실패·미검증은 [ ]로 두고 evidence에 구체적인 사유를 남깁니다. Pass·Fail·Not Verified 상태 아이콘은 중복 기재하지 않습니다.*)
 {% for check in validation %}
 {% if check.passed %}
+
 - [x] `{{ check.name }}`: {{ check.evidence }}
 {% else %}
 - [ ] `{{ check.name }}`: {{ check.evidence }}
@@ -73,25 +78,30 @@ No findings identified in the reviewed scope.
 {% endif %}
 
 {% if suggestions %}
+
 ## Suggestions
 
 (*선택적 개선의 이유를 적고 필수 수정이나 확정된 작업으로 표현하지 않습니다.*)
 {% for suggestion in suggestions %}
+
 - {{ suggestion }}
 {% endfor %}
 {% endif %}
 
 {% if remaining_risks %}
+
 ## Remaining Risks
 
 (*미검증 의심·위험은 그 근거, 불확실성 및 필요한 확인 방법을 구분해 적습니다.*)
 {% for risk in remaining_risks %}
+
 - {{ risk }}
 {% endfor %}
 {% endif %}
 
 (*작성 주도권이 agent에 있는 Review에는 author가 필요합니다. 해당 diff를 검토한 경우 base/head revision도 기록합니다. 판단 기준은 docs/development/github.md를 따릅니다.*)
 {% if author or revision %}
+
 ```yaml
 {% if author %}
 author:
@@ -105,4 +115,5 @@ revision:
   head: {{ revision.head }}
 {% endif %}
 ```
+
 {% endif %}

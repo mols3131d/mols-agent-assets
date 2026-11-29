@@ -7,28 +7,34 @@
 {{ message }}
 
 {% if next_actions %}
+
 ## Next Actions
 
 (*Next Actions는 합의된 범위에서 실제 완료를 추적할 후속 작업만 넣습니다. 미승인 제안·요청이나 안내는 본문 메시지에 적고 결정된 작업처럼 표현하지 않습니다.*)
 {% for action in next_actions %}
+
 - [ ] {{ action }}
 {% endfor %}
 {% endif %}
 
 {% if evidence %}
+
 ## Evidence
 
 {% for item in evidence %}
+
 - {{ item }}
 {% endfor %}
 {% endif %}
 
 (*작성 주도권이 agent에 있는 Comment에는 author를 본문 끝의 fenced yaml로 기록합니다. 판단 기준은 docs/development/github.md를 따릅니다.*)
 {% if author %}
+
 ```yaml
 author:
 {% for item in author %}
   - {{ item }}
 {% endfor %}
 ```
+
 {% endif %}
