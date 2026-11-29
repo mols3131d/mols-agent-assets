@@ -3,11 +3,6 @@ body:
     id: question
     attributes:
       label: Question
-      description: "답변이나 판단이 필요한 질문을 명확하게 작성합니다."
+      description: "질문과 답변에 필요한 배경을 작성합니다."
     validations:
       required: true
-  - type: textarea
-    id: context
-    attributes:
-      label: Context
-      description: "답변에 필요한 배경과 근거만 추가합니다. 무엇이 확인되었고 무엇이 불확실한지 명확히 합니다."

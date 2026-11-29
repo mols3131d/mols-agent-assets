@@ -1,20 +1,8 @@
 body:
   - type: textarea
-    id: context
+    id: discussion
     attributes:
-      label: Context
-      description: "논의할 구조·책임 경계·기술적 문제를 설명합니다. 현재 상태와 판단의 근거·확실성을 명확히 합니다."
-    validations:
-      required: true
-  - type: textarea
-    id: alternatives
-    attributes:
-      label: Alternatives
-      description: "실질적인 설계 대안과 장단점, 제약 및 근거를 비교합니다. 비교할 대안이 없으면 생략합니다."
-  - type: textarea
-    id: decision
-    attributes:
-      label: Decision Needed
-      description: "결정할 사항과 판단 기준을 명시합니다. 확정된 내용과 미결정을 구분하고 선호하는 방향의 이유를 제시합니다."
+      label: Architecture
+      description: "논의할 구조·책임 경계와 결정이 필요한 사항, 실질적인 대안 및 근거를 설명합니다."
     validations:
       required: true

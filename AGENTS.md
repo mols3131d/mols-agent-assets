@@ -14,6 +14,8 @@
 
 ## 작업별 정본
 
+GitHub 작업은 native 검색·필터·정렬과 metadata·관계·상태·artifact·review를 활용합니다. 필요한 native 변경의 실제 반영 여부를 확인하고, 도구 제약을 Markdown 복제로 대신하지 않습니다. 구체적인 기준은 [GitHub 정책](docs/development/github.md)을 따릅니다.
+
 | 작업 | 필요한 진입점 |
 | --- | --- |
 | Agent Asset 신설·수정·리뷰·삭제 | [저장소 전용 워크플로](.rulesync/skills/repository-agent-asset-workflow/SKILL.md) · 발견이 불가능하면 [관리 절차](docs/development/agent-assets/agent-asset-management.md) |

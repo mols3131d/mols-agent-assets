@@ -13,4 +13,4 @@ description: 일반 리뷰와 다관점 리뷰의 범용 Markdown 양식과 개�
 
 양식과 스펙을 함께 선택하고 실제 값으로 치환한 뒤, 사용하지 않는 선택 섹션과 템플릿 표기를 제거합니다. `{{ ... }}`, `{% if ... %}`, `{% for ... %}`는 작성용 표기이며 Jinja2 실행을 요구하지 않습니다.
 
-GitHub PR Review 본문은 [전용 템플릿](../../.github/templates/pull-request-review.md)을 사용합니다.
+GitHub PR Review와 comment는 이 양식을 적용하지 않고 [GitHub 정책](../../docs/development/github.md#pr-reviews)에 따라 native review와 thread를 사용합니다.
