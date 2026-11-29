@@ -2,15 +2,15 @@
 
 ## Description
 
-(*Describe what changed and the resulting outcome; leave the problem and success criteria to Goal. Link related work when useful.*)
+(*Describe actual changes and observed outcomes. Mark expected or unverified effects as such. Leave the problem and success criteria to Goal. Link related work when useful.*)
 
 ## Goal
 
-(*State the problem, intended outcome, and success criteria. Avoid repeating the Tasks list.*)
+(*State the problem, intended outcome, and success criteria. Distinguish requirements and constraints from proposed implementation choices; identify unresolved assumptions that affect the goal. Avoid repeating the Tasks list.*)
 
 ## Tasks
 
-(*Track concrete deliverables using - [ ] and - [x]. Check only completed work and update progress. Use ordinary bullets or prose for descriptions, not fictional tasks. Group longer task lists under descriptive H3 headings when helpful; do not duplicate the changed-files list or commit history.*)
+(*Track concrete deliverables within the agreed scope using - [ ] and - [x]; keep optional proposals and unapproved follow-ups separate. Check only completed work and update progress. Use ordinary bullets or prose for descriptions, not fictional tasks. Group longer task lists under descriptive H3 headings when helpful; do not duplicate the changed-files list or commit history.*)
 
 ## Checklist
 
@@ -48,7 +48,7 @@
 
 ## Boundaries
 
-(*Record material exclusions, unverified work, unresolved risks, constraints, permissions, side effects, or follow-up work; use N/A when none apply.*)
+(*Record material exclusions, unverified work, assumptions, unresolved risks, constraints, permissions, side effects, or follow-up work. Distinguish proposed follow-ups from agreed work; use N/A when none apply.*)
 
 (*Optional: add useful H2 sections such as Risks, Review Focus, Compatibility, Migration, Security, or Handoff. Omit empty sections.*)
 

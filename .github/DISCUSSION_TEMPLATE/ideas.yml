@@ -10,6 +10,6 @@ body:
     id: outcome
     attributes:
       label: Expected Outcome
-      description: "제안을 채택할 경우 기대되는 결과와 판단에 필요한 가치 또는 비용을 설명합니다."
+      description: "제안 채택 시 기대되는 결과와 판단에 필요한 가치·비용을 설명합니다. 추정 효과를 검증된 결과처럼 표현하지 않습니다."
     validations:
       required: true
