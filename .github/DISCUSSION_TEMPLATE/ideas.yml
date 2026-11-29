@@ -3,13 +3,6 @@ body:
     id: proposal
     attributes:
       label: Proposal
-      description: "무엇을 제안하는지와 그 이유·근거를 설명합니다. 제안의 채택 여부와 실제로 요구되는 행동을 명확히 합니다."
-    validations:
-      required: true
-  - type: textarea
-    id: outcome
-    attributes:
-      label: Expected Outcome
-      description: "제안 채택 시 기대되는 결과와 판단에 필요한 가치·비용을 설명합니다. 추정 효과를 검증된 결과처럼 표현하지 않습니다."
+      description: "제안과 그 이유, 기대 효과를 설명합니다. 제안과 확정된 결정을 구분합니다."
     validations:
       required: true

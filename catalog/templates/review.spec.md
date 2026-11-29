@@ -31,4 +31,4 @@ description: 일반 리뷰를 3:4 세로 화면에 맞게 작성할 때 항목�
 
 ## Boundaries
 
-이 양식은 결과의 표시 구조일 뿐 리뷰 수행 절차·심각도 기준·승인·merge 권한을 소유하지 않습니다. 대상 환경이 요구하는 frontmatter는 결과물을 작성할 때 그 환경의 계약에 따라 추가합니다. GitHub PR Review의 전용 본문 형식은 [GitHub Templates](../../.github/templates/pull-request-review.md)가 소유합니다.
+이 양식은 결과의 표시 구조일 뿐 리뷰 수행 절차·심각도 기준·승인·merge 권한을 소유하지 않습니다. 대상 환경이 요구하는 frontmatter는 결과물을 작성할 때 그 환경의 계약에 따라 추가합니다. GitHub PR Review에는 이 양식을 적용하지 않습니다. [GitHub 정책](../../docs/development/github.md#pr-reviews)을 따릅니다.
