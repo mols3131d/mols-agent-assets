@@ -67,20 +67,16 @@ PR conversation comment의 optional workflow status는 다음 의미로 사용�
 
 같은 finding을 review body와 inline comment에 완전히 중복하지 않습니다. Line-specific finding은 inline comment에 두고, review body에는 cross-cutting finding이나 전체 판단에 필요한 요약을 둡니다.
 
-Issue, Pull Request, PR Review와 PR comment에서는 GitHub UI, API, Plugin 등 작성 경로와 무관하게 `author`와 `revision`으로 필요한 provenance를 기록합니다.
+작성 주체는 실제 게시 계정이나 문장 생성 도구가 아니라 콘텐츠의 실질적인 작성 주도권을 기준으로 판단합니다. Agent가 조사·분석·판단과 본문 작성을 주도했다면 agent 주도 작성입니다. 사람이 내용과 논리를 주도하고 agent가 문서화·정리·교정·번역한 경우는 사람 주도 작성입니다. 사람이 목표를 제시하거나 결과를 검토·승인했다는 사실만으로 agent 주도 작성이 사람 주도 작성으로 바뀌지는 않습니다.
 
-- `author` — agent가 최종 GitHub text의 내용이나 구조를 실질적으로 작성하거나 재작성했다면 반드시 기록합니다. GitHub object가 사람의 account나 credential로 생성되어도 같습니다. 사람이 완성한 text를 agent가 그대로 게시하거나, 사람이 이미 정한 title·state·label 같은 값을 그대로 설정하는 기계적 mutation만 수행한 경우는 agent 주도 작성으로 보지 않습니다. 각 항목은 `<user-id>:<provider>-<service>` 형식을 사용합니다.
-- `revision` — Pull Request description이나 PR Review가 의존하는 exact diff pair입니다. `base`와 `head`를 함께 full commit SHA로 기록합니다. PR description을 새 pair 기준으로 갱신하면 함께 갱신하고, 이미 제출된 review의 pair는 이후 head가 바뀌어도 변경하지 않습니다.
+- Issue, Pull Request, Discussion의 본문을 agent가 주도하여 작성한 경우 native label `author:agent`를 설정합니다. 사람 주도 작성이나 주도권을 확인할 수 없는 경우에는 설정하지 않습니다. 라벨 부재는 사람 주도 작성의 증명이 아닙니다. 본문을 실질적으로 다시 작성하여 주도권이 바뀌면 해당 라벨도 갱신합니다.
+- 이 라벨은 본문의 작성 주체만 표현하며 코드 작성자, 실행 주체, 신뢰도, 승인 또는 권한을 나타내지 않습니다. Review나 comment 작성 주체를 표현하기 위해 상위 Issue·PR·Discussion의 라벨을 바꾸지 않습니다.
+- 개별 label을 지원하지 않는 PR Review와 PR conversation/inline comment는 agent 주도 작성인 경우 기존 `author` 표기를 사용합니다. 각 항목은 `<user-id>:<provider>-<service>` 형식입니다.
+- `revision`은 Pull Request description이나 PR Review가 의존하는 exact diff pair입니다. `base`와 `head`를 함께 full commit SHA로 기록합니다. PR description을 새 pair 기준으로 갱신하면 함께 갱신하고, 이미 제출된 review의 pair는 이후 head가 바뀌어도 변경하지 않습니다.
 
-`author`는 Issue, Pull Request, PR Review, PR conversation comment와 PR inline review comment에 적용하며 위 조건에서 필수입니다. `revision`은 Pull Request와 PR Review에만 사용합니다. GitHub Issue·PR·Review·Comment의 **최종 본문**에서는 YAML frontmatter 대신 **본문 끝의 단일 fenced `yaml` block**으로 위 provenance를 기록합니다. GitHub의 일반 본문 metadata 필드나 자동 처리되는 설정이 아니라 사람이 읽는 표기입니다. 별도의 Metadata heading이나 빈 블록은 만들지 않습니다. Issue Markdown 템플릿의 파일 맨 앞 YAML frontmatter(`name`, `about` 등)는 **템플릿 선택기 설정**으로 유지하며, 생성된 Issue 본문 metadata로 오인하지 않습니다. Native template에는 실제 값이 없는 provenance를 미리 삽입하지 않습니다.
+Native label을 사용할 수 있는 본문에는 작성 주체를 YAML로 중복 기록하지 않습니다. `author` 또는 `revision`이 필요한 본문의 끝에는 해당 값만 단일 fenced `yaml` block으로 기록합니다. 이는 GitHub의 native metadata가 아닙니다. 별도 Metadata heading, 빈 블록이나 placeholder는 만들지 않습니다. Issue Markdown 템플릿의 YAML frontmatter는 템플릿 선택기 설정으로 유지합니다.
 
-```yaml
-author:
-  - <user-id>:<provider>-<service>
-revision:
-  base: <full-base-commit-sha>
-  head: <full-head-commit-sha>
-```
+작성 경로와 관계없이 동일 기준을 적용합니다. 필요한 native metadata를 설정할 수 없으면 누락 사실을 알리고 임의의 대체 label이나 본문 필드를 만들지 않습니다.
 
 ## GitHub 본문 구조와 표현
 
@@ -106,7 +102,18 @@ GitHub object 제목을 최상위 제목(H1)으로 취급합니다. 본문은 H2
 
 ## Issues
 
-Issue는 idea, feedback, task, bug처럼 **논의하거나 추적할 작업 항목**입니다.
+Issue는 목표나 완료 조건을 갖는 **추적할 작업 항목**입니다. 작업의 주된 목적을 기준으로 GitHub native Issue Type 하나를 선택합니다.
+
+| Type | 분류 기준 |
+| --- | --- |
+| `Feature` | 신규 기능 및 자산 도입 |
+| `Improvement` | 기존 기능·자산·구조의 개선, 단순화 또는 제거 |
+| `Bug` | 결함, 회귀 또는 계약 위반 해결 |
+| `Chore` | 일상적인 유지보수 및 운영 |
+| `Research` | 독립적인 조사 및 분석, 판단 근거 확보 |
+| `Task` | 다른 유형에 해당하지 않는 독립적인 작업 |
+
+Issue Type은 commit type이나 구현 단계와 구분합니다. 구현에 필요한 조사·설계·리뷰는 그 자체가 독립적인 작업 목표가 아닌 한 별도 Issue로 만들지 않습니다. Type은 native metadata로 관리하고 본문이나 별도 type label로 복제하지 않습니다. 개인 계정의 Issue Type 설정은 다른 저장소에도 영향을 주므로 이 저장소의 분류 기준과 계정 전체 설정을 구분합니다.
 
 - 모든 변경에 Issue를 먼저 만들 필요는 없습니다.
 - Issue와 Pull Request는 서로 다른 GitHub object입니다.
@@ -199,6 +206,8 @@ GitHub Agentic Workflows는 자연어 Markdown으로 작성하더라도 일반 �
 ## Upstream Authority
 
 - [About issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues)
+- [Managing issue types](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-types)
+- [Managing labels](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels)
 - [About pull requests](https://docs.github.com/en/pull-requests/get-started/about-pull-requests)
 - [About tasklists](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/about-tasklists) — Markdown 체크박스 문법과 사용 범위
 - [GitHub Markdown tables](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables) — 비교표 렌더링

@@ -23,7 +23,7 @@
 {% endfor %}
 {% endif %}
 
-(*Agent가 작성한 최종 Comment에는 author를 본문 끝의 fenced yaml로 기록합니다.*)
+(*작성 주도권이 agent에 있는 Comment에는 author를 본문 끝의 fenced yaml로 기록합니다. 판단 기준은 docs/development/github.md를 따릅니다.*)
 {% if author %}
 ```yaml
 author:

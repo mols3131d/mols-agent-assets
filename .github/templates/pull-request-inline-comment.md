@@ -26,7 +26,7 @@
 **Suggestion:** {{ suggestion }}
 {% endif %}
 
-(*Agent가 최종 inline review text를 실질적으로 작성하거나 재작성했다면 `author`는 필수입니다.*)
+(*작성 주도권이 agent에 있는 inline review comment에는 `author`가 필요합니다. 판단 기준은 docs/development/github.md를 따릅니다.*)
 {% if author %}
 ```yaml
 author:

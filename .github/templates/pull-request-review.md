@@ -78,7 +78,7 @@ No findings identified in the reviewed scope.
 {% endfor %}
 {% endif %}
 
-(*Agent가 작성한 최종 Review에는 author가 필요합니다. 해당 diff를 검토한 경우 base/head revision도 기록합니다. 본문 끝에 하나의 fenced yaml 메타데이터 블록만 남깁니다.*)
+(*작성 주도권이 agent에 있는 Review에는 author가 필요합니다. 해당 diff를 검토한 경우 base/head revision도 기록합니다. 판단 기준은 docs/development/github.md를 따릅니다.*)
 {% if author or revision %}
 ```yaml
 {% if author %}

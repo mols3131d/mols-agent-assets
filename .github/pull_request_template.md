@@ -72,4 +72,4 @@
 
 (*`Refs #...`; Optional explanation of the relationship*)
 
-(*If an agent materially writes the PR body, append author and base/head revision in one fenced yaml block as required by docs/development/github.md.*)
+(*Set the author:agent label only for an agent-led PR description. Append the base/head revision in one fenced yaml block. Follow docs/development/github.md.*)
