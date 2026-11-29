@@ -54,7 +54,7 @@
 
 ## References
 
-(*Optional: omit this entire H2 when there are no references. Keep only relevant H3 groups, in the order below. List each referenced item and its relationship as a plain bullet (`- `); add an indented child bullet only when the extra explanation is useful. Child bullets are always optional. Use closing keywords only for issues this PR actually resolves on merge. Remove unused headings, examples, and writing guidance before submitting.*)
+(*Optional: omit this entire H2 when no textual references are needed. Set and verify native relationships rather than repeating them here. Keep only relevant H3 groups, in the order below. Use closing keywords when this PR should close the issue on merge and GitHub interprets them for the target branch. Use plain references for relationships GitHub cannot express safely or for material context not available through native relationships. Remove unused headings, examples, and writing guidance before submitting.*)
 
 ### Resolves
 
@@ -62,7 +62,7 @@
 
 ### Dependencies
 
-(*`Depends on #...`; Optional explanation of the prerequisite*)
+(*Only prerequisites not represented by an applicable native relationship, such as a PR-to-PR dependency. Explain the condition that must be satisfied; do not duplicate issue dependencies or GitHub state.*)
 
 ### Resources
 
@@ -72,4 +72,4 @@
 
 (*`Refs #...`; Optional explanation of the relationship*)
 
-(*Set the author:agent label only for an agent-led PR description. At the end of the body, append a single fenced yaml block with revision containing base and head as full commit SHAs for the described diff. Update both when the description is revised against a new diff. Follow the common metadata semantics in docs/development/github.md; do not duplicate the label in the body.*)
+(*Set and verify applicable native PR metadata, reviewers, lifecycle state and relationships according to docs/development/github.md; do not invent or duplicate them in the body. Set the author:agent label only for an agent-led PR description. At the end of the body, append a single fenced yaml block with revision containing base and head as full commit SHAs for the described diff. Update both when the description is revised against a new diff. Follow the common metadata semantics in docs/development/github.md; do not duplicate the label in the body.*)
