@@ -10,4 +10,4 @@ body:
     id: context
     attributes:
       label: Context
-      description: "답변에 필요한 배경과 근거만 추가합니다. 확인한 내용과 아직 확인하지 못한 가정을 구분합니다."
+      description: "답변에 필요한 배경과 근거만 추가합니다. 확인된 사실, 출처의 주장, 추정·추론과 의견을 구분합니다."

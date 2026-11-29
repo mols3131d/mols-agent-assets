@@ -2,11 +2,11 @@
 
 ## Description
 
-(*Describe actual changes and observed outcomes. Mark expected or unverified effects as such. Leave the problem and success criteria to Goal. Link related work when useful.*)
+(*Describe actual changes and observed outcomes with traceable evidence. Distinguish reported claims, estimates, inferences, opinions, and unverified effects from observations. Leave the problem and success criteria to Goal. Link related work when useful.*)
 
 ## Goal
 
-(*State the problem, intended outcome, and success criteria. Distinguish requirements and constraints from proposed implementation choices; identify unresolved assumptions that affect the goal. Avoid repeating the Tasks list.*)
+(*State the problem, intended outcome, and success criteria. Distinguish agreed requirements and constraints, requests, recommendations, proposals, and unresolved decisions. Identify assumptions that affect the goal. Avoid repeating the Tasks list.*)
 
 ## Tasks
 
@@ -31,7 +31,7 @@
 
 ### Verification
 
-(*State how applicable criteria were verified. Check only satisfied criteria; leave failed, pending or unverified criteria unchecked with the reason. When useful, add indented plain bullets under a check for method, environment, result, evidence or limitations. Link CI results instead of copying logs. Do not use separate status icons or invent checks when no verification applies; record the reason instead.*)
+(*State how applicable criteria were verified. Check only satisfied criteria; leave failed, pending or unverified criteria unchecked with the reason. For material verification claims, provide or link the applicable method, environment/revision, inputs, expected and observed results, and evidence; state whether a reproduction was actually executed. Use indented plain bullets when useful. Link CI results instead of copying logs. Do not use separate status icons or invent checks when no verification applies; record the reason instead.*)
 
 - [ ] Task-specific acceptance criteria and runtime/manual behavior verified where applicable.
 

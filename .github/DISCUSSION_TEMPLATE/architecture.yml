@@ -3,7 +3,7 @@ body:
     id: context
     attributes:
       label: Context
-      description: "논의할 구조, 책임 경계 또는 기술적 문제를 설명하고 확인된 현재 상태와 추정을 구분합니다."
+      description: "논의할 구조·책임 경계·기술적 문제를 설명합니다. 확인된 상태, 출처의 주장, 추정·추론과 의견을 구분하고 판단의 근거를 제시합니다."
     validations:
       required: true
   - type: textarea
@@ -15,6 +15,6 @@ body:
     id: decision
     attributes:
       label: Decision Needed
-      description: "결정할 사항과 판단 기준을 명시합니다. 선호하는 방향은 이유와 함께 제안하되 결정된 내용처럼 표현하지 않습니다."
+      description: "결정할 사항과 판단 기준을 명시합니다. 권고·제안·요청과 확정된 결정을 구분하고 선호하는 방향의 이유를 제시합니다."
     validations:
       required: true
