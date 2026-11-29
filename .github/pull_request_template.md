@@ -2,11 +2,11 @@
 
 ## Description
 
-(*Describe actual changes and observed outcomes with traceable evidence. Distinguish reported claims, estimates, inferences, opinions, and unverified effects from observations. Leave the problem and success criteria to Goal. Link related work when useful.*)
+(*Describe actual changes and observed outcomes with traceable evidence. Make clear what is observed and what remains uncertain. Leave the problem and success criteria to Goal. Link related work when useful.*)
 
 ## Goal
 
-(*State the problem, intended outcome, and success criteria. Distinguish agreed requirements and constraints, requests, recommendations, proposals, and unresolved decisions. Identify assumptions that affect the goal. Avoid repeating the Tasks list.*)
+(*State the problem, intended outcome, and success criteria. Make clear what is required, optional, or still undecided. Identify assumptions that affect the goal. Avoid repeating the Tasks list.*)
 
 ## Tasks
 

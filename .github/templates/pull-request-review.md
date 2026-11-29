@@ -1,6 +1,6 @@
 ## Summary
 
-(*검토 결론과 결정적 근거부터 적습니다. GitHub Review decision은 반복하지 않습니다. 확인된 결함, 근거에서 도출한 추론, 미검증 의심·위험, 의견을 구분하고 판단의 한계를 요약합니다. Finding의 유무는 Findings에서 명시합니다.*)
+(*검토 결론과 결정적 근거부터 적습니다. GitHub Review decision은 반복하지 않습니다. 확인된 결함과 불확실한 판단을 구분하고 검토의 한계를 요약합니다. Finding의 유무는 Findings에서 명시합니다.*)
 
 {{ summary }}
 
@@ -75,7 +75,7 @@ No findings identified in the reviewed scope.
 {% if suggestions %}
 ## Suggestions
 
-(*선택적 개선 권고·제안 및 그 이유를 적습니다. 의견, 요청 또는 제안을 합의된 후속 작업이나 필수 수정으로 표현하지 않습니다.*)
+(*선택적 개선의 이유를 적고 필수 수정이나 확정된 작업으로 표현하지 않습니다.*)
 {% for suggestion in suggestions %}
 - {{ suggestion }}
 {% endfor %}
