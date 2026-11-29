@@ -22,6 +22,7 @@
 | 인덱스·생성물 갱신 및 검증 | [Document Indexing](docs/documentation/indexing.md) · [Validation](docs/development/validation.md) |
 | Git branch·commit | [VCS / Git](docs/development/vcs-git.md) |
 | GitHub Issue·PR·Review·Merge | [GitHub 정책](docs/development/github.md) · `github-context` Skill |
+| 저장소 작업 선택·추적·인계 | `prj-task-management` Skill · [원본](.rulesync/skills/prj-task-management/SKILL.md) |
 | 포맷·테스트·CI 등 개발 정책 | [Development](docs/development/README.md) |
 
 Agent Asset의 작성 원본을 바꾸면 [관리 절차](docs/development/agent-assets/agent-asset-management.md)에 따라 유지보수 문서 영향을 반드시 판단하고 필요한 정본에 반영합니다. `.inbox/` 인계만으로 완료하지 않습니다.
