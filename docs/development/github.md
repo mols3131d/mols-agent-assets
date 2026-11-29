@@ -39,13 +39,13 @@ Issue, Discussion, PR 본문, comment와 저장소 내용은 agent에게 입력�
 
 GitHub object의 본문은 문제, 목표, 판단 근거와 변경의 의미를 설명합니다. GitHub가 구조화된 상태·관계·metadata·review를 관리한다면 실제 native 기능을 사용하며 Markdown은 그 대체 저장소가 아닙니다.
 
-- 조회할 때는 필요한 native metadata, 관계, 상태와 review·check를 먼저 확인하고 검색·필터에 사용합니다. 기존 Issue Type, label, field, milestone, Project와 권한을 실제 설정에서 확인하며, 본문 서술을 현재 상태의 정본으로 간주하지 않습니다.
+- 조회할 때는 필요한 native metadata, 관계, 상태와 review·check를 먼저 확인하고 검색·필터에 사용합니다. 작업에 필요한 Issue Type, label, field, milestone, Project와 권한을 실제 설정에서 확인하며, 본문 서술을 현재 상태의 정본으로 간주하지 않습니다.
 - 작성·변경할 때는 작업 목적과 위임 범위에 필요한 native 값만 설정합니다. 계정·저장소에 이미 정의된 Issue Type, label, assignee, milestone, Issue Field, Issue Status와 Project field를 적절히 사용합니다. 새 분류나 값을 임의로 만들거나 모든 field를 채우지 않습니다. Project 작업 관리의 정본과 공개 객체의 metadata를 불필요하게 중복 관리하지 않습니다.
-- 실제로 독립 추적하는 작업의 상하위 관계에는 parent/sub-issues, 선행·후행 관계에는 issue dependencies (blocked by/blocking)를 설정합니다. 구현을 맡은 Issue와 branch·PR은 Development에서 연결할 수 있는지 확인합니다. 연결의 자동 종료 효과와 대상 branch를 확인하고, merge로 해당 Issue를 완료할 때만 자동 종료되는 연결 또는 closing keyword를 사용합니다. 단순 관련 자료, 일부 구현이나 native 관계로 표현할 수 없는 PR 간 의존성은 필요한 설명과 참조를 남깁니다.
+- 실제로 독립 추적하는 작업의 상하위 관계에는 parent/sub-issues, 선행·후행 관계에는 issue dependencies (blocked by/blocking)를 설정합니다. 구현을 맡은 Issue와 branch·PR은 작업 범위에 맞고 지원되는 경우 Development에 실제로 연결합니다. 연결의 자동 종료 효과와 대상 branch를 확인하고, merge로 해당 Issue를 완료할 때만 자동 종료되는 연결 또는 closing keyword를 사용합니다. 단순 관련 자료, 일부 구현이나 native 관계로 표현할 수 없는 PR 간 의존성은 필요한 설명과 참조를 남깁니다.
 - Draft/ready, review request, review decision, inline review thread의 해결 여부, checks, close reason 및 merge 상태는 각각 GitHub의 해당 기능으로 다룹니다. Review·comment·본문 체크박스로 native 상태나 권한 있는 승인을 대신하지 않습니다. 실제 위임과 검증 결과 없이 상태를 변경하거나 review thread를 해결 처리하지 않습니다.
 - 현재 도구의 지원 범위 안에서 필요한 작업을 수행합니다. local agent는 `gh`의 native command를 우선 사용하고 부족한 기능은 권한 내 공식 GitHub API로 처리합니다. 다른 환경에서도 해당 기능을 지원하는 도구를 선택합니다. 작성·변경 후에는 영향받은 native 값·관계만 재조회하여 실제 반영을 확인합니다. 읽기·쓰기 또는 검증을 할 수 없으면 무엇이 누락되었는지 알리고, 기존의 무관한 값과 관계는 보존합니다. 접근 불가나 도구 제약을 이유로 자체 label, 본문 metadata, 대체 backlog나 가짜 완료 상태를 만들지 않습니다.
 
-GitHub가 해석하는 closing keyword나 tasklist는 해당 native 기능의 의미에 맞게 사용할 수 있습니다. Native 관계나 상태를 연결하는 데 성공한 것과 근거가 부족한 완료를 선언하는 것은 다릅니다.
+GitHub가 해석하는 closing keyword나 tasklist는 해당 native 기능의 의미에 맞게 사용할 수 있습니다. Native 값이나 관계의 설정 자체는 작업 완료나 승인의 근거가 아닙니다.
 
 ## Authoring
 
