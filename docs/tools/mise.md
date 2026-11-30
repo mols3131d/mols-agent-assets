@@ -13,10 +13,10 @@ mise는 개발 CLI의 설치·버전과 공통 task를 관리합니다. 설정·
 
 - `task.run_auto_install = false`: task 시작 전에 암묵적으로 설치하지 않도록 합니다. 실제 설치는 승인된 bootstrap 경로에서 명시적으로 수행합니다.
 - `lockfile = true`: 검토한 CLI 선택을 잠금으로 재현합니다. bootstrap은 별도로 `mise install --locked <tool@version>`을 사용하며, 설정만으로 strict locked install을 대신하지 않습니다.
-- CLI은 현재 exact pin입니다. 최신 안정 버전은 명시적 버전 갱신 때 검토하고, `setup`에서 `latest`로 바꾸지 않습니다. 현재 `update`도 CLI pin과 `mise.lock`을 갱신하지 않습니다.
+- CLI는 현재 exact pin입니다. 최신 안정 버전은 명시적 버전 갱신 때 검토하고, `setup`에서 `latest`로 바꾸지 않습니다. 현재 `update`도 CLI pin과 `mise.lock`을 갱신하지 않습니다.
 - 공통 환경에는 `PYTHONUTF8`을 선언합니다. PC별 PATH는 Git에서 제외된 `mise.local.toml`에 두고, 기존 프록시·인증·캐시·Git 전역 설정은 불필요하게 바꾸지 않습니다.
 
-바이너리 4종(uv·Node·rumdl·Lefthook)의 lock에는 7개 플랫폼 URL·sha256이 있습니다. Aqua 도구 3종에는 `github-attestations` 메타데이터도 있으나 Node에는 해당 필드가 없습니다. npm CLI(Biome·Rulesync)은 최상위 패키지 버전만 잠그며 전이 의존성 그래프까지 고정하지 않습니다.
+바이너리 4종(uv·Node·rumdl·Lefthook)의 lock에는 7개 플랫폼 URL·sha256이 있습니다. Aqua 도구 3종에는 `github-attestations` 메타데이터도 있으나 Node에는 해당 필드가 없습니다. npm CLI(Biome·Rulesync)는 최상위 패키지 버전만 잠그며 전이 의존성 그래프까지 고정하지 않습니다.
 
 ## 권장 버전 정책의 적용 경계
 

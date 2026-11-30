@@ -464,10 +464,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                     "external refs unchanged"
                 )
             print("[plan] uv sync --locked --all-groups, then uv sync --check")
-            print(
-                "[skipped] Agent projections and Git hooks "
-                "require separate review."
-            )
+            print("[skipped] Agent projections and Git hooks require separate review.")
             print(
                 "Result: PLAN (no resolver or installer executed; "
                 "readiness not verified)."

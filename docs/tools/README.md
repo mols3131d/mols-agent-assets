@@ -57,8 +57,8 @@ LTS는 **지원되는 도구에 한해 사용하는 별도의 native 요청 방�
 ## 버전 갱신 방법
 
 1. **후보 확인:** upstream release note·보안 권고·지원 수명과 이 저장소의 사용처를 확인합니다. 특히 formatter 출력, Rulesync projection, Node 실행 호환성, 평가 모델·데이터의 비교 조건을 구분합니다.
-1. **Lock 갱신:** 현재 Exact pin은 `mise.toml`에서 버전을 먼저 바꿔야 합니다. 추후 range·alias를 활성화하면 `mise lock --bump`로 허용된 후보를 잠급니다. Lock 갱신이 `mise.toml`의 정책 변경이나 Python·외부 Agent Asset 갱신을 의미하지는 않습니다.
-1. **확인 후 통합:** 플랫폼별 잠금·체크섬과 필요한 npm dependency sidecar를 검토하고, 승인된 격리 환경에서 `mise install --locked`, `mise run check`, `mise run test` 및 영향 범위 검증을 수행합니다. 포맷·생성 결과 diff를 검토한 다음 PR Gate로 통합합니다. 설치 승인은 [개발환경 정책](../development/development-environment.md)이 소유합니다.
+2. **Lock 갱신:** 현재 Exact pin은 `mise.toml`에서 버전을 먼저 바꿔야 합니다. 추후 range·alias를 활성화하면 `mise lock --bump`로 허용된 후보를 잠급니다. Lock 갱신이 `mise.toml`의 정책 변경이나 Python·외부 Agent Asset 갱신을 의미하지는 않습니다.
+3. **확인 후 통합:** 플랫폼별 잠금·체크섬과 필요한 npm dependency sidecar를 검토하고, 승인된 격리 환경에서 `mise install --locked`, `mise run check`, `mise run test` 및 영향 범위 검증을 수행합니다. 포맷·생성 결과 diff를 검토한 다음 PR Gate로 통합합니다. 설치 승인은 [개발환경 정책](../development/development-environment.md)이 소유합니다.
 
 `mise run update`는 현재 **Python 의존성만** 갱신합니다. CLI·Node major·formatter·Rulesync 버전은 별도 명시적 변경이며, 검사 없이 자동으로 최신화하지 않습니다. [mise 운영 안내](mise.md#cli-version-updates)에 실행 경계를 두고, 실제 버전값은 정본 파일만 봅니다.
 
