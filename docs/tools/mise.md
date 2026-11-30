@@ -31,7 +31,7 @@ mise exec -- uv sync --locked --all-groups --no-python-downloads
 
 Python을 갱신할 때는 선언된 범위 안에서 `mise exec -- uv lock --upgrade`를 사용하고 lock diff를 검토합니다. 실행할 명령이 관리된 도구를 선택하는지 확인합니다. 이전 mise 버전에서 호스트 CLI fallback이 관찰된 적이 있으므로 잠금 옵션만으로 실행 경로를 보장하지 않습니다.
 
-- `mise run check`: 도구 버전, mise Doctor, Lefthook 설정과 Biome 설정 검사.
+- `mise run check`: 도구 버전, mise Doctor와 Biome 설정 검사.
 - `mise run test`: 결정론적 테스트.
 - `mise run format`: 저장소 전체 포맷. 변경 범위를 확인한 후 사용.
 - `mise run rulesync-doctor`, `mise run rulesync-preview`: 재사용 workspace의 native 구조 검증·생성 미리보기.
@@ -42,7 +42,7 @@ Python을 갱신할 때는 선언된 범위 안에서 `mise exec -- uv lock --up
 
 ## Optional Integrations
 
-Rulesync dependency 설치·projection과 Git hook 설치는 별도 승인 범위입니다. [Rulesync](rulesync.md), [Lefthook](lefthook.md)의 운영 경계를 따릅니다.
+Rulesync dependency 설치·projection은 별도 승인 범위입니다. [Rulesync](rulesync.md)의 운영 경계를 따릅니다.
 
 ## Shared and Local Environment
 

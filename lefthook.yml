@@ -1,6 +1,0 @@
-no_tty: true
-
-pre-push:
-  commands:
-    repository-tests:
-      run: mise exec -- uv run --locked --no-default-groups --group test pytest -q tests

@@ -106,7 +106,7 @@ CI 설계는 최소한 다음 경로를 구분합니다.
 
 ### Local Feedback
 
-Local hook과 explicit local command는 commit이나 push 전에 문제를 빠르게 발견하는 보조 장치입니다.
+로컬에서 명시적으로 실행하는 검사는 commit이나 push 전에 문제를 발견하는 보조 장치입니다. 현재 저장소는 자동 Git hook을 제공하지 않습니다.
 
 ```text
 local edit
@@ -204,7 +204,7 @@ Routing 자체가 merge-critical evidence를 누락시킬 수 있다면 router�
 
 ## Current checks
 
-현재 PR Gate는 남은 결정론적 테스트, Biome 설정 검사, 변경된 Lefthook 설정 검사, mise Doctor, Rulesync 잠금 설치 확인과 재사용 workspace doctor·preview를 실행합니다. 기존 변경 파일 품질 검사, 문서 frontmatter 검사기, 카탈로그 인덱스 drift 검사와 커스텀 Rulesync warning 판정은 제거했으며 자동 검증의 공백으로 취급합니다. 이 범위의 통과는 제거된 검사까지 성공했음을 의미하지 않습니다. 필요한 자동화는 이후 별도로 설계합니다.
+현재 PR Gate는 남은 결정론적 테스트, Biome 설정 검사, mise Doctor, Rulesync 잠금 설치 확인과 재사용 workspace doctor·preview를 실행합니다. 기존 자동 Git hook, 변경 파일 품질 검사, 문서 frontmatter 검사기, 카탈로그 인덱스 drift 검사와 커스텀 Rulesync warning 판정은 제거했으며 자동 검증의 공백으로 취급합니다. 이 범위의 통과는 제거된 검사까지 성공했음을 의미하지 않습니다. 필요한 자동화는 이후 별도로 설계합니다.
 
 ## Contracts
 

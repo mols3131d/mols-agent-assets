@@ -7,7 +7,6 @@ PYTHONUTF8 = "1"
 uv = "0.13.6"
 node = "26.13.0"
 rumdl = "0.3.2"
-lefthook = "2.2.2"
 "npm:@biomejs/biome" = "2.6.3"
 "npm:rulesync" = "43.2.0"
 
@@ -31,11 +30,9 @@ run = [
   "uv --version",
   "node --version",
   "rumdl version",
-  "lefthook version",
   "biome --version",
   "rulesync --version",
   "mise doctor project",
-  "lefthook validate",
   "biome check biome.json",
 ]
 

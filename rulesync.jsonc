@@ -1,12 +1,12 @@
 {
   "$schema": "https://github.com/dyoshikawa/rulesync/releases/latest/download/config-schema.json",
   "targets": {
-    "claudecode": ["rules", "skills"],
+    "claudecode": ["skills"],
     "codexcli": ["skills"],
-    "copilot": ["rules", "skills"],
-    "copilotcli": ["rules", "skills"],
-    "antigravity-ide": ["rules", "skills"],
-    "antigravity-cli": ["rules", "skills"]
+    "copilot": ["skills"],
+    "copilotcli": ["skills"],
+    "antigravity-ide": ["skills"],
+    "antigravity-cli": ["skills"]
   },
   "outputRoots": ["."],
   "sources": [
