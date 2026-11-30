@@ -40,7 +40,7 @@ LTS는 **지원되는 도구에 한해 사용하는 별도의 native 요청 방�
 | Biome | Minor | `2` | schema·formatter diff |
 | Rulesync | Minor | `43` | config·lock·projection 호환성 |
 
-별도 관리자: Python 인터프리터는 uv의 3.13 계열 Patch, Ruff는 0.x Patch(현재 선언에 상한 없음), pytest는 9.x Minor(현재 선언에 상한 없음)를 권장합니다. Front Matter CMS 확장은 편집기 관리의 **Latest**로 구분합니다. [uv·Python](uv.md), [Front Matter CMS](front-matter-cms.md)의 정본을 따릅니다.
+별도 관리자: Python 인터프리터는 uv의 3.13 계열 Patch, Ruff는 0.x Patch(현재 선언에 상한 없음), pytest는 9.x Minor(현재 선언에 상한 없음)를 권장합니다. [uv·Python](uv.md)의 정본을 따릅니다.
 
 현재 CLI의 exact pin과 lock을 유지합니다. 범위 정책으로 전환할 때는 native lock의 선택 버전과 실행 결과를 별도로 검증합니다.
 
@@ -52,7 +52,7 @@ LTS는 **지원되는 도구에 한해 사용하는 별도의 native 요청 방�
 | Python과 프로젝트 패키지 | [`.python-version`](../../.python-version), [`pyproject.toml`](../../pyproject.toml), [`uv.lock`](../../uv.lock) | Python 선택과 패키지 관리는 uv가 맡고 프로젝트 `.venv`로 격리합니다. Python 갱신은 선언 범위 안에서 명시적으로 수행합니다. |
 | 코드·문서 포맷과 lint | [`pyproject.toml`](../../pyproject.toml), [`.rumdl.toml`](../../.rumdl.toml), [`biome.json`](../../biome.json) | 도구 기본값보다 저장소의 출력 규칙이 우선합니다. 규칙·버전을 바꿀 때는 기존 파일의 diff를 확인합니다. |
 | 외부 Agent Asset | [`rulesync.jsonc`](../../rulesync.jsonc), [`rulesync.lock`](../../rulesync.lock) | CLI 최신화와 자산 revision 갱신은 별개입니다. 일반 개발환경 준비에서 외부 자산과 HOME 설치를 갱신하지 않습니다. |
-| 선택적 연동 | [`lefthook.yml`](../../lefthook.yml), [`frontmatter.json`](../../frontmatter.json) | Git hook 설치와 에디터 연동은 기본 개발환경의 필수 조건이 아닙니다. |
+| 선택적 연동 | [`lefthook.yml`](../../lefthook.yml) | Git hook 설치는 기본 개발환경의 필수 조건이 아닙니다. |
 
 ## 버전 갱신 방법
 
@@ -66,6 +66,6 @@ CLI·Node major·formatter·Rulesync 버전은 별도 명시적 변경이며, �
 
 - 환경을 준비·복구한다면 [mise](mise.md)와 [uv·Python](uv.md)을 먼저 확인합니다. npm CLI의 runtime·LTS 선택은 [Node.js](node.md)가 다룹니다.
 - format·lint 출력을 바꾼다면 [rumdl](rumdl.md), [Biome](biome.md), Python 도구는 [uv·Python](uv.md#python-개발-도구)을 확인합니다.
-- 외부 자산을 설치·생성한다면 [Rulesync](rulesync.md)를 확인합니다. hook 설치는 [Lefthook](lefthook.md), 문서 편집 연동은 [Front Matter CMS](front-matter-cms.md)의 별도 범위입니다.
+- 외부 자산을 설치·생성한다면 [Rulesync](rulesync.md)를 확인합니다. hook 설치는 [Lefthook](lefthook.md)를 참고합니다.
 
 Git·GitHub CLI·Shell은 호스트가 관리하는 호환 가능한 설치본을 사용하며 이 프로젝트는 전역 설치·설정을 자동 변경하지 않습니다. 협업·권한 정책은 [VCS / Git](../development/vcs-git.md)과 [GitHub](../development/github.md)가 맡습니다. 재사용할 외부 명세·공식 문서 탐색은 [Tooling References](../development/tooling/README.md)에 둡니다.

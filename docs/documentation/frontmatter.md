@@ -4,11 +4,11 @@ description: Markdown 문서에 frontmatter를 언제 적용하고, description�
 
 # Frontmatter
 
-현재 사용하는 frontmatter 필드와 필수 여부는 루트의 [`frontmatter.json`](../../frontmatter.json)을 따릅니다.
+일반 문서는 YAML frontmatter에 문자열 `description`을 필수로 둡니다. `title`은 선택 사항이며, 선언하는 경우 문자열이어야 합니다.
 
 ## Scope
 
-일반 문서에는 이 저장소의 frontmatter 규칙을 적용합니다. 다만 확장자만 보고 일괄 적용하지 않고 파일의 역할을 먼저 봅니다.
+`docs/`의 일반 Markdown 문서에 이 저장소의 frontmatter 규칙을 적용합니다. 다만 확장자만 보고 일괄 적용하지 않고 파일의 역할을 먼저 봅니다. `baseline/` 디렉터리 아래의 보관 기준본은 검증 대상에서 제외합니다.
 
 - `AGENTS.md`, `SKILL.md`, subagent, agent file 같은 **Agent Asset에는 일반 문서용 frontmatter를 강제하지 않습니다.** Frontmatter를 금지하는 뜻은 아닙니다. 해당 자산의 표준, framework, vendor 또는 저장소 규칙이 메타데이터 형식을 정합니다.
 - `__*__` 같은 **systemic asset은 일반 문서 frontmatter 규칙의 예외**이며 해당 자산의 규칙을 따릅니다.
@@ -43,5 +43,3 @@ README를 언제 만들고 어떤 범위 메타데이터를 담을지는 [README
 README의 `Index`는 본문 탐색을 위한 섹션이며 frontmatter를 대신하지 않습니다.
 
 어떤 인덱싱 방식을 사용할지는 [Document Indexing](indexing.md)의 원칙을 따릅니다.
-
-Front Matter CMS의 설정, 공식 옵션, 원본 선택과 라우팅은 [Front Matter CMS](../development/tooling/front-matter-cms.md)를 참고합니다.

@@ -41,7 +41,7 @@ jobs:
         run: mise install node "npm:@biomejs/biome" "npm:rulesync"
 
       - name: Validate Biome configuration
-        run: mise exec -- biome check biome.json .vscode/tasks.json
+        run: mise exec -- biome check biome.json
 
       - name: Run deterministic tests
         run: uv run --locked --no-default-groups --group test pytest -q tests
