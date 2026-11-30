@@ -1,6 +1,6 @@
 ---
 title: mise
-description: 새 위치로 옮긴 mise의 프로젝트 설정·잠금·setup/update 운영 안내와 공식 문서를 찾을 때 사용합니다.
+description: 새 위치로 옮긴 mise의 프로젝트 설정·잠금·설치·갱신 운영 안내와 공식 문서를 찾을 때 사용합니다.
 ---
 
 # mise

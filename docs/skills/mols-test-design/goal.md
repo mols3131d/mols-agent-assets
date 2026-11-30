@@ -4,7 +4,7 @@ description: mols-test-design의 목표와 장기적으로 보존할 테스트 �
 
 # Test Design — Goal and Principles
 
-이 문서는 **왜 이 Skill이 필요한지**, 설계 선택에서 **무엇을 우선하는지**만 다룬다. 적용 절차와 조건별 상세 판단은 `src/rulesync/.rulesync/skills/mols-test-design/SKILL.md` 및 해당 reference가 소유하고, 평가 대상은 [Evaluation](evaluation.md)에서 다룬다.
+이 문서는 **왜 이 Skill이 필요한지**, 설계 선택에서 **무엇을 우선하는지**만 다룬다. 적용 절차와 조건별 상세 판단은 `src/rulesync/.rulesync/skills/mols-test-design/SKILL.md` 및 해당 reference가 소유한다.
 
 ## Goal
 

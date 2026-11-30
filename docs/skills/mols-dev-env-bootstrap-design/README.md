@@ -14,7 +14,7 @@ description: mols-dev-env-bootstrap-design의 저장소·기술 스택·도구�
 - **기술 스택·도구 독립성:** 대상의 언어, 버전·패키지 관리자와 기존 CLI/API가 소유하는 선언·잠금·설치·업데이트 계약을 활용한다. 특정 스택으로의 전환이나 새 resolver·installer·설정 체계를 요구하지 않는다. Native 도구의 재현성 한계는 한계로 보고한다.
 - **예시와 의존성 구분:** `mise`·`uv`·`Rulesync`·`npm`, Python 또는 Volta/pnpm은 적용·평가 사례다. 이를 사용하지 않는 프로젝트에도 같은 설계 책임을 적용할 수 있으며, 이 도구들은 Skill의 필수 의존성이 아니다.
 
-범용성은 유지보수·개선 시 보존해야 할 설계 목표다. 실제 성능은 [Evaluation](evaluation.md)에 기록한 저장소·스택·도구·모델·런타임과 측정 범위 안에서 판단한다. 한 조합의 성공을 다른 모든 조합의 검증 완료로 확대하지 않는다.
+범용성은 유지보수·개선 시 보존해야 할 설계 목표다. 실제 성능은 관찰한 저장소·스택·도구·모델·런타임과 측정 범위 안에서 판단한다. 한 조합의 성공을 다른 모든 조합의 검증 완료로 확대하지 않는다.
 
 ## Design goals
 
@@ -56,8 +56,6 @@ Skill을 선택한 작업자는 서로 다른 repository/tool manager에서도 �
 **비적용 사례:** lockfile의 개별 package 한 건 업데이트, OS에 도구 한 개 설치, CI admission gate만 설계. 이름이 유사한 bootstrap script 관련 task라 해도 lifecycle **설계 또는 리뷰**가 핵심이 아니면 이 Skill을 호출할 이유가 없다.
 
 유지보수 시에는 해당 사례로 description selection과 행동 계약을 별도로 검토한다. Skill `name`과 package path, 배포용 generated route 일치 및 Rulesync structural validation을 확인한다. 정적·의미 검토 결과를 실제 tool execution이나 runtime behavioral eval 통과로 표시하지 않는다.
-
-[Evaluation](evaluation.md)은 positive/near-miss와 behavior의 분리, 공통 Promptfoo entrypoint, 실제 로컬 모델 결과와 남은 capability 한계를 소유한다.
 
 ## Upstream references
 

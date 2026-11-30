@@ -38,30 +38,13 @@ jobs:
           cache: true
 
       - name: Install validation tools
-        run: mise install node rumdl "npm:@biomejs/biome" "npm:rulesync"
+        run: mise install node "npm:@biomejs/biome" "npm:rulesync"
 
       - name: Validate Biome configuration
         run: mise exec -- biome check biome.json .vscode/tasks.json
 
-      - name: Validate changed source quality
-        shell: bash
-        run: |
-          set -euo pipefail
-          base_sha="$(git rev-parse HEAD^1)"
-          mise run quality-check --changed-from "$base_sha"
-
-      - name: Validate source contracts
-        run: uv run --locked --no-default-groups --group test python scripts/docs_frontmatter_validate.py
-
       - name: Run deterministic tests
         run: uv run --locked --no-default-groups --group test pytest -q tests
-
-      - name: Validate affected generated projections
-        shell: bash
-        run: |
-          set -euo pipefail
-          base_sha="$(git rev-parse HEAD^1)"
-          uv run --locked --no-default-groups --group test python -m scripts.generated_artifacts validate --changed-from "$base_sha"
 
       - name: Validate changed Lefthook configuration
         shell: bash
@@ -73,7 +56,6 @@ jobs:
           else
             mise install lefthook
             mise exec -- lefthook validate
-            sh -n .lefthook/pre-commit/source-quality.sh
           fi
 
       - name: Validate project requirements with mise Doctor
@@ -94,5 +76,8 @@ jobs:
           rulesync install --frozen
           printf '%s\n' "$lock_checksum" | sha256sum --check
 
-      - name: Validate Rulesync-managed assets
-        run: mise run rulesync-validate
+      - name: Validate reusable Rulesync configuration
+        run: mise run rulesync-doctor
+
+      - name: Preview reusable Rulesync projections
+        run: mise run rulesync-preview

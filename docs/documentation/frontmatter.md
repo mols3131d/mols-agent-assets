@@ -16,7 +16,7 @@ description: Markdown 문서에 frontmatter를 언제 적용하고, description�
 
 ## Description
 
-`description`은 문서를 열기 전에 후보를 구분하고 고르는 데 쓰는 **탐색·라우팅 메타데이터**입니다. `docs/` 계층의 `INDEX.tsv`를 생성할 때도 이 값을 사용합니다.
+`description`은 문서를 열기 전에 후보를 구분하고 고르는 데 쓰는 **탐색·라우팅 메타데이터**입니다.
 
 가장 중요한 것은 **언제 이 문서를 찾는지** 드러나는가입니다. 어떤 작업, 문제, 판단과 관련되는지 먼저 밝히고, 후보를 구분하는 데 필요하다면 문서의 핵심 책임이나 인접 문서와의 차이를 짧게 덧붙입니다. 문서 선택에 도움이 되는 도메인 용어와 대상도 자연스럽게 포함합니다.
 
@@ -36,11 +36,11 @@ description: Markdown 문서에 frontmatter를 언제 적용하고, description�
 
 디렉터리나 문서·파일 묶음의 진입점인 `README.md`에도 일반 frontmatter 규칙을 적용합니다. 다만 그 메타데이터는 **README 파일 자체가 아니라 README가 대표하는 범위**를 나타냅니다.
 
-README를 언제 만들고 어떤 범위 메타데이터를 담을지는 [README Authoring](readme-authoring.md)이 정합니다. 자동 생성 인덱스나 다른 도구가 README 메타데이터를 어떻게 가져다 쓰는지는 해당 도구가 정하며, 이 문서에서 도구별 동작까지 정의하지 않습니다.
+README를 언제 만들고 어떤 범위 메타데이터를 담을지는 [README Authoring](readme-authoring.md)이 정합니다. 다른 도구의 메타데이터 사용 방식은 해당 도구가 정합니다.
 
 ## Indexing Metadata
 
-README의 `Index`는 본문 탐색을 위한 섹션이며 frontmatter를 대신하지 않습니다. `INDEX.tsv`는 자동 생성 결과이므로 사람이 직접 작성하는 frontmatter의 원본이 아닙니다.
+README의 `Index`는 본문 탐색을 위한 섹션이며 frontmatter를 대신하지 않습니다.
 
 어떤 인덱싱 방식을 사용할지는 [Document Indexing](indexing.md)의 원칙을 따릅니다.
 

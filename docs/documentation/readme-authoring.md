@@ -58,7 +58,7 @@ README는 독자의 읽기 순서에 맞춰 **범위 소개 → 첫 행동 → �
 
 ## Inline Index
 
-사람이 문서를 고르는 데 작은 탐색 안내가 실제로 필요하면 README 안에 `Index` 섹션을 둘 수 있습니다. README의 `Index`와 자동 생성 `INDEX.tsv` 중 무엇을 사용할지는 [Document Indexing](indexing.md)의 원칙을 따릅니다.
+사람이 문서를 고르는 데 작은 탐색 안내가 실제로 필요하면 README 안에 `Index` 섹션을 둘 수 있습니다. 탐색 방법의 선택은 [Document Indexing](indexing.md)의 원칙을 따릅니다.
 
 ## Scope Metadata
 
@@ -87,5 +87,5 @@ README를 추가하거나 크게 수정할 때 다음을 확인합니다.
 ## Boundaries
 
 - 문서 생성·배치의 공통 원칙 → [Documentation Principles](principles.md)
-- README `Index`와 자동 생성 `INDEX.tsv`의 선택 → [Document Indexing](indexing.md)
+- README `Index`와 파일 탐색의 선택 → [Document Indexing](indexing.md)
 - frontmatter 필드와 탐색 메타데이터 → [Frontmatter](frontmatter.md)

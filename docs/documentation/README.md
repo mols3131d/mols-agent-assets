@@ -15,7 +15,7 @@ description: 저장소 전반의 문서 원칙과 README 작성, 문서 인덱�
 
 - [Documentation Principles](principles.md) — 문서의 목적, 책임 범위, 정본, 신뢰성, 탐색성, 유지보수성에 적용하는 공통 원칙
 - [README Authoring](readme-authoring.md) — 디렉터리나 문서·파일 묶음의 README를 언제 만들고 무엇을 담을지 정하는 정책
-- [Document Indexing](indexing.md) — README의 `Index`와 자동 생성 `INDEX.tsv` 중 어떤 방식을 사용할지 정하는 원칙
+- [Document Indexing](indexing.md) — 검색·파일 탐색과 README의 `Index`를 선택하는 원칙
 - [Frontmatter](frontmatter.md) — 문서 frontmatter와 `description`의 탐색·라우팅 역할
 
 상위 문서 구조는 [`docs/README.md`](../README.md)에서 확인합니다.
