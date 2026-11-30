@@ -10,7 +10,7 @@ def _write(path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
-def test_validate_docs_frontmatter_uses_document_scope_and_role_exclusions(tmp_path) -> None:
+def test_document_scope_and_role_exclusions(tmp_path) -> None:
     _write(tmp_path / "docs/guide.md", "---\ndescription: Guide\n---\n# Guide\n")
     _write(
         tmp_path / "docs/titled.md",
@@ -34,7 +34,7 @@ def test_validate_docs_frontmatter_uses_document_scope_and_role_exclusions(tmp_p
     assert validate_docs_frontmatter(tmp_path) == []
 
 
-def test_validate_docs_frontmatter_rejects_required_and_optional_type_errors(tmp_path) -> None:
+def test_required_and_optional_type_errors(tmp_path) -> None:
     _write(tmp_path / "docs/.hidden.md", "# Missing frontmatter\n")
     _write(tmp_path / "docs/missing.md", "---\ntitle: Valid\n---\n")
     _write(
