@@ -58,7 +58,7 @@ def test_select_for_validation_uses_projection_registry():
     selected = validate.select_for_validation({"docs/guide.md"})
 
     assert [projection.name for projection in selected] == ["docs-indexes"]
-    assert validate.select_for_validation({"skills-lock.json"}) == ()
+    assert validate.select_for_validation({"rulesync.lock"}) == ()
 
 
 @pytest.mark.parametrize(

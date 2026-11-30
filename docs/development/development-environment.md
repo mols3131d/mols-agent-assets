@@ -60,10 +60,10 @@ description: 이 저장소의 개발환경 구축·격리·도구 관리 정책,
 
 | 구분 | 포함 대상 | 실행 및 검증 정책 |
 | --- | --- | --- |
-| **Core 부트스트랩** | `mise.toml` 관리 CLI 7종, Python 인터프리터, `.venv` 패키지 동기화 | 기본 `setup`/`update`에서 실행 및 검증. 실패 시 nonzero 및 `FAILED`/`BLOCKED` |
-| **선택적 연동 (별도)** | Rulesync 외부 설치·projection, 사용자 HOME Skill 동기화, Lefthook Git hooks | 기본 부트스트랩에서 제외. 호스트/사용자 영향 검토 후 명시적 별도 명령으로만 실행 |
+| **Core 부트스트랩** | `mise.toml` 관리 CLI, Python 인터프리터, `.venv` 패키지 동기화 | 기본 `setup`/`update`에서 실행 및 검증. 실패 시 nonzero 및 `FAILED`/`BLOCKED` |
+| **선택적 연동 (별도)** | Rulesync 외부 설치·projection, Lefthook Git hooks | 기본 부트스트랩에서 제외. 호스트/사용자 영향 검토 후 명시적 별도 명령으로만 실행 |
 
-- `mise run skills-sync`, `rulesync install --frozen`, `lefthook install` 등은 Core 부트스트랩 완료 후 별도의 영향 설명과 승인을 거쳐 실행합니다. 세부 절차는 [mise 안내: 선택적 연동](../tools/mise.md#optional-integrations)을 참조합니다.
+- `rulesync install --frozen`, `lefthook install` 등은 Core 부트스트랩 완료 후 별도의 영향 설명과 승인을 거쳐 실행합니다. 세부 절차는 [mise 안내: 선택적 연동](../tools/mise.md#optional-integrations)을 참조합니다.
 
 ### 3. Setup / Update 작업 경계
 

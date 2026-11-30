@@ -33,17 +33,6 @@
         "isDefault": true
       },
       "detail": "Runs repository tests through uv."
-    },
-    {
-      "label": "Sync Agent Skills",
-      "type": "shell",
-      "command": "mise run skills-sync",
-      "problemMatcher": [],
-      "group": {
-        "kind": "build",
-        "isDefault": false
-      },
-      "detail": "Syncs locked external Skills through source-native installers."
     }
   ]
 }

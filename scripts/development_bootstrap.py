@@ -23,7 +23,7 @@ UPDATE_INPUTS = (
     "uv.lock",
     "mise.lock",
 )
-POLICY_FILES = (*UPDATE_INPUTS, "rulesync.jsonc", "rulesync.lock", "skills-lock.json")
+POLICY_FILES = (*UPDATE_INPUTS, "rulesync.jsonc", "rulesync.lock")
 TOOL_COMMANDS = {
     "uv": ("uv", "--version"),
     "node": ("node", "--version"),
@@ -31,7 +31,6 @@ TOOL_COMMANDS = {
     "lefthook": ("lefthook", "version"),
     "npm:@biomejs/biome": ("biome", "--version"),
     "npm:rulesync": ("rulesync", "--version"),
-    "npm:skills": ("skills", "--version"),
 }
 EXACT_VERSION = re.compile(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?")
 
@@ -408,11 +407,6 @@ class Bootstrap:
             "and `rulesync generate --dry-run` before explicit generation."
         )
         print(
-            "[skipped] User-home Skills: review native installer effects, "
-            "then explicitly "
-            "run `mise run skills-sync` if authorized."
-        )
-        print(
             "[skipped] Git hooks: inspect shared core.hooksPath and existing hooks "
             "before "
             "explicit `lefthook install`."
@@ -471,7 +465,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 )
             print("[plan] uv sync --locked --all-groups, then uv sync --check")
             print(
-                "[skipped] Agent projections, user-home Skills and Git hooks "
+                "[skipped] Agent projections and Git hooks "
                 "require separate review."
             )
             print(

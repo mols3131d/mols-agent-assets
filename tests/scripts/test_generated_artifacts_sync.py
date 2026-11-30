@@ -73,7 +73,6 @@ def test_catalog_index_source_matching(path, expected):
         ("src/rulesync/.rulesync/skills/example/SKILL.md", []),
         ("src/rulesync/.rulesync/subagents/review.md", []),
         ("rulesync.lock", []),
-        ("skills-lock.json", []),
     ],
 )
 def test_source_path_selects_only_its_projection_owner(path, expected):
