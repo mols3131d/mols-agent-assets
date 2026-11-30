@@ -1,6 +1,5 @@
 path	description
 biome.md	Biome의 기본 권장 규칙, 저장소 포맷 예외와 CLI·schema 버전 호환성을 확인할 때 사용합니다.
-front-matter-cms.md	Front Matter CMS의 기본 설정 우선 원칙, 문서 metadata 편집과 비활성화한 CMS 기능의 예외를 확인할 때 사용합니다.
 lefthook.md	Lefthook의 Git hook 설정, 별도 설치와 공유 hooksPath 보호, 자동 포맷·stage 예외를 확인할 때 사용합니다.
 mise.md	mise의 프로젝트 설정 예외, CLI 잠금과 setup/update 실행, 최초 준비·복구·선택적 연동을 확인할 때 사용합니다.
 node.md	Node.js·npm의 LTS 버전 선택, mise 관리 npm CLI와 평가 실행의 호환성·잠금 예외를 확인할 때 사용합니다.

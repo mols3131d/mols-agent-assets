@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import json
-
 import pytest
 
 from scripts.docs_frontmatter_validate import validate_docs_frontmatter
@@ -12,32 +10,7 @@ def _write(path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
-def _write_config(root, *, title_type: str = "string") -> None:
-    config = {
-        "frontMatter.content.pageFolders": [
-            {
-                "path": "[[workspace]]/docs",
-                "contentTypes": ["default"],
-                "excludePaths": ["**/baseline/**"],
-            }
-        ],
-        "frontMatter.taxonomy.contentTypes": [
-            {
-                "name": "default",
-                "fields": [
-                    {"name": "title", "type": title_type},
-                    {"name": "description", "type": "string", "required": True},
-                ],
-            }
-        ],
-    }
-    (root / "frontmatter.json").write_text(
-        json.dumps(config), encoding="utf-8"
-    )
-
-
-def test_validate_docs_frontmatter_uses_config_and_role_exclusions(tmp_path) -> None:
-    _write_config(tmp_path)
+def test_validate_docs_frontmatter_uses_document_scope_and_role_exclusions(tmp_path) -> None:
     _write(tmp_path / "docs/guide.md", "---\ndescription: Guide\n---\n# Guide\n")
     _write(
         tmp_path / "docs/titled.md",
@@ -46,6 +19,8 @@ def test_validate_docs_frontmatter_uses_config_and_role_exclusions(tmp_path) -> 
 
     for relative in (
         "docs/baseline/legacy.md",
+        "docs/guides/baseline/snapshots/legacy.md",
+        "catalog/example.md",
         "docs/AGENTS.md",
         "docs/SKILL.md",
         "docs/DIRECTIVE.md",
@@ -60,7 +35,6 @@ def test_validate_docs_frontmatter_uses_config_and_role_exclusions(tmp_path) -> 
 
 
 def test_validate_docs_frontmatter_rejects_required_and_optional_type_errors(tmp_path) -> None:
-    _write_config(tmp_path)
     _write(tmp_path / "docs/.hidden.md", "# Missing frontmatter\n")
     _write(tmp_path / "docs/missing.md", "---\ntitle: Valid\n---\n")
     _write(
@@ -80,9 +54,6 @@ def test_validate_docs_frontmatter_rejects_required_and_optional_type_errors(tmp
     ]
 
 
-def test_validate_docs_frontmatter_fails_closed_on_unsupported_field_type(tmp_path) -> None:
-    _write_config(tmp_path, title_type="unsupported")
-    (tmp_path / "docs").mkdir()
-
-    with pytest.raises(ValueError, match="unsupported frontmatter field type"):
+def test_validate_docs_frontmatter_fails_closed_when_docs_missing(tmp_path) -> None:
+    with pytest.raises(NotADirectoryError):
         validate_docs_frontmatter(tmp_path)

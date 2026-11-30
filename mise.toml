@@ -61,7 +61,7 @@ run = [
   "rulesync --version",
   "mise doctor project",
   "lefthook validate",
-  "biome check biome.json .vscode/tasks.json",
+  "biome check biome.json",
 ]
 
 [tasks.test]
