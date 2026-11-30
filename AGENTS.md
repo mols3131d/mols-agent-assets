@@ -18,14 +18,14 @@ GitHub 작업은 native 검색·필터·정렬과 metadata·관계·상태·arti
 
 | 작업 | 필요한 진입점 |
 | --- | --- |
-| Agent Asset 신설·수정·리뷰·삭제 | [저장소 전용 워크플로](.rulesync/skills/repository-agent-asset-workflow/SKILL.md) · 발견이 불가능하면 [관리 절차](docs/development/agent-assets/agent-asset-management.md) |
-| `catalog/patterns/` 관리 | [패턴 워크플로](.rulesync/skills/prj-workflow-pattern/SKILL.md) |
+| Agent Asset 신설·수정·리뷰·삭제 | [관리 절차](docs/development/agent-assets/agent-asset-management.md) |
+| `catalog/patterns/` 관리 | [Patterns](catalog/patterns/README.md) |
 | 문서 작성·관리 | [문서 정책](docs/documentation/README.md) |
 | 파일 배치·원본 선택 | [Repository Layout](docs/development/repository-layout.md) · [Source Authority](docs/development/source-authority.md) |
 | 인덱스·생성물 갱신 및 검증 | [Document Indexing](docs/documentation/indexing.md) · [Validation](docs/development/validation.md) |
 | Git branch·commit | [VCS / Git](docs/development/vcs-git.md) |
 | GitHub Issue·PR·Review·Merge | [GitHub 정책](docs/development/github.md) · `github-context` Skill |
-| 저장소 작업 선택·추적·인계 | `prj-task-management` Skill · [원본](.rulesync/skills/prj-task-management/SKILL.md) |
+| 저장소 작업 선택·추적·인계 | 해당 GitHub Project의 README |
 | 포맷·테스트·CI 등 개발 정책 | [Development](docs/development/README.md) |
 
 Agent Asset의 작성 원본을 바꾸면 [관리 절차](docs/development/agent-assets/agent-asset-management.md)에 따라 유지보수 문서 영향을 반드시 판단하고 필요한 정본에 반영합니다. 작업 기록으로 정본 갱신을 대체하지 않습니다.
