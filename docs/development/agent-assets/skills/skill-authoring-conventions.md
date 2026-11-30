@@ -41,7 +41,7 @@ Description 최적화와 trigger eval은 [Specification](specification.md)의 cr
 
 - Metadata의 의미는 대상 계약, source-to-target 보존·변환은 작성 프레임워크가 소유합니다.
 - 작성 원본이 필요한 target requirement를 표현하지 못하면 shadow source·local superset을 만들지 않고 [Source Authority](../../source-authority.md)에 따라 원본 형식을 재검토합니다.
-- Rulesync-managed Skill의 구조 검증은 [Validation](../../validation.md), behavioral evidence는 [Evaluation](../../evaluation.md)이 소유합니다. 정적 검사 통과를 전체 호환성이나 행동 품질의 증거로 보지 않습니다.
+- Rulesync-managed Skill의 구조 검증은 [Validation](../../validation.md)이 소유합니다. 정적 검사 통과를 전체 호환성이나 행동 품질의 증거로 보지 않습니다.
 
 ## Boundaries
 

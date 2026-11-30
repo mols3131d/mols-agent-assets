@@ -18,7 +18,6 @@ CI는 단순한 `PR Gate`나 GitHub Actions workflow가 아니라, **변경이 �
 - 파일 표현의 정규화와 formatter write path → [Formatting](formatting.md)
 - 구조·파생 계약의 의미 → [Validation](validation.md)
 - repository-owned executable behavior의 deterministic test → [Testing](testing.md)
-- model/runtime behavior evidence → [Evaluation](evaluation.md)
 - canonical source와 derived output의 권한 → [작성 원본과 권한](source-authority.md)
 
 Workflow filename, step 이름과 tool invocation 같은 구현 세부는 `.github/workflows/`와 repository-native 실행 entrypoint가 소유합니다. 이 문서는 어떤 시점에 어떤 근거가 필요한지와 그 blocking boundary를 정의합니다.
@@ -78,7 +77,7 @@ Local hook, branch CI와 PR CI가 같은 계약을 확인한다면 별도의 의
 
 ### Read-only Integration Evidence
 
-이 저장소는 **변경·추가된 소스 파일**의 Ruff·rumdl·Biome lint와 format 정규화 결과를 PR 병합의 명시적 표현 계약으로 채택합니다. 기존 파일 전체를 소급 포맷하지 않으며, 선택된 파일의 위반만 차단합니다. 기존 스타일 선호 전체를 병합 차단으로 확대하지 않습니다.
+파일 표현의 검증 범위는 실제 workflow의 검사와 [Formatting](formatting.md)의 규칙을 따릅니다. 기존 파일 전체를 소급 포맷하거나 스타일 선호 전체를 병합 차단으로 확대하지 않습니다.
 
 검증 workflow는 repository maintenance automation이 아닙니다. Runner의 ephemeral working tree에서 formatter check, generator나 projection 작업을 실행할 수 있지만 검증 결과를 commit·push하거나 base branch에 write-back하지 않습니다.
 
@@ -107,11 +106,11 @@ CI 설계는 최소한 다음 경로를 구분합니다.
 
 ### Local Feedback
 
-Local hook과 explicit local command는 commit이나 push 전에 문제를 빠르게 발견하고, 필요한 경우 projection을 작성 원본에서 동기화하는 보조 장치입니다.
+로컬에서 명시적으로 실행하는 검사는 commit이나 push 전에 문제를 발견하는 보조 장치입니다. 현재 저장소는 자동 Git hook을 제공하지 않습니다.
 
 ```text
 local edit
-→ format / sync / fast checks
+→ format / fast checks
 → commit / push
 ```
 
@@ -133,7 +132,7 @@ remote branch update
 
 Branch validation은 required merge admission 자체가 아닙니다. Open PR이 있는 branch update는 PR validation과 실행을 공유하거나 중복 비용을 줄일 수 있지만, 최종 merge candidate 검증을 생략해서는 안 됩니다.
 
-Branch Check의 source quality 검사는 `main`과 공유하는 최신 조상부터 브랜치 HEAD까지 비교합니다. 브랜치가 `main`을 통합해도 공유 조상부터 물려받은 파일은 검사 범위에 추가되지 않습니다.
+현재 Branch Check는 저장소에 남아 있는 결정론적 테스트를 실행합니다.
 
 ### PR Admission Gate
 
@@ -183,7 +182,7 @@ canonical source
 → committed projection과 비교
 ```
 
-차이가 생기면 stale projection으로 실패합니다. CI가 생성 결과를 자동 commit하거나 push해서 drift를 숨기지 않습니다. Repository-wide generated projection을 갱신하는 기본 local entrypoint는 `mise run generated sync`입니다.
+차이가 생기면 stale projection으로 실패합니다. CI가 생성 결과를 자동 commit하거나 push해서 drift를 숨기지 않습니다. 현재 repository-wide 생성물 동기화 및 drift 검사 entrypoint는 제공하지 않습니다.
 
 ### Deferred Evidence
 
@@ -202,6 +201,10 @@ Formatting write, projection regeneration, index synchronization처럼 repositor
 Repository 규모나 검증 비용이 실제로 커졌을 때만 change-impact routing을 도입합니다. Path filter, naming convention, 작은 router 순으로 단순한 방법을 우선하고 영향 판정이 불확실하면 더 넓은 검증으로 fallback합니다.
 
 Routing 자체가 merge-critical evidence를 누락시킬 수 있다면 router도 deterministic하게 검증합니다.
+
+## Current checks
+
+현재 PR Gate는 남은 결정론적 테스트, Biome 설정 검사, mise Doctor, Rulesync 잠금 설치 확인과 재사용 workspace doctor·preview를 실행합니다. 기존 자동 Git hook, 변경 파일 품질 검사, 문서 frontmatter 검사기, 카탈로그 인덱스 drift 검사와 커스텀 Rulesync warning 판정은 제거했으며 자동 검증의 공백으로 취급합니다. 이 범위의 통과는 제거된 검사까지 성공했음을 의미하지 않습니다. 필요한 자동화는 이후 별도로 설계합니다.
 
 ## Contracts
 
@@ -224,4 +227,4 @@ Routing 자체가 merge-critical evidence를 누락시킬 수 있다면 router�
 
 ## Boundary
 
-이 문서는 formatter 규칙, validation schema, test case, eval rubric, Git 명령 semantics나 GitHub의 일반 기능을 다시 정의하지 않습니다. 각각 [Formatting](formatting.md), [Validation](validation.md), [Testing](testing.md), [Evaluation](evaluation.md), [VCS / Git](vcs-git.md), [GitHub](github.md)의 owner를 따릅니다.
+이 문서는 formatter 규칙, validation schema, test case, eval rubric, Git 명령 semantics나 GitHub의 일반 기능을 다시 정의하지 않습니다. 각각 [Formatting](formatting.md), [Validation](validation.md), [Testing](testing.md), [VCS / Git](vcs-git.md), [GitHub](github.md)의 owner를 따릅니다.

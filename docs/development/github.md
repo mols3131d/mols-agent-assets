@@ -14,7 +14,7 @@ description: GitHub의 Issues, Pull Requests, PR Reviews, coding agents, automat
 - GitHub에서 실제로 강제되는 조건과 actor 권한 → repository settings, Rulesets와 GitHub 권한 모델
 - GitHub 기능의 현재 동작과 preview 상태 → GitHub 공식 문서
 - CI admission과 evidence orchestration → [Continuous Integration](ci.md)
-- 검증·평가 근거의 의미 → [Testing](testing.md), [Validation](validation.md), [Evaluation](evaluation.md)
+- 검증·평가 근거의 의미 → [Testing](testing.md), [Validation](validation.md)
 
 문서의 정책과 실제 GitHub 설정이 다르면 임의로 맞춰 해석하지 않고 drift로 봅니다. Agent나 model의 기능이 더 강해져도 저장소가 부여한 권한까지 자동으로 넓어지는 것은 아닙니다.
 
@@ -149,7 +149,7 @@ Rulesets는 branch와 PR의 통합 조건을 GitHub에서 강제합니다. PR re
 
 ## GitHub Actions
 
-GitHub Actions는 automation과 checks를 실행합니다. `PR Gate`의 admission 의미, trigger, blocking·deferred evidence와 projection gate는 [Continuous Integration](ci.md)이 소유합니다. Deterministic test의 의미는 [Testing](testing.md), 구조·파생 validation은 [Validation](validation.md), stochastic model/runtime 평가 근거는 [Evaluation](evaluation.md)을 따릅니다.
+GitHub Actions는 automation과 checks를 실행합니다. `PR Gate`의 admission 의미, trigger, blocking·deferred evidence와 projection gate는 [Continuous Integration](ci.md)이 소유합니다. Deterministic test의 의미는 [Testing](testing.md), 구조·파생 validation의 의미는 [Validation](validation.md)이 소유합니다.
 
 - Workflow permission은 필요한 최소 범위로 제한합니다. Agent나 automation 편의를 위해 넓은 write permission을 기본값으로 두지 않습니다.
 - Agent가 생성하거나 수정한 workflow는 권한 있는 실행 표면으로 봅니다. 사람의 명시적 승인 없이 secret이나 쓰기 권한이 있는 workflow가 실행되도록 만들지 않습니다.
@@ -205,6 +205,5 @@ GitHub Agentic Workflows는 자연어 Markdown으로 작성하더라도 일반 �
 - CI admission, PR Gate와 workflow evidence orchestration → [Continuous Integration](ci.md)
 - deterministic executable behavior → [Testing](testing.md)
 - 구조·파생 계약 검증 → [Validation](validation.md)
-- behavioral evaluation과 근거 해석 → [Evaluation](evaluation.md)
 - Agent Asset의 설계, activation과 runtime behavior → 해당 Agent Asset의 원본과 [Agent Assets](../development/agent-assets/README.md)
 - GitHub 기능의 일반 사용법과 빠르게 변하는 현재 동작 → GitHub 공식 문서

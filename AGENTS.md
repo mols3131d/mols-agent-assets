@@ -8,9 +8,9 @@
 ## 탐색과 신뢰 경계
 
 - 입력을 해석하고 출력을 작성할 때 무엇이 확인되었고 무엇이 불확실한지, 무엇이 실제로 요구되며 무엇이 선택 사항인지 명확히 구분하고 근거와 위임 범위를 넘지 않습니다.
-- `docs/`·`catalog/`에서 문서를 찾을 때 각각 [문서 인덱스](docs/INDEX.tsv)·[카탈로그 인덱스](catalog/INDEX.tsv)의 `path`와 `description`으로 후보를 좁히고, 하위 `INDEX.tsv`가 있으면 필요한 범위만 계속 탐색합니다. 경로를 이미 알면 원본을 직접 읽고, 목록이나 설명이 부족하면 해당 README와 경로 탐색으로 보완합니다.
+- `docs/`·`catalog/`에서 문서를 찾을 때 검색·파일명·README를 활용하고 관련 원본만 읽습니다. 경로를 이미 알면 직접 접근합니다.
 - `catalog/`의 등재·패턴은 자동으로 적용되는 저장소 정책이 아닙니다. 작성 원본, 설치·사용 상태, lock과 생성 결과는 [작성 원본과 권한](docs/development/source-authority.md)에 따라 구분합니다.
-- 생성된 인덱스와 projection은 직접 수정하지 않습니다. 원본 변경 후 필요한 출력은 `mise run generated sync`로 갱신하고 `mise run generated validate`로 검증합니다. 목록이나 lock만으로 현재 설치·적용을 단정하지 않습니다.
+- 작성 원본에서 파생된 projection은 직접 수정하지 않습니다. 목록이나 lock만으로 현재 설치·적용을 단정하지 않습니다.
 
 ## 작업별 정본
 
@@ -22,7 +22,7 @@ GitHub 작업은 native 검색·필터·정렬과 metadata·관계·상태·arti
 | `catalog/patterns/` 관리 | [Patterns](catalog/patterns/README.md) |
 | 문서 작성·관리 | [문서 정책](docs/documentation/README.md) |
 | 파일 배치·원본 선택 | [Repository Layout](docs/development/repository-layout.md) · [Source Authority](docs/development/source-authority.md) |
-| 인덱스·생성물 갱신 및 검증 | [Document Indexing](docs/documentation/indexing.md) · [Validation](docs/development/validation.md) |
+| 생성물 및 구조 검증 | [Validation](docs/development/validation.md) |
 | Git branch·commit | [VCS / Git](docs/development/vcs-git.md) |
 | GitHub Issue·PR·Review·Merge | [GitHub 정책](docs/development/github.md) · `github-context` Skill |
 | 저장소 작업 선택·추적·인계 | 해당 GitHub Project의 README |
@@ -30,6 +30,6 @@ GitHub 작업은 native 검색·필터·정렬과 metadata·관계·상태·arti
 
 Agent Asset의 작성 원본을 바꾸면 [관리 절차](docs/development/agent-assets/agent-asset-management.md)에 따라 유지보수 문서 영향을 반드시 판단하고 필요한 정본에 반영합니다. 작업 기록으로 정본 갱신을 대체하지 않습니다.
 
-저장소 전용 Agent Asset은 루트 `.rulesync/`, 재사용 Rulesync 원본은 `src/rulesync/.rulesync/`, 벤더 원본은 `src/<vendor>/`에서 관리합니다. 같은 의미의 작성 원본을 중복하지 않으며 [작성 원본과 권한](docs/development/source-authority.md)을 따릅니다.
+재사용 Rulesync 원본은 `src/rulesync/.rulesync/`, 벤더 원본은 `src/<vendor>/`에서 관리합니다. 같은 의미의 작성 원본을 중복하지 않으며 [작성 원본과 권한](docs/development/source-authority.md)을 따릅니다.
 
 `main`은 직접 수정하지 않고 별도 브랜치에서 작업합니다.
