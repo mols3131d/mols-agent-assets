@@ -86,10 +86,6 @@ backend = "npm:@biomejs/biome"
 version = "43.2.0"
 backend = "npm:rulesync"
 
-[[tools."npm:skills"]]
-version = "1.7.4"
-backend = "npm:skills"
-
 [[tools.rumdl]]
 version = "0.3.2"
 backend = "aqua:rvben/rumdl"

@@ -107,7 +107,6 @@ def test_setup_reconciles_exact_pins_without_lock_promotion(project, native, cap
     assert not any(
         "rulesync" == command[0] or "lefthook" == command[0] for command in args
     )
-    assert not any("skills_sync" in " ".join(command) for command in args)
     assert any("--check" in command for command in args)
     output = capsys.readouterr().out
     assert "Result: READY (core toolchain/Python verified;" in output
@@ -437,7 +436,7 @@ def test_tool_install_cannot_expose_system_packages_to_python(
 
 
 def test_update_allows_unrelated_asset_changes(project, native, monkeypatch):
-    assets = ("rulesync.jsonc", "rulesync.lock", "skills-lock.json")
+    assets = ("rulesync.jsonc", "rulesync.lock")
     for name in assets:
         (project / name).write_text("user edit\n", encoding="utf-8")
     original = bootstrap.Bootstrap.command

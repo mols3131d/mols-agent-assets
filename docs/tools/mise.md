@@ -13,20 +13,20 @@ mise는 개발 CLI의 설치·버전과 공통 task를 관리합니다. 설정·
 
 - `task.run_auto_install = false`: task 시작 전에 암묵적으로 설치하지 않도록 합니다. 실제 설치는 승인된 bootstrap 경로에서 명시적으로 수행합니다.
 - `lockfile = true`: 검토한 CLI 선택을 잠금으로 재현합니다. bootstrap은 별도로 `mise install --locked <tool@version>`을 사용하며, 설정만으로 strict locked install을 대신하지 않습니다.
-- CLI 7종은 현재 exact pin입니다. 최신 안정 버전은 명시적 버전 갱신 때 검토하고, `setup`에서 `latest`로 바꾸지 않습니다. 현재 `update`도 CLI pin과 `mise.lock`을 갱신하지 않습니다.
+- CLI는 현재 exact pin입니다. 최신 안정 버전은 명시적 버전 갱신 때 검토하고, `setup`에서 `latest`로 바꾸지 않습니다. 현재 `update`도 CLI pin과 `mise.lock`을 갱신하지 않습니다.
 - 공통 환경에는 `PYTHONUTF8`을 선언합니다. PC별 PATH는 Git에서 제외된 `mise.local.toml`에 두고, 기존 프록시·인증·캐시·Git 전역 설정은 불필요하게 바꾸지 않습니다.
 
-바이너리 4종(uv·Node·rumdl·Lefthook)의 lock에는 7개 플랫폼 URL·sha256이 있습니다. Aqua 도구 3종에는 `github-attestations` 메타데이터도 있으나 Node에는 해당 필드가 없습니다. npm CLI 3종(Biome·Rulesync·skills)은 최상위 패키지 버전만 잠그며 전이 의존성 그래프까지 고정하지 않습니다.
+바이너리 4종(uv·Node·rumdl·Lefthook)의 lock에는 7개 플랫폼 URL·sha256이 있습니다. Aqua 도구 3종에는 `github-attestations` 메타데이터도 있으나 Node에는 해당 필드가 없습니다. npm CLI(Biome·Rulesync)는 최상위 패키지 버전만 잠그며 전이 의존성 그래프까지 고정하지 않습니다.
 
 ## 권장 버전 정책의 적용 경계
 
-mise 자체는 **Latest**를 우선 검토하는 호스트 선행 도구로, 이 저장소가 설치·업데이트하지 않습니다. mise 관리 CLI 7종의 Exact·Patch·Minor·Latest·LTS 배정은 [도구별 권장 정책](README.md#도구별-권장-정책)을 따릅니다.
+mise 자체는 **Latest**를 우선 검토하는 호스트 선행 도구로, 이 저장소가 설치·업데이트하지 않습니다. mise 관리 CLI의 Exact·Patch·Minor·Latest·LTS 배정은 [도구별 권장 정책](README.md#도구별-권장-정책)을 따릅니다.
 
 현재 bootstrap은 Exact 요청만 허용하고 실행 버전도 `mise.toml`의 Exact 값과 비교하므로, 숫자 prefix나 `lts`로 설정만 바꾸면 실패합니다. 범위 정책 적용 시 **mise가 결정한 lock 버전**을 native API로 확인하도록 최소한의 수정·검증이 필요합니다. 별도 SemVer/LTS 선택기를 구현하지 않습니다.
 
 ## CLI Version Updates
 
-CLI 7종의 현재 버전은 [`mise.toml`](../../mise.toml)의 exact pin과 [`mise.lock`](../../mise.lock)이 소유합니다. 플랫폼별 URL·checksum은 `mise lock`으로 재생성하고 수동으로 작성하지 않습니다. `mise` 자체는 호스트 선행 도구로 이 저장소가 설치·갱신하지 않으며, CI에서 사용하는 버전은 [PR Gate](../../.github/workflows/pr-gate.yml)가 소유합니다.
+CLI의 현재 버전은 [`mise.toml`](../../mise.toml)의 exact pin과 [`mise.lock`](../../mise.lock)이 소유합니다. 플랫폼별 URL·checksum은 `mise lock`으로 재생성하고 수동으로 작성하지 않습니다. `mise` 자체는 호스트 선행 도구로 이 저장소가 설치·갱신하지 않으며, CI에서 사용하는 버전은 [PR Gate](../../.github/workflows/pr-gate.yml)가 소유합니다.
 
 보안 수정이나 지원 수명 변경도 갱신 근거지만, 실행 시마다 자동 갱신하지 않습니다. 선택한 새 버전을 `mise.toml`에 먼저 반영해야 하며, [mise 선택지](README.md#mise-버전-선택지)의 prefix·alias를 추후 지원할 경우에만 `mise lock --bump`로 허용 범위 내 후보를 선택할 수 있습니다.
 
@@ -61,7 +61,7 @@ mise run setup
 | `mise run check` / `mise run test` | 기존 toolchain·lock 검사와 deterministic tests. 버전 갱신 경로가 아님 |
 | `mise run format-changed` | 변경된 파일만 기존 formatter로 정규화 |
 
-`setup`은 policy·lock을 보존합니다. `update`의 dirty 검사는 `mise.toml`, `pyproject.toml`, `.python-version`, `uv.lock`, `mise.lock`에 한정합니다. `assume-unchanged`·`skip-worktree`로 변경이 숨겨지거나 index 조회가 실패하면 중단하며 사용자 플래그를 자동 변경하지 않습니다. `update` 중 허용된 변경은 `uv.lock`뿐입니다. 별도 Rulesync·Skill 파일의 기존 변경은 보존하되 실행 중 예상치 못한 policy·lock 변경은 중단합니다. 이 검사는 모든 동시 쓰기를 막는 sandbox가 아닙니다.
+`setup`은 policy·lock을 보존합니다. `update`의 dirty 검사는 `mise.toml`, `pyproject.toml`, `.python-version`, `uv.lock`, `mise.lock`에 한정합니다. `assume-unchanged`·`skip-worktree`로 변경이 숨겨지거나 index 조회가 실패하면 중단하며 사용자 플래그를 자동 변경하지 않습니다. `update` 중 허용된 변경은 `uv.lock`뿐입니다. 별도 Rulesync 설정·자산의 기존 변경은 보존하되 실행 중 예상치 못한 policy·lock 변경은 중단합니다. 이 검사는 모든 동시 쓰기를 막는 sandbox가 아닙니다.
 
 `--dry-run`은 runner의 읽기 전용 계획이며 host readiness나 전체 호스트 무변경을 보장하지 않습니다. mise config 평가·trust와 uv interpreter/cache probing은 script 이전 경계입니다. `mise run --dry-run setup`은 mise task 자체의 preview로 bootstrap 진단과 다릅니다.
 
@@ -90,15 +90,14 @@ Tool 선택과 Python lock 상태가 필요한 경우 `mise ls --project --json`
 
 ### Optional Integrations
 
-기본 `setup`/`update`는 Rulesync dependency·projection, HOME Skills와 Git hooks를 설치하지 않습니다. 각 설치 범위와 기존 파일을 검토하고 별도 승인 후 실행합니다.
+기본 `setup`/`update`는 Rulesync dependency·projection과 Git hooks를 설치하지 않습니다. 각 설치 범위와 기존 파일을 검토하고 별도 승인 후 실행합니다.
 
 ```bash
 rulesync install --frozen
 rulesync generate --dry-run
-mise run skills-sync
 ```
 
-실제 projection은 preview의 출력 대상·기존 파일을 확인한 뒤 `rulesync generate`로 생성합니다. hook은 공유 `core.hooksPath`와 기존 hook을 확인한 뒤 `lefthook install`로 설치합니다. [Rulesync](rulesync.md), [skills CLI](skills-cli.md), [Lefthook](lefthook.md)의 별도 연동 경계를 따릅니다.
+실제 projection은 preview의 출력 대상·기존 파일을 확인한 뒤 `rulesync generate`로 생성합니다. hook은 공유 `core.hooksPath`와 기존 hook을 확인한 뒤 `lefthook install`로 설치합니다. [Rulesync](rulesync.md), [Lefthook](lefthook.md)의 별도 연동 경계를 따릅니다.
 
 ### Shared and Local Environment
 

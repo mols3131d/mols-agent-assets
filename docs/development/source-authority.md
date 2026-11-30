@@ -55,7 +55,7 @@ Rulesync 형식과 벤더 고유 형식 중 무엇을 선택할지는 이식성�
 외부 원본을 계속 권한으로 두는 자산은 dependency로 사용합니다.
 
 - 외부 Skill을 Rulesync로 가져오는 것이 단순하고 원본 구조를 충실히 보존하면 Rulesync declarative source를 사용할 수 있습니다.
-- Rulesync를 거치기 위해 불필요한 repackaging, 변환, resource 손실 보완, 별도 adaptation이 필요하거나 설치·업데이트 경로가 더 복잡해지면 `skills add` 같은 Skill-native installer를 사용할 수 있습니다. **Rulesync로 가능하다는 이유만으로 Rulesync를 강제하지 않습니다.**
+- Rulesync를 거치기 위해 불필요한 repackaging, 변환, resource 손실 보완, 별도 adaptation이 필요하거나 설치·업데이트 경로가 더 복잡해지면 Skill-native installer를 사용할 수 있습니다. **Rulesync로 가능하다는 이유만으로 Rulesync를 강제하지 않습니다.**
 - 대상 런타임이나 source framework가 더 적합한 native 설치·등록 방식을 제공하면 같은 기준으로 선택할 수 있습니다.
 - 재현 가능한 상태가 필요하면 해당 installer가 제공하는 lock과 upstream revision·provenance를 보존합니다.
 - 설치된 copy, generated projection, lock과 source metadata는 dependency state이며 로컬 작성 원본으로 수정하지 않습니다.
@@ -98,10 +98,10 @@ Rulesync 형식과 벤더 고유 형식 중 무엇을 선택할지는 이식성�
 새 규칙이나 자산의 위치를 결정할 때는 다음 순서로 판단합니다.
 
 1. 무엇을 결정하려는지 식별합니다.
-1. 그 결정의 현재 권한이 어디에 있는지 찾습니다.
-1. 재사용 자산이면 사람이 관리할 작성 원본 형식을 하나 선택합니다.
-1. 저장소에는 필요한 차이와 원본 위치만 기록합니다.
-1. 세부 계약은 실제 권한을 가진 원본으로 연결합니다.
+2. 그 결정의 현재 권한이 어디에 있는지 찾습니다.
+3. 재사용 자산이면 사람이 관리할 작성 원본 형식을 하나 선택합니다.
+4. 저장소에는 필요한 차이와 원본 위치만 기록합니다.
+5. 세부 계약은 실제 권한을 가진 원본으로 연결합니다.
 
 ## Scope
 

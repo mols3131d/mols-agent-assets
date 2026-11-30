@@ -30,6 +30,6 @@ GitHub 작업은 native 검색·필터·정렬과 metadata·관계·상태·arti
 
 Agent Asset의 작성 원본을 바꾸면 [관리 절차](docs/development/agent-assets/agent-asset-management.md)에 따라 유지보수 문서 영향을 반드시 판단하고 필요한 정본에 반영합니다. 작업 기록으로 정본 갱신을 대체하지 않습니다.
 
-저장소 전용 Agent Asset은 루트 `.rulesync/`, 재사용 Rulesync 원본은 `src/rulesync/.rulesync/`, 벤더 원본은 `src/<vendor>/`에서 관리합니다. 같은 의미의 작성 원본을 중복하지 않으며 [작성 원본과 권한](docs/development/source-authority.md)을 따릅니다. 외부 Skill의 설치·lock 일치 여부를 확인해야 할 때는 임의의 설치 명령을 조합하지 말고 `mise run skills-sync`를 사용합니다.
+저장소 전용 Agent Asset은 루트 `.rulesync/`, 재사용 Rulesync 원본은 `src/rulesync/.rulesync/`, 벤더 원본은 `src/<vendor>/`에서 관리합니다. 같은 의미의 작성 원본을 중복하지 않으며 [작성 원본과 권한](docs/development/source-authority.md)을 따릅니다.
 
 `main`은 직접 수정하지 않고 별도 브랜치에서 작업합니다.
