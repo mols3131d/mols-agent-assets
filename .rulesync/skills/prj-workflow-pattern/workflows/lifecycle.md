@@ -4,11 +4,11 @@
 
 ## States
 
-1. **Candidate** — 재사용할 가치와 기존 owner를 검토한다. 부적합한 제안은 패턴으로 만들지 않고, 일회성 조사·인계는 `.inbox/`에 둔다.
-1. **Canonical capsule** — primary problem과 category를 정하고 작성한 문서 원본이다. 작업 중 draft·PR은 Git 작업 상태이지 패턴의 새로운 정본이 아니다.
-1. **Discoverable** — 위치·description·생성 인덱스를 통해 선택할 수 있다. 등재가 외부 설치·적용 또는 프로젝트 정책 채택을 뜻하지는 않는다.
-1. **Maintained / restructured** — 개선·검토·검증을 반복하거나 근거 갱신, 이동·재분류·통합·분리·대체를 수행한다. 현재 문서로 충분하면 유지한다.
-1. **Retired or removed** — 더는 권장하지 않는 판단과 원본을 삭제하는 행위는 다르다. 필요한 지식·참조의 처리 여부와 권한을 먼저 판단한다.
+1. **Candidate** — 재사용할 가치와 기존 owner를 검토한다. 부적합한 제안은 패턴으로 만들지 않는다.
+2. **Canonical capsule** — primary problem과 category를 정하고 작성한 문서 원본이다. 작업 중 draft·PR은 Git 작업 상태이지 패턴의 새로운 정본이 아니다.
+3. **Discoverable** — 위치·description·생성 인덱스를 통해 선택할 수 있다. 등재가 외부 설치·적용 또는 프로젝트 정책 채택을 뜻하지는 않는다.
+4. **Maintained / restructured** — 개선·검토·검증을 반복하거나 근거 갱신, 이동·재분류·통합·분리·대체를 수행한다. 현재 문서로 충분하면 유지한다.
+5. **Retired or removed** — 더는 권장하지 않는 판단과 원본을 삭제하는 행위는 다르다. 필요한 지식·참조의 처리 여부와 권한을 먼저 판단한다.
 
 ## Transitions
 
