@@ -20,7 +20,7 @@ description: 외부 Skill을 dependency로 사용할 때 upstream skills CLI, ro
 
 이 구분에서 **CLI 버전 갱신**, **외부 Skill revision 갱신**, **현재 설치본 동기화**는 서로 다른 작업입니다. `skills-sync`는 최신 revision resolver가 아니고 `skills-lock.json`을 수정하지 않습니다. 반대로 lock 파일이 존재한다고 설치본이 그 내용과 일치하는 것도 아닙니다.
 
-현재 adapter와 지원 source 목록은 `skills_sync.py`의 `NATIVE_ADAPTERS`가 소유합니다. 특정 vendor가 실제로 지원되는지, 추가 resource가 어디에 설치되는지는 그 source의 installer 문서를 우선합니다. Generic `skills add --agent ...`가 native installer와 같은 payload를 설치한다고 가정하지 않습니다.
+현재 잠긴 외부 Skill과 등록된 native adapter는 없습니다. 빈 lock의 `skills-sync`는 설치하지 않고 종료합니다. Adapter와 지원 source 목록은 `skills_sync.py`의 `NATIVE_ADAPTERS`가 소유합니다. 특정 vendor가 실제로 지원되는지, 추가 resource가 어디에 설치되는지는 그 source의 installer 문서를 우선합니다. Generic `skills add --agent ...`가 native installer와 같은 payload를 설치한다고 가정하지 않습니다.
 
 ## Dependency를 사용할 때
 

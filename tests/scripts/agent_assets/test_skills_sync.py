@@ -6,11 +6,27 @@ import pytest
 from scripts.agent_assets import skills_sync as sync
 
 
+@pytest.fixture
+def native_adapter(monkeypatch):
+    monkeypatch.setattr(
+        sync,
+        "NATIVE_ADAPTERS",
+        {
+            "example/skill-pack": sync.NativeAdapter(
+                name="skill-pack",
+                supported_skills=frozenset({"example-skill"}),
+                install_script="install.sh",
+                windows_install_args=("--copy",),
+            ),
+        },
+    )
+
+
 def locked_skill(
     *,
-    name: str = "humanize-korean",
-    source: str = "epoko77-ai/im-not-ai",
-    ref: str = "v2.3.0",
+    name: str = "example-skill",
+    source: str = "example/skill-pack",
+    ref: str = "v1.2.3",
     source_type: str = "github",
 ) -> sync.LockedSkill:
     return sync.LockedSkill(
@@ -22,12 +38,10 @@ def locked_skill(
 
 
 def test_normalize_github_source_accepts_shorthand_and_url():
+    assert sync.normalize_github_source("example/skill-pack") == "example/skill-pack"
     assert (
-        sync.normalize_github_source("epoko77-ai/im-not-ai") == "epoko77-ai/im-not-ai"
-    )
-    assert (
-        sync.normalize_github_source("https://github.com/epoko77-ai/im-not-ai.git")
-        == "epoko77-ai/im-not-ai"
+        sync.normalize_github_source("https://github.com/example/skill-pack.git")
+        == "example/skill-pack"
     )
 
 
@@ -36,15 +50,15 @@ def test_normalize_github_source_rejects_non_public_repo_source():
         sync.normalize_github_source("https://ghe.example.com/owner/repo")
 
 
-def test_build_sync_plan_uses_locked_source_and_ref():
+def test_build_sync_plan_uses_locked_source_and_ref(native_adapter):
     plans = sync.build_sync_plans([locked_skill()])
 
     assert plans == [
         sync.SyncPlan(
-            source="epoko77-ai/im-not-ai",
-            ref="v2.3.0",
-            skills=("humanize-korean",),
-            adapter=sync.NATIVE_ADAPTERS["epoko77-ai/im-not-ai"],
+            source="example/skill-pack",
+            ref="v1.2.3",
+            skills=("example-skill",),
+            adapter=sync.NATIVE_ADAPTERS["example/skill-pack"],
         )
     ]
 
@@ -59,17 +73,17 @@ def test_build_sync_plan_rejects_dependency_without_native_adapter():
         sync.build_sync_plans([locked_skill(source="example/repo")])
 
 
-def test_build_sync_plan_rejects_skill_not_owned_by_adapter():
+def test_build_sync_plan_rejects_skill_not_owned_by_adapter(native_adapter):
     with pytest.raises(sync.SkillSyncError, match="지원하지 않는 Skill"):
         sync.build_sync_plans([locked_skill(name="another-skill")])
 
 
-def test_build_sync_plan_rejects_mixed_refs_for_same_source():
+def test_build_sync_plan_rejects_mixed_refs_for_same_source(native_adapter):
     with pytest.raises(sync.SkillSyncError, match="서로 다른 ref"):
         sync.build_sync_plans(
             [
-                locked_skill(name="humanize-korean", ref="v2.3.0"),
-                locked_skill(name="humanize-korean", ref="main"),
+                locked_skill(name="example-skill", ref="v1.2.3"),
+                locked_skill(name="example-skill", ref="main"),
             ]
         )
 
@@ -81,8 +95,8 @@ def test_read_locked_skills_requires_ref(tmp_path: Path):
             {
                 "version": 1,
                 "skills": {
-                    "humanize-korean": {
-                        "source": "epoko77-ai/im-not-ai",
+                    "example-skill": {
+                        "source": "example/skill-pack",
                         "sourceType": "github",
                     }
                 },
@@ -102,8 +116,8 @@ def test_read_locked_skills_rejects_option_like_ref(tmp_path: Path):
             {
                 "version": 1,
                 "skills": {
-                    "humanize-korean": {
-                        "source": "epoko77-ai/im-not-ai",
+                    "example-skill": {
+                        "source": "example/skill-pack",
                         "sourceType": "github",
                         "ref": "--upload-pack=evil",
                     }
@@ -118,26 +132,51 @@ def test_read_locked_skills_rejects_option_like_ref(tmp_path: Path):
 
 
 def test_checkout_path_is_stable_and_source_scoped(tmp_path: Path):
-    first = sync.checkout_path("epoko77-ai/im-not-ai", tmp_path)
-    second = sync.checkout_path("epoko77-ai/im-not-ai", tmp_path)
-    other = sync.checkout_path("example/im-not-ai", tmp_path)
+    first = sync.checkout_path("example/skill-pack", tmp_path)
+    second = sync.checkout_path("example/skill-pack", tmp_path)
+    other = sync.checkout_path("another/skill-pack", tmp_path)
 
     assert first == second
     assert first != other
     assert first.parent == tmp_path
 
 
-def test_dry_run_is_lock_read_only(tmp_path: Path, monkeypatch, capsys):
+@pytest.mark.parametrize("dry_run", [False, True])
+def test_empty_lock_does_not_install(tmp_path: Path, monkeypatch, capsys, dry_run):
+    lock = tmp_path / "skills-lock.json"
+    original = json.dumps({"version": 1, "skills": {}})
+    lock.write_text(original, encoding="utf-8")
+    monkeypatch.setattr(sync, "NATIVE_ADAPTERS", {})
+    monkeypatch.setattr(
+        sync,
+        "ensure_checkout",
+        lambda *_args, **_kwargs: pytest.fail("empty lock must not checkout"),
+    )
+    monkeypatch.setattr(
+        sync,
+        "run_native_installer",
+        lambda *_args, **_kwargs: pytest.fail("empty lock must not install"),
+    )
+
+    cache = tmp_path / "cache"
+    sync.sync_locked_skills(dry_run=dry_run, lock_path=lock, cache_root=cache)
+
+    assert lock.read_text(encoding="utf-8") == original
+    assert not cache.exists()
+    assert "설치할 project Skill dependency가 없습니다." in capsys.readouterr().out
+
+
+def test_dry_run_is_lock_read_only(tmp_path: Path, monkeypatch, capsys, native_adapter):
     lock = tmp_path / "skills-lock.json"
     original = json.dumps(
         {
             "version": 1,
             "skills": {
-                "humanize-korean": {
-                    "source": "epoko77-ai/im-not-ai",
-                    "ref": "v2.3.0",
+                "example-skill": {
+                    "source": "example/skill-pack",
+                    "ref": "v1.2.3",
                     "sourceType": "github",
-                    "skillPath": "codex/skills/humanize-korean/SKILL.md",
+                    "skillPath": "codex/skills/example-skill/SKILL.md",
                     "computedHash": "deadbeef",
                 }
             },
@@ -164,11 +203,11 @@ def test_dry_run_is_lock_read_only(tmp_path: Path, monkeypatch, capsys):
     )
 
     assert lock.read_text(encoding="utf-8") == original
-    assert "native:im-not-ai" in capsys.readouterr().out
+    assert "native:skill-pack" in capsys.readouterr().out
 
 
 def test_ensure_checkout_pins_origin_and_fetches_exact_locked_ref(
-    tmp_path: Path, monkeypatch
+    tmp_path: Path, monkeypatch, native_adapter
 ):
     plan = sync.build_sync_plans([locked_skill()])[0]
     calls: list[tuple[list[str], Path | None]] = []
@@ -182,7 +221,7 @@ def test_ensure_checkout_pins_origin_and_fetches_exact_locked_ref(
 
     checkout = sync.ensure_checkout(plan, tmp_path)
     commands = [command for command, _cwd in calls]
-    source_url = "https://github.com/epoko77-ai/im-not-ai.git"
+    source_url = "https://github.com/example/skill-pack.git"
 
     assert checkout == sync.checkout_path(plan.source, tmp_path)
     assert calls[0][0][:3] == ["git", "clone", "--filter=blob:none"]
@@ -204,13 +243,13 @@ def test_ensure_checkout_pins_origin_and_fetches_exact_locked_ref(
         "1",
         "--force",
         "origin",
-        "v2.3.0",
+        "v1.2.3",
     ] in commands
 
 
 @pytest.mark.parametrize(("platform", "args"), [("linux", []), ("win32", ["--copy"])])
 def test_native_installer_delegates_vendor_detection_to_upstream(
-    tmp_path: Path, monkeypatch, platform: str, args: list[str]
+    tmp_path: Path, monkeypatch, platform: str, args: list[str], native_adapter
 ):
     plan = sync.build_sync_plans([locked_skill()])[0]
     (tmp_path / "install.sh").write_text("#!/usr/bin/env bash\n", encoding="utf-8")

@@ -46,14 +46,7 @@ class SyncPlan:
     adapter: NativeAdapter
 
 
-NATIVE_ADAPTERS = {
-    "epoko77-ai/im-not-ai": NativeAdapter(
-        name="im-not-ai",
-        supported_skills=frozenset({"humanize-korean"}),
-        install_script="install.sh",
-        windows_install_args=("--copy",),
-    ),
-}
+NATIVE_ADAPTERS: dict[str, NativeAdapter] = {}
 
 
 def default_cache_root() -> Path:
