@@ -6,9 +6,6 @@
       "rules",
       "skills"
     ],
-    "codexcli": [
-      "skills"
-    ],
     "copilot": [
       "rules",
       "skills"
@@ -22,6 +19,10 @@
       "skills"
     ],
     "antigravity-cli": [
+      "rules",
+      "skills"
+    ],
+    "codexcli": [
       "rules",
       "skills"
     ]

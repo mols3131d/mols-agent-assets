@@ -2,6 +2,8 @@
 description: Markdown 문서의 frontmatter 적용 범위와 필드 작성 기준을 확인할 때 사용합니다.
 globs:
   - 'docs/**'
+agentsmd:
+  subprojectPath: auto
 ---
 
 - `README.md`의 필드는 대표하는 디렉터리나 문서 묶음을 설명합니다.
