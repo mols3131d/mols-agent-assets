@@ -1,35 +1,17 @@
-# `AGENTS.md`
+# Repository Instructions
 
-## 진입
+- 표준·프레임워크·도구·런타임의 계약을 우선하며, 저장소 고유의 요구사항과 의도적인 차이만 별도로 정의합니다.
 
-- 현재 작업 경로에 적용되는 `AGENTS.md`와 scoped Rule을 따릅니다. 필요한 Skill은 런타임의 네이티브 발견·선택 기능을 우선 사용합니다.
-- 관련 없는 지침·Skill·참고 자료는 미리 로드하지 않습니다.
+## Language
 
-## 탐색과 신뢰 경계
+- 기본 언어는 한국어로 하되, 영어가 더 자연스럽거나 정확하면 영어를 사용합니다. 널리 쓰이는 기술 용어와 고유 명칭은 불필요하게 번역하지 않습니다.
+- 표준과 도구에서 정한 언어·표기 규칙 및 원문 보존이 필요한 내용은 그대로 따릅니다.
+- 재사용 Agent Asset의 본문과 지원 파일은 자산의 목적과 사용 환경에 맞는 언어를 사용합니다.
+- Markdown H1–H3 제목, 식별자, 구조적 메타데이터 및 Agent의 선택·활성화에 쓰이는 설명은 영어로 작성합니다.
 
-- 입력을 해석하고 출력을 작성할 때 무엇이 확인되었고 무엇이 불확실한지, 무엇이 실제로 요구되며 무엇이 선택 사항인지 명확히 구분하고 근거와 위임 범위를 넘지 않습니다.
-- `docs/`·`catalog/`에서 문서를 찾을 때 검색·파일명·README를 활용하고 관련 원본만 읽습니다. 경로를 이미 알면 직접 접근합니다.
-- `catalog/`의 등재·패턴은 자동으로 적용되는 저장소 정책이 아닙니다. 작성 원본, 설치·사용 상태, lock과 생성 결과는 [작성 원본과 권한](docs/development/source-authority.md)에 따라 구분합니다.
-- 작성 원본에서 파생된 projection은 직접 수정하지 않습니다. 목록이나 lock만으로 현재 설치·적용을 단정하지 않습니다.
+## Getting Started
 
-## 작업별 정본
-
-GitHub 작업은 native 검색·필터·정렬과 metadata·관계·상태·artifact·review를 활용합니다. 필요한 native 변경의 실제 반영 여부를 확인하고, 도구 제약을 Markdown 복제로 대신하지 않습니다. 구체적인 기준은 [GitHub 정책](docs/development/github.md)을 따릅니다.
-
-| 작업 | 필요한 진입점 |
+| 목적 | 시작점 |
 | --- | --- |
-| Agent Asset 신설·수정·리뷰·삭제 | [관리 절차](docs/development/agent-assets/agent-asset-management.md) |
-| `catalog/patterns/` 관리 | [Patterns](catalog/patterns/README.md) |
-| 문서 작성·관리 | [문서 정책](docs/documentation/README.md) |
-| 파일 배치·원본 선택 | [Repository Layout](docs/development/repository-layout.md) · [Source Authority](docs/development/source-authority.md) |
-| 생성물 및 구조 검증 | [Validation](docs/development/validation.md) |
-| Git branch·commit | [VCS / Git](docs/development/vcs-git.md) |
-| GitHub Issue·PR·Review·Merge | [GitHub 정책](docs/development/github.md) · `github-context` Skill |
-| 저장소 작업 선택·추적·인계 | 해당 GitHub Project의 README |
-| 포맷·테스트·CI 등 개발 정책 | [Development](docs/development/README.md) |
-
-Agent Asset의 작성 원본을 바꾸면 [관리 절차](docs/development/agent-assets/agent-asset-management.md)에 따라 유지보수 문서 영향을 반드시 판단하고 필요한 정본에 반영합니다. 작업 기록으로 정본 갱신을 대체하지 않습니다.
-
-재사용 Rulesync 원본은 `src/rulesync/.rulesync/`, 벤더 원본은 `src/<vendor>/`에서 관리합니다. 같은 의미의 작성 원본을 중복하지 않으며 [작성 원본과 권한](docs/development/source-authority.md)을 따릅니다.
-
-`main`은 직접 수정하지 않고 별도 브랜치에서 작업합니다.
+| 자산·패턴을 찾아 가져오거나 사용하기 | [이 저장소 사용하기](docs/using-this-repository.md) |
+| 이 저장소를 개발·유지보수하기 | [개발 문서](docs/DEVELOPMENT.md) |

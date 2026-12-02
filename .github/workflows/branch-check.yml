@@ -24,11 +24,15 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
-      - name: Set up uv
-        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+      - name: Set up mise
+        uses: jdx/mise-action@v3
         with:
-          version: "0.13.6"
-          enable-cache: true
+          version: "2026.10.25"
+          install: false
+          cache: true
+
+      - name: Install uv
+        run: mise install --locked uv
 
       - name: Run deterministic tests
-        run: uv run --locked --no-default-groups --group test pytest -q tests
+        run: mise exec -- uv run --locked --no-default-groups --group test pytest -q tests

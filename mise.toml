@@ -1,14 +1,14 @@
 [env]
 PYTHONUTF8 = "1"
 
-# CLI tool version authority. Exact pins guarantee zero-drift setup.
-# Tool defaults, version preferences and exceptions: docs/tools/README.md
+# Track current CLI releases; mise.lock records the resolved versions.
+# Tool defaults, version preferences and exceptions: docs/development/tooling/README.md
 [tools]
-uv = "0.13.6"
-node = "26.13.0"
-rumdl = "0.3.2"
-"npm:@biomejs/biome" = "2.6.3"
-"npm:rulesync" = "43.2.0"
+uv = "latest"
+node = "latest"
+rumdl = "latest"
+"npm:@biomejs/biome" = "latest"
+"npm:rulesync" = "latest"
 
 [settings]
 task.run_auto_install = false
