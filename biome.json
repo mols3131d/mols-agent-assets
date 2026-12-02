@@ -5,6 +5,15 @@
     "clientKind": "git",
     "useIgnoreFile": true
   },
+  "files": {
+    "includes": [
+      "**",
+      "!**/*.md",
+      "!**/*.mdx",
+      "!**/*.mdc",
+      "!**/*.mdoc"
+    ]
+  },
   "formatter": {
     "indentStyle": "space",
     "indentWidth": 2,
