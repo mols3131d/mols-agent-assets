@@ -87,15 +87,15 @@ Venn은 set과 intersection이 늘수록 geometry가 빠르게 복잡해진다.
 Venn Diagram은 syntax validity와 **set-membership fidelity**를 따로 검증한다.
 
 1. Mermaid `union`을 실제 set union이 아니라 overlap/intersection으로 올바르게 사용했는가.
-1. Set identifier가 unique하고 모든 intersection이 의도한 declared set을 참조하는가.
-1. 모든 set membership과 declared intersection이 source-backed인가.
-1. Size를 썼다면 같은 population/unit/time basis이며 set arithmetic이 모순되지 않는가.
-1. Size를 생략한 geometry를 실제 magnitude처럼 읽히게 만들지 않았는가.
-1. Higher-arity union의 synthetic pairwise layout area를 source data로 오해하지 않았는가.
-1. Text node나 style이 membership·priority·magnitude를 대신하고 있지 않은가.
-1. Diagram subset을 complete overlap inventory처럼 표현하지 않았는가.
-1. 많은 set/overlap에서 actual renderer가 declared relationship을 안정적으로 보여주는가.
-1. Exact quantitative comparison이 필요한데 Venn area만으로 수치를 전달하고 있지 않은가.
+2. Set identifier가 unique하고 모든 intersection이 의도한 declared set을 참조하는가.
+3. 모든 set membership과 declared intersection이 source-backed인가.
+4. Size를 썼다면 같은 population/unit/time basis이며 set arithmetic이 모순되지 않는가.
+5. Size를 생략한 geometry를 실제 magnitude처럼 읽히게 만들지 않았는가.
+6. Higher-arity union의 synthetic pairwise layout area를 source data로 오해하지 않았는가.
+7. Text node나 style이 membership·priority·magnitude를 대신하고 있지 않은가.
+8. Diagram subset을 complete overlap inventory처럼 표현하지 않았는가.
+9. 많은 set/overlap에서 actual renderer가 declared relationship을 안정적으로 보여주는가.
+10. Exact quantitative comparison이 필요한데 Venn area만으로 수치를 전달하고 있지 않은가.
 
 문제가 있으면 circle geometry를 조정해 의미를 맞추지 않는다. Source membership과 quantitative basis를 먼저 고치거나 더 적절한 representation으로 전환한다.
 

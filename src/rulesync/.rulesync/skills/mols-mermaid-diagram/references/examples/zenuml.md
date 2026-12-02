@@ -132,14 +132,14 @@ Code-like nesting이 깊어지면 sequence width와 vertical depth가 함께 커
 ZenUML은 **actual-render validity와 interaction fidelity**를 함께 검증한다.
 
 1. ZenUML을 선택한 이유가 code-like nesting/control flow이며 단순 sequence syntax 취향이 아닌가.
-1. Participant identity와 message order가 source와 일치하는가.
-1. `->` async와 sync/creation/reply syntax가 source의 실제 message kind와 일치하는가.
-1. `{}` nesting이 실제 call structure이며 단순 grouping이 아닌가.
-1. `if`, loop, `par`, `try/catch/finally`가 실제 behavior를 나타내는가.
-1. Annotator가 source-backed role이며 visual stereotype로 새 boundary를 만들지 않는가.
-1. `//` comment를 hidden source comment로 잘못 사용하지 않았는가.
-1. `sequenceDiagram` fallback이 condition, order, participant와 load-bearing message-kind 차이를 보존하는가.
-1. Fallback이 source에 없던 success/return/failure path를 만들지 않는가.
-1. `mermaid.parse()`만이 아니라 실제 target renderer에서 syntax와 layout을 확인했는가.
+2. Participant identity와 message order가 source와 일치하는가.
+3. `->` async와 sync/creation/reply syntax가 source의 실제 message kind와 일치하는가.
+4. `{}` nesting이 실제 call structure이며 단순 grouping이 아닌가.
+5. `if`, loop, `par`, `try/catch/finally`가 실제 behavior를 나타내는가.
+6. Annotator가 source-backed role이며 visual stereotype로 새 boundary를 만들지 않는가.
+7. `//` comment를 hidden source comment로 잘못 사용하지 않았는가.
+8. `sequenceDiagram` fallback이 condition, order, participant와 load-bearing message-kind 차이를 보존하는가.
+9. Fallback이 source에 없던 success/return/failure path를 만들지 않는가.
+10. `mermaid.parse()`만이 아니라 실제 target renderer에서 syntax와 layout을 확인했는가.
 
 문제가 있으면 ZenUML 문법에 맞게 interaction을 발명하지 않는다. Source semantics를 좁히거나 더 portable한 Sequence Diagram/table로 전환한다.

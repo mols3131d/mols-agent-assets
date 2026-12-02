@@ -15,9 +15,9 @@ Rule은 repository, directory, path, glob, attachment scope처럼 구조적으�
 반복되거나 겹치는 지침은 다음 순서로 판단한다.
 
 1. **Application** — 현재 어디에 적용되고 어디에 적용되어야 하는가?
-1. **Requirement** — 같은 요구사항인가, exception이나 scope-specific variant인가?
-1. **Authority** — 어떤 editable source가 요구사항을 소유하는가? 다른 copy는 inherited, generated, projected, peer duplicate 중 무엇인가?
-1. **Placement** — intended application과 precedence를 가장 적은 context로 보존하는 scope, selector, attachment는 무엇인가?
+2. **Requirement** — 같은 요구사항인가, exception이나 scope-specific variant인가?
+3. **Authority** — 어떤 editable source가 요구사항을 소유하는가? 다른 copy는 inherited, generated, projected, peer duplicate 중 무엇인가?
+4. **Placement** — intended application과 precedence를 가장 적은 context로 보존하는 scope, selector, attachment는 무엇인가?
 
 이 네 가지가 충분히 해결되기 전에는 이동하거나 deduplicate하지 않는다.
 

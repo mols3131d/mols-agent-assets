@@ -42,12 +42,12 @@ Skill을 선택한 작업자는 서로 다른 repository/tool manager에서도 �
 ## Durable decisions
 
 1. **설계 Skill은 실행 스크립트가 아니다.** Script 설치·업데이트를 직접 수행하는 것은 사용자와 대상 repository가 별도로 요청·허용하는 작업이다. 일반 dependency update와 CI-only workflow design을 포괄하면 activation이 흐려진다.
-1. **Setup은 미지의 최신 버전을 탐색하지 않는다.** 승인된 locked state에 맞추는 작업과 새 버전의 resolve/promote는 별도 intent다. Exact pin, prefix/range, floating Git ref를 동일하게 취급하지 않는다.
-1. **'미설치'는 설치 권한이 아니다.** Bootstrap entrypoint가 없으면 그 안에서 자기 자신을 설치할 수 없다. Host prerequisite는 사람에게 경로를 제시한다. 사용자에게 설치 영향 범위를 설명하고 에이전트가 실제 실행하기 전 허가받는 설계를 우선한다. 명확한 하나의 설치 범위는 묶어 승인받을 수 있지만, 허가 없이 manager 공유 cache를 변경하는 것까지 허용하는 것은 아니다.
-1. **부분 진척과 준비 완료는 다르다.** 독립 단계의 성공은 유용하지만 필수 의존성 누락 또는 검증 실패를 숨기지 않는다. 겉보기 간단함을 위해 전부 성공/전부 중단 중 하나로 강제하지 않는다.
-1. **환경 격리가 재사용보다 우선이다.** Git 같은 독립 호스트 도구는 적합하면 재사용할 수 있으나 Python처럼 런타임과 패키지 환경이 분리되는 경우 인터프리터와 프로젝트 전용 dependency environment를 구분한다. 기존 PATH의 바이너리·전역 site-packages 존재만으로 재현성을 충족했다고 판정하지 않는다.
-1. **Native owner 우선.** 이미 tool manager가 잠금, range, update, install, validation을 제공한다면 동일 동작을 custom YAML, wrapper, 범용 framework로 재구현하지 않는다. Wrapper가 필요하면 사전에 관찰된 orchestration/reporting gap을 근거로 한정한다.
-1. **가장 작은 deployable package.** 모든 설계에서 함께 필요한 판단은 하나의 `SKILL.md`에 둔다. 분명한 조건부 loading 가치가 생기기 전에는 references나 script를 분할하지 않는다. 이 README는 유지보수 대상이지 runtime resource가 아니다.
+2. **Setup은 미지의 최신 버전을 탐색하지 않는다.** 승인된 locked state에 맞추는 작업과 새 버전의 resolve/promote는 별도 intent다. Exact pin, prefix/range, floating Git ref를 동일하게 취급하지 않는다.
+3. **'미설치'는 설치 권한이 아니다.** Bootstrap entrypoint가 없으면 그 안에서 자기 자신을 설치할 수 없다. Host prerequisite는 사람에게 경로를 제시한다. 사용자에게 설치 영향 범위를 설명하고 에이전트가 실제 실행하기 전 허가받는 설계를 우선한다. 명확한 하나의 설치 범위는 묶어 승인받을 수 있지만, 허가 없이 manager 공유 cache를 변경하는 것까지 허용하는 것은 아니다.
+4. **부분 진척과 준비 완료는 다르다.** 독립 단계의 성공은 유용하지만 필수 의존성 누락 또는 검증 실패를 숨기지 않는다. 겉보기 간단함을 위해 전부 성공/전부 중단 중 하나로 강제하지 않는다.
+5. **환경 격리가 재사용보다 우선이다.** Git 같은 독립 호스트 도구는 적합하면 재사용할 수 있으나 Python처럼 런타임과 패키지 환경이 분리되는 경우 인터프리터와 프로젝트 전용 dependency environment를 구분한다. 기존 PATH의 바이너리·전역 site-packages 존재만으로 재현성을 충족했다고 판정하지 않는다.
+6. **Native owner 우선.** 이미 tool manager가 잠금, range, update, install, validation을 제공한다면 동일 동작을 custom YAML, wrapper, 범용 framework로 재구현하지 않는다. Wrapper가 필요하면 사전에 관찰된 orchestration/reporting gap을 근거로 한정한다.
+7. **가장 작은 deployable package.** 모든 설계에서 함께 필요한 판단은 하나의 `SKILL.md`에 둔다. 분명한 조건부 loading 가치가 생기기 전에는 references나 script를 분할하지 않는다. 이 README는 유지보수 대상이지 runtime resource가 아니다.
 
 ## Review / validation
 

@@ -192,15 +192,15 @@ Database table이 보인다는 이유만으로 모든 physical schema detail을 
 ER Diagram은 syntax validity와 **schema/model fidelity**를 따로 검증한다.
 
 1. 각 entity의 grain과 identity가 source model과 일치하는가.
-1. 양끝 cardinality가 source-backed이며 min/max를 뒤집지 않았는가.
-1. Solid/dashed relation이 identifying/non-identifying 의미와 일치하는가.
-1. FK 존재만으로 identifying relation이나 ownership을 추론하지 않았는가.
-1. Relationship label이 first-entity 관점에서 자연스럽고 process arrow처럼 읽히지 않는가.
-1. PK/FK/UK와 nullable annotation이 실제 source contract인가.
-1. Attribute excerpt를 complete schema처럼 표현하지 않았는가.
-1. Alias/quoted name 때문에 relationship endpoint나 entity identity가 바뀌지 않았는가.
-1. Parse 성공 뒤에도 phantom/missing entity가 없는지 source entity set과 대조했는가.
-1. Exact physical schema가 질문인데 ER가 DDL/schema artifact 역할을 대신하고 있지 않은가.
+2. 양끝 cardinality가 source-backed이며 min/max를 뒤집지 않았는가.
+3. Solid/dashed relation이 identifying/non-identifying 의미와 일치하는가.
+4. FK 존재만으로 identifying relation이나 ownership을 추론하지 않았는가.
+5. Relationship label이 first-entity 관점에서 자연스럽고 process arrow처럼 읽히지 않는가.
+6. PK/FK/UK와 nullable annotation이 실제 source contract인가.
+7. Attribute excerpt를 complete schema처럼 표현하지 않았는가.
+8. Alias/quoted name 때문에 relationship endpoint나 entity identity가 바뀌지 않았는가.
+9. Parse 성공 뒤에도 phantom/missing entity가 없는지 source entity set과 대조했는가.
+10. Exact physical schema가 질문인데 ER가 DDL/schema artifact 역할을 대신하고 있지 않은가.
 
 문제가 있으면 cardinality나 key를 추론해 diagram을 완성하지 않는다. Source grain/constraint를 먼저 확인하거나 schema table/DDL로 전환한다.
 

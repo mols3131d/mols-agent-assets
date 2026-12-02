@@ -20,10 +20,10 @@ Core `SKILL.md`가 common-path signal, evidence gate와 reader/scope 기반 surf
 설명을 추가하거나 유지하기 전에 다음 순서로 본다.
 
 1. reader가 code만으로 안정적으로 복원하기 어려운 non-obvious meaning을 특정한다.
-1. 설명이 없으면 어떤 추론, 탐색 또는 오해 가능성이 생기는지 확인한다.
-1. code, name, type 또는 적절한 semantic owner가 이미 같은 정보를 충분히 전달하면 prose를 추가하지 않는다.
-1. local caller/maintainer가 그 의미를 해당 지점에서 알아야 하는 projection이 필요한지 확인한다.
-1. 설명이 제거하는 이해 비용이 읽기·유지·stale 위험보다 클 때만 남긴다.
+2. 설명이 없으면 어떤 추론, 탐색 또는 오해 가능성이 생기는지 확인한다.
+3. code, name, type 또는 적절한 semantic owner가 이미 같은 정보를 충분히 전달하면 prose를 추가하지 않는다.
+4. local caller/maintainer가 그 의미를 해당 지점에서 알아야 하는 projection이 필요한지 확인한다.
+5. 설명이 제거하는 이해 비용이 읽기·유지·stale 위험보다 클 때만 남긴다.
 
 실제 score를 계산하지 않는다. 설명을 추가하지 않는 것, redundant prose를 제거하는 것, stale prose를 현재 의미에 맞게 고치는 것도 정상적인 결과다.
 
@@ -122,8 +122,8 @@ cleanup_staging()
 설명을 둘 때는 **owner correctness를 먼저**, locality를 그 다음에 판단한다.
 
 1. 이 semantic의 적절한 owner가 어디인지 확인한다.
-1. 더 넓은 owner가 이미 있다면 local caller/maintainer projection이 실제로 필요한지 판단한다.
-1. Local projection이 필요하면 의미의 실제 scope에 가장 가까운 stable surface를 선택한다.
+2. 더 넓은 owner가 이미 있다면 local caller/maintainer projection이 실제로 필요한지 판단한다.
+3. Local projection이 필요하면 의미의 실제 scope에 가장 가까운 stable surface를 선택한다.
 
 | Meaning | Preferred surface |
 | --- | --- |

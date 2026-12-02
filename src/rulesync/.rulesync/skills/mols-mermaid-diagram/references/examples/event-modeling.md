@@ -97,16 +97,16 @@ Event Modeling은 timeline이 길어지고 namespace/swimlane이 늘수록 넓�
 Event Modeling은 syntax validity와 **inference fidelity**를 따로 검증한다.
 
 1. 이 diagram이 단순 process가 아니라 Event Modeling의 information-flow 질문에 맞는가.
-1. 모든 Time Frame number가 unique하고 explicit reference가 올바른 frame을 가리키는가.
-1. Declaration order를 숫자 순서와 혼동하지 않았는가.
-1. 자동으로 추론된 relation이 source-backed이며 재배치로 의도치 않게 바뀌지 않았는가.
-1. Inference를 끊어야 하는 곳에 `rf`가 있고 단순 spacing 용도로 남용하지 않았는가.
-1. Explicit/multiple source `->>`가 source model의 실제 relation과 DSL의 entity-type flow를 모두 보존하는가.
-1. UI, processor, command, read model과 event type을 역할에 맞게 사용했는가.
-1. Namespace가 실제 model grouping이며 renderer의 current swimlane behavior를 확인했는가.
-1. Inline/data block을 authoritative schema나 validated payload처럼 과해석하지 않았는가.
-1. Connector와 timeline 위치를 synchronous call, latency 또는 causal proof로 승격하지 않았는가.
-1. Diagram이 너무 넓으면 semantic order를 바꾸기보다 scenario/pattern별 split을 검토했는가.
+2. 모든 Time Frame number가 unique하고 explicit reference가 올바른 frame을 가리키는가.
+3. Declaration order를 숫자 순서와 혼동하지 않았는가.
+4. 자동으로 추론된 relation이 source-backed이며 재배치로 의도치 않게 바뀌지 않았는가.
+5. Inference를 끊어야 하는 곳에 `rf`가 있고 단순 spacing 용도로 남용하지 않았는가.
+6. Explicit/multiple source `->>`가 source model의 실제 relation과 DSL의 entity-type flow를 모두 보존하는가.
+7. UI, processor, command, read model과 event type을 역할에 맞게 사용했는가.
+8. Namespace가 실제 model grouping이며 renderer의 current swimlane behavior를 확인했는가.
+9. Inline/data block을 authoritative schema나 validated payload처럼 과해석하지 않았는가.
+10. Connector와 timeline 위치를 synchronous call, latency 또는 causal proof로 승격하지 않았는가.
+11. Diagram이 너무 넓으면 semantic order를 바꾸기보다 scenario/pattern별 split을 검토했는가.
 
 문제가 있으면 relation을 inference에 맡겨 숨기지 않는다. Reset, explicit source 또는 더 직접적인 representation으로 source semantics를 드러낸다.
 

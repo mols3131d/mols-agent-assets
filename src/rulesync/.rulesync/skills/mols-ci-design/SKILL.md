@@ -67,13 +67,13 @@ Read only what the current design needs.
 ## Workflow
 
 1. Resolve arguments and inspect the target.
-1. Inventory relevant change surfaces and existing verification; record what each check actually proves.
-1. Classify failures by whether they would make a change unacceptable on `main` or its equivalent integration branch.
-1. Map merge-critical failures to blocking evidence, then choose the cheapest sufficient check and smallest maintainable impact routing.
-1. Place broader, expensive, stochastic, or maintenance work outside the merge gate when it does not affect admission.
-1. Define triggers, permissions, secrets, concurrency, caching, matrices, and timeouts only where they materially affect the design.
-1. Produce one repository-specific handoff using `references/handoff.md`.
-1. Review against `references/principles.md`; remove duplicated checks, speculative machinery, stale path coupling, and claims stronger than the evidence.
+2. Inventory relevant change surfaces and existing verification; record what each check actually proves.
+3. Classify failures by whether they would make a change unacceptable on `main` or its equivalent integration branch.
+4. Map merge-critical failures to blocking evidence, then choose the cheapest sufficient check and smallest maintainable impact routing.
+5. Place broader, expensive, stochastic, or maintenance work outside the merge gate when it does not affect admission.
+6. Define triggers, permissions, secrets, concurrency, caching, matrices, and timeouts only where they materially affect the design.
+7. Produce one repository-specific handoff using `references/handoff.md`.
+8. Review against `references/principles.md`; remove duplicated checks, speculative machinery, stale path coupling, and claims stronger than the evidence.
 
 ## Validation
 

@@ -109,16 +109,16 @@ Kanban renderer는 column을 수평으로 나란히 놓고 각 column 안의 car
 Kanban은 syntax validity와 **snapshot fidelity**를 따로 검증한다.
 
 1. Snapshot의 as-of 시점, scope와 filter가 해석에 필요한 만큼 명확한가.
-1. Complete snapshot과 excerpt를 구분했고, excerpt의 card count를 queue/WIP evidence로 사용하지 않는가.
-1. WIP라고 표현한 범위가 있다면 source의 started/finished boundary와 WIP definition이 이를 뒷받침하는가.
-1. 모든 column/card ID가 unique하고 각 card가 source가 말하는 stage에 있는가.
-1. Deeper indentation을 nested work relationship으로 잘못 사용하지 않았는가.
-1. Column order와 card order를 source에 없는 transition, priority, FIFO 또는 chronology로 승격하지 않았는가.
-1. `assigned`, `ticket`, `priority`가 source-backed이며 metadata 의미를 owner/approval/urgency로 과장하지 않았는가.
-1. Dependency·transition·duration이나 workflow policy처럼 Kanban diagram이 소유하지 않는 사실을 column proximity로 암시하지 않았는가.
-1. Wide board나 long-label density 때문에 downscaling이 필요한 경우 scope/filter/split을 먼저 재검토했는가.
-1. Styling이나 decoration은 다른 Mermaid grammar의 syntax를 가져오지 않고 현재 공식 Kanban surface와 actual target render를 확인했는가.
-1. Ticket link와 target-specific metadata rendering은 실제 target에서 읽고 사용할 수 있는가.
+2. Complete snapshot과 excerpt를 구분했고, excerpt의 card count를 queue/WIP evidence로 사용하지 않는가.
+3. WIP라고 표현한 범위가 있다면 source의 started/finished boundary와 WIP definition이 이를 뒷받침하는가.
+4. 모든 column/card ID가 unique하고 각 card가 source가 말하는 stage에 있는가.
+5. Deeper indentation을 nested work relationship으로 잘못 사용하지 않았는가.
+6. Column order와 card order를 source에 없는 transition, priority, FIFO 또는 chronology로 승격하지 않았는가.
+7. `assigned`, `ticket`, `priority`가 source-backed이며 metadata 의미를 owner/approval/urgency로 과장하지 않았는가.
+8. Dependency·transition·duration이나 workflow policy처럼 Kanban diagram이 소유하지 않는 사실을 column proximity로 암시하지 않았는가.
+9. Wide board나 long-label density 때문에 downscaling이 필요한 경우 scope/filter/split을 먼저 재검토했는가.
+10. Styling이나 decoration은 다른 Mermaid grammar의 syntax를 가져오지 않고 현재 공식 Kanban surface와 actual target render를 확인했는가.
+11. Ticket link와 target-specific metadata rendering은 실제 target에서 읽고 사용할 수 있는가.
 
 문제가 있으면 card를 임의로 재배치하거나 styling으로 숨기지 않는다. 먼저 snapshot scope, source facts와 representation choice를 고친다.
 

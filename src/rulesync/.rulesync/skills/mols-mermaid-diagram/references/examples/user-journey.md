@@ -81,14 +81,14 @@ Journey는 task가 늘수록 가로 폭이 커지고, actor가 많으면 legend 
 Journey는 syntax validity와 **experience-model fidelity**를 따로 검증한다.
 
 1. 모든 task가 source-backed journey step이며 실제 순서가 확인됐는가.
-1. 모든 score가 1–5 범위이고 같은 해석 basis를 공유하는가.
-1. Score가 없던 source에 diagram을 맞추기 위한 값을 발명하지 않았는가.
-1. Actor를 표현했다면 source-backed participant이며 ownership/authority/handoff로 과해석하지 않았는가.
-1. 여러 actor가 붙은 task의 단일 score를 actor별 score처럼 읽히게 하지 않았는가.
-1. Section을 phase grouping보다 강한 조직·system boundary로 사용하지 않았는가.
-1. Activity line과 score 변화만으로 dependency, recovery 또는 causality를 주장하지 않았는가.
-1. 정량 비교가 핵심인데 Journey score로 chart 역할을 대신하고 있지 않은가.
-1. Task와 actor가 많아 읽기 어려우면 downscale보다 phase split을 검토했는가.
+2. 모든 score가 1–5 범위이고 같은 해석 basis를 공유하는가.
+3. Score가 없던 source에 diagram을 맞추기 위한 값을 발명하지 않았는가.
+4. Actor를 표현했다면 source-backed participant이며 ownership/authority/handoff로 과해석하지 않았는가.
+5. 여러 actor가 붙은 task의 단일 score를 actor별 score처럼 읽히게 하지 않았는가.
+6. Section을 phase grouping보다 강한 조직·system boundary로 사용하지 않았는가.
+7. Activity line과 score 변화만으로 dependency, recovery 또는 causality를 주장하지 않았는가.
+8. 정량 비교가 핵심인데 Journey score로 chart 역할을 대신하고 있지 않은가.
+9. Task와 actor가 많아 읽기 어려우면 downscale보다 phase split을 검토했는가.
 
 문제가 있으면 점수나 actor를 채워 넣어 Journey syntax에 맞추지 않는다. 먼저 source evidence와 representation choice를 고친다.
 

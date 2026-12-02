@@ -117,13 +117,13 @@ Timeline의 visual spacing이나 section layout으로 duration 또는 parallel o
 Timeline은 syntax validity, temporal fidelity와 visual stability를 따로 검증한다.
 
 1. rendered period 순서가 source가 뒷받침하는 chronology와 일치하는가.
-1. period label이나 declaration order가 source보다 더 높은 temporal precision을 발명하지 않았는가.
-1. period granularity를 줄이면서 distinct events를 같은 시점으로 합치지 않았는가.
-1. axis/event connector arrow를 causal·dependency edge처럼 읽히게 만들지 않았는가.
-1. section 때문에 interleaved chronology가 재정렬되거나 같은 section이 lane처럼 재사용되지 않았는가.
-1. LR/TD 선택이 target renderer에서 지원되고 실제 viewport에서 읽을 수 있는가.
-1. 한 period의 많은 event나 긴 label이 전체 spacing·height를 불필요하게 키우지 않는가.
-1. long title이 diagram width나 downscaling을 지배하지 않는가.
+2. period label이나 declaration order가 source보다 더 높은 temporal precision을 발명하지 않았는가.
+3. period granularity를 줄이면서 distinct events를 같은 시점으로 합치지 않았는가.
+4. axis/event connector arrow를 causal·dependency edge처럼 읽히게 만들지 않았는가.
+5. section 때문에 interleaved chronology가 재정렬되거나 같은 section이 lane처럼 재사용되지 않았는가.
+6. LR/TD 선택이 target renderer에서 지원되고 실제 viewport에서 읽을 수 있는가.
+7. 한 period의 많은 event나 긴 label이 전체 spacing·height를 불필요하게 키우지 않는가.
+8. long title이 diagram width나 downscaling을 지배하지 않는가.
 
 문제가 있으면 styling으로 숨기기보다 title·label 축약, detail offload, supported temporal granularity, section 축소, direction 변경 또는 diagram split을 먼저 검토한다.
 

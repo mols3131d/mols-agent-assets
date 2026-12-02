@@ -1,13 +1,14 @@
 !**/AGENTS.md
 
 # Repository-local state
-/.tmp/
+/**/.local
+/*.local.*
 /.gemini/
 /.codex/
 /.rulesync/*/.curated/
-/*.local.*
 
 # Temporary and backup files
+/**/.tmp/
 *.tmp
 *.tmp.*
 *.origin

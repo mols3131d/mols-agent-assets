@@ -103,16 +103,16 @@ Mindmap은 root 주변으로 branch가 퍼질 수 있으므로 breadth가 커지
 Mindmap은 syntax validity와 **hierarchy fidelity**를 따로 검증한다.
 
 1. 실제 질문에 맞는 하나의 root가 있고, 가짜 umbrella concept을 만들지 않았는가.
-1. 여러 독립 root를 source에 없는 parent로 억지로 묶지 않았는가.
-1. 모든 parent-child가 source-backed hierarchy/association이며 causality·transition·dependency를 잘못 대신하지 않는가.
-1. Multi-parent, shared dependency, cycle 또는 cross-link가 중요한데 tree로 강제하지 않았는가.
-1. 같은 label을 반복한 node를 shared identity로 오해하게 만들지 않았는가.
-1. Indentation만 읽어도 intended parent-child가 명확하고 forgiving parser behavior에 의존하지 않는가.
-1. 같은 parent의 sibling이 같은 decomposition criterion을 따르는가.
-1. Sibling order, branch position, shape, icon과 class를 priority·chronology·ownership 등의 fact로 승격하지 않았는가.
-1. Source의 partial examples를 complete taxonomy처럼 표현하지 않았는가.
-1. Broad/deep hierarchy가 unreadable하면 layout trick보다 overview/detail split을 검토했는가.
-1. Default/alternate layout, icon과 class 같은 renderer-sensitive 기능은 실제 target에서 읽을 수 있는가.
+2. 여러 독립 root를 source에 없는 parent로 억지로 묶지 않았는가.
+3. 모든 parent-child가 source-backed hierarchy/association이며 causality·transition·dependency를 잘못 대신하지 않는가.
+4. Multi-parent, shared dependency, cycle 또는 cross-link가 중요한데 tree로 강제하지 않았는가.
+5. 같은 label을 반복한 node를 shared identity로 오해하게 만들지 않았는가.
+6. Indentation만 읽어도 intended parent-child가 명확하고 forgiving parser behavior에 의존하지 않는가.
+7. 같은 parent의 sibling이 같은 decomposition criterion을 따르는가.
+8. Sibling order, branch position, shape, icon과 class를 priority·chronology·ownership 등의 fact로 승격하지 않았는가.
+9. Source의 partial examples를 complete taxonomy처럼 표현하지 않았는가.
+10. Broad/deep hierarchy가 unreadable하면 layout trick보다 overview/detail split을 검토했는가.
+11. Default/alternate layout, icon과 class 같은 renderer-sensitive 기능은 실제 target에서 읽을 수 있는가.
 
 문제가 있으면 보기 좋은 tree를 만들기 위해 관계를 발명하지 않는다. 먼저 hierarchy facts와 representation choice를 고친다.
 

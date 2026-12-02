@@ -151,16 +151,16 @@ Lane과 cross-lane handoff가 늘어날수록 arrow tracing 비용이 빠르게 
 Swimlanes는 syntax validity와 **ownership/handoff fidelity**를 따로 검증한다.
 
 1. Ownership/responsibility가 실제로 diagram 선택의 핵심 질문인가.
-1. 모든 top-level lane이 하나의 partition criterion을 일관되게 사용하는가.
-1. 각 node가 실제 responsible owner/system lane에 있는가.
-1. Cross-lane edge가 실제 handoff이고 source/destination이 올바른가.
-1. Handoff label이 필요한 artifact·condition을 보존하는가.
-1. Decision node가 실제 decision authority lane에 있고 branch condition이 source-backed인가.
-1. Revision/rollback loop를 layout 때문에 발명하지 않았는가.
-1. Direction과 lane screen order를 hierarchy·priority·chronology로 과해석하지 않았는가.
-1. Flowchart-style shape/edge presentation을 ownership/status fact로 승격하지 않았는가.
-1. Beta renderer에서 lane placement, cross-lane edge, label과 accessibility가 actual target에서 읽히는가.
-1. Diagram이 너무 복잡하면 owner나 handoff를 삭제하기보다 scenario/phase별 split을 검토했는가.
+2. 모든 top-level lane이 하나의 partition criterion을 일관되게 사용하는가.
+3. 각 node가 실제 responsible owner/system lane에 있는가.
+4. Cross-lane edge가 실제 handoff이고 source/destination이 올바른가.
+5. Handoff label이 필요한 artifact·condition을 보존하는가.
+6. Decision node가 실제 decision authority lane에 있고 branch condition이 source-backed인가.
+7. Revision/rollback loop를 layout 때문에 발명하지 않았는가.
+8. Direction과 lane screen order를 hierarchy·priority·chronology로 과해석하지 않았는가.
+9. Flowchart-style shape/edge presentation을 ownership/status fact로 승격하지 않았는가.
+10. Beta renderer에서 lane placement, cross-lane edge, label과 accessibility가 actual target에서 읽히는가.
+11. Diagram이 너무 복잡하면 owner나 handoff를 삭제하기보다 scenario/phase별 split을 검토했는가.
 
 문제가 있으면 lane을 재배치해 책임을 맞추지 않는다. Source ownership model과 process handoff를 먼저 고친다.
 

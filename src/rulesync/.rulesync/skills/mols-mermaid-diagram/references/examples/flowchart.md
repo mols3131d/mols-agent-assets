@@ -256,16 +256,16 @@ flowchart LR
 Flowchart는 syntax validity와 **relationship fidelity**를 따로 검증한다.
 
 1. Flowchart가 실제로 process/branch/dependency 질문에 가장 직접적인 type인가.
-1. Diagram의 dominant edge meaning이 일관되고 예외 relation은 label로 구분되는가.
-1. 모든 edge existence와 direction이 source-backed인가.
-1. Decision branch condition/outcome을 source 없이 binary 또는 generic Yes/No로 만들지 않았는가.
-1. Back edge가 실제 retry/loop이며 layout closure를 위한 가짜 relation이 아닌가.
-1. Node id가 stable identity를 보존하고 다른 entity를 같은 id로 합치지 않는가.
-1. Subgraph가 실제 stage/ownership/system boundary인지 단순 layout wrapper인지 구분되는가.
-1. Subgraph direction limitation 때문에 semantic endpoint를 바꾸지 않았는가.
-1. Specialized shape, style와 animation을 domain fact로 과해석하지 않았는가.
-1. Overview/detail split이 condition, direction, boundary와 cross-area handoff를 보존하는가.
-1. 너무 복잡하면 edge 삭제나 label 축약으로 숨기기보다 concern별 split을 검토했는가.
+2. Diagram의 dominant edge meaning이 일관되고 예외 relation은 label로 구분되는가.
+3. 모든 edge existence와 direction이 source-backed인가.
+4. Decision branch condition/outcome을 source 없이 binary 또는 generic Yes/No로 만들지 않았는가.
+5. Back edge가 실제 retry/loop이며 layout closure를 위한 가짜 relation이 아닌가.
+6. Node id가 stable identity를 보존하고 다른 entity를 같은 id로 합치지 않는가.
+7. Subgraph가 실제 stage/ownership/system boundary인지 단순 layout wrapper인지 구분되는가.
+8. Subgraph direction limitation 때문에 semantic endpoint를 바꾸지 않았는가.
+9. Specialized shape, style와 animation을 domain fact로 과해석하지 않았는가.
+10. Overview/detail split이 condition, direction, boundary와 cross-area handoff를 보존하는가.
+11. 너무 복잡하면 edge 삭제나 label 축약으로 숨기기보다 concern별 split을 검토했는가.
 
 ## Portable Fallback
 

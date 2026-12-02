@@ -47,13 +47,13 @@ validation: auto
 ## Workflow
 
 1. 적용되는 project instructions와 target, entrypoint/caller, 관련 test, 기존 result·exception·artifact·metadata·history·log·trace 등 현재 runtime evidence를 읽어 실행 경계를 복원한다.
-1. 먼저 문제를 분류한다. 주된 병목이 runtime understanding이 아니면 instrumentation하지 않고 해당 책임으로 넘긴다. 경계가 애매하면 [Diagnosis](references/diagnosis.md)를 따른다.
-1. **복원 질문 하나**를 정한다: 어떤 경로를 탔거나 타지 않았는가, 왜 결정됐는가, 어떤 input/context가 영향을 줬는가, 무엇이 바뀌거나 만들어졌는가, 무엇이 실패했는가, 어떤 실행·attempt와 연결되는가.
-1. **Observe before instrument.** 먼저 현재 revision과 질문에 적용되는 existing result·exception·state/artifact·framework history·trace/coverage 등 이미 남아 있는 evidence를 사용한다. Gap이 남고 실제 execution이 필요할 때만 현재 권한과 safety boundary 안에서 가장 작은 기존 test, command 또는 request를 실행한다. 관찰 목적만으로 destructive·externally consequential execution 권한을 새로 가정하지 않는다. 세부 선택은 [Observation](references/observation.md)을 따른다.
-1. 기존 observation만으로 질문에 답할 수 있고 future execution에 유지할 evidence 변경이 명시적으로 필요하지 않으면 수정하지 않는다. 부족하면 이번 조사에만 필요한 transient observation인지 future execution에도 evidence를 유지해야 하는지 구분하고, 관찰 공백의 형태를 진단한다.
-1. Future execution에 evidence를 유지해야 하면 가장 작은 변경 방식과 owner를 고른다. 기존 evidence를 재사용·보강·이동·병합·제거하는 것을 새 evidence 추가보다 먼저 고려하고, semantic owner뿐 아니라 실제 생성·가용성·필요한 durability·completeness와 correlation도 확인한다. [Evidence](references/evidence.md)와 필요한 경우 [Correlation](references/correlation.md)을 따른다.
-1. 선택한 책임 경계만 수정한다. 같은 사실을 여러 surface에 반복하거나 포괄적인 observability 체계를 만들지 않는다.
-1. 변경했다면 가능한 경우 같은 좁은 executable scenario로 observable behavior와 기존 contract가 보존되고, 변경 후 남은 evidence만으로 복원 질문에 답할 수 있는지 다시 확인한다. 불필요한 field·event를 제거하고 질문이 해소되면 중단한다.
+2. 먼저 문제를 분류한다. 주된 병목이 runtime understanding이 아니면 instrumentation하지 않고 해당 책임으로 넘긴다. 경계가 애매하면 [Diagnosis](references/diagnosis.md)를 따른다.
+3. **복원 질문 하나**를 정한다: 어떤 경로를 탔거나 타지 않았는가, 왜 결정됐는가, 어떤 input/context가 영향을 줬는가, 무엇이 바뀌거나 만들어졌는가, 무엇이 실패했는가, 어떤 실행·attempt와 연결되는가.
+4. **Observe before instrument.** 먼저 현재 revision과 질문에 적용되는 existing result·exception·state/artifact·framework history·trace/coverage 등 이미 남아 있는 evidence를 사용한다. Gap이 남고 실제 execution이 필요할 때만 현재 권한과 safety boundary 안에서 가장 작은 기존 test, command 또는 request를 실행한다. 관찰 목적만으로 destructive·externally consequential execution 권한을 새로 가정하지 않는다. 세부 선택은 [Observation](references/observation.md)을 따른다.
+5. 기존 observation만으로 질문에 답할 수 있고 future execution에 유지할 evidence 변경이 명시적으로 필요하지 않으면 수정하지 않는다. 부족하면 이번 조사에만 필요한 transient observation인지 future execution에도 evidence를 유지해야 하는지 구분하고, 관찰 공백의 형태를 진단한다.
+6. Future execution에 evidence를 유지해야 하면 가장 작은 변경 방식과 owner를 고른다. 기존 evidence를 재사용·보강·이동·병합·제거하는 것을 새 evidence 추가보다 먼저 고려하고, semantic owner뿐 아니라 실제 생성·가용성·필요한 durability·completeness와 correlation도 확인한다. [Evidence](references/evidence.md)와 필요한 경우 [Correlation](references/correlation.md)을 따른다.
+7. 선택한 책임 경계만 수정한다. 같은 사실을 여러 surface에 반복하거나 포괄적인 observability 체계를 만들지 않는다.
+8. 변경했다면 가능한 경우 같은 좁은 executable scenario로 observable behavior와 기존 contract가 보존되고, 변경 후 남은 evidence만으로 복원 질문에 답할 수 있는지 다시 확인한다. 불필요한 field·event를 제거하고 질문이 해소되면 중단한다.
 
 넓은 audit에서 여러 공백을 발견해도 실제 변경은 복원 질문 하나씩 같은 절차로 처리한다. 실행할 수 없으면 관찰하지 않은 사실을 추측하지 말고 가능한 static evidence와 limitation을 명시한다.
 

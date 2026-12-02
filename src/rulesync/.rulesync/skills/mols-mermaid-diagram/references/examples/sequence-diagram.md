@@ -138,15 +138,15 @@ sequenceDiagram
 Sequence Diagram은 syntax validity와 **interaction-order fidelity**를 따로 검증한다.
 
 1. 모든 participant identity와 message endpoint가 source와 일치하는가.
-1. Declaration order가 실제 interaction order를 보존하며 보기 좋은 정렬 때문에 chronology가 바뀌지 않았는가.
-1. Request에 source에 없는 response, acknowledgement 또는 failure message를 추가하지 않았는가.
-1. `alt`/`opt`/`loop`/`par`/`critical`/`break`가 실제 behavior를 표현하며 decoration으로 사용되지 않았는가.
-1. `par` branch를 global total order나 guaranteed simultaneity로 과해석하지 않았는가.
-1. Activation이 실제 processing scope를 나타내며 latency·duration으로 읽히게 하지 않았는가.
-1. Autonumber를 stable domain identity나 business sequence number처럼 사용하지 않았는가.
-1. Actor creation/destruction을 화면 출현·소멸과 혼동하지 않았는가.
-1. Overview/detail split이 condition, participant identity와 message direction을 보존하는가.
-1. Target renderer에서 사용한 participant metadata, recent syntax와 nested fragment가 실제로 안정적으로 render되는가.
+2. Declaration order가 실제 interaction order를 보존하며 보기 좋은 정렬 때문에 chronology가 바뀌지 않았는가.
+3. Request에 source에 없는 response, acknowledgement 또는 failure message를 추가하지 않았는가.
+4. `alt`/`opt`/`loop`/`par`/`critical`/`break`가 실제 behavior를 표현하며 decoration으로 사용되지 않았는가.
+5. `par` branch를 global total order나 guaranteed simultaneity로 과해석하지 않았는가.
+6. Activation이 실제 processing scope를 나타내며 latency·duration으로 읽히게 하지 않았는가.
+7. Autonumber를 stable domain identity나 business sequence number처럼 사용하지 않았는가.
+8. Actor creation/destruction을 화면 출현·소멸과 혼동하지 않았는가.
+9. Overview/detail split이 condition, participant identity와 message direction을 보존하는가.
+10. Target renderer에서 사용한 participant metadata, recent syntax와 nested fragment가 실제로 안정적으로 render되는가.
 
 문제가 있으면 message를 추가해 sequence를 자연스럽게 만들지 않는다. Source order와 condition을 먼저 고치거나 더 직접적인 representation으로 전환한다.
 

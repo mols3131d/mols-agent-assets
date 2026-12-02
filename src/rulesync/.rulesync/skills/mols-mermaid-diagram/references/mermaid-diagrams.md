@@ -14,11 +14,11 @@ Mermaid diagram은 **관계·절차·책임·상태·시간 순서·구조**를 
 ## Selection
 
 1. 독자가 답해야 하는 질문을 한 문장으로 정의한다.
-1. 중심 구조가 flow, ownership, message order, lifecycle, chronology, hierarchy, model, boundary 또는 specialized relationship 중 무엇인지 식별한다.
-1. source가 실제로 말하는 relationship, direction, order와 boundary를 먼저 확정한다.
-1. 그 구조를 가장 직접적으로 표현하는 type을 선택한다.
-1. 사용자가 특정 type을 지정했어도 질문과 맞지 않거나 target이 지원하지 않으면 의미를 보존하는 더 적절한 type 또는 text/table fallback을 사용한다.
-1. table이나 짧은 list가 더 명확하면 diagram을 사용하지 않는다.
+2. 중심 구조가 flow, ownership, message order, lifecycle, chronology, hierarchy, model, boundary 또는 specialized relationship 중 무엇인지 식별한다.
+3. source가 실제로 말하는 relationship, direction, order와 boundary를 먼저 확정한다.
+4. 그 구조를 가장 직접적으로 표현하는 type을 선택한다.
+5. 사용자가 특정 type을 지정했어도 질문과 맞지 않거나 target이 지원하지 않으면 의미를 보존하는 더 적절한 type 또는 text/table fallback을 사용한다.
+6. table이나 짧은 list가 더 명확하면 diagram을 사용하지 않는다.
 
 ## Type Families
 
@@ -98,10 +98,10 @@ Diagram의 edge, 위치와 notation은 사실 주장처럼 읽힐 수 있다.
 복잡도를 줄일 때는 domain fact를 무작위로 삭제하지 않고 다음 순서로 검토한다.
 
 1. 의미를 전달하지 않는 decoration과 중복 presentation을 먼저 제거한다.
-1. exact duplicate는 **identity, responsibility, ownership, state, provenance, boundary와 relationship 중 독립 의미가 남지 않을 때만** 병합한다.
-1. 개별 identity가 핵심이 아닌 반복 leaf group은 의미를 보존하는 aggregate로 축약하고, 무엇을 묶었는지 드러낸다.
-1. 핵심 질문에 직접 기여하지 않는 cross-cutting detail은 note, table 또는 detail diagram으로 이동한다.
-1. 그래도 관계 추적이 어렵다면 overview와 detail로 분리한다.
+2. exact duplicate는 **identity, responsibility, ownership, state, provenance, boundary와 relationship 중 독립 의미가 남지 않을 때만** 병합한다.
+3. 개별 identity가 핵심이 아닌 반복 leaf group은 의미를 보존하는 aggregate로 축약하고, 무엇을 묶었는지 드러낸다.
+4. 핵심 질문에 직접 기여하지 않는 cross-cutting detail은 note, table 또는 detail diagram으로 이동한다.
+5. 그래도 관계 추적이 어렵다면 overview와 detail로 분리한다.
 
 Layout상 가까워 보인다는 이유만으로 edge를 삭제하지 않는다. Mermaid position은 renderer-dependent하므로 relationship은 source에서 명시적으로 남겨야 한다.
 

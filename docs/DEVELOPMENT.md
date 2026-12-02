@@ -1,5 +1,28 @@
 # Development
 
+## Setup
+
+```bash
+mise install --locked
+mise run hooks-install
+mise exec -- uv python install
+mise exec -- uv sync --locked --all-groups --no-python-downloads
+```
+
+## Git hooks
+
+`mise run hooks-install` installs the repository's Lefthook-managed Git hooks. The pre-commit hook runs `mise run check`.
+
+## Update
+
+```bash
+mise upgrade
+mise exec -- uv sync --upgrade --all-groups
+mise exec -- rulesync install --update
+mise exec -- rulesync generate
+mise exec -- rulesync gitignore
+```
+
 ## Tests
 
 ```bash
@@ -18,6 +41,7 @@ mise run format
 | --- | --- |
 | Python | Ruff |
 | Markdown | rumdl |
+| TOML | Tombi |
 | JSON·JSONC·JavaScript·TypeScript | Biome |
 
 ## Agent Asset Naming
@@ -43,4 +67,10 @@ mise run format
 ## Git (VCS)
 
 - Branch 형식은 `<owner>/<type>/<topic>`입니다.
-- Commit message는 [`.gitmessage`](../.gitmessage)를 따릅니다.
+- Commit message는 [`.gitmessage`](/.gitmessage)를 따릅니다.
+
+## GitHub
+
+- GitHub 네이티브 기능을 우선하며 메타데이터·관계·상태를 본문에 중복하지 않습니다.
+- 저장소의 템플릿과 메타데이터 체계를 따릅니다.
+- Review는 네이티브 Review로, 변경 위치별 지적은 inline comment로 남깁니다.

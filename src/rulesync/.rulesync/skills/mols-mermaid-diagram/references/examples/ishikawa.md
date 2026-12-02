@@ -104,14 +104,14 @@ Ishikawa는 category 수와 depth가 늘수록 horizontal density가 빠르게 �
 Ishikawa Diagram은 syntax validity와 **cause-model fidelity**를 따로 검증한다.
 
 1. 첫 node가 실제로 조사하려는 하나의 effect/problem인가.
-1. 모든 top-level category가 같은 decomposition lens를 사용하고 source/investigation framing에 근거하는가.
-1. Indentation이 의도한 parent/child cause hierarchy와 정확히 일치하는가.
-1. Spaces/tabs 혼용이나 formatting 과정에서 raw indentation depth를 바꿔 cause parent를 변경하지 않았는가.
-1. Observation, confirmed factor와 hypothesis를 causal proof처럼 섞지 않았는가.
-1. Nested depth, branch order와 rendered position을 importance·probability·chronology로 과해석하지 않았는가.
-1. Solution/mitigation을 cause branch에 섞지 않았는가.
-1. Shared cause identity나 multi-effect relationship이 중요하지만 tree hierarchy로 손실되고 있지 않은가.
-1. 너무 넓거나 깊으면 hierarchy를 왜곡하기보다 branch split이나 table fallback을 검토했는가.
+2. 모든 top-level category가 같은 decomposition lens를 사용하고 source/investigation framing에 근거하는가.
+3. Indentation이 의도한 parent/child cause hierarchy와 정확히 일치하는가.
+4. Spaces/tabs 혼용이나 formatting 과정에서 raw indentation depth를 바꿔 cause parent를 변경하지 않았는가.
+5. Observation, confirmed factor와 hypothesis를 causal proof처럼 섞지 않았는가.
+6. Nested depth, branch order와 rendered position을 importance·probability·chronology로 과해석하지 않았는가.
+7. Solution/mitigation을 cause branch에 섞지 않았는가.
+8. Shared cause identity나 multi-effect relationship이 중요하지만 tree hierarchy로 손실되고 있지 않은가.
+9. 너무 넓거나 깊으면 hierarchy를 왜곡하기보다 branch split이나 table fallback을 검토했는가.
 
 문제가 있으면 fishbone을 채우기 위해 cause나 category를 발명하지 않는다. Investigation evidence와 decomposition을 먼저 고치거나 더 직접적인 relation representation으로 전환한다.
 

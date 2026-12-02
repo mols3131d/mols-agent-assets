@@ -73,13 +73,13 @@ Pattern은 **본질은 분명하게, 적용은 유연하게** 작성합니다.
 Pattern을 작성하거나 수정할 때 다음을 확인합니다.
 
 1. 이 capsule만으로 pattern의 목적과 본질을 이해할 수 있는가?
-1. Primary problem과 category가 자연스럽게 일치하는가?
-1. Core와 recommendation / option / example이 구분되어 있는가?
-1. Pattern이 contract나 mandatory instruction처럼 읽히지 않고, 소개·제안·권장 수준으로 적용 여지를 남기는가?
-1. 실질적인 주의사항이나 한계가 있다면 필요한 대응방안·대안과 함께 설명했는가? 반대로 없는 내용을 형식 때문에 억지로 추가하지 않았는가?
-1. 특정 repository나 tool에 불필요하게 고정되어 있지 않은가?
-1. 다른 pattern이나 project policy가 소유해야 할 책임을 가져오지 않았는가?
-1. 필요한 대안과 확장 가능성을 닫아버리지 않았는가?
-1. Bundle이라면 entrypoint에서 전체 의미와 내부 구조를 탐색할 수 있는가?
+2. Primary problem과 category가 자연스럽게 일치하는가?
+3. Core와 recommendation / option / example이 구분되어 있는가?
+4. Pattern이 contract나 mandatory instruction처럼 읽히지 않고, 소개·제안·권장 수준으로 적용 여지를 남기는가?
+5. 실질적인 주의사항이나 한계가 있다면 필요한 대응방안·대안과 함께 설명했는가? 반대로 없는 내용을 형식 때문에 억지로 추가하지 않았는가?
+6. 특정 repository나 tool에 불필요하게 고정되어 있지 않은가?
+7. 다른 pattern이나 project policy가 소유해야 할 책임을 가져오지 않았는가?
+8. 필요한 대안과 확장 가능성을 닫아버리지 않았는가?
+9. Bundle이라면 entrypoint에서 전체 의미와 내부 구조를 탐색할 수 있는가?
 
 Root와 category README는 전체 pattern inventory를 복제하지 않습니다. Filesystem과 각 entrypoint가 탐색 surface가 되고, README는 분류와 공통 작성 원칙만 소유합니다.

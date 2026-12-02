@@ -5,10 +5,10 @@ Mermaid chart는 **수치가 있는 비교·추세·구성·이동량·계층 �
 ## Selection
 
 1. 독자가 답해야 하는 수치 질문을 한 문장으로 정의한다.
-1. 핵심이 비교, 추세, 구성, 흐름, 계층, profile 또는 positioning 중 무엇인지 식별한다.
-1. source, 단위, 기준 시점, 모집단, 순서와 누락값을 확인한다.
-1. 가장 직접적인 type을 선택하고 target renderer의 지원 여부를 확인한다.
-1. 지원이 불확실하거나 chart가 설명보다 복잡하면 table 또는 다른 chart 도구로 전환한다.
+2. 핵심이 비교, 추세, 구성, 흐름, 계층, profile 또는 positioning 중 무엇인지 식별한다.
+3. source, 단위, 기준 시점, 모집단, 순서와 누락값을 확인한다.
+4. 가장 직접적인 type을 선택하고 target renderer의 지원 여부를 확인한다.
+5. 지원이 불확실하거나 chart가 설명보다 복잡하면 table 또는 다른 chart 도구로 전환한다.
 
 ## Compatibility
 

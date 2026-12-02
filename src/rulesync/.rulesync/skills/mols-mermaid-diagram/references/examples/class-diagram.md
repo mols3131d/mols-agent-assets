@@ -176,15 +176,15 @@ Class 이름이 코드에 존재한다는 이유만으로 runtime architecture�
 Class Diagram은 syntax validity와 **static-model fidelity**를 따로 검증한다.
 
 1. 모든 class/interface identity가 source model과 일치하고 relation typo로 phantom class가 생기지 않았는가.
-1. Relation endpoint가 display label이 아니라 의도한 stable class identity를 참조하는가.
-1. Inheritance, realization, composition, aggregation, association와 dependency 강도가 source-backed인가.
-1. Relation label과 arrow type이 서로 모순되지 않는가.
-1. Multiplicity가 source-backed이며 endpoint를 뒤집지 않았는가.
-1. Generic parameter를 별도 class identity처럼 참조하지 않았는가.
-1. Member excerpt를 complete source/API contract처럼 보이게 하지 않았는가.
-1. Namespace가 실제 source grouping이며 layout 편의를 위해 invented boundary가 아닌가.
-1. Runtime call order나 database relationship을 static class relation으로 과도하게 압축하지 않았는가.
-1. Recent namespace/generic/presentation surface가 중요하면 actual target에서 안정적으로 render되는가.
+2. Relation endpoint가 display label이 아니라 의도한 stable class identity를 참조하는가.
+3. Inheritance, realization, composition, aggregation, association와 dependency 강도가 source-backed인가.
+4. Relation label과 arrow type이 서로 모순되지 않는가.
+5. Multiplicity가 source-backed이며 endpoint를 뒤집지 않았는가.
+6. Generic parameter를 별도 class identity처럼 참조하지 않았는가.
+7. Member excerpt를 complete source/API contract처럼 보이게 하지 않았는가.
+8. Namespace가 실제 source grouping이며 layout 편의를 위해 invented boundary가 아닌가.
+9. Runtime call order나 database relationship을 static class relation으로 과도하게 압축하지 않았는가.
+10. Recent namespace/generic/presentation surface가 중요하면 actual target에서 안정적으로 render되는가.
 
 문제가 있으면 더 강한 UML arrow를 선택해 model을 완성하지 않는다. Source type relation을 좁히거나 더 직접적인 Sequence/ER/Architecture representation으로 전환한다.
 

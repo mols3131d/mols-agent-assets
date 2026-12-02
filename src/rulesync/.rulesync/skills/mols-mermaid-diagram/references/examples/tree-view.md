@@ -127,16 +127,16 @@ TreeView는 깊이가 늘수록 indentation으로 폭이 커지고, `##` descrip
 TreeView는 syntax validity와 **literal hierarchy fidelity**를 따로 검증한다.
 
 1. TreeView가 conceptual taxonomy가 아니라 path-like/literal hierarchy라는 질문에 맞는가.
-1. Virtual `/`를 실제 source root나 common owner로 잘못 해석하고 있지 않은가.
-1. Complete tree와 excerpt의 범위를 혼동하지 않았는가.
-1. 모든 parent-child가 source-backed containment이며 file/directory type이 trailing `/`와 일치하는가.
-1. File 아래 child처럼 parser가 받아들일 수 있어도 source model과 모순되는 구조가 없는가.
-1. Indentation 또는 box-drawing column만 읽어도 intended depth가 명확한가.
-1. Child hierarchy의 structural input style을 섞어 parent 계산을 renderer의 보정이나 우연한 parsing에 맡기지 않았는가.
-1. Row order를 dependency, chronology, priority 또는 runtime order로 승격하지 않았는가.
-1. Highlight, description과 icon이 hierarchy보다 강한 boundary·ownership·state를 암시하지 않았는가.
-1. Long/deep labels와 description column 때문에 horizontal downscaling이 필요한 경우 scope/split을 먼저 재검토했는가.
-1. Beta syntax, annotations, icon integration과 root behavior가 실제 target에서 의도대로 읽히는가.
+2. Virtual `/`를 실제 source root나 common owner로 잘못 해석하고 있지 않은가.
+3. Complete tree와 excerpt의 범위를 혼동하지 않았는가.
+4. 모든 parent-child가 source-backed containment이며 file/directory type이 trailing `/`와 일치하는가.
+5. File 아래 child처럼 parser가 받아들일 수 있어도 source model과 모순되는 구조가 없는가.
+6. Indentation 또는 box-drawing column만 읽어도 intended depth가 명확한가.
+7. Child hierarchy의 structural input style을 섞어 parent 계산을 renderer의 보정이나 우연한 parsing에 맡기지 않았는가.
+8. Row order를 dependency, chronology, priority 또는 runtime order로 승격하지 않았는가.
+9. Highlight, description과 icon이 hierarchy보다 강한 boundary·ownership·state를 암시하지 않았는가.
+10. Long/deep labels와 description column 때문에 horizontal downscaling이 필요한 경우 scope/split을 먼저 재검토했는가.
+11. Beta syntax, annotations, icon integration과 root behavior가 실제 target에서 의도대로 읽히는가.
 
 문제가 있으면 예쁜 file tree를 만들기 위해 path, type 또는 containment를 발명하지 않는다. 먼저 source scope와 representation choice를 고친다.
 
