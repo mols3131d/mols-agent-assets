@@ -20,11 +20,11 @@ GitHub 작업은 native 검색·필터·정렬과 metadata·관계·상태·arti
 | --- | --- |
 | Agent Asset 신설·수정·리뷰·삭제 | [관리 절차](docs/development/agent-assets/agent-asset-management.md) |
 | `catalog/patterns/` 관리 | [Patterns](catalog/patterns/README.md) |
-| 문서 작성·관리 | [문서 정책](docs/documentation/README.md) |
+| 문서 작성·관리 | [공통 원칙](src/rulesync/.rulesync/rules/documentation.md) · [Frontmatter](.rulesync/rules/frontmatter.md) |
 | 파일 배치·원본 선택 | [Repository Layout](docs/development/repository-layout.md) · [Source Authority](docs/development/source-authority.md) |
 | 생성물 및 구조 검증 | [Validation](docs/development/validation.md) |
 | Git branch·commit | [VCS / Git](docs/development/vcs-git.md) |
-| GitHub Issue·PR·Review·Merge | [GitHub 정책](docs/development/github.md) · `github-context` Skill |
+| GitHub Issue·PR·Review·Merge | [GitHub 정책](docs/development/github.md) |
 | 저장소 작업 선택·추적·인계 | 해당 GitHub Project의 README |
 | 포맷·테스트·CI 등 개발 정책 | [Development](docs/development/README.md) |
 

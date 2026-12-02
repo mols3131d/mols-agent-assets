@@ -4,7 +4,7 @@ description: 개발환경의 격리·도구 관리·버전 갱신 및 설치 승
 
 # Development Environment
 
-개발 CLI는 [mise](../tools/mise.md), Python 인터프리터와 프로젝트 패키지는 [uv](../tools/uv.md)가 소유합니다. 버전은 각 manifest와 lock을 정본으로 삼습니다. 호스트 선행 도구는 호환 가능한 기존 설치를 재사용합니다.
+개발 CLI는 [mise](tooling/mise.md), Python 인터프리터와 프로젝트 패키지는 [uv](tooling/uv.md)가 소유합니다. 버전은 각 manifest와 lock을 정본으로 삼습니다. 호스트 선행 도구는 호환 가능한 기존 설치를 재사용합니다.
 
 ## Environment and versions
 
@@ -20,4 +20,4 @@ description: 개발환경의 격리·도구 관리·버전 갱신 및 설치 승
 - Rulesync dependency·projection은 별도 연동으로 다루고 기존 환경과 권한을 확인합니다.
 - 오류가 발생하면 해당 명령과 실제 변경 상태를 확인합니다. 사용자 작업 트리와 실패 상태를 강제 초기화하거나 삭제하지 않습니다.
 
-별도 bootstrap 스크립트는 제공하지 않습니다. 승인 후의 native 실행 명령과 운영 방법은 [mise](../tools/mise.md)를 참고합니다.
+별도 bootstrap 스크립트는 제공하지 않습니다. 승인 후의 native 실행 명령과 운영 방법은 [mise](tooling/mise.md)를 참고합니다.

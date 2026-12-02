@@ -16,4 +16,4 @@ Agent Asset의 설계·작성·관리 판단에 쓰는 재사용 지식을 둡�
 | 신설·검증·제공·폐기, 유지보수 문서와 완료 기준을 선택할 때 | [Agent Asset Management](agent-asset-management.md) |
 | Skill package·description·metadata나 공식 명세를 확인할 때 | [Skill-specific guidance](skills/) |
 
-공통 자산 지식은 이 디렉터리가, Skill에만 적용되는 관행은 `skills/`가 소유합니다. 같은 의미를 중복 정의하지 않습니다. 외부 도구·명세의 공식 자료는 [Tooling References](../tooling/README.md), 외부 소비자의 사용법은 [Using This Repository](../../using-this-repository.md)를 따릅니다.
+공통 자산 지식은 이 디렉터리가, Skill에만 적용되는 관행은 `skills/`가 소유합니다. 같은 의미를 중복 정의하지 않습니다. 개발 도구 운영은 [Development Tooling](../tooling/README.md), 외부 소비자의 사용법은 [Using This Repository](../../using-this-repository.md)를 따릅니다.

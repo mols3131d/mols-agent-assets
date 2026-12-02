@@ -23,15 +23,14 @@ description: 저장소 개발 작업의 local policy, Agent Asset 설계 지식�
 
 - [Agent Assets](agent-assets/README.md) — 공통 설계·워크플로·라이프사이클·유지보수 문서 배치와 Skill-specific 작성 규약
 - [Agent Asset Management](agent-assets/agent-asset-management.md) — 작업 절차·상태·유지보수 문서 배치와 완료·인계 기준
-- [Tooling References](tooling/README.md) — 외부 도구·명세의 공식 source routing과 integration knowledge
+- [Development Tooling](tooling/README.md) — 도구 설정, 환경 준비와 운영 절차
 
 ## Related Owners
 
 - Repository agent rules → [`AGENTS.md`](../../AGENTS.md)
-- Documentation rules and conventions → [`docs/documentation/`](../documentation/)
-- 프로젝트 도구의 기본 설정·버전 선택·예외 → [Tools](../tools/README.md)
+- Documentation rules and conventions → [공통 원칙](../../src/rulesync/.rulesync/rules/documentation.md) · [Frontmatter](../../.rulesync/rules/frontmatter.md) · [문서 진입점 설계](../../src/rulesync/.rulesync/skills/mols-documentation/references/entrypoint.md)
 - Reusable solution patterns → [Patterns](../../catalog/patterns/README.md)
-- Rulesync source/workspace boundary → [Source Authority](source-authority.md) · [프로젝트 Rulesync 운영 안내](../tools/rulesync.md)
+- Rulesync source/workspace boundary → [Source Authority](source-authority.md) · [프로젝트 Rulesync 운영 안내](tooling/rulesync.md)
 - Skill authoring convention → [Skill Authoring Conventions](agent-assets/skills/skill-authoring-conventions.md)
 
 이 README는 development entrypoint이며 linked policy의 본문을 복제하지 않습니다.

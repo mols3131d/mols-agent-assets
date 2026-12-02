@@ -1,32 +1,17 @@
 ---
-title: mise
-description: 새 위치로 옮긴 mise의 프로젝트 설정·잠금·설치·갱신 운영 안내와 공식 문서를 찾을 때 사용합니다.
+description: 이 저장소의 CLI 설치·갱신과 PC별 설정 관행을 확인할 때 사용합니다.
 ---
 
 # mise
 
-이 프로젝트의 mise 설정·잠금·최초 준비·복구 안내는 [도구 문서의 mise](../../tools/mise.md)로 옮겼습니다. 기본 설정과 최신 안정 버전 선호 원칙은 [Tools](../../tools/README.md), 설치 승인과 개발환경 격리는 [Development Environment](../../development/development-environment.md)가 소유합니다.
+## Setup, Update and Diagnosis
 
-기존 링크를 위한 진입점이며 운영 정책을 중복 정의하지 않습니다. mise 자체의 동작은 [공식 문서](https://mise.jdx.dev/)를 확인합니다.
+저장소 CLI를 준비할 때는 `mise install --locked uv node rumdl "npm:@biomejs/biome" "npm:rulesync"`를 사용합니다. Python은 [uv](uv.md)로 준비합니다.
 
-## 기존 Section 연결
+## CLI Version Updates
 
-### CLI tool versioning policy and cases
+`mise lock --bump`로 잠금을 갱신합니다. Node 갱신 시 Biome과 Rulesync 실행을 확인하고, Biome 갱신 시 `biome.json`의 스키마를 맞춥니다. 설치 범위는 [개발환경 정책](../development-environment.md)을 따릅니다.
 
-이전 4단계 분류 대신 [공통 원칙](../../tools/README.md#공통-원칙)과 [도구별 설정·버전 예외](../../tools/README.md#설정과-잠금)를 확인합니다.
+## Shared and Local Environment
 
-### Setup, update and diagnosis
-
-[Setup, Update and Diagnosis](../../tools/mise.md#setup-update-and-diagnosis)로 이동했습니다.
-
-### Installation scope and recovery
-
-[Installation Scope and Recovery](../../tools/mise.md#installation-scope-and-recovery)로 이동했습니다.
-
-### Optional integrations
-
-[Optional Integrations](../../tools/mise.md#optional-integrations)로 이동했습니다.
-
-### Shared and local environment
-
-[Shared and Local Environment](../../tools/mise.md#shared-and-local-environment)로 이동했습니다.
+PC별 PATH 설정은 Git에서 제외된 `mise.local.toml`에 둡니다.
