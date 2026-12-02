@@ -9,13 +9,13 @@ dependencies = []
 [dependency-groups]
 test = [
   "jinja2>=3.1,<4",
-  "pyromark>=0.9.13",
-  "pytest>=9.0.3",
-  "pyyaml>=6.0.2",
+  "pyromark>=0.9.13,<0.10",
+  "pytest>=9.0.3,<10",
+  "pyyaml>=6.0.2,<7",
 ]
 dev = [
   { include-group = "test" },
-  "ruff>=0.15.15",
+  "ruff>=0.15.15,<0.16",
 ]
 
 [tool.pytest.ini_options]
