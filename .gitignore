@@ -1,18 +1,9 @@
 # Repository-local state
-/data/
-/tmp/
 /.tmp/
-/.trash/
-/.archive/
 /.gemini/
 /.codex/
-/.agents/skills/
-/_workspace/
-/mise.local.toml
-/.rulesync/rules/.curated/
-/.rulesync/skills/.curated/
-/rulesync.local.jsonc
-/src/rulesync/rulesync.local.jsonc
+/.rulesync/*/.curated/
+/*.local.*
 
 # Temporary and backup files
 *.tmp

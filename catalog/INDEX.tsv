@@ -1,5 +1,0 @@
-path	description
-patterns/	Agentic development에서 context engineering, documentation, workflow, software engineering 중 참고할 reusable pattern 영역을 선택할 때 사용하는 entrypoint입니다.
-plugins.json	
-skills.json	
-templates/	일반 리뷰와 다관점 리뷰의 범용 Markdown 양식과 개별 작성 스펙을 선택할 때 사용합니다.

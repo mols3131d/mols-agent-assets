@@ -4,9 +4,9 @@ globs:
   - 'docs/**'
 ---
 
-# Frontmatter
+## Frontmatter
 
-`docs/`의 일반 Markdown 문서에는 YAML frontmatter를 둡니다.
+일반 Markdown 문서에는 YAML frontmatter를 둡니다.
 
 | 필드 | 요건 | 작성 기준 |
 | --- | --- | --- |
