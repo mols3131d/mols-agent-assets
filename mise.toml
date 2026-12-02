@@ -6,9 +6,12 @@ PYTHONUTF8 = "1"
 [tools]
 uv = "latest"
 node = "latest"
+bun = "latest"
 rumdl = "latest"
 "npm:@biomejs/biome" = "latest"
 "npm:rulesync" = "latest"
+lefthook = "latest"
+tombi = "latest"
 
 [settings]
 task.run_auto_install = false
@@ -21,6 +24,7 @@ run = [
   "uv run --locked --no-default-groups --group dev ruff format .",
   "rumdl fmt .",
   "rumdl check --fix .",
+  "tombi format .",
   "biome format --write .",
 ]
 
@@ -29,16 +33,24 @@ description = "Validate the repository toolchain and lock state"
 run = [
   "uv --version",
   "node --version",
+  "bun --version",
   "rumdl version",
+  "tombi --version",
   "biome --version",
   "rulesync --version",
   "mise doctor project",
+  "tombi format --check .",
+  "tombi lint .",
   "biome check biome.json",
 ]
 
 [tasks.test]
 description = "Run repository tests"
 run = "uv run --locked --no-default-groups --group test pytest"
+
+[tasks.hooks-install]
+description = "Install repository Git hooks"
+run = "lefthook install"
 
 [tasks.rulesync-doctor]
 description = "Validate the reusable Rulesync workspace configuration"

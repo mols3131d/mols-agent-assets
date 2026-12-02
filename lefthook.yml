@@ -1,0 +1,7 @@
+pre-commit:
+  commands:
+    format:
+      run: mise exec -- bun run scripts/format-staged.ts "{staged_files}"
+      stage_fixed: true
+    check:
+      run: mise run check
