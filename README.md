@@ -6,7 +6,7 @@ AI Agent Asset과 재사용 가능한 설계·운용 지식을 관리하는 개�
 
 | 목적 | 시작점 |
 | --- | --- |
-| 자산·패턴을 찾아 가져오거나 사용하기 | [이 저장소 사용하기](docs/using-this-repository.md) |
+| 자산·패턴을 찾아 가져오거나 사용하기 | [이 저장소 사용하기](docs/USER-GUIDE.md) |
 | 이 저장소를 개발·유지보수하기 | [개발 문서](docs/DEVELOPMENT.md) |
 
 ## 재사용 경로
