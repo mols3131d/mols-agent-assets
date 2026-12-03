@@ -1,4 +1,4 @@
-!**/AGENTS.md
+!AGENTS.md
 
 # Repository-local state
 .local
@@ -8,7 +8,7 @@
 /.rulesync/*/.curated/
 
 # Temporary and backup files
-/**/.tmp/
+.tmp/
 *.tmp
 *.tmp.*
 *.origin

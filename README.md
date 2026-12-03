@@ -14,4 +14,4 @@ AI Agent Asset과 재사용 가능한 설계·운용 지식을 관리하는 개�
 | 경로 | 내용 |
 | --- | --- |
 | [`src/`](src/) | 재사용 Agent Asset의 작성 원본 |
-| [`catalog/`](catalog/) | 외부 자산 목록과 재사용 패턴·템플릿 |
+| [`catalog/`](catalog/) | 재사용 패턴·템플릿 |

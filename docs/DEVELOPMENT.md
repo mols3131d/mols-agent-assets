@@ -1,3 +1,7 @@
+---
+description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법을 안내합니다.
+---
+
 # Development
 
 ## Setup
