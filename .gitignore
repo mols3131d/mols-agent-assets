@@ -1,8 +1,8 @@
 !**/AGENTS.md
 
 # Repository-local state
-/**/.local
-/*.local.*
+.local
+*.local.*
 /.gemini/
 /.codex/
 /.rulesync/*/.curated/
