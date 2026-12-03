@@ -6,7 +6,6 @@ PYTHONUTF8 = "1"
 [tools]
 uv = "latest"
 node = "latest"
-bun = "latest"
 rumdl = "latest"
 "npm:@biomejs/biome" = "latest"
 "npm:rulesync" = "latest"
@@ -33,7 +32,6 @@ description = "Validate the repository toolchain and lock state"
 run = [
   "uv --version",
   "node --version",
-  "bun --version",
   "rumdl version",
   "tombi --version",
   "biome --version",

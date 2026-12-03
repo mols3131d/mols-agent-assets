@@ -32,7 +32,10 @@ jobs:
           cache: true
 
       - name: Install validation tools
-        run: mise install --locked uv node "npm:@biomejs/biome" "npm:rulesync"
+        run: mise install --locked uv node lefthook "npm:@biomejs/biome" "npm:rulesync"
+
+      - name: Validate Lefthook configuration
+        run: mise exec -- lefthook validate
 
       - name: Validate Biome configuration
         run: mise exec -- biome check biome.json

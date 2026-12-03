@@ -1,7 +1,37 @@
+glob_matcher: doublestar
+
 pre-commit:
-  commands:
-    format:
-      run: mise exec -- bun run scripts/format-staged.ts "{staged_files}"
-      stage_fixed: true
-    check:
+  piped: true
+  jobs:
+    - name: format
+      group:
+        parallel: true
+        jobs:
+          - name: ruff
+            glob: "**/*.{[pP][yY],[pP][yY][iI]}"
+            run: >-
+              mise exec -- uv run --locked --no-default-groups --group dev ruff check --fix -- {staged_files}
+              && mise exec -- uv run --locked --no-default-groups --group dev ruff format -- {staged_files}
+            stage_fixed: true
+
+          - name: rumdl
+            glob: "**/*.{[mM][dD],[mM][dD][xX]}"
+            run: mise exec -- rumdl fmt -- {staged_files}
+            stage_fixed: true
+
+          - name: tombi
+            glob: "**/*.[tT][oO][mM][lL]"
+            run: mise exec -- tombi format -- {staged_files}
+            stage_fixed: true
+
+          - name: biome
+            glob:
+              - "**/*.{[jJ][sS][oO][nN],[jJ][sS][oO][nN][cC]}"
+              - "**/*.{[jJ][sS],[jJ][sS][xX],[tT][sS],[tT][sS][xX]}"
+              - "**/*.{[cC][sS][sS],[sS][cC][sS][sS],[hH][tT][mM][lL],[sS][vV][gG],[gG][rR][aA][pP][hH][qQ][lL]}"
+              - "**/*.{[yY][aA][mM][lL],[yY][mM][lL]}"
+            run: mise exec -- biome format --write -- {staged_files}
+            stage_fixed: true
+
+    - name: check
       run: mise run check
