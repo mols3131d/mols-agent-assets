@@ -18,8 +18,8 @@ lockfile = true
 [tasks.format]
 description = "Format and apply safe fixes across the repository"
 run = [
-  "uv run --locked --no-default-groups --group dev ruff check --fix .",
-  "uv run --locked --no-default-groups --group dev ruff format .",
+  "uv run --locked ruff check --fix .",
+  "uv run --locked ruff format .",
   "rumdl fmt .",
   "tombi format .",
   "biome check --write .",
@@ -38,22 +38,6 @@ run = [
 [tasks.test]
 description = "Run repository tests"
 run = "uv run --locked --no-default-groups --group test pytest -q"
-
-[tasks.hooks-install]
-description = "Install repository Git hooks"
-run = "lefthook install"
-
-[tasks.rulesync-doctor]
-description = "Validate the reusable Rulesync workspace configuration"
-dir = "src/rulesync"
-raw_args = true
-run = "rulesync doctor --strict"
-
-[tasks.rulesync-preview]
-description = "Preview reusable Rulesync projections without writing"
-dir = "src/rulesync"
-raw_args = true
-run = "rulesync generate --dry-run"
 
 # Project state inspection only; never install dependencies or rewrite outputs.
 # Project diagnostics require mise >= 2026.9.6.

@@ -8,14 +8,14 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 
 ```bash
 mise install --locked
-mise run hooks-install
+mise exec -- lefthook install
 mise exec -- uv python install
 mise exec -- uv sync --locked --all-groups --no-python-downloads
 ```
 
 ## Git hooks
 
-`mise run hooks-install` installs the repository's Lefthook-managed Git hooks. The pre-commit hook formats staged files, applies safe lint fixes, and stages the results. Repository-wide configuration checks run separately in PR Gate.
+`mise exec -- lefthook install` installs the repository's Lefthook-managed Git hooks. The pre-commit hook formats staged files, applies safe lint fixes, and stages the results. Repository-wide configuration checks run separately in PR Gate.
 
 ## Update
 

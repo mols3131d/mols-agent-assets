@@ -6,8 +6,8 @@ pre-commit:
     - name: ruff
       glob: "**/*.{py,pyi}"
       run: >-
-        mise exec -- uv run --locked --no-default-groups --group dev ruff check --fix -- {staged_files}
-        && mise exec -- uv run --locked --no-default-groups --group dev ruff format -- {staged_files}
+        mise exec -- uv run --locked ruff check --fix -- {staged_files}
+        && mise exec -- uv run --locked ruff format -- {staged_files}
       stage_fixed: true
 
     - name: rumdl

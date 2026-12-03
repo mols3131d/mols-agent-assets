@@ -44,25 +44,15 @@ extend-exclude = [
   "**/*~",
   "**/__pycache__/**",
   "**/build/**",
-  "**/dist/**",
   "**/*.egg-info/**",
-  "**/.eggs/**",
-  "**/.venv/**",
-  "**/venv/**",
   "env/**",
-  "**/node_modules/**",
-  "**/.pytest_cache/**",
-  "**/.ruff_cache/**",
-  "**/.mypy_cache/**",
   "**/htmlcov/**",
   "**/.idea/**",
-  "**/.vscode/**",
 ]
 force-exclude = true
 
 [tool.ruff.lint]
 select = ["F", "E", "I"]
-fixable = ["ALL"]
 
 [tool.ruff.lint.isort]
 combine-as-imports = true

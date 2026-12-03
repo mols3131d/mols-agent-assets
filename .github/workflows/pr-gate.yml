@@ -56,7 +56,9 @@ jobs:
           printf '%s\n' "$lock_checksum" | sha256sum --check
 
       - name: Validate reusable Rulesync configuration
-        run: mise run rulesync-doctor
+        working-directory: src/rulesync
+        run: mise exec -- rulesync doctor --strict
 
       - name: Preview reusable Rulesync projections
-        run: mise run rulesync-preview
+        working-directory: src/rulesync
+        run: mise exec -- rulesync generate --dry-run

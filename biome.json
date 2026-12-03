@@ -48,7 +48,6 @@
     "lineEnding": "lf"
   },
   "linter": {
-    "enabled": true,
     "rules": {
       "preset": "recommended"
     }
