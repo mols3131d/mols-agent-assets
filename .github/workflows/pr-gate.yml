@@ -32,19 +32,13 @@ jobs:
           cache: true
 
       - name: Install validation tools
-        run: mise install --locked uv node lefthook "npm:@biomejs/biome" "npm:rulesync"
+        run: mise install --locked uv node lefthook tombi "npm:@biomejs/biome" "npm:rulesync"
 
-      - name: Validate Lefthook configuration
-        run: mise exec -- lefthook validate
-
-      - name: Validate Biome configuration
-        run: mise exec -- biome check biome.json
+      - name: Validate repository configuration and locks
+        run: mise run check
 
       - name: Run deterministic tests
-        run: mise exec -- uv run --locked --no-default-groups --group test pytest -q tests
-
-      - name: Validate project requirements with mise Doctor
-        run: mise doctor project
+        run: mise run test
 
       - name: Validate locked root Rulesync dependencies
         shell: bash

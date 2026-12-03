@@ -2,7 +2,6 @@
 PYTHONUTF8 = "1"
 
 # Track current CLI releases; mise.lock records the resolved versions.
-# Tool defaults, version preferences and exceptions: docs/development/tooling/README.md
 [tools]
 uv = "latest"
 node = "latest"
@@ -17,25 +16,19 @@ task.run_auto_install = false
 lockfile = true
 
 [tasks.format]
-description = "Format the entire repository"
+description = "Format and apply safe fixes across the repository"
 run = [
   "uv run --locked --no-default-groups --group dev ruff check --fix .",
   "uv run --locked --no-default-groups --group dev ruff format .",
   "rumdl fmt .",
-  "rumdl check --fix .",
   "tombi format .",
-  "biome format --write .",
+  "biome check --write .",
 ]
 
 [tasks.check]
-description = "Validate the repository toolchain and lock state"
+description = "Validate repository configuration and lock state"
 run = [
-  "uv --version",
-  "node --version",
-  "rumdl version",
-  "tombi --version",
-  "biome --version",
-  "rulesync --version",
+  "lefthook validate",
   "mise doctor project",
   "tombi format --check .",
   "tombi lint .",
@@ -44,7 +37,7 @@ run = [
 
 [tasks.test]
 description = "Run repository tests"
-run = "uv run --locked --no-default-groups --group test pytest"
+run = "uv run --locked --no-default-groups --group test pytest -q"
 
 [tasks.hooks-install]
 description = "Install repository Git hooks"

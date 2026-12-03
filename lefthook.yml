@@ -1,37 +1,26 @@
 glob_matcher: doublestar
 
 pre-commit:
-  piped: true
+  parallel: true
   jobs:
-    - name: format
-      group:
-        parallel: true
-        jobs:
-          - name: ruff
-            glob: "**/*.{[pP][yY],[pP][yY][iI]}"
-            run: >-
-              mise exec -- uv run --locked --no-default-groups --group dev ruff check --fix -- {staged_files}
-              && mise exec -- uv run --locked --no-default-groups --group dev ruff format -- {staged_files}
-            stage_fixed: true
+    - name: ruff
+      glob: "**/*.{py,pyi}"
+      run: >-
+        mise exec -- uv run --locked --no-default-groups --group dev ruff check --fix -- {staged_files}
+        && mise exec -- uv run --locked --no-default-groups --group dev ruff format -- {staged_files}
+      stage_fixed: true
 
-          - name: rumdl
-            glob: "**/*.{[mM][dD],[mM][dD][xX]}"
-            run: mise exec -- rumdl fmt -- {staged_files}
-            stage_fixed: true
+    - name: rumdl
+      glob: "**/*.{md,mdx}"
+      run: mise exec -- rumdl fmt -- {staged_files}
+      stage_fixed: true
 
-          - name: tombi
-            glob: "**/*.[tT][oO][mM][lL]"
-            run: mise exec -- tombi format -- {staged_files}
-            stage_fixed: true
+    - name: tombi
+      glob: "**/*.toml"
+      run: mise exec -- tombi format -- {staged_files}
+      stage_fixed: true
 
-          - name: biome
-            glob:
-              - "**/*.{[jJ][sS][oO][nN],[jJ][sS][oO][nN][cC]}"
-              - "**/*.{[jJ][sS],[jJ][sS][xX],[tT][sS],[tT][sS][xX]}"
-              - "**/*.{[cC][sS][sS],[sS][cC][sS][sS],[hH][tT][mM][lL],[sS][vV][gG],[gG][rR][aA][pP][hH][qQ][lL]}"
-              - "**/*.{[yY][aA][mM][lL],[yY][mM][lL]}"
-            run: mise exec -- biome format --write -- {staged_files}
-            stage_fixed: true
-
-    - name: check
-      run: mise run check
+    - name: biome
+      glob: "**/*.{json,jsonc,js,jsx,ts,tsx,css,scss,html,svg,graphql,yaml,yml}"
+      run: mise exec -- biome check --write -- {staged_files}
+      stage_fixed: true

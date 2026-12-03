@@ -11,7 +11,7 @@ mise exec -- uv sync --locked --all-groups --no-python-downloads
 
 ## Git hooks
 
-`mise run hooks-install` installs the repository's Lefthook-managed Git hooks. The pre-commit hook formats staged files by type, automatically stages the fixes, and then runs `mise run check`.
+`mise run hooks-install` installs the repository's Lefthook-managed Git hooks. The pre-commit hook formats staged files, applies safe lint fixes, and stages the results. Repository-wide configuration checks run separately in PR Gate.
 
 ## Update
 
@@ -23,9 +23,10 @@ mise exec -- rulesync generate
 mise exec -- rulesync gitignore
 ```
 
-## Tests
+## Verification
 
 ```bash
+mise run check
 mise run test
 ```
 

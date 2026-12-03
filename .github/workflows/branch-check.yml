@@ -35,4 +35,4 @@ jobs:
         run: mise install --locked uv
 
       - name: Run deterministic tests
-        run: mise exec -- uv run --locked --no-default-groups --group test pytest -q tests
+        run: mise run test
