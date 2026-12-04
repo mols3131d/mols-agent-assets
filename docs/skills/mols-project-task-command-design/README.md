@@ -4,7 +4,7 @@ description: 서로 다른 기술 스택에서 프로젝트의 공유 명령 인
 
 # Project Task/Command Design — Maintainer Guide
 
-실행·선택 계약은 [SKILL.md](../../../src/rulesync/.rulesync/skills/mols-project-task-command-design/SKILL.md)가 소유한다. 이 문서는 다른 프로젝트와 런타임으로 옮겨도 보존해야 하는 설계 의도와 평가 경계만 기록한다.
+실행·선택 계약은 [SKILL.md](../../../src/rulesync/skills/mols-project-task-command-design/SKILL.md)가 소유한다. 이 문서는 다른 프로젝트와 런타임으로 옮겨도 보존해야 하는 설계 의도와 평가 경계만 기록한다.
 
 ## 범용성 기준
 

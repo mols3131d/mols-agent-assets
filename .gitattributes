@@ -1,5 +1,5 @@
 # Normalize repository text files to LF across platforms.
 * text=auto eol=lf
 
-# Canonical Agent Asset workspace
+# Canonical Agent Asset sources
 src/rulesync/** rulesync-source

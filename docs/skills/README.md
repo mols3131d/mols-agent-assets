@@ -6,5 +6,5 @@ description: 개별 Skill과 Skill family의 설계 의도, 경계, 변경 기�
 
 이 디렉터리는 **개별 Skill 또는 Skill family의 설계 의도, 경계, 변경·검증 기준을 유지보수하는 문서**를 둡니다.
 
-- Skill 작성 원본은 `src/rulesync/.rulesync/skills/`(재사용 Rulesync), `src/<vendor>/`(재사용 vendor-native), `.rulesync/skills/`(저장소 전용)가 정본이며, 이 디렉터리의 문서는 실행 지침을 재정의하지 않습니다.
+- Skill 작성 원본은 `src/rulesync/skills/`(재사용 Rulesync), `src/<vendor>/`(재사용 vendor-native), `.rulesync/skills/`(저장소 전용)가 정본이며, 이 디렉터리의 문서는 실행 지침을 재정의하지 않습니다.
 - 필요한 `<skill>/` 디렉터리의 `README.md`나 유지보수 문서를 검색하여 직접 탐색합니다. 전체 Skill 목록을 이 문서에 복제하지 않습니다.
