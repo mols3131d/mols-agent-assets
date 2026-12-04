@@ -22,7 +22,7 @@
       ],
       "transport": "github",
       "ref": "main",
-      "path": "src/rulesync/.rulesync/skills"
+      "path": "src/rulesync/skills"
     },
     {
       "source": "dyoshikawa/rulesync",
