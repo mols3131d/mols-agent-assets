@@ -1,47 +1,44 @@
 ---
-description: DualVantage composable review subagent family의 아키텍처, capability topology, family 설계 제약과 specialist 확장 기준을 정의하는 Spec입니다.
+description: DualVantage review subagent family의 아키텍처, 권한 경계, 설계 제약과 확장 기준을 정의합니다.
 ---
 
 # DualVantage Spec
 
-이 문서는 `src/rulesync/subagents/mols-review-dualvantage*.md` 3개 자산을 관통하는 **아키텍처, capability 경계, family-level 설계 제약과 변경·확장 기준**을 소유한다. 목적과 우선순위는 [prd.md](prd.md), 개별 실행 절차·adjudication·handoff 세부 계약은 각 subagent 정의가 정본이다.
+`src/rulesync/subagents/mols-review-dualvantage*.md` 3개 자산의 공통 아키텍처, 권한 경계, 설계 제약과 변경 기준을 정의한다. 목적과 우선순위는 [prd.md](prd.md), 개별 실행 절차는 각 subagent 정의가 정본이다.
 
-## Architecture and Capability Topology
+## Architecture and Capabilities
 
 ```text
-outer caller / review Skill / workflow
-owns Goal · Scope · review policy · artifacts · final response
+caller / workflow (목표·범위·리뷰 정책·산출물·최종 응답)
                          │
                          ▼
-                DualVantage Root
-         context read/search + delegation
+                 DualVantage Root
+             최소 context 주입 + 위임
                          │
-               shared bounded basis
-               ┌─────────┴─────────┐
-               ▼                   ▼
-           Verifier            Challenger
-        own exploration      own exploration
-        read/search +        read/search
-        focused check        no execution
-               └─ no child delegation ─┘
+              ┌──────────┴──────────┐
+              ▼                     ▼
+          Verifier              Challenger
+        독립 근거 검증         독립 반례 탐색
+     읽기·검색·비변경 검증      읽기·검색 전용
+              └─── 하위 위임 금지 ───┘
                          │
                          ▼
-             evidence gate → bounded handoff
+            근거 판정 → caller에 반환
 ```
 
-- Capability는 responsibility보다 넓지 않게 유지한다. Root는 context admission/adjudication용 최소 read/search와 두 named specialist delegation만 보유하며, worker child delegation은 차단한다.
-- Vendor-specific field와 tool alias는 각 runtime source에서 authoritative contract에 맞춰 유지한다.
+- 권한은 책임보다 넓지 않게 제한한다. Root는 context 선별·판정에 필요한 최소 읽기/검색과 두 worker 위임만 가지며, worker의 하위 위임은 차단한다.
+- 벤더별 필드와 도구 별칭은 각 runtime 원본에서 해당 도구 계약에 맞춰 유지한다.
 
 ## Design Constraints
 
-1. **Context injection vs. exploration**: Root는 최소 governing context만 주입하며 technical pre-review나 worker exploration을 대신하지 않는다.
-2. **Authority boundary**: 검색·전달되었다는 이유만으로 reference가 governing authority가 되지 않는다.
-3. **Parallel-first isolation**: Verifier와 Challenger는 sibling conclusion이나 Root pre-analysis 없이 독립 탐색하며, 지원되는 runtime에서는 같은 delegation wave에서 병렬 실행한다.
-4. **Bounded invocation**: bounded review당 Verifier 최대 1회 + Challenger 최대 1회(총 2회)로 제한하며 자동 retry나 Root-initiated pass reset을 두지 않는다.
-5. **Visible gaps**: specialist 실패, stale basis, unavailable capability, decisive unknown을 성공으로 흡수하지 않는다.
+1. **주입과 탐색 분리**: Root는 적용 가능한 최소 context만 주입한다. 사전 탐색이나 worker 탐색 대행은 금지한다.
+2. **참고와 규범 구분**: 검색되거나 전달된 참고 문서는 검증 없이 규범(instruction)으로 승격하지 않는다.
+3. **병렬·독립 실행**: 두 worker는 상대 결론이나 Root의 사전 분석 없이 탐색한다. runtime이 병렬 실행을 지원하면 동시에 시작한다.
+4. **호출 상한**: 리뷰 1회당 Verifier 최대 1회, Challenger 최대 1회(총 2회)로 제한한다. 자동 재시도나 내부 패스 초기화를 두지 않는다.
+5. **누락 노출**: worker 실패, 오래된 기준(stale basis), 도구 부재, 미확인 조건을 성공으로 처리하지 않는다.
 
-## Change Rule and Specialist Evolution
+## Change Rule and Evolution
 
-- 아래 설계 제약 또는 [prd.md](prd.md)의 핵심 요구사항·우선순위를 의도적으로 바꾸는 변경은 일반 tuning이 아니라 **family redesign**으로 취급하며 이유·대안·새 boundary를 먼저 명시한다.
-- 새 specialist를 추가하거나 기존 역할을 대체하려면 **기존 두 역할과 다른 decision-relevant failure lens, 별도 isolation의 실제 품질 이점, 독립 reuse/ownership 가치, Root가 대신할 수 없는 distinct discovery responsibility, 비용 대비 기대 signal gain, 명확한 ownership boundary**가 모두 성립해야 한다. 기존 checklist 분할이나 reviewer 수 증가는 추가 사유가 아니다.
-- 경계 명확화, duplication 감소, stronger evidence, independent exploration, parallel efficiency 또는 더 직접적인 handoff로 설명되지 않는 복잡성은 추가하지 않는다.
+- 위 제약이나 [prd.md](prd.md)의 요구사항·우선순위를 바꾸는 수정은 일반 조정이 아니라 **구조 재설계**로 취급하고 사유·대안·새 경계를 먼저 명시한다.
+- 새 specialist 추가·교체는 기존 두 역할과 다른 실패 관점, 격리의 품질 이점, 독립 재사용 가치, Root가 대신할 수 없는 탐색 책임, 비용 대비 신호 이득, 명확한 책임 경계를 모두 충족할 때만 허용한다. 체크리스트 분할이나 리뷰어 수 증가는 사유가 아니다.
+- 경계 명확화, 중복 제거, 근거 강화, 독립 탐색, 병렬 효율, 전달 단순화로 설명되지 않는 복잡성은 추가하지 않는다.
