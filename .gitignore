@@ -3,6 +3,7 @@
 # Repository-local state
 .local
 *.local.*
+/_workspace/
 /.gemini/
 /.codex/
 /.rulesync/*/.curated/
