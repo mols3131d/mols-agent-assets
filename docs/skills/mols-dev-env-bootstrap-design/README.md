@@ -6,7 +6,7 @@ description: mols-dev-env-bootstrap-design의 저장소·기술 스택·도구�
 
 `mols-dev-env-bootstrap-design`은 **이 저장소뿐 아니라 다른 저장소, 다른 기술 스택과 도구 조합에서도 재사용하는 범용 Skill**이다. 개발환경 부트스트랩의 **설계와 리뷰, 구현 준비 인계**를 담당한다. 실제 구현은 에이전트의 일반 엔지니어링 역량과 대상 프로젝트의 지침이 담당하며, Skill 자체가 설치 작업을 실행하지 않는다. 처음 환경을 설정하고, 개발 중 반복적으로 상태를 맞추며, **사전에 승인된 버전 범위 안에서만 명시적으로 업데이트**하도록 설계할 때 사용한다.
 
-실행 행동은 [SKILL.md](../../../src/rulesync/.rulesync/skills/mols-dev-env-bootstrap-design/SKILL.md)가 소유한다. 이 문서는 **왜 이런 책임을 선택했는지, 무엇을 보존해야 하는지, 어떻게 검토하는지**를 기록한다. 실행 절차를 다른 authority로 중복하지 않는다.
+실행 행동은 [SKILL.md](../../../src/rulesync/skills/mols-dev-env-bootstrap-design/SKILL.md)가 소유한다. 이 문서는 **왜 이런 책임을 선택했는지, 무엇을 보존해야 하는지, 어떻게 검토하는지**를 기록한다. 실행 절차를 다른 authority로 중복하지 않는다.
 
 ## Portability
 

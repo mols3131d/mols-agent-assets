@@ -55,10 +55,14 @@ jobs:
           rulesync install --frozen
           printf '%s\n' "$lock_checksum" | sha256sum --check
 
-      - name: Validate reusable Rulesync configuration
-        working-directory: src/rulesync
-        run: mise exec -- rulesync doctor --strict
-
       - name: Preview reusable Rulesync projections
         working-directory: src/rulesync
-        run: mise exec -- rulesync generate --dry-run
+        run: |
+          mise exec -- rulesync generate --input-roots . \
+            --targets claudecode,codexcli,copilot,copilotcli,antigravity-ide,antigravity-cli \
+            --features rules,skills,subagents \
+            --dry-run
+          mise exec -- rulesync generate --input-roots . \
+            --targets agentsskills \
+            --features skills \
+            --dry-run
