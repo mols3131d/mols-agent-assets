@@ -1,7 +1,3 @@
----
-description: DualVantage review subagent family의 목적, 핵심 요구사항, 우선순위와 비목표를 정의합니다.
----
-
 # DualVantage PRD
 
 ## Goal

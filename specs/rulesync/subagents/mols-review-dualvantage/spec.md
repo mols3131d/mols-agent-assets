@@ -1,7 +1,3 @@
----
-description: DualVantage review subagent family의 아키텍처, 권한 경계, 설계 제약과 확장 기준을 정의합니다.
----
-
 # DualVantage Spec
 
 `src/rulesync/subagents/mols-review-dualvantage*.md` 3개 자산의 공통 아키텍처, 권한 경계, 설계 제약과 변경 기준을 정의한다. 목적과 우선순위는 [prd.md](prd.md), 개별 실행 절차는 각 subagent 정의가 정본이다.
