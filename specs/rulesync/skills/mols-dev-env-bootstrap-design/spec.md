@@ -1,12 +1,12 @@
 ---
-description: mols-dev-env-bootstrap-design의 저장소·기술 스택·도구에 독립적인 재사용 범위, 설계 의도와 검증 경계를 유지보수할 때 사용합니다.
+description: mols-dev-env-bootstrap-design의 저장소·기술 스택·도구 독립적 설계 기준, 책임 경계와 검증 기준을 정의합니다.
 ---
 
-# Developer Environment Bootstrap Design — Maintainer Guide
+# Developer Environment Bootstrap Design Spec
 
 `mols-dev-env-bootstrap-design`은 **이 저장소뿐 아니라 다른 저장소, 다른 기술 스택과 도구 조합에서도 재사용하는 범용 Skill**이다. 개발환경 부트스트랩의 **설계와 리뷰, 구현 준비 인계**를 담당한다. 실제 구현은 에이전트의 일반 엔지니어링 역량과 대상 프로젝트의 지침이 담당하며, Skill 자체가 설치 작업을 실행하지 않는다. 처음 환경을 설정하고, 개발 중 반복적으로 상태를 맞추며, **사전에 승인된 버전 범위 안에서만 명시적으로 업데이트**하도록 설계할 때 사용한다.
 
-실행 행동은 [SKILL.md](../../../src/rulesync/skills/mols-dev-env-bootstrap-design/SKILL.md)가 소유한다. 이 문서는 **왜 이런 책임을 선택했는지, 무엇을 보존해야 하는지, 어떻게 검토하는지**를 기록한다. 실행 절차를 다른 authority로 중복하지 않는다.
+실행 행동은 [SKILL.md](../../../../src/rulesync/skills/mols-dev-env-bootstrap-design/SKILL.md)가 소유한다. 이 문서는 **왜 이런 책임을 선택했는지, 무엇을 보존해야 하는지, 어떻게 검토하는지**를 기록한다. 실행 절차를 다른 authority로 중복하지 않는다.
 
 ## Portability
 
@@ -16,7 +16,7 @@ description: mols-dev-env-bootstrap-design의 저장소·기술 스택·도구�
 
 범용성은 유지보수·개선 시 보존해야 할 설계 목표다. 실제 성능은 관찰한 저장소·스택·도구·모델·런타임과 측정 범위 안에서 판단한다. 한 조합의 성공을 다른 모든 조합의 검증 완료로 확대하지 않는다.
 
-## Design goals
+## Design Goals
 
 Skill을 선택한 작업자는 서로 다른 repository/tool manager에서도 다음 판단을 복원할 수 있어야 한다.
 
@@ -26,7 +26,7 @@ Skill을 선택한 작업자는 서로 다른 repository/tool manager에서도 �
 - **Partial recovery:** 누락·실패한 의존 단계는 중단하되 독립적으로 가능한 단계는 계속 진행하도록 설계한다. 끝까지 준비되지 않은 부분을 완료로 포장하지 않는다.
 - **Portable handoff:** 특정 도구의 vendor command를 알고 있어야만 설계할 수 있는 Skill이 아니라, 실제 프로젝트에 맞는 authoritative semantics를 확인하고 최소 실행 변경안을 제시한다.
 
-## Scope and ownership
+## Scope and Ownership
 
 | Concern | Owner |
 | --- | --- |
@@ -35,11 +35,11 @@ Skill을 선택한 작업자는 서로 다른 repository/tool manager에서도 �
 | repository별 허용 범위, 설치 권한, CI 및 local bootstrap task | 대상 프로젝트의 source config·policy |
 | Skill package/discovery/target metadata | 작성 framework와 실제 target/harness |
 | 구현 코드, native integration, 테스트와 실행 로그 | 대상 프로젝트의 implementation/verification surface |
-| 설계 의도·이식성·변경시 검토해야 할 불변 조건 | 이 유지보수 문서 |
+| 설계 의도·이식성·변경시 검토해야 할 불변 조건 | 이 Spec 문서 |
 
 특히 **권한은 스킬에서 생성되지 않는다.** 설계자가 tool-managed 설치를 합리적이라고 평가해도 현재 프로젝트·사용자 권한이 없는 OS/global/user-shared 변경을 실행해도 된다는 뜻은 아니다.
 
-## Durable decisions
+## Durable Decisions
 
 1. **설계 Skill은 실행 스크립트가 아니다.** Script 설치·업데이트를 직접 수행하는 것은 사용자와 대상 repository가 별도로 요청·허용하는 작업이다. 일반 dependency update와 CI-only workflow design을 포괄하면 activation이 흐려진다.
 2. **Setup은 미지의 최신 버전을 탐색하지 않는다.** 승인된 locked state에 맞추는 작업과 새 버전의 resolve/promote는 별도 intent다. Exact pin, prefix/range, floating Git ref를 동일하게 취급하지 않는다.
@@ -47,9 +47,9 @@ Skill을 선택한 작업자는 서로 다른 repository/tool manager에서도 �
 4. **부분 진척과 준비 완료는 다르다.** 독립 단계의 성공은 유용하지만 필수 의존성 누락 또는 검증 실패를 숨기지 않는다. 겉보기 간단함을 위해 전부 성공/전부 중단 중 하나로 강제하지 않는다.
 5. **환경 격리가 재사용보다 우선이다.** Git 같은 독립 호스트 도구는 적합하면 재사용할 수 있으나 Python처럼 런타임과 패키지 환경이 분리되는 경우 인터프리터와 프로젝트 전용 dependency environment를 구분한다. 기존 PATH의 바이너리·전역 site-packages 존재만으로 재현성을 충족했다고 판정하지 않는다.
 6. **Native owner 우선.** 이미 tool manager가 잠금, range, update, install, validation을 제공한다면 동일 동작을 custom YAML, wrapper, 범용 framework로 재구현하지 않는다. Wrapper가 필요하면 사전에 관찰된 orchestration/reporting gap을 근거로 한정한다.
-7. **가장 작은 deployable package.** 모든 설계에서 함께 필요한 판단은 하나의 `SKILL.md`에 둔다. 분명한 조건부 loading 가치가 생기기 전에는 references나 script를 분할하지 않는다. 이 README는 유지보수 대상이지 runtime resource가 아니다.
+7. **가장 작은 deployable package.** 모든 설계에서 함께 필요한 판단은 하나의 `SKILL.md`에 둔다. 분명한 조건부 loading 가치가 생기기 전에는 references나 script를 분할하지 않는다. 이 Spec은 유지보수 대상이지 runtime resource가 아니다.
 
-## Review / validation
+## Review / Validation
 
 **적용 사례:** 새 개발자 온보딩 + 장기 update, 기존 setup의 무해한 재실행, 허용 major 범위를 지키는 lock refresh, missing Git·Node로 인한 단계별 skip/continued progress, native Skill installer의 사용자 홈 변경 위험.
 
@@ -57,7 +57,7 @@ Skill을 선택한 작업자는 서로 다른 repository/tool manager에서도 �
 
 유지보수 시에는 해당 사례로 description selection과 행동 계약을 별도로 검토한다. Skill `name`과 package path, 배포용 generated route 일치 및 Rulesync structural validation을 확인한다. 정적·의미 검토 결과를 실제 tool execution이나 runtime behavioral eval 통과로 표시하지 않는다.
 
-## Upstream references
+## Upstream References
 
 - [Agent Skills Specification](https://agentskills.io/specification) — Skill package, metadata, description
 - [mise lockfile](https://mise.jdx.dev/dev-tools/mise-lock.html) — 버전 요청과 resolved version 분리의 tool-specific 사례

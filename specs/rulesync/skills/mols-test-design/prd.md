@@ -1,8 +1,8 @@
 ---
-description: mols-test-design의 목표와 장기적으로 보존할 테스트 설계 판단 원칙을 유지보수할 때 참고합니다.
+description: mols-test-design의 목적과 장기적으로 보존할 테스트 설계 판단 원칙을 정의합니다.
 ---
 
-# Test Design — Goal and Principles
+# Test Design PRD
 
 이 문서는 **왜 이 Skill이 필요한지**, 설계 선택에서 **무엇을 우선하는지**만 다룬다. 적용 절차와 조건별 상세 판단은 `src/rulesync/skills/mols-test-design/SKILL.md` 및 해당 reference가 소유한다.
 

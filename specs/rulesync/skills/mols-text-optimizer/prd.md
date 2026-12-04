@@ -1,10 +1,10 @@
 ---
-description: mols-text-optimizer를 변경할 때 보존해야 할 핵심 목표와 책임 경계를 설명하는 maintainer 문서입니다.
+description: mols-text-optimizer의 존재 이유, 범용 fallback 정체성과 책임 경계를 정의합니다.
 ---
 
-# Text Optimizer Goal
+# Text Optimizer PRD
 
-이 문서는 `mols-text-optimizer`가 왜 존재하고 어떤 성질을 잃으면 안 되는지만 기록한다. Runtime behavior의 canonical source는 `SKILL.md`다.
+이 문서는 `mols-text-optimizer`가 왜 존재하고 어떤 성질을 잃으면 안 되는지만 기록한다. Runtime behavior의 canonical source는 `src/rulesync/skills/mols-text-optimizer/SKILL.md`다.
 
 ## Goal
 
@@ -34,9 +34,3 @@ description: mols-text-optimizer를 변경할 때 보존해야 할 핵심 목표
 - 의미, 행동 효과, 정확한 기술 정보와 기존 구조가 절감보다 우선하는가?
 - 안전한 경우에는 실제 표현이 가벼워지고, 불확실한 경우에는 원문을 유지할 수 있는가?
 - 새로운 책임이나 정확하지 않은 token 절감 보장을 추가하지 않았는가?
-
-## Remake Recommendation
-
-일반적인 축약·윤문이나 문서 작성과 중복되는 범용 절차를 줄인다. 의미·행동·정확성과 기존 구조를 보존하면서 실제 표현 비용을 줄이는 경우에만 독립 Skill의 실익을 검토한다. 전문 owner가 우선하며, tokenizer 측정 없이 절감량을 단정하지 않는다.
-
-권고 상태이며 현재 실행 계약은 변경하지 않는다.

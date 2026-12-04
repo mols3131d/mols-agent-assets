@@ -1,14 +1,14 @@
 ---
-description: DualVantage를 변경할 때 composable subagent 정체성, caller ownership, 독립·병렬 review와 bounded execution invariant를 먼저 확인하는 최상위 maintainer 기준입니다.
+description: DualVantage를 변경할 때 composable subagent 정체성, caller ownership, 독립·병렬 review와 bounded execution invariant를 먼저 확인하는 최상위 PRD입니다.
 ---
 
-# DualVantage Goal
+# DualVantage PRD
 
 DualVantage의 목표는 **caller가 소유한 더 큰 workflow 안에서 bounded review capability로 합성되고, 같은 target을 서로 다른 두 failure lens로 독립 검토해 evidence-backed candidate만 caller에게 돌려주는 것**이다.
 
-이 문서는 family 변경의 최상위 maintainer 기준이다. Runtime behavior는 각 subagent 정의가 정본이지만, 구현·tool·projection·역할 구성이 아래 identity invariant를 조용히 약화해서는 안 된다. Invariant를 의도적으로 바꿔야 한다면 일반 tuning이 아니라 **family redesign**으로 취급한다.
+이 문서는 family 변경의 최상위 기준이다. Runtime behavior는 각 subagent 정의가 정본이지만, 구현·tool·projection·역할 구성이 아래 identity invariant를 조용히 약화해서는 안 된다. Invariant를 의도적으로 바꿔야 한다면 일반 tuning이 아니라 **family redesign**으로 취급한다.
 
-## Identity invariants
+## Identity Invariants
 
 1. **Subagent, not engine** — bounded review capability이며 outer workflow, loop, task lifecycle 또는 router를 소유하지 않는다.
 2. **Caller owns outer contracts** — Goal/Scope/Acceptance, lifecycle, artifact policy, user-facing response, implementation과 mutation은 caller 또는 governing owner가 소유한다.
@@ -46,7 +46,7 @@ DualVantage의 목표는 **caller가 소유한 더 큰 workflow 안에서 bounde
 
 비용이나 편의를 위해 independence를 없애거나, Lead가 worker exploration을 대신하거나, recall을 위해 evidence gate를 약화하거나, 자체 status/severity/disposition 체계를 만들어 caller의 review policy를 덮어쓰는 것은 개선이 아니다.
 
-## Non-goals
+## Non-Goals
 
 다음은 이 family의 책임이 아니다.
 
@@ -68,7 +68,7 @@ DualVantage의 목표는 **caller가 소유한 더 큰 workflow 안에서 bounde
 
 이 책임이 필요하면 family를 넓히기보다 해당 책임을 소유한 caller, Skill, workflow 또는 별도 owner에 맡긴다.
 
-## Success criteria
+## Success Criteria
 
 목표대로 작동하면 다음이 관찰되어야 한다.
 
@@ -87,7 +87,7 @@ DualVantage의 목표는 **caller가 소유한 더 큰 workflow 안에서 bounde
 - material coverage/evidence gap은 limitation 또는 unresolved로 남는다.
 - saturation 이후 no-op review churn이 발생하지 않는다.
 
-## Change rule
+## Change Rule
 
 변경 전에 **이 변경이 위 identity invariant를 보존하는가**를 먼저 판단한다.
 
@@ -95,4 +95,4 @@ DualVantage의 목표는 **caller가 소유한 더 큰 workflow 안에서 bounde
 - invariant를 바꿔야 하면 이유, 대안과 새로운 boundary를 먼저 설계 결정으로 명시한다.
 - runtime source와 이 문서가 어긋나면 실행 사실은 runtime source에서 확인하되 그 차이를 정상 상태로 방치하지 않는다.
 
-Evidence와 claim 의미는 [review-model.md](review-model.md), delegation·context injection·handoff·capability 유지보수는 [maintenance.md](maintenance.md)가 소유한다.
+상세 아키텍처, evidence/claim 의미, delegation·capability·invocation budget 계약은 [spec.md](spec.md)가 소유한다.

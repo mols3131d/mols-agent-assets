@@ -1,10 +1,10 @@
 ---
-description: mols-clarify-code의 routing, scope, public argument, documentation·validation 전략을 변경하거나 복구할 때 원래 설계 결정과 후속 식별자 변경을 확인하는 protected baseline 기록입니다.
+description: mols-clarify-code의 routing, scope, public argument, documentation·validation 전략의 설계 결정과 제약을 기록합니다.
 ---
 
-# Clarify Code 결정 기록
+# Clarify Code Spec
 
-## 채택
+## Design Decisions
 
 | 결정 | 이유 | 영향 |
 | --- | --- | --- |

@@ -1,8 +1,8 @@
 ---
-description: mols-implementation-guidance의 언어별 지침 분리와 평가 범위를 확인할 때 사용합니다.
+description: mols-implementation-guidance의 언어별 지침 분리 계약과 평가 범위를 정의합니다.
 ---
 
-# Implementation Guidance
+# Implementation Guidance Spec
 
 언어 독립적인 판단은 Core에, 언어 고유의 실행 의미와 계약은 조건부 Reference에 둔다. 독립적인 선택 책임이 없는 언어 확장은 별도 Skill로 분리하지 않는다.
 

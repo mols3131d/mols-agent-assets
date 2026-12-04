@@ -1,8 +1,8 @@
 ---
-description: Agent Asset의 Review, 결정론적·의미론적 Validation과 Routing·Behavior Evaluation의 책임 경계를 판단할 때 사용합니다.
+description: mols-agent-asset의 Review, 결정론적·의미론적 Validation과 Routing·Behavior Evaluation의 책임 경계와 검증 기준을 정의합니다.
 ---
 
-# Validation and Evaluation
+# Validation and Evaluation Spec
 
 Review는 **설계와 품질을 탐색해 문제와 개선 기회를 찾는다.** Validation은 **정해진 계약을 충족하거나 의도한 계약이 올바르게 표현되어 있는지** 확인한다. Evaluation은 **그렇게 표현된 계약이 실제로 얼마나 잘 작동하는지** 평가한다.
 
@@ -38,7 +38,7 @@ Evaluation은 실제 선택과 실제 행동이라는 두 종류로 나눈다.
 
 Routing Eval은 **무엇을 선택하고 호출했는지**를 평가한다. Behavior Eval은 **선택된 뒤 무엇을 했고 어떤 결과를 냈는지**를 평가한다.
 
-## Evaluation methods
+## Evaluation Methods
 
 다음은 별도 최상위 Eval 유형이 아니라 Routing Eval 또는 Behavior Eval에 적용하는 방법, 조건, 비교 기준이다.
 
