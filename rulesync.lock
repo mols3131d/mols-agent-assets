@@ -3,23 +3,23 @@
   "sources": {
     "mols3131d/mols-agent-assets": {
       "requestedRef": "main",
-      "resolvedRef": "b327bbd44bf8d3fe71bb37647f58ed1c5fbe9155",
-      "resolvedAt": "2026-12-02T09:48:00.054Z",
+      "resolvedRef": "5b80a960ad6fcfdd40195f9213770a60269f8d6e",
+      "resolvedAt": "2026-12-04T18:51:15.395Z",
       "skills": {
         "mols-agent-asset": {
-          "integrity": "sha256-13524ee15b7b51495c1ece7f9afe264bc9d77f2f0d90af505bcdb11b26291586"
+          "integrity": "sha256-a8db5d8df6dcf2f7b7d72533e1ddd707c5b376396304b5001a966e2a2027597a"
         },
         "mols-documentation": {
-          "integrity": "sha256-2c768ddbd4e2a50be5f23d95eaab077cde3dcb94c5f6e3047289495c228f64ff"
+          "integrity": "sha256-e04d941cbab53335fdbd507da14a6842d26e7e7f055fc1c3506af075b874a6a2"
         },
         "mols-markdown-maintenance": {
           "integrity": "sha256-0a5a0d5d710da5e388b43dd7f5ee78a01ee8715ec70781fd10a5bdb30aa1cc42"
         },
         "mols-mermaid-chart": {
-          "integrity": "sha256-70bcfddb9d171bb376442ec8703408023e4b9d4d6caf851553a5090928a8cb51"
+          "integrity": "sha256-a555b8c5c322968e7053631430f845a3be1eee7b2e71407bdc44c911cd6ae5b9"
         },
         "mols-mermaid-diagram": {
-          "integrity": "sha256-e6d42f6dfcab26af62b7c2e694e78ab265d5212db5bab58f14233089305cb2fe"
+          "integrity": "sha256-46aea7617d7937607b7ec2eea6b16ccd53f973e36f5fbd5965c2228976e9a030"
         }
       },
       "skillSelection": [
@@ -29,12 +29,12 @@
         "mols-mermaid-chart",
         "mols-mermaid-diagram"
       ],
-      "skillsPath": "src/rulesync/.rulesync/skills"
+      "skillsPath": "src/rulesync/skills"
     },
     "dyoshikawa/rulesync": {
       "requestedRef": "main",
-      "resolvedRef": "02654ba214449ca3306dfa56d493ff4aa131d7f3",
-      "resolvedAt": "2026-12-02T09:48:00.059Z",
+      "resolvedRef": "d8aeed443109be69028aee08784d382f202c87bf",
+      "resolvedAt": "2026-12-04T18:51:15.471Z",
       "skills": {
         "rulesync": {
           "integrity": "sha256-658851f4f3b4c432820cc1ed54bd294a699f171ee28d1da9a3c89e5a3b26a96f"
