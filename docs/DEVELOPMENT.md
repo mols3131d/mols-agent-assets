@@ -75,6 +75,14 @@ mise run format
 | `name` | 핵심 기능·역할 (필수) |
 | `extension` | 같은 자산의 구분되는 특수화 (반복 가능) |
 
+## Documentation
+
+- 기존 정본으로 충분히 표현되는 내용을 별도 문서로 중복하지 않는다.
+- PRD·Spec은 독립적으로 관리할 가치가 있는 지속적인 요구사항과 설계 결정만 기록한다.
+- 일회성 검토와 작업 추적은 GitHub Issue·PR에서 관리한다.
+- 유효성이나 유지 가치를 잃은 문서는 제거한다.
+- `docs/`와 `specs/`의 일반 Markdown 문서는 YAML frontmatter에 문서를 찾는 작업·판단을 설명하는 `description`을 필수로 둔다. `title`은 선택 사항이며, `README.md`의 필드는 대표하는 디렉터리나 문서 묶음을 설명한다.
+
 ## Package management
 
 - `mise`가 주로 담당한다. `uv`는 `Python` 관련을 담당한다.
