@@ -111,15 +111,15 @@ Orientation, branch `order`, label rotation과 visual commit type은 presentatio
 `gitGraph`는 syntax validity와 **history fidelity**를 따로 검증한다.
 
 1. `commit`, `branch`, `checkout`, `merge`의 declaration 순서가 의도한 parent/branch history를 실제로 만드는가.
-1. Root branch 이름과 custom commit ID가 source와 맞고, ID는 유일하며 synthetic ID와 실제 SHA를 혼동시키지 않는가.
-1. 각 branch가 source가 말하는 commit에서 갈라지는가.
-1. 모든 `merge`가 실제 또는 의도된 **merge commit**을 뜻하며 fast-forward, squash, rebase를 잘못 대체하지 않는가.
-1. Tag와 highlighted commit이 source fact 또는 설명된 editorial emphasis와 일치하는가.
-1. `order`, orientation, `parallelCommits`와 lane position을 chronology, priority, ownership 또는 concurrency evidence로 승격하지 않았는가.
-1. Cherry-pick connector를 Git parent relationship으로 읽게 만들지 않았는가.
-1. Branch lane을 현재 ref existence나 deletion state로 오해하게 만들지 않았는가.
-1. 실제 repository history를 요약했다면 생략한 commit 때문에 branch point, parent, merge mode 또는 tag identity가 달라지지 않았는가.
-1. Dense branch/commit label, orientation과 target-specific config는 실제 target에서 읽을 수 있는가.
+2. Root branch 이름과 custom commit ID가 source와 맞고, ID는 유일하며 synthetic ID와 실제 SHA를 혼동시키지 않는가.
+3. 각 branch가 source가 말하는 commit에서 갈라지는가.
+4. 모든 `merge`가 실제 또는 의도된 **merge commit**을 뜻하며 fast-forward, squash, rebase를 잘못 대체하지 않는가.
+5. Tag와 highlighted commit이 source fact 또는 설명된 editorial emphasis와 일치하는가.
+6. `order`, orientation, `parallelCommits`와 lane position을 chronology, priority, ownership 또는 concurrency evidence로 승격하지 않았는가.
+7. Cherry-pick connector를 Git parent relationship으로 읽게 만들지 않았는가.
+8. Branch lane을 현재 ref existence나 deletion state로 오해하게 만들지 않았는가.
+9. 실제 repository history를 요약했다면 생략한 commit 때문에 branch point, parent, merge mode 또는 tag identity가 달라지지 않았는가.
+10. Dense branch/commit label, orientation과 target-specific config는 실제 target에서 읽을 수 있는가.
 
 문제가 있으면 lane order나 highlight로 숨기지 않는다. 먼저 history facts와 representation choice를 고친다.
 

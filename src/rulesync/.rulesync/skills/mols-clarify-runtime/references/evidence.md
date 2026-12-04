@@ -72,13 +72,13 @@ Maintained evidence를 선택하기 전에 필요한 범위에서 확인한다.
 ## Selection Rules
 
 1. **누가 이 사실을 알아야 하는가?** caller, maintainer, operator, downstream Agent 중 실제 독자를 정한다.
-1. **기존 observation으로 충분한가?** 현재 이해만 필요하고 충분하면 maintained evidence를 추가하지 않는다.
-1. **사용자가 specific surface를 명시했는가?** 명시했다면 [Explicit Surface Requests](#explicit-surface-requests)를 적용한다.
-1. **기존 durable/native owner가 있는가?** result, exception, artifact, framework metadata/history가 충분하면 method-agnostic 요청에서 wrapper log를 추가하지 않는다.
-1. **operation path나 causal relation이 필요한가?** 이미 존재하는 trace/history/relation을 우선하고 새 tracing 체계를 만들지 않는다.
-1. **시간적 사건 자체가 의미 있는가?** 다른 owner로는 사라지는 decision, transition 또는 boundary outcome일 때만 logging/event를 고려한다.
-1. **relation이 필요한가?** retry, async, batch 또는 cross-process 관계가 핵심이면 [Correlation](correlation.md)을 따른다.
-1. **viability가 충분한가?** 나중에 필요할 evidence라면 actual path, retention, accessibility와 completeness를 확인한다.
+2. **기존 observation으로 충분한가?** 현재 이해만 필요하고 충분하면 maintained evidence를 추가하지 않는다.
+3. **사용자가 specific surface를 명시했는가?** 명시했다면 [Explicit Surface Requests](#explicit-surface-requests)를 적용한다.
+4. **기존 durable/native owner가 있는가?** result, exception, artifact, framework metadata/history가 충분하면 method-agnostic 요청에서 wrapper log를 추가하지 않는다.
+5. **operation path나 causal relation이 필요한가?** 이미 존재하는 trace/history/relation을 우선하고 새 tracing 체계를 만들지 않는다.
+6. **시간적 사건 자체가 의미 있는가?** 다른 owner로는 사라지는 decision, transition 또는 boundary outcome일 때만 logging/event를 고려한다.
+7. **relation이 필요한가?** retry, async, batch 또는 cross-process 관계가 핵심이면 [Correlation](correlation.md)을 따른다.
+8. **viability가 충분한가?** 나중에 필요할 evidence라면 actual path, retention, accessibility와 completeness를 확인한다.
 
 모든 runtime evidence를 하나의 공통 schema로 표준화하려 하지 않는다. 선택한 질문에 필요하지 않은 field는 추가하지 않는다.
 

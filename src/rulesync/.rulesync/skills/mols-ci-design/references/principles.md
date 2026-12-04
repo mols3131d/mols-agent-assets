@@ -25,10 +25,10 @@ Optimize verification execution, not the standard for admission.
 Prefer the cheapest evidence that can prove the required claim.
 
 1. **Static** — syntax, schema, frontmatter, references, placement, parseability, representation invariants.
-1. **Deterministic** — scripts, generators, contract tests, regression invariants.
-1. **Harness / projection** — target generation, adapter fidelity, package surface, isolated or round-trip validation.
-1. **Semantic** — routing, instruction following, task behavior, adversarial cases.
-1. **Live runtime** — real provider/tool invocation, integration behavior, latency/cost, runtime parity.
+2. **Deterministic** — scripts, generators, contract tests, regression invariants.
+3. **Harness / projection** — target generation, adapter fidelity, package surface, isolated or round-trip validation.
+4. **Semantic** — routing, instruction following, task behavior, adversarial cases.
+5. **Live runtime** — real provider/tool invocation, integration behavior, latency/cost, runtime parity.
 
 A lower tier does not prove a higher one. Do not buy higher-tier evidence when a cheaper tier proves the merge-critical claim.
 
@@ -52,9 +52,9 @@ Risk determines strictness. File type, workflow ceremony, or the mere existence 
 Use the smallest maintainable mapping that is sufficient:
 
 1. provider path filters;
-1. repository naming/layout conventions;
-1. a small selector/router script;
-1. an explicit dependency manifest only when simpler mechanisms cannot represent the relationships reliably.
+2. repository naming/layout conventions;
+3. a small selector/router script;
+4. an explicit dependency manifest only when simpler mechanisms cannot represent the relationships reliably.
 
 Impact selection must fail safe. When the affected scope cannot be established with enough confidence, broaden validation or fail the selector rather than silently omitting relevant checks.
 

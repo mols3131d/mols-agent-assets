@@ -37,11 +37,11 @@ Baseline은 최소한 다음을 구분할 수 있어야 한다.
 Runtime clarification을 적용했다면:
 
 1. 변경 전 사용한 동일하거나 의미상 동등한 좁은 executable scenario를 다시 실행한다.
-1. return, exception, state와 side effect가 의도치 않게 달라지지 않았는지 확인한다.
-1. artifact/history/trace/log 같은 evidence가 선택한 owner에서 기대한 의미로 남는지 확인한다.
-1. 변경 후 **남은 selected evidence만 보고** 복원 질문에 답한다.
-1. 제거·이동한 evidence가 기존 consumer, audit/security 또는 framework contract를 깨지 않았는지 확인한다.
-1. 질문에 필요하지 않은 field, event, relation 또는 duplication이 남아 있으면 제거한다.
+2. return, exception, state와 side effect가 의도치 않게 달라지지 않았는지 확인한다.
+3. artifact/history/trace/log 같은 evidence가 선택한 owner에서 기대한 의미로 남는지 확인한다.
+4. 변경 후 **남은 selected evidence만 보고** 복원 질문에 답한다.
+5. 제거·이동한 evidence가 기존 consumer, audit/security 또는 framework contract를 깨지 않았는지 확인한다.
+6. 질문에 필요하지 않은 field, event, relation 또는 duplication이 남아 있으면 제거한다.
 
 `같은 scenario`는 relevant input, setup과 execution boundary가 의미상 같다는 뜻이다. Nondeterministic runtime에서 byte-identical output이나 동일 timing을 요구하지 않으며, 기존 허용 behavior envelope를 보존했는지 본다.
 

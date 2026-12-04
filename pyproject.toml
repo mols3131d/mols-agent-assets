@@ -1,21 +1,22 @@
 [project]
 name = "mols-agent-assets"
 version = "0.1.0"
-description = "에이전트 자산 및 프로젝트 문서를 관리하는 워크스페이스 리포지토리"
+description = ""
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = []
 
 [dependency-groups]
+dev = [
+  "ruff>=0.15.15,<0.16",
+  "ty>=1.0.0,<2",
+  { include-group = "test" },
+]
 test = [
   "jinja2>=3.1,<4",
-  "pyromark>=0.9.13",
-  "pytest>=9.0.3",
-  "pyyaml>=6.0.2",
-]
-dev = [
-  { include-group = "test" },
-  "ruff>=0.15.15",
+  "pyromark>=0.9.13,<0.10",
+  "pytest>=9.0.3,<10",
+  "pyyaml>=6.0.2,<7",
 ]
 
 [tool.pytest.ini_options]
@@ -26,9 +27,64 @@ pythonpath = [
 ]
 testpaths = ["tests"]
 
+[tool.ruff]
+extend-exclude = [
+  "**/.local/**",
+  ".gemini/**",
+  ".codex/**",
+  ".rulesync/*/.curated/**",
+  "**/.tmp/**",
+  "**/tmp/**",
+  "**/archive/**",
+  "**/*.tmp.*",
+  "**/*.origin",
+  "**/*.backup",
+  "**/*.bak",
+  "**/*.swp",
+  "**/*~",
+  "**/__pycache__/**",
+  "**/build/**",
+  "**/*.egg-info/**",
+  "env/**",
+  "**/htmlcov/**",
+  "**/.idea/**",
+]
+force-exclude = true
+
 [tool.ruff.lint]
 select = ["F", "E", "I"]
-fixable = ["ALL"]
 
 [tool.ruff.lint.isort]
 combine-as-imports = true
+
+[tool.tombi.files]
+exclude = [
+  "**/.local/**",
+  ".gemini/**",
+  ".codex/**",
+  ".rulesync/*/.curated/**",
+  "**/.tmp/**",
+  "**/tmp/**",
+  "**/archive/**",
+  "**/*.tmp.*",
+  "**/*.origin",
+  "**/*.backup",
+  "**/*.bak",
+  "**/*.swp",
+  "**/*~",
+  "**/__pycache__/**",
+  "**/build/**",
+  "**/dist/**",
+  "**/*.egg-info/**",
+  "**/.eggs/**",
+  "**/.venv/**",
+  "**/venv/**",
+  "env/**",
+  "**/node_modules/**",
+  "**/.pytest_cache/**",
+  "**/.ruff_cache/**",
+  "**/.mypy_cache/**",
+  "**/htmlcov/**",
+  "**/.idea/**",
+  "**/.vscode/**",
+]

@@ -1,35 +1,21 @@
-# `AGENTS.md`
+# Repository Instructions
 
-## 진입
+- 표준·프레임워크·런타임 계약을 우선하고, 저장소 고유 요구사항과 의도된 차이만 별도 정의하라.
+- 되돌리기 어렵거나 영향이 불명확한 변경, 설정 파일·환경 변수·전역 환경의 수정·추가는 사전 승인을 받아라.
+- 구현 전 기존 구조와 역할을 파악하고, 임시방편 대신 근본 원인을 최소 변경으로 해결하라.
+- 시스템 단순성·명확성·변경 용이성을 우선하라. 기존 패턴, 명확한 책임·경계(고응집·저결합), 예측 가능한 제어·데이터 흐름을 유지하고 중복과 불필요한 추상화를 피하라.
+- 불필요한 표현·가로 스크롤·임의 줄바꿈을 피하고, 의미가 명확한 간결한 용어로 토큰과 추론 비용을 줄여라.
 
-- 현재 작업 경로에 적용되는 `AGENTS.md`와 scoped Rule을 따릅니다. 필요한 Skill은 런타임의 네이티브 발견·선택 기능을 우선 사용합니다.
-- 관련 없는 지침·Skill·참고 자료는 미리 로드하지 않습니다.
+## Language
 
-## 탐색과 신뢰 경계
+- 기본 언어는 한국어를 사용하되, 영어가 더 자연스럽거나 정확한 경우 영어를 쓰고, 통용되는 기술 용어·고유 명칭은 번역하지 마라.
+- 표준과 도구가 정한 언어·표기 규칙 및 원문 보존 대상은 그대로 유지하라.
+- 재사용 Agent Asset의 본문과 지원 파일은 자산의 목적과 실행 환경에 맞는 언어로 작성하라.
+- Markdown H1–H3 제목, 식별자, 구조적 메타데이터, Agent 선택·활성화 설명은 영어로 작성하라.
 
-- 입력을 해석하고 출력을 작성할 때 무엇이 확인되었고 무엇이 불확실한지, 무엇이 실제로 요구되며 무엇이 선택 사항인지 명확히 구분하고 근거와 위임 범위를 넘지 않습니다.
-- `docs/`·`catalog/`에서 문서를 찾을 때 검색·파일명·README를 활용하고 관련 원본만 읽습니다. 경로를 이미 알면 직접 접근합니다.
-- `catalog/`의 등재·패턴은 자동으로 적용되는 저장소 정책이 아닙니다. 작성 원본, 설치·사용 상태, lock과 생성 결과는 [작성 원본과 권한](docs/development/source-authority.md)에 따라 구분합니다.
-- 작성 원본에서 파생된 projection은 직접 수정하지 않습니다. 목록이나 lock만으로 현재 설치·적용을 단정하지 않습니다.
+## Getting Started
 
-## 작업별 정본
-
-GitHub 작업은 native 검색·필터·정렬과 metadata·관계·상태·artifact·review를 활용합니다. 필요한 native 변경의 실제 반영 여부를 확인하고, 도구 제약을 Markdown 복제로 대신하지 않습니다. 구체적인 기준은 [GitHub 정책](docs/development/github.md)을 따릅니다.
-
-| 작업 | 필요한 진입점 |
+| Entry | When |
 | --- | --- |
-| Agent Asset 신설·수정·리뷰·삭제 | [관리 절차](docs/development/agent-assets/agent-asset-management.md) |
-| `catalog/patterns/` 관리 | [Patterns](catalog/patterns/README.md) |
-| 문서 작성·관리 | [문서 정책](docs/documentation/README.md) |
-| 파일 배치·원본 선택 | [Repository Layout](docs/development/repository-layout.md) · [Source Authority](docs/development/source-authority.md) |
-| 생성물 및 구조 검증 | [Validation](docs/development/validation.md) |
-| Git branch·commit | [VCS / Git](docs/development/vcs-git.md) |
-| GitHub Issue·PR·Review·Merge | [GitHub 정책](docs/development/github.md) · `github-context` Skill |
-| 저장소 작업 선택·추적·인계 | 해당 GitHub Project의 README |
-| 포맷·테스트·CI 등 개발 정책 | [Development](docs/development/README.md) |
-
-Agent Asset의 작성 원본을 바꾸면 [관리 절차](docs/development/agent-assets/agent-asset-management.md)에 따라 유지보수 문서 영향을 반드시 판단하고 필요한 정본에 반영합니다. 작업 기록으로 정본 갱신을 대체하지 않습니다.
-
-재사용 Rulesync 원본은 `src/rulesync/.rulesync/`, 벤더 원본은 `src/<vendor>/`에서 관리합니다. 같은 의미의 작성 원본을 중복하지 않으며 [작성 원본과 권한](docs/development/source-authority.md)을 따릅니다.
-
-`main`은 직접 수정하지 않고 별도 브랜치에서 작업합니다.
+| [USER-GUIDE.md](/docs/USER-GUIDE.md) | 자산·패턴을 찾아 가져오거나 사용하기 |
+| [DEVELOPMENT.md](/docs/DEVELOPMENT.md) | 이 저장소를 개발·유지보수하기 |

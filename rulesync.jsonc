@@ -1,19 +1,19 @@
 {
   "$schema": "https://github.com/dyoshikawa/rulesync/releases/latest/download/config-schema.json",
+  "gitignoreDestination": "gitexclude",
   "targets": {
-    "claudecode": ["skills"],
-    "codexcli": ["skills"],
-    "copilot": ["skills"],
-    "copilotcli": ["skills"],
-    "antigravity-ide": ["skills"],
-    "antigravity-cli": ["skills"]
+    "claudecode": ["rules", "skills"],
+    "copilot": ["rules", "skills"],
+    "copilotcli": ["rules", "skills"],
+    "antigravity-ide": ["rules", "skills"],
+    "antigravity-cli": ["rules", "skills"],
+    "codexcli": ["rules", "skills"]
   },
   "outputRoots": ["."],
   "sources": [
     {
       "source": "mols3131d/mols-agent-assets",
       "skills": [
-        "github-context",
         "mols-agent-asset",
         "mols-documentation",
         "mols-markdown-maintenance",

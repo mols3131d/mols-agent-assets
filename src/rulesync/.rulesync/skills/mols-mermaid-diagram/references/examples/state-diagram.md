@@ -157,15 +157,15 @@ Direction과 layout engine은 presentation이다.
 State Diagram은 syntax validity와 **state-machine fidelity**를 따로 검증한다.
 
 1. 각 node가 실제 state이며 단순 action/process step을 state로 가장하지 않는가.
-1. 모든 transition이 source-backed이고 source에 없는 shortcut/retry/terminal path를 만들지 않았는가.
-1. Transition label을 formal guard/action semantics보다 강하게 해석하지 않았는가.
-1. Top-level과 composite-local `[*]`의 scope가 올바른가.
-1. Choice/fork/join/concurrent region이 실제 behavior를 나타내며 decoration이 아닌가.
-1. Composite가 실제 nested lifecycle이며 layout grouping으로 발명되지 않았는가.
-1. 서로 다른 composite의 internal child끼리 unsupported cross-transition을 만들지 않았는가.
-1. Overview/detail split이 parent transition, entry/final scope와 recovery path를 왜곡하지 않는가.
-1. Render position과 direction을 chronology·frequency·severity로 해석하지 않았는가.
-1. Exact procedure가 핵심인데 State Diagram이 Flowchart 역할을 대신하고 있지 않은가.
+2. 모든 transition이 source-backed이고 source에 없는 shortcut/retry/terminal path를 만들지 않았는가.
+3. Transition label을 formal guard/action semantics보다 강하게 해석하지 않았는가.
+4. Top-level과 composite-local `[*]`의 scope가 올바른가.
+5. Choice/fork/join/concurrent region이 실제 behavior를 나타내며 decoration이 아닌가.
+6. Composite가 실제 nested lifecycle이며 layout grouping으로 발명되지 않았는가.
+7. 서로 다른 composite의 internal child끼리 unsupported cross-transition을 만들지 않았는가.
+8. Overview/detail split이 parent transition, entry/final scope와 recovery path를 왜곡하지 않는가.
+9. Render position과 direction을 chronology·frequency·severity로 해석하지 않았는가.
+10. Exact procedure가 핵심인데 State Diagram이 Flowchart 역할을 대신하고 있지 않은가.
 
 문제가 있으면 state나 transition을 추가해 machine을 완성하지 않는다. Source lifecycle을 먼저 좁히거나 process/table representation으로 전환한다.
 

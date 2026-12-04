@@ -1,0 +1,26 @@
+glob_matcher: doublestar
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: ruff
+      glob: "**/*.{py,pyi}"
+      run: >-
+        mise exec -- uv run --locked ruff check --fix -- {staged_files}
+        && mise exec -- uv run --locked ruff format -- {staged_files}
+      stage_fixed: true
+
+    - name: rumdl
+      glob: "**/*.{md,mdx}"
+      run: mise exec -- rumdl fmt -- {staged_files}
+      stage_fixed: true
+
+    - name: tombi
+      glob: "**/*.toml"
+      run: mise exec -- tombi format -- {staged_files}
+      stage_fixed: true
+
+    - name: biome
+      glob: "**/*.{json,jsonc,js,jsx,ts,tsx,css,scss,html,svg,graphql,yaml,yml}"
+      run: mise exec -- biome check --write -- {staged_files}
+      stage_fixed: true

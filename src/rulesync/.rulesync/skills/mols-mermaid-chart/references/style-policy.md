@@ -76,9 +76,9 @@ xychart
 다음 중 하나일 때만 custom color를 고려한다.
 
 1. 사용자가 brand palette나 특정 color를 요청했다.
-1. 동일 mark의 여러 series를 다른 방법으로 구분하기 어렵다.
-1. 기존 문서의 검증된 semantic palette를 이어야 한다.
-1. target renderer에서 contrast와 mapping을 실제로 확인할 수 있다.
+2. 동일 mark의 여러 series를 다른 방법으로 구분하기 어렵다.
+3. 기존 문서의 검증된 semantic palette를 이어야 한다.
+4. target renderer에서 contrast와 mapping을 실제로 확인할 수 있다.
 
 색상을 추가해도 label, sign, legend와 stable series order를 유지한다. Red/green pair만으로 상태를 구분하지 않으며 작은 차이를 강한 saturation으로 과장하지 않는다.
 

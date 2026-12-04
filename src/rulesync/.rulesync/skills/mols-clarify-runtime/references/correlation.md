@@ -59,9 +59,9 @@ Runtime이 native parent, link, message, workflow 또는 task relation을 제공
 가능하면 다음 순서로 신뢰한다.
 
 1. runtime이 소유하는 explicit parent/link/trigger relation
-1. stable logical-operation 또는 attempt relation
-1. explicit sequence / execution history ordering
-1. timestamp를 보조 evidence로 사용
+2. stable logical-operation 또는 attempt relation
+3. explicit sequence / execution history ordering
+4. timestamp를 보조 evidence로 사용
 
 Clock skew, buffering, async delivery와 observation time 차이 때문에 wall-clock ordering은 실제 causality와 다를 수 있다.
 

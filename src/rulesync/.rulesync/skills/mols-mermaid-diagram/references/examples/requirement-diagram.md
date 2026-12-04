@@ -104,16 +104,16 @@ Risk나 verification method는 requirement body의 source-backed field가 의미
 Requirement Diagram은 syntax validity와 **traceability fidelity**를 따로 검증한다.
 
 1. Requirement/element declaration name이 unique하고 모든 relationship endpoint가 실제 declaration으로 resolve되는가.
-1. Requirement name, displayed `id:`와 text가 source identity를 보존하는가.
-1. Requirement type, risk와 verification method를 source 없이 추론하지 않았는가.
-1. 모든 relationship type과 source/destination이 source trace model에 실제로 존재하는가.
-1. Generic dependency를 `satisfies`·`verifies`·`derives`·`refines` 같은 강한 relation으로 승격하지 않았는가.
-1. Relationship endpoint가 displayed ID가 아니라 올바른 declaration name을 참조하는가.
-1. Arrowhead와 relationship label이 실제 target render에서 intended source/destination을 올바르게 전달하는가.
-1. Diagram subset을 complete requirement/verification coverage처럼 해석하지 않았는가.
-1. Layout `direction`이나 styling을 semantic edge, risk 또는 status로 오해하지 않았는가.
-1. Quote가 필요한 user-defined text가 parser keyword와 충돌하지 않는가.
-1. Dense trace graph가 읽기 어려우면 relationship을 삭제하기보다 requirement concern별 split이나 trace table을 검토했는가.
+2. Requirement name, displayed `id:`와 text가 source identity를 보존하는가.
+3. Requirement type, risk와 verification method를 source 없이 추론하지 않았는가.
+4. 모든 relationship type과 source/destination이 source trace model에 실제로 존재하는가.
+5. Generic dependency를 `satisfies`·`verifies`·`derives`·`refines` 같은 강한 relation으로 승격하지 않았는가.
+6. Relationship endpoint가 displayed ID가 아니라 올바른 declaration name을 참조하는가.
+7. Arrowhead와 relationship label이 실제 target render에서 intended source/destination을 올바르게 전달하는가.
+8. Diagram subset을 complete requirement/verification coverage처럼 해석하지 않았는가.
+9. Layout `direction`이나 styling을 semantic edge, risk 또는 status로 오해하지 않았는가.
+10. Quote가 필요한 user-defined text가 parser keyword와 충돌하지 않는가.
+11. Dense trace graph가 읽기 어려우면 relationship을 삭제하기보다 requirement concern별 split이나 trace table을 검토했는가.
 
 문제가 있으면 관계 type을 약한 의미로 재해석하지 않는다. Source가 가진 trace semantics를 보존할 수 있는 representation을 선택한다.
 

@@ -118,16 +118,16 @@ Wardley Map은 2차원 position 자체가 load-bearing information이므로 port
 Wardley Map은 syntax validity와 **landscape-model fidelity**를 따로 검증한다.
 
 1. Map이 실제 user/need anchor와 capability value chain을 설명하는가.
-1. 모든 component identity가 stable·unique하고 link가 의도한 component를 resolve하는가.
-1. 모든 link가 runtime connectivity가 아니라 source-backed value-chain dependency인가.
-1. 모든 coordinate를 `[visibility, evolution]` 순서로 해석했는가.
-1. Visibility와 evolution position의 evidence/assumption basis가 필요한 수준으로 드러나는가.
-1. `evolve`를 date, schedule 또는 guaranteed outcome으로 오해하지 않았는가.
-1. Sourcing decorator와 inertia가 실제 strategic observation/decision에 근거하는가.
-1. Pipeline의 shared visibility와 custom evolution stage가 실제 model semantics를 보존하는가.
-1. Layout/viewport를 맞추려고 coordinate를 움직이지 않았는가.
-1. Current landscape와 future scenario가 구분되는가.
-1. 너무 복잡하면 dependency를 삭제하거나 좌표를 왜곡하기보다 map scope를 좁혔는가.
+2. 모든 component identity가 stable·unique하고 link가 의도한 component를 resolve하는가.
+3. 모든 link가 runtime connectivity가 아니라 source-backed value-chain dependency인가.
+4. 모든 coordinate를 `[visibility, evolution]` 순서로 해석했는가.
+5. Visibility와 evolution position의 evidence/assumption basis가 필요한 수준으로 드러나는가.
+6. `evolve`를 date, schedule 또는 guaranteed outcome으로 오해하지 않았는가.
+7. Sourcing decorator와 inertia가 실제 strategic observation/decision에 근거하는가.
+8. Pipeline의 shared visibility와 custom evolution stage가 실제 model semantics를 보존하는가.
+9. Layout/viewport를 맞추려고 coordinate를 움직이지 않았는가.
+10. Current landscape와 future scenario가 구분되는가.
+11. 너무 복잡하면 dependency를 삭제하거나 좌표를 왜곡하기보다 map scope를 좁혔는가.
 
 문제가 있으면 좌표를 미세 조정해 그럴듯한 map을 만들지 않는다. User/need, dependency와 evolution reasoning을 먼저 고친다.
 

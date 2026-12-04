@@ -6,14 +6,12 @@ AI Agent Asset과 재사용 가능한 설계·운용 지식을 관리하는 개�
 
 | 목적 | 시작점 |
 | --- | --- |
-| 자산·패턴을 찾아 가져오거나 사용하기 | [이 저장소 사용하기](docs/using-this-repository.md) |
-| 이 저장소를 개발·유지보수하기 | [개발 문서](docs/development/README.md) · [에이전트 지침](AGENTS.md) |
+| 자산·패턴을 찾아 가져오거나 사용하기 | [이 저장소 사용하기](docs/USER-GUIDE.md) |
+| 이 저장소를 개발·유지보수하기 | [개발 문서](docs/DEVELOPMENT.md) |
 
 ## 재사용 경로
 
 | 경로 | 내용 |
 | --- | --- |
 | [`src/`](src/) | 재사용 Agent Asset의 작성 원본 |
-| [`catalog/`](catalog/) | 외부 자산 목록과 재사용 패턴·템플릿 |
-
-원본 관리와 실제 설치·사용의 구분은 [작성 원본과 권한](docs/development/source-authority.md)을 따릅니다.
+| [`catalog/`](catalog/) | 재사용 패턴·템플릿 |

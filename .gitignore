@@ -1,20 +1,15 @@
+!AGENTS.md
+
 # Repository-local state
-/data/
-/tmp/
-/.tmp/
-/.trash/
-/.archive/
+.local
+*.local.*
+/_workspace/
 /.gemini/
 /.codex/
-/.agents/skills/
-/_workspace/
-/mise.local.toml
-/.rulesync/rules/.curated/
-/.rulesync/skills/.curated/
-/rulesync.local.jsonc
-/src/rulesync/rulesync.local.jsonc
+/.rulesync/*/.curated/
 
 # Temporary and backup files
+.tmp/
 *.tmp
 *.tmp.*
 *.origin

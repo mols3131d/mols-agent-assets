@@ -38,11 +38,11 @@ Template/schema/metadata를 실제 생성에 사용할 때는 같은 structural 
 일반적인 흐름은 다음과 같습니다.
 
 1. 현재 작업에 적용할 structural owner를 선택합니다.
-1. Fixed structure, writable area와 required/optional constraint를 해석합니다.
-1. 근거 있는 입력만 writable area에 채웁니다.
-1. Optional area는 contract가 허용할 때만 생략합니다.
-1. Fixed structure와 reserved value가 보존됐는지 확인합니다.
-1. Required value, unresolved placeholder, type 또는 schema violation을 검증합니다.
+2. Fixed structure, writable area와 required/optional constraint를 해석합니다.
+3. 근거 있는 입력만 writable area에 채웁니다.
+4. Optional area는 contract가 허용할 때만 생략합니다.
+5. Fixed structure와 reserved value가 보존됐는지 확인합니다.
+6. Required value, unresolved placeholder, type 또는 schema violation을 검증합니다.
 
 Template selection이 필요한 경우 exact user choice, explicit metadata binding, uniquely applicable template처럼 **더 강한 applicability evidence를 우선**하고 동등한 후보를 임의 선택하지 않습니다.
 

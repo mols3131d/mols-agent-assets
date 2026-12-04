@@ -1,56 +1,43 @@
 [env]
 PYTHONUTF8 = "1"
 
-# CLI tool version authority. Exact pins guarantee zero-drift setup.
-# Tool defaults, version preferences and exceptions: docs/tools/README.md
+# Track current CLI releases; mise.lock records the resolved versions.
 [tools]
-uv = "0.13.6"
-node = "26.13.0"
-rumdl = "0.3.2"
-"npm:@biomejs/biome" = "2.6.3"
-"npm:rulesync" = "43.2.0"
+uv = "latest"
+node = "latest"
+rumdl = "latest"
+"npm:@biomejs/biome" = "latest"
+"npm:rulesync" = "latest"
+lefthook = "latest"
+tombi = "latest"
 
 [settings]
 task.run_auto_install = false
 lockfile = true
 
 [tasks.format]
-description = "Format the entire repository"
+description = "Format and apply safe fixes across the repository"
 run = [
-  "uv run --locked --no-default-groups --group dev ruff check --fix .",
-  "uv run --locked --no-default-groups --group dev ruff format .",
+  "uv run --locked ruff check --fix .",
+  "uv run --locked ruff format .",
   "rumdl fmt .",
-  "rumdl check --fix .",
-  "biome format --write .",
+  "tombi format .",
+  "biome check --write .",
 ]
 
 [tasks.check]
-description = "Validate the repository toolchain and lock state"
+description = "Validate repository configuration and lock state"
 run = [
-  "uv --version",
-  "node --version",
-  "rumdl version",
-  "biome --version",
-  "rulesync --version",
+  "lefthook validate",
   "mise doctor project",
+  "tombi format --check .",
+  "tombi lint .",
   "biome check biome.json",
 ]
 
 [tasks.test]
 description = "Run repository tests"
-run = "uv run --locked --no-default-groups --group test pytest"
-
-[tasks.rulesync-doctor]
-description = "Validate the reusable Rulesync workspace configuration"
-dir = "src/rulesync"
-raw_args = true
-run = "rulesync doctor --strict"
-
-[tasks.rulesync-preview]
-description = "Preview reusable Rulesync projections without writing"
-dir = "src/rulesync"
-raw_args = true
-run = "rulesync generate --dry-run"
+run = "uv run --locked --no-default-groups --group test pytest -q"
 
 # Project state inspection only; never install dependencies or rewrite outputs.
 # Project diagnostics require mise >= 2026.9.6.

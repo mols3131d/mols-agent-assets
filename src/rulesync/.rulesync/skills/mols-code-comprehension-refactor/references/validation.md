@@ -90,12 +90,12 @@ Pre-existing failure가 refactor와 독립된 correctness concern이면 별도 w
 가능하면 동일한 relevant envelope를 변경 전후에 비교한다.
 
 1. Existing contract, caller/usage context와 필요한 tests/characterization으로 baseline을 확인한다. Baseline validation이 실패하면 failure를 pre-existing state로 기록한다.
-1. Candidate transformation의 relevant preservation risk를 확인한다.
-1. Comprehension refactor를 적용한다.
-1. 같은 observable/usage envelope에 대해 relevant validation을 다시 실행한다.
-1. Output, exception, state, side effect, ordering, registration/identity 또는 shape 차이가 없는지 target에 맞게 확인한다. Pre-existing failure가 있었다면 새 failure와 baseline delta를 구분한다.
-1. Type/lint/static check와 refactoring-tool preview는 해당 claim에 맞는 보조 evidence로 사용한다.
-1. Performance-sensitive code라면 repository에 이미 있는 benchmark, profiler evidence 또는 안정적인 비교 방법이 있을 때 before/after를 비교한다.
+2. Candidate transformation의 relevant preservation risk를 확인한다.
+3. Comprehension refactor를 적용한다.
+4. 같은 observable/usage envelope에 대해 relevant validation을 다시 실행한다.
+5. Output, exception, state, side effect, ordering, registration/identity 또는 shape 차이가 없는지 target에 맞게 확인한다. Pre-existing failure가 있었다면 새 failure와 baseline delta를 구분한다.
+6. Type/lint/static check와 refactoring-tool preview는 해당 claim에 맞는 보조 evidence로 사용한다.
+7. Performance-sensitive code라면 repository에 이미 있는 benchmark, profiler evidence 또는 안정적인 비교 방법이 있을 때 before/after를 비교한다.
 
 기존 safeguard가 충분하면 새 test나 benchmark를 만들지 않는다.
 

@@ -125,15 +125,15 @@ Gantt의 proportional time axis는 load-bearing information이다. Portrait view
 Gantt는 syntax validity와 **schedule integrity**를 따로 검증한다. Parser가 입력을 받아들였다는 사실만으로 rendered schedule이 올바르다고 판정하지 않는다.
 
 1. 모든 task ID가 유일하고 모든 `after`/`until` reference가 실제 task에 resolve되는가.
-1. implicit previous-task start가 실제 schedule relation일 때만 남아 있는가.
-1. dependency graph에 source가 뒷받침하지 않는 edge나 cycle이 생기지 않았는가.
-1. explicit date의 precision과 `dateFormat`이 일관되고 source보다 정밀한 시간을 만들지 않았는가.
-1. duration, explicit end와 working calendar 중 무엇이 authoritative한지 보존했는가.
-1. tentative/estimated 값이 committed 또는 observed schedule처럼 보이지 않는가.
-1. `excludes` 같은 calendar rule 뒤의 computed end와 downstream start가 source schedule과 맞는가.
-1. `done`·`active`·`crit`와 milestone/gate가 source snapshot 또는 planning decision을 반영하는가.
-1. task metadata의 field count와 omission이 의도한 form과 일치하며 stray extra comma가 없는가.
-1. date-time, calendar boundary, dense `vert`, compact layout처럼 renderer-sensitive한 조합은 실제 target에서 읽을 수 있는가.
+2. implicit previous-task start가 실제 schedule relation일 때만 남아 있는가.
+3. dependency graph에 source가 뒷받침하지 않는 edge나 cycle이 생기지 않았는가.
+4. explicit date의 precision과 `dateFormat`이 일관되고 source보다 정밀한 시간을 만들지 않았는가.
+5. duration, explicit end와 working calendar 중 무엇이 authoritative한지 보존했는가.
+6. tentative/estimated 값이 committed 또는 observed schedule처럼 보이지 않는가.
+7. `excludes` 같은 calendar rule 뒤의 computed end와 downstream start가 source schedule과 맞는가.
+8. `done`·`active`·`crit`와 milestone/gate가 source snapshot 또는 planning decision을 반영하는가.
+9. task metadata의 field count와 omission이 의도한 form과 일치하며 stray extra comma가 없는가.
+10. date-time, calendar boundary, dense `vert`, compact layout처럼 renderer-sensitive한 조합은 실제 target에서 읽을 수 있는가.
 
 문제가 있으면 styling으로 숨기거나 날짜를 임의 이동하지 않는다. 먼저 schedule facts, reference ID, calendar assumption과 representation choice를 고친다.
 

@@ -89,10 +89,10 @@ Block의 grid를 유지하려고 relationship이나 grouping을 왜곡해야 한
 Block diagram은 **syntax validity와 visual stability를 별도로 검증**한다. 실제 target renderer를 사용할 수 있다면 특히 다음을 확인한다.
 
 1. span이 의도한 row와 width에 머물고 sibling을 밀거나 겹치지 않는가.
-1. nested composite의 child와 border·visible label이 겹치거나 잘리지 않는가.
-1. long label과 non-rectangular shape가 span 안에서 clipping되지 않는가.
-1. edge target과 arrow marker가 source relationship의 endpoint·direction과 일치하는가.
-1. portrait viewport에서 default/auto row가 과도하게 넓어지지 않는가.
+2. nested composite의 child와 border·visible label이 겹치거나 잘리지 않는가.
+3. long label과 non-rectangular shape가 span 안에서 clipping되지 않는가.
+4. edge target과 arrow marker가 source relationship의 endpoint·direction과 일치하는가.
+5. portrait viewport에서 default/auto row가 과도하게 넓어지지 않는가.
 
 문제가 있으면 style tweak보다 grid 단순화, label 축약, span 축소, nesting 축소 또는 diagram split을 먼저 검토한다.
 

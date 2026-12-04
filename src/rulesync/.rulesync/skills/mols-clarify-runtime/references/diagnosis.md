@@ -61,11 +61,11 @@ Input / Context → Decision / Path → Action → Effect → Outcome
 오해했을 때 영향이 큰 순서로 본다.
 
 1. destructive mutation, overwrite, recovery 같은 위험 작업
-1. approval, validation, promotion 같은 gate와 why-not
-1. 외부 process, framework, database, network 작업과 실패
-1. retry, fallback, async handoff와 중요한 causal relation
-1. 중요한 branch, state transition 또는 output effect
-1. 일반적인 내부 진행 상황
+2. approval, validation, promotion 같은 gate와 why-not
+3. 외부 process, framework, database, network 작업과 실패
+4. retry, fallback, async handoff와 중요한 causal relation
+5. 중요한 branch, state transition 또는 output effect
+6. 일반적인 내부 진행 상황
 
 로그가 적거나 많다는 사실 자체는 관찰 공백의 근거가 아니다.
 

@@ -82,14 +82,14 @@ Packet diagram은 fixed range를 강하게 암시한다.
 Packet Diagram은 syntax validity와 **bit-layout integrity**를 따로 검증한다.
 
 1. 첫 field부터 마지막 fixed field까지 bit range가 source와 정확히 일치하는가.
-1. 모든 range가 inclusive라는 전제로 width를 다시 계산했는가.
-1. Explicit range와 `+N`을 섞었다면 다음 start bit를 독립적으로 재계산했는가.
-1. Gap, overlap, reserved bits와 padding을 source 없이 발명하지 않았는가.
-1. Variable-length field를 fixed-size rectangle로 오해시키지 않았는가.
-1. Unit, endianness와 bit-numbering convention처럼 syntax가 소유하지 않는 protocol fact를 별도로 보존했는가.
-1. Renderer의 visual row wrap을 실제 protocol boundary로 읽히게 만들지 않았는가.
-1. Excerpt를 renumber하거나 preview range를 full packet layout처럼 제시하지 않았는가.
-1. 긴 packet이 unreadable하면 field semantics를 바꾸기보다 header/substructure별 split이나 table을 검토했는가.
+2. 모든 range가 inclusive라는 전제로 width를 다시 계산했는가.
+3. Explicit range와 `+N`을 섞었다면 다음 start bit를 독립적으로 재계산했는가.
+4. Gap, overlap, reserved bits와 padding을 source 없이 발명하지 않았는가.
+5. Variable-length field를 fixed-size rectangle로 오해시키지 않았는가.
+6. Unit, endianness와 bit-numbering convention처럼 syntax가 소유하지 않는 protocol fact를 별도로 보존했는가.
+7. Renderer의 visual row wrap을 실제 protocol boundary로 읽히게 만들지 않았는가.
+8. Excerpt를 renumber하거나 preview range를 full packet layout처럼 제시하지 않았는가.
+9. 긴 packet이 unreadable하면 field semantics를 바꾸기보다 header/substructure별 split이나 table을 검토했는가.
 
 문제가 있으면 parser를 통과시키기 위해 protocol fact를 추가하지 않는다. Source layout을 보존할 수 있는 representation으로 전환한다.
 

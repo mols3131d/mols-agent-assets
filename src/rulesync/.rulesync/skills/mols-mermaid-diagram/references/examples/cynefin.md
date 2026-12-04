@@ -155,16 +155,16 @@ Cynefin은 fixed framework-style geometry를 사용한다.
 Cynefin Diagram은 syntax validity와 **sense-making fidelity**를 따로 검증한다.
 
 1. 각 item이 task의 영구 속성이 아니라 구체적인 current context를 나타내는가.
-1. Domain assignment가 source-backed judgment이며 필요한 uncertainty가 드러나는가.
-1. Source의 Aporetic/Confused terminology와 Mermaid `confusion` keyword 사이의 notation mismatch를 필요 이상으로 평탄화하지 않았는가.
-1. 각 domain을 한 번만 선언하고 repeated block 때문에 이전 item을 잃지 않았는가.
-1. Transition이 실제 domain movement/evidence를 나타내며 workflow나 runtime edge로 과해석되지 않는가.
-1. Transition을 특정 item movement처럼 보이게 하면서 item identity 근거를 잃지 않았는가.
-1. Source 없이 linear maturity path나 catastrophic transition을 추가하지 않았는가.
-1. Declaration/render position, color와 boundary geometry를 priority·magnitude·probability 또는 canonical framework semantics로 과해석하지 않았는가.
-1. Central-area overflow와 main-domain density 때문에 item identity가 숨겨지지 않는가.
-1. Empty domain이나 partial diagram을 complete organizational inventory처럼 해석하지 않았는가.
-1. Exact history/process가 필요한데 Cynefin framework가 그 역할을 대신하고 있지 않은가.
+2. Domain assignment가 source-backed judgment이며 필요한 uncertainty가 드러나는가.
+3. Source의 Aporetic/Confused terminology와 Mermaid `confusion` keyword 사이의 notation mismatch를 필요 이상으로 평탄화하지 않았는가.
+4. 각 domain을 한 번만 선언하고 repeated block 때문에 이전 item을 잃지 않았는가.
+5. Transition이 실제 domain movement/evidence를 나타내며 workflow나 runtime edge로 과해석되지 않는가.
+6. Transition을 특정 item movement처럼 보이게 하면서 item identity 근거를 잃지 않았는가.
+7. Source 없이 linear maturity path나 catastrophic transition을 추가하지 않았는가.
+8. Declaration/render position, color와 boundary geometry를 priority·magnitude·probability 또는 canonical framework semantics로 과해석하지 않았는가.
+9. Central-area overflow와 main-domain density 때문에 item identity가 숨겨지지 않는가.
+10. Empty domain이나 partial diagram을 complete organizational inventory처럼 해석하지 않았는가.
+11. Exact history/process가 필요한데 Cynefin framework가 그 역할을 대신하고 있지 않은가.
 
 문제가 있으면 domain label을 억지로 확정하지 않는다. Context와 evidence를 더 좁히거나 uncertainty를 유지한 채 다른 representation을 병행한다.
 

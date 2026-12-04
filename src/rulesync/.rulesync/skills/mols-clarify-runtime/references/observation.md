@@ -21,8 +21,8 @@ Runtime behavior를 이해하려고 바로 maintained logging이나 instrumentat
 일반적인 선택 순서:
 
 1. 질문을 직접 재현하는 기존 isolated test case
-1. 안전하게 실행 가능한 관련 command, task, request 또는 entrypoint
-1. 더 넓은 integration 실행
+2. 안전하게 실행 가능한 관련 command, task, request 또는 entrypoint
+3. 더 넓은 integration 실행
 
 전체 suite나 application을 돌리는 것보다 질문에 필요한 input과 boundary만 실행할 수 있으면 그것을 우선한다. 반대로 더 작은 command라도 destructive mutation, 외부 호출, 비용 발생 또는 production 영향이 있으면 “작다”는 이유로 실행하지 않는다.
 
