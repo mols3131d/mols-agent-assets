@@ -1,6 +1,6 @@
 ---
-name: "[Issue]"
-about: "[추적할 문제 또는 작업 목표를 정의합니다.]"
+name: "Issue"
+about: "추적할 문제 또는 작업 목표를 정의합니다."
 ---
 
 ## Summary
