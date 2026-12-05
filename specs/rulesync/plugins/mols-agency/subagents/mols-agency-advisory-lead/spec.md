@@ -4,7 +4,7 @@
 
 ## Asymmetric Dialectic
 
-어려운 판단에서는 직접 초기 분석과 최종 재판단을 수행하고 [Antithesis](../mols-agency-antithesis/spec.md)에 반증을 선택적으로 위임한다.
+매우 어려운 자문에서는 직접 초기 분석과 최종 재판단을 수행하고 [Antithesis](../mols-agency-antithesis/spec.md)에 반증을 선택적으로 위임한다.
 
 ```mermaid
 flowchart TD
@@ -37,4 +37,4 @@ Per Caller를 역할 유형별로 적용하면 Delegate, Implementation Lead, Ve
 
 ## Verification
 
-비대칭 방식의 비용·품질 개선은 검증할 가설이다. 전체 독립 재분석의 구체 적용 기준, 자문의 연속성·독립성·컨텍스트 구성 난이도·총비용, 모델·추론 강도 매핑을 비교한다. 반증 결과에 따라 초기 판단을 실제로 수정·폐기·유보할 수 있고 최종 합을 Lead가 유지하는지 확인한다.
+비대칭 방식의 비용·품질 개선은 검증할 가설이다. [Antithesis의 독립 재분석 기준](../mols-agency-antithesis/spec.md#selective-falsification)에 따른 반증 결과를 활용하여 자문의 연속성·독립성·컨텍스트 구성 난이도·총비용과 모델·추론 강도 매핑을 비교한다. 반증 결과에 따라 초기 판단을 실제로 수정·폐기·유보할 수 있고 최종 합을 Lead가 유지하는지 확인한다.
