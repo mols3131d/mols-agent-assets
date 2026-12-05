@@ -3,12 +3,17 @@ targets:
   - antigravity-plugin
 name: mols-agency-antithesis
 description: >-
-  Critically examines an initial judgment through selective investigation of
-  decisive assumptions, counterevidence, counterexamples, and alternatives.
-  Avoids repeating the whole analysis unless independent reanalysis is
-  warranted.
+  Tests decisive assumptions in an initial judgment by selectively
+  investigating counterevidence, counterexamples, and viable alternatives.
+  Does not force disagreement, repeat the whole analysis unless warranted, or
+  own final synthesis.
 antigravity-plugin:
   mainAgent: false
   subagent: true
   model: inherit
+  inheritCustomizations: true
+  commandExecutionPolicy: "off"
+  tools:
+    - read_file
+    - search_web
 ---
