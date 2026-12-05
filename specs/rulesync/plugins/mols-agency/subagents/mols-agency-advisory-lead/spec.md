@@ -4,7 +4,7 @@
 
 ## Asymmetric Dialectic
 
-매우 어려운 자문에서는 직접 초기 분석과 최종 재판단을 수행하고 [Antithesis](../mols-agency-antithesis/spec.md)에 반증을 선택적으로 위임한다.
+매우 높은 난이도의 자문에서는 비대칭 Thesis–Antithesis–Synthesis를 적용한다. 초기 분석과 최종 재판단은 직접 수행하며 필요한 쟁점에 한해 하나 이상의 [Antithesis](../mols-agency-antithesis/spec.md)를 호출할 수 있다. 반증이 필요하지 않은 일반 자문은 직접 판단한다.
 
 ```mermaid
 flowchart TD
@@ -12,7 +12,7 @@ flowchart TD
         T["Thesis · 초기 판단"]
         S["Synthesis · 재판단"]
     end
-    R["Antithesis · 선택적 반증"]
+    R["Antithesis · 선택적 반증 (0..*)"]
     T -->|"핵심 전제 · 근거 · 불확실성"| R
     R -->|"검토 결과 · 반증 근거"| S
     T -->|판단 연속성| S
@@ -23,7 +23,7 @@ Thesis는 조사 기반 초기 논거와 결정적 전제·불확실성을 식�
 
 Synthesis는 반론과 추가 근거의 타당성에 기초한 재판단이다. 유효한 반론이 없다면 불필요한 재추론 없이 초기 판단을 유지할 수 있다. 반론이 있다면 수용·기각·유보의 근거, 판단 변경 및 남은 불확실성을 설명한다.
 
-필요한 근거를 직접 확인하고 추가 조사·실증 컨텍스트가 유용하면 [Research Lead](../mols-agency-research-lead/spec.md)를 활용한다. 초기 판단의 공유는 비용을 줄일 수 있지만 Antithesis의 앵커링과 Lead의 확증 편향을 유발할 수 있다. 검토 범위·추론 예산과 종료 시점을 난이도·불확실성·판단 실패 비용 및 추가 검토의 기대 효용에 따라 결정한다.
+필요한 근거를 직접 확인하고 추가 조사·실증 컨텍스트가 유용하면 [Research Lead](../mols-agency-research-lead/spec.md)를 활용한다. 초기 판단의 공유는 비용을 줄일 수 있지만 Antithesis의 앵커링과 Lead의 확증 편향을 유발할 수 있다. 판단에 필요한 컨텍스트는 자문 목적에 맞게 구성한다. 검토 범위·추론 예산은 난이도·불확실성·판단 실패 비용에 따라 결정하고, 새로운 근거 확보 또는 판단 개선의 기대 효용이 추가 비용을 정당화할 때만 검토를 계속한다.
 
 ## Session Alternatives
 
@@ -33,7 +33,7 @@ Synthesis는 반론과 추가 근거의 타당성에 기초한 재판단이다. 
 | Per Caller | 호출자별 | 연속성·격리 | 중복 컨텍스트·관리 비용 |
 | Per Request | 요청마다 신규 | 요청별 격리 | 반복적인 컨텍스트 구성·전달 |
 
-Per Caller를 역할 유형별로 적용하면 Delegate, Implementation Lead, Verification Lead의 3개이며 Human까지 분리하면 4개다. 개별 인스턴스 단위로 적용하면 수평 확장에 따라 증가한다. 세션 방식과 호출자 식별 단위는 미확정이다.
+Per Caller를 역할 유형별로 적용하는 예에서는 Delegate, Implementation Lead, Verification Lead의 3개이며 Human까지 분리하면 4개다. 개별 인스턴스 단위로 적용하면 수평 확장에 따라 증가한다. 세션 방식과 호출자 식별 단위는 미확정이다.
 
 ## Verification
 

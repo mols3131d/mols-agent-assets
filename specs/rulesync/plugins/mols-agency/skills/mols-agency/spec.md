@@ -4,9 +4,9 @@
 
 ## Entry and Dispatch
 
-사용자가 팀 운영을 요청할 때 현재 실행 주체에 Delegate 역할을 부여하는 Skill을 공통 진입점으로 삼는다. 별도의 Delegate Custom Agent가 필요하다면 벤더별 진입 방식의 효용을 검증한다.
+사용자가 팀 운영을 요청할 때 현재 실행 주체에 Delegate 역할을 부여하는 Skill을 공통 진입점으로 설계한다. 이는 Notion의 역할 정의를 구현하기 위한 후속 설계 선택이며, 특정 벤더에서 자동 활성화된다는 보장은 아니다. 별도의 Delegate Custom Agent가 필요하다면 벤더별 진입 방식의 효용을 검증한다.
 
-[Horizontal Scaling](../../spec.md#horizontal-scaling) 계약에 따라 독립 구현·검증 범위를 나누고 필요한 Lead를 직접 호출한다. 전달하는 작업에는 목표·제약·담당 범위·인터페이스·통합 담당자·필요한 원자료를 포함한다. 연구와 자문은 별도 지시 계층이 아니라 독립 지원 영역을 활용한다.
+독립 구현·검증의 분할 및 직접 호출은 [Horizontal Scaling](../../spec.md#horizontal-scaling)을 따른다. 전달하는 작업에는 목표·제약·담당 범위·인터페이스·통합 담당자·필요한 원자료를 포함한다. 연구와 자문의 호출 관계는 [팀 아키텍처](../../spec.md#architecture)를 따른다.
 
 ## Result Aggregation
 

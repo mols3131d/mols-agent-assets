@@ -4,13 +4,13 @@
 
 ## Packaging Boundary
 
-Rulesync v43.18.0 조사 기준 Codex 전용 플러그인 패키징 타깃이 없으므로 `codexcli` 변환과 별도 패키징·설정 절차의 조합을 검토한다. 목표는 공통 Skill과 네이티브 Custom Agent를 활용하는 것이며 실행 엔진을 새로 구현하지 않는다.
+Rulesync v43.18.0 조사 기준 Codex 전용 플러그인 패키징 타깃이 없으므로 `codexcli` 변환과 별도 패키징·설정 절차의 조합을 검토한다. 공통 Skill과 네이티브 Custom Agent를 활용하는 방법의 적합성을 검증한다.
 
 | 공통 계약 | 검토할 구현 |
 | --- | --- |
 | Delegate 진입 | 네이티브 Plugin Skill |
 | Lead·specialist | Custom Agent TOML 변환 및 런타임 등록 |
-| 공통 Rule | Skill 활성화 지침 또는 필요한 별도 AGENTS.md |
+| 공통 Rule | [Rule의 적용 결정](../rules/overview/spec.md#open-decision)에 따라 Skill 활성화 지침 또는 별도 `AGENTS.md` 설정 검토 |
 | 권한·의존성 | Codex Sandbox, 작업공간·설정 및 네이티브 호출 기능 |
 | 모델·추론 | Custom Agent에서 지원하는 설정으로 매핑 |
 
@@ -24,7 +24,7 @@ Rulesync v43.18.0 조사 기준 Codex 전용 플러그인 패키징 타깃이 �
 
 - Rulesync 변환과 네이티브 패키지 형식 및 설치 후 Agent 발견·설정 재로딩.
 - 동일 Lead의 복수 호출 및 중첩 호출, 역할별 모델·추론 적용.
-- Rule·Skill 로딩 및 임시 실험을 허용하면서 보호 대상의 변경을 제한하는 실제 권한 정책.
+- 채택된 Rule·Skill 로딩 및 [공통 권한 계약](../spec.md#context-and-permissions)의 실제 강제 여부.
 - 사용자 설정을 보존하는 설치·업데이트·제거·복구.
 
 ## References

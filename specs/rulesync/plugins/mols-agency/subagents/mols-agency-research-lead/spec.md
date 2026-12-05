@@ -8,7 +8,7 @@
 
 ## Analysis Delegation
 
-결과 해석·평가의 난이도가 별도의 분석 컨텍스트를 정당화할 때 [Analyst](../mols-agency-analyst/spec.md)를 이용한다. 단순 조사에는 추가 분석 역할을 호출하지 않는다. 분석의 근거와 한계를 검토한 뒤 연구 결과에 반영한다.
+결과 해석·평가의 난이도가 별도의 분석 컨텍스트를 정당화할 때 [Analyst](../mols-agency-analyst/spec.md)를 이용한다. 단순 조사에는 추가 분석 역할을 호출하지 않는다. Research Lead가 분석의 근거와 한계를 검토하여 연구 결과에 반영하고, 연구 결과 전체의 정합성과 근거에 책임진다. 호출자가 최종 의사결정권을 유지한다.
 
 ## Verification
 

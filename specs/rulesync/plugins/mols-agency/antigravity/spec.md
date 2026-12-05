@@ -4,13 +4,13 @@
 
 ## Native Projection
 
-Rulesync의 `antigravity-plugin` 타깃으로 Rule·Skill·Subagent를 네이티브 패키지에 생성한다. Subagent의 벤더별 Frontmatter는 원본의 `antigravity-plugin` 섹션에서 변환한다. 변환한 컴포넌트를 수동으로 중복 관리하지 않는다. 출력 루트 이름과 논리적 플러그인 이름이 다르므로 manifest의 `name`은 플러그인 식별자를 명시한다.
+Rulesync의 `antigravity-plugin` 타깃으로 채택된 Rule·Skill·Subagent를 네이티브 패키지에 생성한다. Subagent의 벤더별 Frontmatter는 원본의 `antigravity-plugin` 섹션에서 변환한다. 변환한 컴포넌트를 수동으로 중복 관리하지 않는다. 출력 루트 이름과 논리적 플러그인 이름이 다르므로 manifest의 `name`은 플러그인 식별자를 명시한다.
 
-Advisory Lead의 Human 직접 자문은 Main Agent 진입 방식으로 표현한다. 그 외 역할의 실제 등록 및 Delegate Skill 진입과의 관계는 설치 후 확인한다. `agents`에 선언하는 상대 경로는 생성된 네이티브 패키지에서 해석되어야 한다. 이 선언이 엄격한 호출 allowlist인지는 검증되지 않았다.
+Advisory Lead의 Human 직접 자문은 Main Agent 진입 방식으로 표현한다. Rule의 필요성 및 적용 범위는 [Overview Rule Spec](../rules/overview/spec.md#open-decision)이 결정하며, 네이티브 Rule 로딩은 그 결정에 맞춰 검증한다. 그 외 역할의 실제 등록 및 Delegate Skill 진입과의 관계는 설치 후 확인한다. `agents`에 선언하는 상대 경로는 생성된 네이티브 패키지에서 해석되어야 한다. 이 선언이 엄격한 호출 allowlist인지는 검증되지 않았다.
 
 ## Capability Mapping
 
-서브에이전트별 실제 모델·도구·명령 실행 정책은 [공통 작성 원본](../../../../../src/rulesync/plugins/mols-agency/subagents)이 소유한다. 설정 변경은 역할 PRD의 모델 목적 및 공통 권한 계약을 충족해야 한다. Verification Lead 및 Analyst에 더 높은 모델 등급을 배분한 이유는 검증·해석 품질의 개선 가능성이며 비교 평가를 통해 조정한다.
+서브에이전트별 실제 모델·도구·명령 실행 정책은 [공통 작성 원본](../../../../../src/rulesync/plugins/mols-agency/subagents)이 소유한다. 설정 변경은 [공통 모델·추론 요구사항](../prd.md#core-requirements), 역할 PRD의 고유 모델 목적 및 [공통 권한 계약](../spec.md#context-and-permissions)을 충족해야 한다. Verification Lead 및 Analyst에 더 높은 모델 등급을 배분한 이유는 검증·해석 품질의 개선 가능성이며 비교 평가를 통해 조정한다.
 
 실증 역할에 셸 실행을 허용할 경우 실행 작업의 관리 능력도 보존한다. 위임을 담당하는 역할에는 호출과 결과 관리에 필요한 도구가 함께 제공되어야 한다. 프로젝트 Rule·Hook을 잃지 않기 위해 사용자화 상속을 유지하는 설계를 택했다. 불필요한 Skill·Agent·MCP 노출을 통제하는 방식은 검증 대상이다.
 
