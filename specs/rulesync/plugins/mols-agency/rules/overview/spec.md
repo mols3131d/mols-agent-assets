@@ -1,5 +1,7 @@
 # Overview Rule Spec
 
+요구사항과 Non-goals는 [prd.md](prd.md)를 따른다.
+
 ## Scope
 
 대응 자산: `src/rulesync/plugins/mols-agency/rules/overview.md`. 플러그인 공통 운영 원칙의 런타임 적용을 위한 초기 설계이며, Notion의 실행 원칙과 [공통 명세](../../spec.md)에 근거한다. 실제 Rule 본문은 아직 작성하지 않았다.

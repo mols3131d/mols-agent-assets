@@ -1,5 +1,7 @@
 # Analyst Spec
 
+요구사항과 Non-goals는 [prd.md](prd.md)를 따른다.
+
 대응 자산: `src/rulesync/plugins/mols-agency/subagents/mols-agency-analyst.md`. [공통 명세](../../spec.md)와 [Research Lead 명세](../mols-agency-research-lead/spec.md)의 연구 계약을 따른다.
 
 ## Responsibility

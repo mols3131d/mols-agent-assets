@@ -82,7 +82,7 @@ Delegate가 동일 역할의 복수 인스턴스를 직접 호출한다. 일반 
 | Antigravity | [Antigravity Spec](antigravity/spec.md) |
 | Codex | [Codex Spec](codex/spec.md) |
 
-공통 명세에는 벤더별 구현 값을 반복하지 않는다. PRD는 목적과 우선순위, 이 문서는 공통 구조와 제약, 자산 명세는 고유한 책임과 설계 의도, 벤더 명세는 구현 차이, src는 실제 실행 지침·설정, tests는 검증 구현을 소유한다. 실행 계약 변경 시 관련 명세와 검증을 함께 검토한다.
+공통 명세에는 벤더별 구현 값을 반복하지 않는다. Plugin PRD는 전체 목적과 우선순위, 이 문서는 공통 구조와 제약을 소유한다. Rule·Skill·Subagent의 고유 요구사항과 Non-goals는 각 자산의 prd.md, 역할별 설계·행동 계약과 검증 조건은 같은 디렉토리의 spec.md에 둔다. 벤더 명세는 구현 차이만 다루며 별도 PRD를 두지 않는다. src는 실제 실행 지침·설정, tests는 검증 구현을 소유한다. 실행 계약 변경 시 관련 명세와 검증을 함께 검토한다.
 
 ## Verification and Open Decisions
 

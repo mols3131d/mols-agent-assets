@@ -1,5 +1,7 @@
 # Mols Agency Skill Spec
 
+요구사항과 Non-goals는 [prd.md](prd.md)를 따른다.
+
 ## Responsibility
 
 대응 자산: `src/rulesync/plugins/mols-agency/skills/mols-agency/SKILL.md`. Human의 권한 대리인인 Delegate의 공통 진입점으로 설계한다. 사용자가 팀 운영을 요청할 때 현재 실행 주체가 Delegate 역할을 수행하도록 하는 초기 구현 방향이며, 실제 Skill 본문은 미작성이다.

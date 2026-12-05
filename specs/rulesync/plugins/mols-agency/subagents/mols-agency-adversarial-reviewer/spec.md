@@ -1,5 +1,7 @@
 # Adversarial Reviewer Spec
 
+요구사항과 Non-goals는 [prd.md](prd.md)를 따른다.
+
 대응 자산: `src/rulesync/plugins/mols-agency/subagents/mols-agency-adversarial-reviewer.md`. [공통 명세](../../spec.md)와 [Verification Lead 명세](../mols-agency-verification-lead/spec.md)의 검증 계약을 따른다.
 
 ## Responsibility and Scope
