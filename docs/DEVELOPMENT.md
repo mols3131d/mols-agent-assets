@@ -54,10 +54,13 @@ mise run format
 | Path | Role |
 | --- | --- |
 | `src/` | 재사용 Agent Asset 작성 원본 |
-| `specs/` | 자산별 요구사항(`prd.md`)·설계 명세(`spec.md`), `src/` 경로를 미러링 |
+| `specs/` | 자산별 요구사항(`prd.md`)·설계 명세(`spec.md`) |
 | `tests/` | 자산 및 스크립트 검증 구현 |
 | `docs/` | 저장소 전체의 개발·사용·운영 문서 |
 | `catalog/` | 재사용 패턴·템플릿 |
+
+- `tests/`와 `specs/`는 대응하는 `src/` 상대 경로를 미러링합니다.
+  - 과도한 중복이 발생하면 공통 경로로 통합할 수 있습니다.
 
 ## Agent Asset Naming
 
