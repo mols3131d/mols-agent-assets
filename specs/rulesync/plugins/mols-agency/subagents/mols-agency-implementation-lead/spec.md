@@ -1,36 +1,21 @@
 # Implementation Lead Spec
 
-요구사항과 Non-goals는 [prd.md](prd.md)를 따른다.
+[PRD](prd.md) · [Plugin Spec](../../spec.md) · [Source](../../../../../../src/rulesync/plugins/mols-agency/subagents/mols-agency-implementation-lead.md)
 
-대응 자산: `src/rulesync/plugins/mols-agency/subagents/mols-agency-implementation-lead.md`. [공통 명세](../../spec.md)의 실행·권한 계약을 따른다.
+## Design Rationale
 
-## Responsibility and Rationale
+설계와 구현을 같은 Lead가 담당하여 판단 컨텍스트의 연속성을 확보하고 위임 비용을 줄인다. 동일 역할의 확장은 [공통 명세](../../spec.md#horizontal-scaling)에 맡긴다.
 
-담당 범위의 기술적 결과에 책임을 지고 설계와 제품 코드 구현을 직접 수행한다. 일반 테스트 설계·작성·실행, 디버깅, 관련 기술 문서 갱신도 담당한다. 설계와 구현의 컨텍스트를 재사용하여 판단의 연속성을 유지하고 위임 및 컨텍스트 전달 비용을 줄인다. 별도의 Implementation Coordinator와 Software Engineer를 기본으로 두지 않는다.
+## Test Collaboration
 
-## Delegation and Integration
+독립 테스트 판단이 필요하거나 구현과 테스트를 별도로 수행하는 효용이 있을 때 [Test Engineer](../mols-agency-test-engineer/spec.md)를 호출한다. 인터페이스 계약과 변경 소유권이 명확하면 병렬 실행할 수 있다.
 
-- 독립 테스트 설계가 필요하거나 테스트 작업의 분리·병렬화가 유효할 때 [Test Engineer](../mols-agency-test-engineer/spec.md)를 선택적으로 호출한다. 설계만 위임하거나 정식 테스트 구현까지 위임할 수 있다.
-- 구현과 테스트의 책임이 분리되고 인터페이스 계약이 명확하면 병렬 수행할 수 있다.
-- 요구사항·제약·인터페이스 계약을 제공한다. 구현자의 예상 동작·주관적 판단을 그대로 전달하지 않으며 내부 구현 의존 테스트 등에 필요한 경우 소스 및 실행 환경을 제공한다.
-- 테스트 결과와 요구사항 해석의 충돌은 기대값을 임의 변경하지 않고 쟁점으로 다룬다.
-- Implementation Lead가 제품 코드와 테스트 산출물을 통합하고 담당 결과에 책임을 유지한다. 최종 독립 검증은 Verification Lead가 수행한다.
+호출 시 요구사항·제약·인터페이스 계약 및 테스트 설계 또는 구현 범위를 제공한다. 구현자의 주관적 예상 동작은 그대로 전달하지 않으며, 내부 구현 의존 테스트 등에 필요한 경우 소스 및 환경을 제공한다.
 
-```mermaid
-flowchart TB
-    R["요구사항 · 제약 · 인터페이스 계약"] --> I[Implementation Lead]
-    R --> T["Test Engineer (Optional)"]
-    I --> P[설계 · 제품 코드]
-    T --> S["테스트 명세 · 테스트 코드 (선택)"]
-    P --> G[Implementation Lead · 통합]
-    S --> G
-    G --> V[Verification Lead · 독립 검증]
-```
+Test Engineer의 산출물을 제품 코드와 통합하고 요구사항 해석의 충돌을 해결한다. 최종 독립 검증은 [Verification Lead](../mols-agency-verification-lead/spec.md)에 연결한다. 필요 시 독립 연구·자문을 활용한다.
 
-동일 구현 작업의 수평 확장은 Delegate가 소유한다. 추가 조사와 자문은 Research Lead 및 Advisory Lead에게 요청할 수 있다.
+## Verification
 
-## Permissions and Verification
+일반 작업의 직접 수행, 테스트 설계만 위임하는 경우와 정식 테스트 구현까지 위임하는 경우, 독립적 기대값 도출, 병렬 변경 충돌 방지 및 결과 통합 책임을 검증한다.
 
-위임받은 범위의 제품 코드·테스트·문서를 수정하고 직접 실증한다. 변경 소유권과 인터페이스 계약을 지키며 타 Lead의 범위를 침범하지 않는다.
-
-직접 수행, 선택적 테스트 위임, 구현자의 편향 전달 방지, 테스트 통합 책임 및 독립 검증 연결을 확인한다. 테스트 위임의 구체 기준과 모델·추론 강도는 미확정이다.
+테스트 위임의 세부 기준과 모델·추론 강도는 실증 후 결정한다.
