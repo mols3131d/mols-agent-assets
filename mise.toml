@@ -19,28 +19,28 @@ lockfile = true
 description = "Set up the development environment and Git hooks"
 run = [
   "mise run sync",
-  "mise exec -- lefthook install",
+  "mise exec lefthook -- lefthook install",
 ]
 
 [tasks.update]
 description = "Update project tools, dependencies, and agent assets"
 run = [
-  "mise upgrade --local --no-prune",
-  "mise exec -- uv sync --upgrade --all-groups",
-  "mise exec -- rulesync install --update",
-  "mise exec -- rulesync generate",
-  "mise exec -- rulesync gitignore",
+  "mise upgrade --no-global --no-prune",
+  "mise exec uv -- uv sync --upgrade --all-groups",
+  "mise exec npm:rulesync -- rulesync install --update",
+  "mise exec npm:rulesync -- rulesync generate",
+  "mise exec npm:rulesync -- rulesync gitignore",
 ]
 
 [tasks.sync]
 description = "Sync the development environment and agent assets from lockfiles"
 run = [
-  "mise install --locked",
-  "mise exec -- uv python install --no-bin",
-  "mise exec -- uv sync --locked --all-groups --no-python-downloads",
-  "mise exec -- rulesync install --frozen",
-  "mise exec -- rulesync generate",
-  "mise exec -- rulesync gitignore",
+  "mise install --locked uv node rumdl \"npm:@biomejs/biome\" \"npm:rulesync\" lefthook tombi",
+  "mise exec uv -- uv python install --no-bin",
+  "mise exec uv -- uv sync --locked --all-groups --no-python-downloads",
+  "mise exec npm:rulesync -- rulesync install --frozen",
+  "mise exec npm:rulesync -- rulesync generate",
+  "mise exec npm:rulesync -- rulesync gitignore",
 ]
 
 [tasks.format]
