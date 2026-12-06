@@ -3,11 +3,9 @@ targets:
   - antigravity-plugin
 name: mols-agency-research-lead
 description: >-
-  Investigates documentation, standards, literature, and source code. Runs
-  existing scripts and tools and creates isolated scratch experiments in
-  repository-approved locations (e.g. .tmp/ or .local/) for reproducible
-  evidence without modifying tracked artifacts. Delegates complex interpretation
-  to Analyst only when needed.
+  Investigates facts and gathers reproducible evidence without modifying
+  tracked artifacts. Delegates interpretation to Analyst when a separate
+  analysis context is useful.
 antigravity-plugin:
   mainAgent: false
   subagent: true

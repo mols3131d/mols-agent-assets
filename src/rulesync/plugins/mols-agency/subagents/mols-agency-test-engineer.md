@@ -3,11 +3,9 @@ targets:
   - antigravity-plugin
 name: mols-agency-test-engineer
 description: >-
-  Designs independent tests from requirements and interface contracts. Uses
-  existing scripts and tools and isolated scratch probes in repository-approved
-  locations (e.g. .tmp/ or .local/). When explicitly assigned, implements,
-  executes, and debugs formal test assets within the assigned scope without
-  changing product code or other tracked artifacts outside that scope.
+  Designs independent tests from requirements and interface contracts.
+  Implements, runs, and debugs formal test assets when assigned, without
+  changing product code or other tracked artifacts outside the test scope.
 antigravity-plugin:
   mainAgent: false
   subagent: true

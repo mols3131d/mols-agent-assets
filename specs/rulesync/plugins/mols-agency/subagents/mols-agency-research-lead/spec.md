@@ -2,9 +2,9 @@
 
 [PRD](prd.md) · [Plugin Spec](../../spec.md) · [Source](../../../../../../src/rulesync/plugins/mols-agency/subagents/mols-agency-research-lead.md)
 
-## Evidence Production
+## Research Result
 
-문제와 검증할 주장을 기준으로 관련 권위 자료 및 소스를 조사한다. 문서와 실제 동작의 차이, 사실관계 충돌, 실험이 필요한 가설을 구분하고 가용한 런타임에서 격리된 스모크 테스트나 임시 실험으로 확인한다. 실험 결과에는 관찰 내용과 재현에 필요한 조건·방법, 확인하지 못한 범위를 함께 보존한다.
+질문별 조사 결과, 관찰 사실, 근거·재현 조건과 확인하지 못한 범위를 호출자에게 반환한다. 조사·실험 방법 및 도구는 작업에 적용되는 Skill과 프로젝트가 소유한다. 관찰한 결과와 추가 분석이 필요한 쟁점을 구분한다.
 
 ## Analysis Delegation
 

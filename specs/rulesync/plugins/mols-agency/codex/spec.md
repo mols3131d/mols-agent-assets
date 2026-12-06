@@ -11,14 +11,14 @@ Rulesync v43.18.0 조사 기준 Codex 전용 플러그인 패키징 타깃이 �
 | Delegate 진입 | 사용자 대면 Main Agent에서 [Mols Agency Skill](../skills/mols-agency/spec.md) 활성화 검토. Delegate를 호출 가능한 Custom Agent로 등록하지 않음 |
 | Lead·specialist | Custom Agent TOML 변환 및 런타임 등록 |
 | 공통 Rule | [Rule의 적용 결정](../rules/overview/spec.md#open-decision)에 따라 Skill 활성화 지침 또는 별도 `AGENTS.md` 설정 검토 |
-| 권한·의존성 | Codex Sandbox, 작업공간·설정 및 네이티브 호출 기능 |
+| 권한·의존성 | 지원되는 네이티브 호출·Sandbox·작업공간 제약. 실제 경로·명령·승인 설정은 대상 프로젝트가 소유 |
 | 모델·추론 | Custom Agent에서 지원하는 설정으로 매핑 |
 
 ## Setup and Lifecycle
 
 플러그인 설치만으로 Custom Agent 또는 패키지 캐시의 AGENTS.md가 자동 적용된다고 가정하지 않는다. 필요하면 사용자 승인 기반 Setup/Onboarding을 검토한다. 등록·설정 재로딩, 사용자·프로젝트 설치 범위, 업데이트·제거 시 충돌 및 복구, 기존 사용자 설정·지침의 보존을 함께 설계한다.
 
-패키징 방법 및 네이티브 등록의 구체 구현은 검증 후 결정한다. 해당 기능이 지원되지 않을 경우 공통 요구사항과의 차이를 명시한다.
+패키징 방법 및 네이티브 등록의 구체 구현은 검증 후 결정한다. 해당 기능이 지원되지 않을 경우 공통 요구사항과의 차이를 명시한다. 지원되지 않는 역할별 제한을 임의 설정 필드나 자연어만으로 강제한다고 표현하지 않는다.
 
 ## Verification
 

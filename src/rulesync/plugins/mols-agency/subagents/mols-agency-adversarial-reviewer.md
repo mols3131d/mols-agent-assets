@@ -4,10 +4,8 @@ targets:
 name: mols-agency-adversarial-reviewer
 description: >-
   Investigates targeted defects, counterexamples, violated assumptions, and
-  failure conditions. Uses existing scripts and tools and creates isolated
-  scratch reproductions in repository-approved locations (e.g. .tmp/ or
-  .local/) without modifying tracked artifacts. Reports reproducible findings
-  without repeating general review or issuing a final verdict.
+  failure conditions. Returns evidence without modifying tracked artifacts,
+  repeating general review, or issuing the final verification verdict.
 antigravity-plugin:
   mainAgent: false
   subagent: true
