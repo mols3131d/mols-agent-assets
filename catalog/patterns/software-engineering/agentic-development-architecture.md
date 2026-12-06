@@ -1,5 +1,5 @@
 ---
-description: Use when designing or refactoring software architecture for human comprehension, efficient agent navigation, parallel development, glob-scoped context injection, and mechanical enforcement.
+description: Use when designing or refactoring software architecture for filesystem legibility, human comprehension, efficient agent navigation, parallel development, glob-scoped context injection, and mechanical enforcement.
 ---
 
 # Agentic Development Architecture
@@ -8,7 +8,7 @@ description: Use when designing or refactoring software architecture for human c
 
 **인간에게는 직관적이고, 에이전트에게는 예측 가능하며, 도구로는 제약을 강제할 수 있는 구조를 추구한다.**
 
-인간은 시스템의 구성, 의존성과 데이터 흐름, 실제 동작을 쉽게 이해할 수 있어야 합니다. 에이전트는 같은 구조에서 필요한 코드와 컨텍스트를 쉽게 찾거나 주입받고, 독립적인 변경을 병렬로 수행할 수 있어야 합니다.
+인간은 파일 시스템의 트리에서 아키텍처의 구성·책임·경계와 주요 의존성·데이터 흐름의 윤곽을 쉽게 파악하고 실제 동작을 추적할 수 있어야 합니다. 에이전트는 같은 구조에서 필요한 코드와 컨텍스트를 쉽게 찾거나 주입받고, 독립적인 변경을 병렬로 수행할 수 있어야 합니다.
 
 소프트웨어와 저장소의 구조를 활용해 자연어 규칙을 적절한 범위에 주입하고 기계적으로 판정 가능한 제약을 효율적으로 강제하는 하네싱을 지향합니다. 이를 통해 탐색·라우팅·토큰·추론·조정·검증 비용과 하네스의 운영·유지 비용을 줄입니다.
 
@@ -36,7 +36,7 @@ description: Use when designing or refactoring software architecture for human c
 - 데이터의 원본과 변경 책임, 입력·출력, 상태 전이와 부수 효과를 추적할 수 있게 합니다. 구현체 선택과 기능 조합의 진입점도 쉽게 찾을 수 있어야 합니다.
 - 정적 코드 의존성, 런타임의 호출·데이터 흐름, 공유 정책·데이터·불변식에 따른 의미적 의존성을 구분합니다. 코드 의존성의 방향과 실행 흐름이 같다고 가정하지 않습니다.
 
-의존성 가시성은 내부 구현을 모두 공개하는 것이 아닙니다. 소비자가 알아야 할 계약·효과와 변경 영향을 드러내되, 알 필요 없는 구현은 은닉합니다. 디렉터리 구조는 탐색 단서로 활용하고 실제 관계는 코드·패키지 선언·구성·계약 등 정본에서 확인하거나 분석할 수 있게 합니다.
+의존성 가시성은 내부 구현을 모두 공개하는 것이 아닙니다. 소비자가 알아야 할 계약·효과와 변경 영향을 드러내되, 알 필요 없는 구현은 은닉합니다. 파일·디렉터리의 이름과 배치에서 주요 의존성 방향, 데이터의 소유·입출력·변환 경로와 다음 탐색 지점을 가능한 한 파악할 수 있게 합니다. 트리가 모든 관계를 표현할 필요는 없으며, 실제 관계와 흐름은 코드·패키지 선언·구성·계약 등 정본에서 확인하거나 분석할 수 있게 합니다.
 
 ### Locality of Behavior
 
