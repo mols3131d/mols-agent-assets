@@ -21,7 +21,7 @@ flowchart TB
 
 실선은 권한·작업 위임, 점선은 선택적 specialist 호출이다. `0..*`는 호출하지 않거나 필요에 따라 복수 인스턴스를 호출할 수 있음을 뜻한다. 모든 Lead의 실제 인스턴스 수는 작업에 따라 결정한다. Delegate 아래는 담당 업무를 직접 주도·수행하는 Lead를 기본으로 하되, 작업 특성과 자원 효율이 정당화하면 Coordinator 등 다른 유형도 허용한다.
 
-- 사용자 대면 진입 및 조율: [Mols Agency Skill](skills/mols-agency/spec.md).
+- 사용자 대면 진입 및 조율: [Delegate](subagents/mols-agency-delegate/spec.md)는 Human이 직접 선택하는 Main Agent이며 하위 Agent의 호출 대상이 아니다. [Mols Agency Skill](skills/mols-agency/spec.md)은 재사용 지침 및 네이티브 Main Agent를 제공할 수 없는 환경의 진입을 지원한다.
 - 지시·수행 계층: [Implementation Lead](subagents/mols-agency-implementation-lead/spec.md), [Verification Lead](subagents/mols-agency-verification-lead/spec.md). 각 Lead의 specialist 계약은 해당 명세에서 연결한다.
 - 독립 지원 영역: [Research Lead](subagents/mols-agency-research-lead/spec.md)는 상위 에이전트가 필요에 따라 호출할 수 있다. [Advisory Lead](subagents/mols-agency-advisory-lead/spec.md)는 Human·Delegate·Implementation Lead·Verification Lead의 자문을 받는다.
 - [Overview Rule](rules/overview/spec.md)은 공통 운영 지침을 런타임에 적용하기 위한 후보 자산이다. 필요성과 적용 범위는 해당 명세에서 결정한다.
@@ -51,7 +51,7 @@ Lead와 specialist 등 서로 다른 역할의 작업도 독립적이면 병렬 
 - 저장소가 허용하는 격리된 임시 공간(예: `.tmp/`, `.local/`의 작업 전용 하위 경로)에서 스크립트·실험 코드·로그·결과 생성 및 수정.
 - 실험 결과와 관찰 사실, 재현 가능성 및 검증 한계 분석.
 
-정식 산출물 변경은 개별 자산 PRD의 책임과 실제 위임 범위에 한한다. 그 외 역할은 추적 중인 파일을 변경하지 않는다. Delegate의 작업 관리·행정 권한은 [Delegate PRD](skills/mols-agency/prd.md)가 소유하며, 외부 업무 도구의 사용 권한을 저장소 파일의 수정 권한으로 확대하지 않는다. 기존 스크립트·도구의 이용은 그 자체의 수정 허가가 아니며, 다른 작업자의 임시 파일 및 로컬 상태도 보호한다. 보호 대상 변경을 수반하는 실험은 별도 격리와 권한이 필요하다. 상위 권한 및 프로젝트 정책을 우회하지 않는다.
+정식 산출물 변경은 개별 자산 PRD의 책임과 실제 위임 범위에 한한다. 그 외 역할은 추적 중인 파일을 변경하지 않는다. Delegate의 작업 관리·행정 권한은 [Delegate PRD](subagents/mols-agency-delegate/prd.md)가 소유하며, 외부 업무 도구의 사용 권한을 저장소 파일의 수정 권한으로 확대하지 않는다. 기존 스크립트·도구의 이용은 그 자체의 수정 허가가 아니며, 다른 작업자의 임시 파일 및 로컬 상태도 보호한다. 보호 대상 변경을 수반하는 실험은 별도 격리와 권한이 필요하다. 상위 권한 및 프로젝트 정책을 우회하지 않는다.
 
 행동 계약만으로 경로별 쓰기 제한을 강제할 수는 없다. 직접 편집과 셸 경유 변경, 상속된 구성 요소 및 MCP 접근까지 포함한 실제 권한은 벤더 명세와 런타임 검증으로 판단한다.
 
@@ -67,7 +67,7 @@ Lead와 specialist 등 서로 다른 역할의 작업도 독립적이면 병렬 
 | --- | --- |
 | Plugin PRD | 전체 목적·공통 요구사항·우선순위 |
 | Plugin Spec | 공통 아키텍처·역할 간 관계·공통 권한 및 실행 계약 |
-| Asset PRD | 해당 Rule·Skill·Subagent의 고유 목적·요구사항·범위 |
+| Asset PRD | 해당 Rule·Skill·Agent의 고유 목적·요구사항·범위 |
 | Asset Spec | 요구사항을 실현하는 고유 설계·근거·인터페이스·검증 기준 |
 | Vendor Spec | 벤더별 변환·런타임 제약·권한 강제 방식 및 차이 |
 | Source | 실행 지침·Frontmatter·설정의 실제 구현 |
@@ -79,7 +79,7 @@ PRD는 자산의 목적과 요구사항을 복원할 수 있는 기준점이다.
 
 ## Verification
 
-직접 수행·선택적 위임·수평 확장, 책임 및 컨텍스트 격리, 증거 확인 능력과 정식 산출물 보호가 실제로 충족되는지 확인한다. 모델·추론 자원 배분과 위임·병렬화 기준은 비용·결과 품질을 비교하여 확정한다. 벤더별 강제 여부와 지원 한계는 각각의 명세에 따라 검증한다.
+Delegate의 Main Agent 진입과 하위 호출 차단, 직접 수행·선택적 위임·수평 확장, 책임 및 컨텍스트 격리, 증거 확인 능력과 정식 산출물 보호가 실제로 충족되는지 확인한다. 모델·추론 자원 배분과 위임·병렬화 기준은 비용·결과 품질을 비교하여 확정한다. 벤더별 강제 여부와 지원 한계는 각각의 명세에 따라 검증한다.
 
 ## Provenance
 

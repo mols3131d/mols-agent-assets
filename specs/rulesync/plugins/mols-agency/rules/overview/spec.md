@@ -4,7 +4,7 @@
 
 ## Application
 
-[Plugin Spec](../../spec.md)의 공통 실행 원칙 중 런타임 지침으로 실제 필요한 부분만 Rule에 투영한다. 플러그인 설치 자체를 팀 운영 활성화로 간주하지 않는다. Rule과 [Delegate Skill](../../skills/mols-agency/spec.md)의 역할이 겹치는 경우 동일 지침을 둘 다 로딩하지 않도록 설계한다.
+[Plugin Spec](../../spec.md)의 공통 실행 원칙 중 런타임 지침으로 실제 필요한 부분만 Rule에 투영한다. 플러그인 설치 자체를 팀 운영 활성화로 간주하지 않는다. [Delegate](../../subagents/mols-agency-delegate/spec.md)의 역할과 [Mols Agency Skill](../../skills/mols-agency/spec.md)의 재사용 지침을 중복 소유하지 않도록 설계한다.
 
 벤더별 로딩 방식은 [Antigravity](../../antigravity/spec.md), [Codex](../../codex/spec.md) 명세를 따른다.
 

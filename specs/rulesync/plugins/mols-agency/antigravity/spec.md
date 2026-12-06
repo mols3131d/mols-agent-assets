@@ -6,7 +6,7 @@
 
 Rulesync의 `antigravity-plugin` 타깃으로 채택된 Rule·Skill·Subagent를 네이티브 패키지에 생성한다. Subagent의 벤더별 Frontmatter는 원본의 `antigravity-plugin` 섹션에서 변환한다. 변환한 컴포넌트를 수동으로 중복 관리하지 않는다. 출력 루트 이름과 논리적 플러그인 이름이 다르므로 manifest의 `name`은 플러그인 식별자를 명시한다.
 
-Advisory Lead의 Human 직접 자문은 Main Agent 진입 방식으로 표현한다. Rule의 필요성 및 적용 범위는 [Overview Rule Spec](../rules/overview/spec.md#open-decision)이 결정하며, 네이티브 Rule 로딩은 그 결정에 맞춰 검증한다. 그 외 역할의 실제 등록 및 Delegate Skill 진입과의 관계는 설치 후 확인한다. `agents`에 선언하는 상대 경로는 생성된 네이티브 패키지에서 해석되어야 한다. 이 선언이 엄격한 호출 allowlist인지는 검증되지 않았다.
+[Delegate](../subagents/mols-agency-delegate/spec.md)는 `mainAgent: true`, `subagent: false`로 사용자 직접 선택만 허용한다. Rulesync 작성 원본은 `subagents/`에 두되 네이티브 `agents/`로 변환한다. Advisory Lead의 Human 직접 자문 진입은 기존대로 유지한다. Rule의 필요성 및 적용 범위는 [Overview Rule Spec](../rules/overview/spec.md#open-decision)이 결정하며, 네이티브 Rule 로딩은 그 결정에 맞춰 검증한다. 다른 역할의 실제 등록과 Skill 지침 적용의 관계는 설치 후 확인한다. `agents`에 선언하는 상대 경로는 생성된 네이티브 패키지에서 해석되어야 한다. 이 선언이 엄격한 호출 allowlist인지는 검증되지 않았다.
 
 ## Capability Mapping
 
@@ -19,7 +19,7 @@ Advisory Lead의 Human 직접 자문은 Main Agent 진입 방식으로 표현한
 ## Verification
 
 - Rulesync 변환 및 `agy plugin validate`, manifest와 네이티브 컴포넌트 로딩, Rule·Skill의 적용 범위.
-- Main Agent와 Subagent 발견·호출, 의존성 경로 해석, 중첩·병렬 호출, 도구 및 관리 기능.
+- Delegate의 사용자 직접 선택과 `invoke_subagent` 호출 거부, 다른 Agent의 발견·호출, 의존성 경로 해석, 중첩·병렬 호출, 도구 및 관리 기능.
 - 모델 등급과 추론 강도의 실제 적용, Main Agent와 Subagent 실행 시 차이.
 - 사용자화 상속·MCP 접근, 직접 편집 및 셸 경유 보호 파일 변경 방지와 임시 실험의 동시 충족.
 
