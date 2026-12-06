@@ -13,7 +13,6 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 | `mise run sync` | Lockfile 기반 환경·루트 소비 자산 동기화 |
 | `mise run format` | 전체 포맷팅·안전한 Auto-fix |
 | `mise run check` | 설정·Lockfile 검증 |
-| `mise run test` | 테스트 |
 
 커밋 시 `lefthook.yml`이 staged 파일의 포맷팅·Auto-fix·재스테이징을 처리합니다.
 

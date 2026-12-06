@@ -64,10 +64,6 @@ run = [
   "biome check biome.json",
 ]
 
-[tasks.test]
-description = "Run repository tests"
-run = "uv run --locked --no-default-groups --group test pytest -q"
-
 # Project state inspection only; never install dependencies or rewrite outputs.
 # Project diagnostics require mise >= 2026.9.6.
 [doctor.checks.python-lock]
