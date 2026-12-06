@@ -15,14 +15,43 @@ tombi = "latest"
 task.run_auto_install = false
 lockfile = true
 
+[tasks.setup]
+description = "Set up the development environment and Git hooks"
+run = [
+  "mise run sync",
+  "mise exec -- lefthook install",
+]
+
+[tasks.update]
+description = "Update project tools, dependencies, and agent assets"
+run = [
+  "mise upgrade --local --no-prune",
+  "mise exec -- uv sync --upgrade --all-groups",
+  "mise exec -- rulesync install --update",
+  "mise exec -- rulesync generate",
+  "mise exec -- rulesync gitignore",
+]
+
+[tasks.sync]
+description = "Sync the development environment and agent assets from lockfiles"
+run = [
+  "mise install --locked",
+  "mise exec -- uv python install --no-bin",
+  "mise exec -- uv sync --locked --all-groups --no-python-downloads",
+  "mise exec -- rulesync install --frozen",
+  "mise exec -- rulesync generate",
+  "mise exec -- rulesync gitignore",
+]
+
 [tasks.format]
 description = "Format and apply safe fixes across the repository"
 run = [
-  "uv run --locked ruff check --fix .",
+  "uv run --locked ruff check --fix-only .",
   "uv run --locked ruff format .",
   "rumdl fmt .",
   "tombi format .",
   "biome check --write .",
+  "uv run --locked ruff check .",
 ]
 
 [tasks.check]
