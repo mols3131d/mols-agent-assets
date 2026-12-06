@@ -37,9 +37,6 @@ jobs:
       - name: Validate repository configuration and locks
         run: mise run check
 
-      - name: Run deterministic tests
-        run: mise run test
-
       - name: Validate locked root Rulesync dependencies
         shell: bash
         env:

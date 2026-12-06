@@ -31,7 +31,6 @@ mise exec -- rulesync gitignore
 
 ```bash
 mise run check
-mise run test
 ```
 
 ## Formatting

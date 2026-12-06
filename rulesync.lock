@@ -12,9 +12,6 @@
         "mols-documentation": {
           "integrity": "sha256-e04d941cbab53335fdbd507da14a6842d26e7e7f055fc1c3506af075b874a6a2"
         },
-        "mols-markdown-maintenance": {
-          "integrity": "sha256-0a5a0d5d710da5e388b43dd7f5ee78a01ee8715ec70781fd10a5bdb30aa1cc42"
-        },
         "mols-mermaid-chart": {
           "integrity": "sha256-a555b8c5c322968e7053631430f845a3be1eee7b2e71407bdc44c911cd6ae5b9"
         },
@@ -25,7 +22,6 @@
       "skillSelection": [
         "mols-agent-asset",
         "mols-documentation",
-        "mols-markdown-maintenance",
         "mols-mermaid-chart",
         "mols-mermaid-diagram"
       ],
