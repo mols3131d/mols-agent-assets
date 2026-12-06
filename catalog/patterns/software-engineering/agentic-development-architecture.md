@@ -26,7 +26,7 @@ description: Use when designing or evaluating software architecture and reposito
 
 ### Legible and Addressable Structure
 
-[파일·디렉터리의 이름, 배치, 진입점](filesystem-legible-structure.md)에서 책임과 경계, 다음 탐색 지점을 파악할 수 있는 구조를 선호합니다. 제어·데이터 흐름과 의존성은 구조와 공개 접점에서 쉽게 추적할 수 있게 합니다. 같은 역할에는 일관된 관례를 사용하고, [소스·테스트](source-mirrored-test-structure.md)와 명세 사이의 대응 관계도 고려합니다.
+[파일·디렉터리의 이름, 배치, 진입점](filesystem-legible-structure.md)에서 책임과 경계, 다음 탐색 지점을 파악할 수 있는 구조를 선호합니다. 제어·데이터 흐름과 의존성은 구조와 공개 접점에서 쉽게 추적할 수 있게 합니다. 같은 역할에는 일관된 관례를 사용하고, [소스·테스트](source-mirrored-test-structure.md)·명세도 서로의 위치를 예측할 수 있게 구성하는 편이 좋습니다.
 
 **경로·glob 기반 하네싱:** 책임과 역할에 따라 작업 범위, 규칙·컨텍스트 로딩, 린트·검증 대상을 정확히 지정하고 공통 설정을 재사용할 수 있는 구조가 유리합니다. 개별 경로 열거, 불필요한 전역 컨텍스트, 중복 지침과 예외를 줄이되, 경로만으로 알 수 없는 의존성과 교차 관심사의 정본은 [범위별 진입점](../context-engineering/directory-context-capsule.md) 등을 통해 찾을 수 있게 합니다.
 
@@ -34,7 +34,7 @@ description: Use when designing or evaluating software architecture and reposito
 
 접근 범위·의존성·구조적 제약은 타입 시스템이나 모듈 가시성 같은 언어·도구 자체의 기능으로 위반을 예방하기 쉬운 형태를 선호합니다. 직접 보장하기 어려운 중요한 제약은 커스텀 린트나 아키텍처 테스트로 검증할 수 있게 표현합니다.
 
-[자동 검사](executable-output-checks.md)는 필요한 범위에서 적은 비용으로 실행할 수 있고, 위반 위치와 이유를 알려 에이전트가 스스로 수정·재검증할 수 있을수록 유용합니다. 검사만으로 판정하기 어려운 설계의 의미와 전체 품질은 리뷰로 보완합니다.
+[자동 검사](executable-output-checks.md)는 필요한 범위에서 적은 비용으로 실행할 수 있고, 위반 위치와 이유를 알려 에이전트가 스스로 수정·재검증할 수 있을수록 유용합니다. 설계 의도와 전체 품질은 자동 검사만으로 판단하지 않고 리뷰로 보완합니다.
 
 ### Independent and Composable Verification
 
