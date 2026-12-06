@@ -8,29 +8,14 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 
 | Task | Role |
 | --- | --- |
-| `mise run setup` | 초기 개발 환경 동기화 및 Git Hook 설치 |
-| `mise run update` | 프로젝트 도구·의존성·외부 자산 및 Lockfile 갱신 |
-| `mise run sync` | Lockfile 기준 개발 환경 및 외부 자산 동기화 |
-| `mise run format` | 저장소 전체 포맷팅 및 안전한 Auto-fix (수동 실행) |
-| `mise run check` | 설정 및 Lockfile 검증 |
-| `mise run test` | 테스트 실행 |
+| `mise run setup` | 초기 환경 구성·Git Hook 설치 |
+| `mise run update` | 도구·의존성·루트 소비 자산 갱신 |
+| `mise run sync` | Lockfile 기반 환경·루트 소비 자산 동기화 |
+| `mise run format` | 전체 포맷팅·안전한 Auto-fix |
+| `mise run check` | 설정·Lockfile 검증 |
+| `mise run test` | 테스트 |
 
-`setup`은 최초 clone 후 실행합니다. `sync`는 Lockfile을 갱신하지 않으며, `update`는 명시적으로 버전을 갱신할 때 실행합니다. Rulesync는 저장소 루트의 소비 자산을 설치·생성합니다.
-
-## Git hooks
-
-지원 대상 staged 파일의 포맷팅·안전한 lint fix·재스테이징은 [`lefthook.yml`](/lefthook.yml)의 pre-commit Hook이 자동 처리하므로 커밋 전 `format`을 별도로 실행할 필요가 없습니다. 저장소 전체 설정 검증은 PR Gate에서 수행합니다.
-
-## Formatting
-
-### Format Tools
-
-| File Type | Tool |
-| --- | --- |
-| Python | Ruff |
-| Markdown | rumdl |
-| TOML | Tombi |
-| JSON·JSONC·JavaScript·TypeScript | Biome |
+커밋 시 [`lefthook.yml`](/lefthook.yml)이 staged 파일의 포맷팅·안전한 Auto-fix·재스테이징을 처리합니다.
 
 ## Repository Layout
 
@@ -63,7 +48,7 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 
 ## Package management
 
-- `mise`가 주로 담당한다. `uv`는 `Python` 관련을 담당한다.
+CLI 도구는 mise, Python 환경·의존성은 uv로 관리합니다.
 
 ## Git (VCS)
 
