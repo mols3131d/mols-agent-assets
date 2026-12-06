@@ -11,7 +11,7 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 | `mise run setup` | 초기 개발 환경 동기화 및 Git Hook 설치 |
 | `mise run update` | 프로젝트 도구·의존성·외부 자산 및 Lockfile 갱신 |
 | `mise run sync` | Lockfile 기준 개발 환경 및 외부 자산 동기화 |
-| `mise run format` | 전체 포맷팅 및 안전한 Auto-fix |
+| `mise run format` | 저장소 전체 포맷팅 및 안전한 Auto-fix (수동 실행) |
 | `mise run check` | 설정 및 Lockfile 검증 |
 | `mise run test` | 테스트 실행 |
 
@@ -19,7 +19,7 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 
 ## Git hooks
 
-Pre-commit Hook은 staged 파일을 포맷팅하고 안전한 lint fix를 적용한 뒤 다시 stage합니다. 저장소 전체 설정 검증은 PR Gate에서 별도로 수행합니다.
+지원 대상 staged 파일의 포맷팅·안전한 lint fix·재스테이징은 [`lefthook.yml`](/lefthook.yml)의 pre-commit Hook이 자동 처리하므로 커밋 전 `format`을 별도로 실행할 필요가 없습니다. 저장소 전체 설정 검증은 PR Gate에서 수행합니다.
 
 ## Formatting
 
