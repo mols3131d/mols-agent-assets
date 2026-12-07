@@ -70,7 +70,7 @@ targets:
    - `Hypothesis`: 정적 범위에서 확증할 수 없으나 타당한 위험으로 남은 항목(발생 조건·추론 경로·확인 방법 기록)
    - 기각: 반증되었거나 근거가 부족하거나, 대상 환경에서 현실성이 떨어지는 과잉 방어 가설은 폐기한다.
 
-세부 기준이 필요할 때만 `mols-agent-asset`의 `Writing Effective Assets`(`SKILL.md`)와 `cost-efficiency`·`description-authoring`·`progressive-loading`을 참조한다.
+세부 기준이 필요할 때만 대상 자산 유형과 검토 쟁점에 해당하는 `mols-agent-asset`의 `SKILL.md` 섹션과 레퍼런스를 선택 참조한다.
 
 ### Step 6. Eval Verification (Optional)
 

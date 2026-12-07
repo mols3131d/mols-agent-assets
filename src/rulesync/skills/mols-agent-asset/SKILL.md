@@ -83,7 +83,7 @@ Skill은 모델의 판단으로 동일 컨텍스트에 동적 로드되므로 �
 
 ## References
 
-필요한 판단에 해당하는 레퍼런스만 선택 로드한다. 리뷰 등 외부 참조 시에는 공통 레퍼런스 3종과 이 문서의 `Writing Effective Assets`만 참조하며 로컬 작성 레퍼런스 2종은 읽지 않는다.
+필요한 판단에 해당하는 레퍼런스만 선택 로드한다.
 
 - [Cost Efficiency](references/cost-efficiency.md) (공통): 토큰·추론·탐색 비용, 도구·런너 중립성, 고비용 실행 게이트를 판단할 때만 읽는다. 단순 문구 다듬기나 배치만 다룰 때는 건너뛴다.
 - [Description Authoring](references/description-authoring.md) (공통): `description`·색인 요약·도구 설명처럼 탐색·소비 판단용 한정 문자열을 작성·검토할 때만 읽는다. 본문만 수정할 때는 건너뛴다.
