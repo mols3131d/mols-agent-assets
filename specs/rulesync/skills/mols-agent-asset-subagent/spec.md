@@ -29,7 +29,7 @@ flowchart LR
 | 진입점 | `SKILL.md` | Subagent 도입 게이트, 비용·중립성 트레이드오프, 레퍼런스 색인 |
 | 레퍼런스 | `references/harnessing-and-isolation.md` | 도구·권한·샌드박스 기계적 하네싱, 모델·추론 분리, 프로바이더 제약 |
 | 레퍼런스 | `references/handoff-and-parallelism.md` | 최소 인계, 컨텍스트 격리, 병렬 실행, 결과 계약과 종료 조건 |
-| 전역 참조 | `mols-agent-asset` | 비용 최적화, `description` 작성 기준 |
+| 전역 참조 | `mols-agent-asset` | 공통 지침·문장·섹션 작성 기준, 비용 최적화, `description` 작성 기준, 점진적 로딩 |
 
 ### Subagent Adoption Gate
 
