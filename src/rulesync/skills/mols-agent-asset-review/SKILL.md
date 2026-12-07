@@ -1,12 +1,11 @@
 ---
 name: mols-agent-asset-review
 description: >-
-  Run a read-only stepwise review playbook for agent assets. Loads each
-  applicable step just-in-time and skips inapplicable steps without reading,
-  combining native tools, a bundled check script, semantic review, and
-  hypothesis review. Reports only F1..Fn Confirmed and Hypothesis findings with
-  P1-P4 priorities without edits or suggestions. For family-managed assets, not
-  third-party assets or evals.
+  Run a read-only stepwise review playbook for agent assets. Applies native
+  tools, a check script, doc alignment, and one-by-one hypothesis verification,
+  with optional permission-gated eval checks for remaining hypotheses, reporting
+  only Confirmed and Hypothesis findings without edits or suggestions. For
+  family-managed assets, not third-party assets or standalone eval suites.
 targets:
   - claudecode
   - codexcli
@@ -19,39 +18,69 @@ targets:
 
 # Mols Agent Asset Review
 
-에이전트용 자산(Rule, Skill, Subagent)을 단계별 플레이북으로 읽기 전용 리뷰한다.
+## Goal
+
+에이전트 자산(Rule, Skill, Subagent)을 리뷰해 증거 기반의 확정 결함(`Confirmed`)과 잔여 위험 가설(`Hypothesis`)을 식별한다.
+
+## Principles
+
+- 해당하지 않는 단계는 건너뛰고, 앞 단계에서 검증한 영역은 반복하지 않는다.
+- 우선순위는 표준·기술 계약과 협업 관행을 개인 관행보다 높게 둔다.
+- 실행하지 못하거나 접근할 수 없는 항목은 통과로 추정하지 않고 미검증 한계로 분리하며, 문제가 없으면 Finding을 만들지 않는다.
+
+## Boundaries
+
+- 리뷰 대상을 편집하지 않는다.
+- 개선 제안은 하지 않는다.
+- 직접 관리하지 않는 외부 자산에 패밀리 개인 관행을 강제하지 않는다.
+- 신뢰할 수 없는 외부 코드를 실행하지 않고, 수행하지 않은 Eval 결과를 주장하지 않는다.
 
 ## Playbook
 
-레퍼런스를 선로드하지 않는다. 각 단계에 진입할 때 해당 파일 1개만 읽고 실행한 뒤 다음으로 넘어가며, 스킵 조건에 해당하면 파일을 읽지 않고 건너뛴다.
+### Step 1. Scope and Criteria
 
-| 단계 | 실행 대상 | 미로드 스킵 조건 | 산출 |
-| --- | --- | --- | --- |
-| 1. 기준·단계 선정 | 인라인 | 없음 | 대상, 외부 기준, 실행·스킵 단계 |
-| 2. 네이티브 | [native.md](references/native.md) | 적용 가능한 네이티브 도구·린터 없음 | 통과·실패·미실행 기록 |
-| 3. 스크립트 | `uv run scripts/check.py` 실행 | `uv` 미설치·실행 불가 또는 대상 파일 없음 | 기계적 `Confirmed` 목록 |
-| 4. 의미 검토 | [semantic.md](references/semantic.md) | 기계 검증 또는 가설 검토만 요청 | 의미·구조 `Confirmed` 후보 |
-| 5. 가설 검토 | [hypothesis.md](references/hypothesis.md) | 단순 규격 확인 또는 가설 불필요 | `Hypothesis` 후보 |
-| 6. 분류·보고 | 아래 Output 인라인 | 없음 | `F1`… Findings + 미검증 한계 |
+대상 자산, 외부 기준(표준·프로젝트 규칙·개발 문서·패밀리 원칙), 실행·스킵 단계를 확정한다.
 
-1단계에서 대상 자산, 외부 기준(표준·대상 프로젝트 규칙·패밀리 원칙), 실행·스킵 단계를 먼저 확정한다. 직접 생성·관리하지 않은 외부 자산에는 패밀리 개인 관행을 강제하지 않으며, 앞 단계에서 검증한 항목은 뒤 단계에서 반복하지 않는다. `mols-agent-asset` 전역 레퍼런스는 4~5단계에서 필요할 때만 로드한다.
+### Step 2. Native Checks
 
-## Output
+적용 가능한 네이티브 검증기·린터(프레임워크, 문서, 설정·스크립트)가 없으면 건너뛴다. 읽기 전용(`--dry-run`·`--check`)으로 실행하고, 실패는 출력 근거와 함께 `Confirmed`로 기록한다.
 
-Findings는 확정 결함(`Confirmed`)과 위험 가설(`Hypothesis`)만 보고하며 개선 제안은 작성하지 않는다.
+### Step 3. Script Check
 
-| 우선순위 | 이모지 | 수준 | 의미 |
-| --- | --- | --- | --- |
-| P1 | 🔴 | Urgent | 즉시 조치가 필요한 치명적·차단 수준 |
-| P2 | 🟠 | High | 우선 해결이 필요한 높은 심각도·중요도 |
-| P3 | 🟡 | Medium | 일반 처리 대상의 중간 심각도·중요도 |
-| P4 | 🔵 | Low | 영향이 작은 낮은 심각도·중요도 |
+대상 파일이 없거나 실행할 수 없으면 건너뛴다. `scripts/check.py`의 메타데이터와 현재 환경의 도구 체인에 맞춰 `<targets...>`를 실행하고 결과를 `Confirmed`로 기록한다.
 
-- 각 항목은 `F1`, `F2`… 순번, 우선순위(`🔴 P1`~`🔵 P4`, 이모지·텍스트 병기), 유형(`Confirmed`·`Hypothesis`)을 표기한다.
-- `Confirmed`는 파일·줄·실행 출력 등 직접 근거를, `Hypothesis`는 발생 조건·추론 경로·확인 방법을 포함한다.
-- 표준·기술 계약과 협업 관행을 개인 관행보다 높게 판정한다.
-- 미실행·접근 불가 항목은 미검증 한계로 분리하고, 문제가 없으면 Finding을 만들지 않는다.
+### Step 4. Development Doc Alignment
 
-## Boundary
+대응하는 개발 문서(PRD·Spec·설계 문서 등)가 없거나 기계 검증만 요청된 경우 건너뛴다. 요구사항·범위·구조·제약과 구현을 직접 대조해 누락·미준수·드리프트를 양쪽 근거와 함께 `Confirmed`로 기록한다.
 
-대상 자산을 수정하지 않고(읽기 전용), 개선 제안·런타임 Eval 주장·비신뢰 외부 코드 실행을 금지한다.
+### Step 5. Hypothesize and Verify
+
+기계 검증이나 문서 정합성 확인만 요청된 경우 건너뛴다. 가설을 한 번에 몰아 세우지 않고, 1개 수립할 때마다 즉시 검증·판정하는 과정을 새 가설이 나오지 않을 때까지 반복한다.
+
+1. 가설 수립: 1단계 기준과 대조해 대상 운영 환경에서 현실적으로 발생 가능한 결함·모순 가설을 1개 세운다. 전제하지 않은 오프라인·특수 격리처럼 과도하게 방어적이거나 비현실적인 가설은 세우지 않는다.
+   - 표준·규칙: 표준·기술 계약, 프로젝트 규칙, 패밀리 원칙 미준수
+   - 의미·구조: 문구·규칙 모순, 비용 낭비·과잉 지침, 점진적 공개·구조 결함
+   - 유형·라우팅: 자산 유형 부적합, `description` 구분력 부족·본문 은닉·형제 가로채기
+   - 책임·신뢰도: 소유 모호, 파생 사본 수정, 근거 과장, 가독성 결함, 기계화 누락
+   - 작동·경계: 오선택·충돌, 우회·주입·권한 누수, 실패 은닉, 비용 역전, 자산 간 경계 충돌
+2. 즉시 검증: 방금 세운 가설을 자산·교차 참조·개발 문서·기준과 대조해 판정한다.
+   - `Confirmed`: 의미·작동 결함·모순, 기준 미준수 등 직접 증거(파일·줄·대조·출력)가 확인된 항목
+   - `Hypothesis`: 정적 범위에서 확증할 수 없으나 타당한 위험으로 남은 항목(발생 조건·추론 경로·확인 방법 기록)
+   - 기각: 반증되었거나 근거가 부족하거나, 대상 환경에서 현실성이 떨어지는 과잉 방어 가설은 폐기한다.
+
+세부 기준이 필요할 때만 `mols-agent-asset`의 `Writing Effective Assets`(`SKILL.md`)와 `cost-efficiency`·`description-authoring`·`progressive-loading`을 참조한다.
+
+### Step 6. Eval Verification (Optional)
+
+5단계 후 남은 `Hypothesis`가 없으면 건너뛴다.
+
+- 현재 대상과 조건에 유효한 과거 Eval 검증 기록이 있으면 재실행하지 않고 증거로 채택한다.
+- 새로 Eval을 실행하는 것은 고비용이므로 아래 조건이 모두 명확할 때만 수행하고, 하나라도 불명확하면 절대 실행하지 않고 건너뛴다.
+  - Eval을 안전하게 실행할 수 있는 환경과 도구가 준비되어 있다.
+  - 따를 수 있는 Eval 에이전트 자산이나 문서가 있다.
+  - 사용자의 명시적 지시와 허가가 있다.
+- 실행 절차는 해당 Eval 에이전트 자산이나 문서를 따르며, 증거가 확인된 가설은 `Confirmed`로 승격하고 반증된 가설은 기각하며 미해소 항목은 `Hypothesis`로 남긴다.
+
+### Step 7. Report
+
+수집한 `Confirmed`·`Hypothesis` Findings와 미검증 한계를 보고한다.

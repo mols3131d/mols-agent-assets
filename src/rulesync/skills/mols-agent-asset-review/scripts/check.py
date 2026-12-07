@@ -1,4 +1,4 @@
-#!/usr/bin/env -S uv run --script
+#!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.12"
 # dependencies = ["pyyaml>=6.0"]
@@ -19,9 +19,8 @@ from typing import Literal, TypeGuard
 import yaml
 
 AssetKind = Literal["auto", "skill", "rule", "subagent", "generic"]
-Priority = Literal["P1", "P2", "P3", "P4"]
+Severity = Literal["error", "warning"]
 
-EMOJI: dict[Priority, str] = {"P1": "🔴", "P2": "🟠", "P3": "🟡", "P4": "🔵"}
 KEBAB_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"!?\[[^\]]*\]\((?P<dest>[^)\n]+)\)")
 CODE_RE = re.compile(r"`+[^`]*`+")
@@ -32,7 +31,7 @@ EXTERNAL_PREFIXES = ("http://", "https://", "mailto:", "tel:", "data:", "#")
 
 @dataclass(frozen=True, slots=True)
 class Finding:
-    priority: Priority
+    severity: Severity
     check: str
     path: str
     line: int | None
@@ -167,54 +166,58 @@ def infer_kind(path: Path, fm: dict[str, object] | None) -> AssetKind:
 def check_frontmatter(
     path: Path, kind: AssetKind, doc: Document, max_first: int
 ) -> Iterator[Finding]:
-    def issue(prio: Priority, check: str, msg: str, key: str | None = None) -> Finding:
-        return Finding(prio, check, str(path), doc.line_of(key), msg)
+    def issue(
+        severity: Severity, check: str, msg: str, key: str | None = None
+    ) -> Finding:
+        return Finding(severity, check, str(path), doc.line_of(key), msg)
 
     if doc.error:
-        yield issue("P1", "frontmatter", doc.error)
+        yield issue("error", "frontmatter", doc.error)
         return
     fm = doc.frontmatter
     if fm is None:
         if kind in {"skill", "subagent"}:
-            yield issue("P1", "frontmatter", f"Missing frontmatter in {kind}.")
+            yield issue("error", "frontmatter", f"Missing frontmatter in {kind}.")
         return
 
     if kind in {"skill", "subagent"}:
         name = fm.get("name")
         if not is_nonempty_str(name):
             msg = "Required 'name' must be a non-empty string."
-            yield issue("P1", "frontmatter", msg, "name")
+            yield issue("error", "frontmatter", msg, "name")
         elif kind == "skill":
             if not KEBAB_RE.match(name):
-                yield issue("P2", "frontmatter", f"Non-kebab 'name': {name!r}.", "name")
+                yield issue(
+                    "warning", "frontmatter", f"Non-kebab 'name': {name!r}.", "name"
+                )
             dir_name = path.resolve().parent.name
             if name != dir_name:
                 msg = f"Skill 'name' ({name!r}) != directory ({dir_name!r})."
-                yield issue("P1", "layout", msg, "name")
+                yield issue("error", "layout", msg, "name")
 
     desc = fm.get("description")
     if desc is None or (isinstance(desc, str) and not desc.strip()):
         if kind in {"skill", "subagent"}:
             msg = "Required 'description' must be a non-empty string."
-            yield issue("P1", "frontmatter", msg, "description")
+            yield issue("error", "frontmatter", msg, "description")
     elif not isinstance(desc, str):
         msg = f"'description' must be string, got {type(desc).__name__}."
-        yield issue("P1", "frontmatter", msg, "description")
+        yield issue("error", "frontmatter", msg, "description")
     elif len(first := first_sentence(desc)) > max_first:
         msg = f"First sentence is {len(first)} chars (limit {max_first})."
-        yield issue("P2", "length", msg, "description")
+        yield issue("warning", "length", msg, "description")
 
     if "targets" in fm and not is_str_list(fm["targets"]):
         msg = "'targets' must be a list of strings."
-        yield issue("P1", "frontmatter", msg, "targets")
+        yield issue("error", "frontmatter", msg, "targets")
 
     if kind == "rule":
         for key in ("globs", "paths"):
             if key in fm and not (is_nonempty_str(fm[key]) or is_str_list(fm[key])):
                 msg = f"'{key}' must be string or list of strings."
-                yield issue("P1", "frontmatter", msg, key)
+                yield issue("error", "frontmatter", msg, key)
         if "root" in fm and not isinstance(fm["root"], bool):
-            yield issue("P1", "frontmatter", "'root' must be boolean.", "root")
+            yield issue("error", "frontmatter", "'root' must be boolean.", "root")
 
 
 def check_links(path: Path, content: str, skill_root: Path | None) -> Iterator[Finding]:
@@ -223,17 +226,17 @@ def check_links(path: Path, content: str, skill_root: Path | None) -> Iterator[F
         if target.startswith("/"):
             if root:
                 msg = f"Root-relative link {raw_dest!r} breaks Skill portability."
-                yield Finding("P2", "links", str(path), lineno, msg)
+                yield Finding("warning", "links", str(path), lineno, msg)
             continue
 
         resolved = (path.parent / target).resolve()
         if root and not resolved.is_relative_to(root):
             msg = f"Link {raw_dest!r} escapes Skill root ({root.name})."
-            yield Finding("P1", "links", str(path), lineno, msg)
+            yield Finding("error", "links", str(path), lineno, msg)
             continue
         if not resolved.exists():
             yield Finding(
-                "P1", "links", str(path), lineno, f"Broken link: {raw_dest!r}."
+                "error", "links", str(path), lineno, f"Broken link: {raw_dest!r}."
             )
 
 
@@ -246,13 +249,13 @@ def check_file(
     try:
         content = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as exc:
-        return [Finding("P1", "io", str(path), None, f"Failed to read file: {exc}")]
+        return [Finding("error", "io", str(path), None, f"Failed to read file: {exc}")]
 
     doc = parse_document(content)
     findings: list[Finding] = []
     if doc.body is not None and not doc.body.strip():
         findings.append(
-            Finding("P2", "length", str(path), doc.body_line, "Body is empty.")
+            Finding("warning", "length", str(path), doc.body_line, "Body is empty.")
         )
     if kind is not None:
         resolved_kind = infer_kind(path, doc.frontmatter) if kind == "auto" else kind
@@ -270,7 +273,7 @@ def scan_skill_dir(skill_dir: Path, max_first: int) -> tuple[int, list[Finding]]
         checked += 1
     else:
         msg = "Missing root SKILL.md."
-        findings.append(Finding("P1", "layout", str(skill_dir), None, msg))
+        findings.append(Finding("error", "layout", str(skill_dir), None, msg))
 
     for path in sorted(skill_dir.rglob("*")):
         if not path.is_file() or path == entry:
@@ -279,10 +282,10 @@ def scan_skill_dir(skill_dir: Path, max_first: int) -> tuple[int, list[Finding]]
             continue
         if path.name == "SKILL.md":
             msg = "Nested SKILL.md risks host misdiscovery."
-            findings.append(Finding("P1", "layout", str(path), 1, msg))
+            findings.append(Finding("error", "layout", str(path), 1, msg))
         if path.name.endswith(".agent.md"):
             msg = "Embedded '.agent.md' is non-standard."
-            findings.append(Finding("P2", "layout", str(path), 1, msg))
+            findings.append(Finding("warning", "layout", str(path), 1, msg))
         if path.suffix.lower() == ".md":
             findings.extend(check_file(path, None, skill_dir, max_first))
             checked += 1
@@ -319,25 +322,14 @@ def format_report(
     if fmt == "json":
         payload = {
             "checked_files": checked,
-            "findings": [
-                {
-                    "id": f"F{i}",
-                    "type": "Confirmed",
-                    "emoji": EMOJI[f.priority],
-                    **asdict(f),
-                }
-                for i, f in enumerate(findings, start=1)
-            ],
+            "findings": [asdict(f) for f in findings],
         }
         return json.dumps(payload, ensure_ascii=False, indent=2)
 
-    lines = [f"Checked: {checked} | Confirmed findings: {len(findings)}"]
-    for i, f in enumerate(findings, start=1):
+    lines = [f"Checked: {checked} | Findings: {len(findings)}"]
+    for f in findings:
         loc = f"{f.path}:{f.line}" if f.line is not None else f.path
-        lines.append(
-            f"F{i} | {EMOJI[f.priority]} {f.priority} | Confirmed | "
-            f"[{f.check}] {loc} — {f.message}"
-        )
+        lines.append(f"{loc}: {f.severity} [{f.check}] {f.message}")
     return "\n".join(lines)
 
 

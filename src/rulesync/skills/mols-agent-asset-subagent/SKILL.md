@@ -4,9 +4,9 @@ description: >-
   Author and maintain Subagents for isolation, model tiering, permissions, or
   parallelism. Balances mechanical harnessing via runtime settings against
   higher cost and lower provider neutrality, covering minimal handoffs, least
-  privilege, and termination. Uses mols-agent-asset for shared cost and
-  description references. Do not use for Rules, Skills, or read-only asset
-  reviews.
+  privilege, and termination. Uses mols-agent-asset for shared writing, cost,
+  description, and progressive-loading standards. Do not use for Rules, Skills,
+  or read-only asset reviews.
 targets:
   - claudecode
   - codexcli
@@ -51,7 +51,7 @@ Subagent는 다른 자산보다 프로바이더 중립성이 낮고 실행 비�
 | 도구·권한·샌드박스 기계적 하네싱, 모델·추론 분리, 프로바이더 제약 | [Harnessing and Isolation](references/harnessing-and-isolation.md) |
 | 최소 인계, 컨텍스트 격리, 병렬 실행, 호출자 조정과 종료 보장 | [Handoff and Parallelism](references/handoff-and-parallelism.md) |
 
-- 전역 참조(`mols-agent-asset`): 토큰·추론·탐색 비용 최적화(`cost-efficiency`), `description` 작성 기준(`description-authoring`)은 패밀리 공통 기반 `mols-agent-asset`을 정본으로 참조한다.
+- 전역 참조(`mols-agent-asset`): 공통 지침·문장·섹션 기준(`SKILL.md`의 `Writing Effective Assets`), 비용 최적화(`cost-efficiency`), `description` 작성 기준(`description-authoring`), 점진적 로딩(`progressive-loading`)은 패밀리 공통 기반 `mols-agent-asset`을 정본으로 참조한다.
 
 ## Boundary
 
