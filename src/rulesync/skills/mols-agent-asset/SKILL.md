@@ -1,11 +1,12 @@
 ---
 name: mols-agent-asset
 description: >-
-  Choose agent-asset types, judge mechanical harnessing, and author Rules.
-  Provides shared agent-asset writing, cost, description, and
-  progressive-loading standards referenced by sibling skills, plus scope-based
-  Rule authoring. Do not take over tasks already scoped to Skills, Subagents, or
-  asset reviews.
+  Choose agent-asset types, judge harnessing, and author Rules, Skills, and
+  Subagents. Covers writing effective instructions, sentences, and sections,
+  optimizing model-loaded Skills, scoping Rules, harnessing Subagent
+  permissions, scope, and roles, and shared cost, description, and
+  progressive-loading standards. Do not use for read-only asset reviews, eval
+  suites, host sync tooling, or general product code.
 targets:
   - claudecode
   - codexcli
@@ -20,7 +21,7 @@ targets:
 
 ## Goal
 
-에이전트 자산의 기계적 하네싱 판단, 유형별 소유 결정, 공통 지침·문장·섹션 작성 기준, Rule 자산 작성·관리, 패밀리 전역 레퍼런스를 제공한다.
+에이전트 자산(Rule, Skill, Subagent)의 기계적 하네싱 판단, 유형 선택, 지침·문장·섹션 작성과 Skill·Rule·Subagent 설계·유지보수를 담당한다.
 
 ## Principles
 
@@ -31,19 +32,18 @@ targets:
 
 ## Boundaries
 
-- 유형이 확정된 Skill(`mols-agent-asset-skill`), Subagent(`mols-agent-asset-subagent`), 읽기 전용 리뷰(`mols-agent-asset-review`)는 해당 동반 스킬이 설치되어 있으면 가로채지 않고 맡긴다. 동반 스킬이 미설치 상태라면 그 한계를 먼저 밝히고 이 스킬의 공통 작성 기준과 전역 레퍼런스 범위 안에서만 지원한다.
-- 런타임 Eval 스위트, 일반 제품 코드·문서 작성, 호스트 설치·동기화 도구 구현은 다루지 않는다.
+- 읽기 전용 자산 리뷰 요청은 가로채지 않는다.
 - 빠르게 변하는 벤더별 스키마·필드 정본은 복제하지 않고 결과에 영향을 줄 때 공식 출처를 확인한다.
 
 ## Asset Type Selection
 
 자연어 자산을 만들기 전에 저장소·세션 공통으로 적용할 기계적 하네싱(린터·CI·pre-commit 훅·세션 권한·샌드박스·스크립트)으로 해결할 수 있는지 먼저 확인한다. 자연어 자산이 필요하거나 특정 위임 작업만 별도로 격리·제한해야 하면 로드 방식과 격리 필요성으로 소유 유형을 정하며, 기존 소유자가 적합하면 새 자산을 만들지 않는다.
 
-| 유형 | 로드 방식 | 사용 조건 | 담당(설치 시) |
-| --- | --- | --- | --- |
-| Rule | 전역·경로·확장자 규칙 | 규칙 기반 상시·범위 적용, 가장 기초적인 불변식 | `mols-agent-asset` |
-| Subagent | `description` 기반 판단 | 특정 위임 작업의 컨텍스트·모델·추론·권한 격리, 병렬 실행, 역할별 런타임 하네싱(비용 증가·프로바이더 종속 정당화 시) | `mols-agent-asset-subagent` |
-| Skill | `description` 기반 판단 | 격리가 불필요한 동일 컨텍스트 내 의도별 선택 로드 | `mols-agent-asset-skill` |
+| 유형 | 로드 방식 | 사용 조건 |
+| --- | --- | --- |
+| Rule | 전역·경로·확장자 규칙 | 규칙 기반 상시·범위 적용, 가장 기초적인 불변식 |
+| Subagent | `description` 기반 판단 | 권한·범위·역할 분리, 모델·추론 분리, 병렬 실행, 런타임 하네싱(비용 증가·프로바이더 종속 정당화 시) |
+| Skill | `description` 기반 판단 | 현재 맥락을 공유해야 해 격리할 수 없거나 격리가 불필요한, 의미·의도 기반 동적 로드 |
 
 기계적 하네싱과 자산 유형별 소유 경계의 상세 판단은 [Placement, Harnessing, and Rules](references/placement-and-rules.md)를 참조한다.
 
@@ -56,7 +56,7 @@ Rule, Skill, Subagent 본문을 작성·개선할 때 지침·문장·섹션에 
 - 모델이 이미 아는 일반 상식이나 린터·CI가 강제하는 기계 규칙은 쓰지 않고, 기본값으로 자주 틀리는 판단 기준, 저장소·도메인 고유 계약, 순서 의존성, 필수 금지 경계만 남긴다.
 - 삭제 테스트: 문장을 지웠을 때 구체적인 실패나 오동작이 떠오르지 않으면 과잉 지침이므로 삭제한다.
 - 모든 것을 설명하려 하지 않는다. 출력 양식, 이모지, 타 영역 전문 절차처럼 이 자산이 소유하지 않는 컨텍스트는 본문에 넣지 않고 대상 저장소의 템플릿·관행·전문 자산에 맡긴다.
-- 규칙과 예외를 한 위치에 모아 비국소적 예외를 없애고, `description`·상단 원칙·경계·각 단계 사이에 모순이 없게 맞춘다.
+- 규칙과 예외를 한 위치에 모아 비국소적 예외를 없애고, `description`·상단 원칙·경계·각 항목 사이에 모순이 없게 맞춘다.
 
 ### Sentences
 
@@ -72,11 +72,21 @@ Rule, Skill, Subagent 본문을 작성·개선할 때 지침·문장·섹션에 
 - 단일 파일 안에서 "아래 XXX 참조"를 유발하는 중복 요약표나 형식적인 단일 불릿을 없애고, 표와 다이어그램은 비교·구조 파악에 실질적 이득이 있을 때만 쓴다.
 - 한 섹션에는 하나의 책임만 두고 서로 다른 성격의 규칙을 섞지 않는다.
 
+## Skill Authoring
+
+Skill은 모델의 판단으로 동일 컨텍스트에 동적 로드되므로 활성화 신호, 자유도와 구조 적합성, 패키지 이식성에 집중한다.
+
+- 활성화와 분리: 선택·제외 조건은 본문에 숨기지 않고 `description`에 드러내며, 기능·권한·역할이 갈라지면 옵션으로 뭉치지 않고 별도 Skill로 분리한다.
+- 자유도와 실행 구조: 결정론적이고 취약한 작업은 엄격한 순서·게이트·동봉 스크립트로 고정하고, 분기·단계 확인 작업은 각 단계 첫 줄에 스킵 조건을 둔 선형 `Playbook`이나 단건 반복 루프로, 맥락 의존적 설계·작성 작업은 억지 워크플로 없이 `Goal`·`Principles`·`Boundaries` 중심의 판단 가이드로 구성한다.
+- 패키지와 스크립트: `SKILL.md`만으로 충분하면 플랫하게 유지하고, 독립적으로 건너뛸 수 있거나 분량이 큰 기준만 `references/`로 내린다. 반복 기계 작업은 단일 실행 가능(표준 라이브러리·PEP 723)·도구 중립적 `scripts/`로 분리한다.
+- 이식성과 의존성: 배포 패키지에는 실행에 필요한 파일만 남기고 패키지 내부 상대 경로만 사용하며, 실제 외부·스킬 의존성은 `compatibility` 필드에 명시한다.
+
 ## References
 
-하위 멤버는 이 문서의 `Writing Effective Assets`와 아래 전역 레퍼런스 3종만 참조하며 로컬 레퍼런스는 읽지 않는다.
+필요한 판단에 해당하는 레퍼런스만 선택 로드한다. 리뷰 등 외부 참조 시에는 공통 레퍼런스 3종과 이 문서의 `Writing Effective Assets`만 참조하며 로컬 작성 레퍼런스 2종은 읽지 않는다.
 
-- [Cost Efficiency](references/cost-efficiency.md) (전역): 토큰·추론·탐색 비용, 도구·런너 중립성, 고비용 실행 게이트를 판단할 때만 읽는다. 단순 문구 다듬기나 Rule 배치만 다룰 때는 건너뛴다.
-- [Description Authoring](references/description-authoring.md) (전역): `description`·색인 요약·도구 설명처럼 탐색·소비 판단용 한정 문자열을 작성·검토할 때만 읽는다. 본문만 수정할 때는 건너뛴다.
-- [Progressive Loading](references/progressive-loading.md) (전역): 컨텍스트 계층화, 파일 분리·통합, 동적 CLI 분기 로딩, 로드 트리거를 설계할 때만 읽는다. 단일 짧은 문서를 다듬을 때는 건너뛴다.
-- [Placement, Harnessing, and Rules](references/placement-and-rules.md) (로컬): 기계적 하네싱 여부, 자산 유형 소유 결정, Rule 배치·정본·중복 정리가 필요할 때만 읽는다. 하위 멤버에서 전역 기준만 참조할 때는 건너뛴다.
+- [Cost Efficiency](references/cost-efficiency.md) (공통): 토큰·추론·탐색 비용, 도구·런너 중립성, 고비용 실행 게이트를 판단할 때만 읽는다. 단순 문구 다듬기나 배치만 다룰 때는 건너뛴다.
+- [Description Authoring](references/description-authoring.md) (공통): `description`·색인 요약·도구 설명처럼 탐색·소비 판단용 한정 문자열을 작성·검토할 때만 읽는다. 본문만 수정할 때는 건너뛴다.
+- [Progressive Loading](references/progressive-loading.md) (공통): 컨텍스트 계층화, 파일 분리·통합, 동적 CLI 분기 로딩, 로드 트리거를 설계할 때만 읽는다. 단일 짧은 문서를 다듬을 때는 건너뛴다.
+- [Placement, Harnessing, and Rules](references/placement-and-rules.md) (하네싱·Rule): 기계적 하네싱 여부, 자산 유형 소유 결정, Rule 배치·정본·안전한 중복 정리가 필요할 때만 읽는다. Skill·Subagent 본문이나 공통 기준만 다룰 때는 건너뛴다.
+- [Subagent Authoring](references/subagent.md) (Subagent): 권한·범위·역할 중심의 Subagent 설계(런타임 하네싱, 컨텍스트 격리·최소 인계, 모델 분리, 병렬 조정·종료)를 다룰 때만 읽는다. Rule·Skill 작업이나 공통 기준만 다룰 때는 건너뛴다.
