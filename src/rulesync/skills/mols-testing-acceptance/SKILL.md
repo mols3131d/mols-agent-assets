@@ -2,7 +2,7 @@
 name: mols-testing-acceptance
 description: >-
   Design, implement, or verify tests against user and business acceptance criteria.
-  Use for validating business rules, acceptance examples, and stakeholder outcomes at the sufficient test boundary. Not for final stakeholder sign-off.
+  Use for acceptance examples and stakeholder outcomes tied to acceptance criteria. Not for routine business-logic tests without an acceptance objective or final stakeholder sign-off.
 compatibility: Requires skill mols-testing
 targets:
   - claudecode
@@ -20,7 +20,7 @@ targets:
 
 사용자·비즈니스의 인수 기준을 충족하는지 검증한다. 인수 기준을 신뢰성 있게 관찰하는 경계에서 검증한다.
 
-공통 판단 기준은 설치된 `mols-testing` 스킬을 로드해 적용한다. 요청된 활동에 해당하는 플레이북을 수행한다.
+`mols-testing`의 공통 기준을 로드해 적용한다(이미 로드된 경우 재사용). 로드할 수 없으면 의존성 누락을 명시하고 해당 기준에 의존하는 작업을 보류한다. 요청된 활동의 플레이북을 수행한다.
 
 ## Boundaries
 
