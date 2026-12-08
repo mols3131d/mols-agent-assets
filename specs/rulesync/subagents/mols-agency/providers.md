@@ -20,11 +20,11 @@ Antigravity 두 target은 공유 파일을 생성하며 Rulesync가 IDE→CLI �
 
 Rulesync의 `codexcli` 섹션에서 문서화된 스칼라 `model`·`model_reasoning_effort`를 사용한다. 연구·자문의 모델은 문서상 모델 ID에 기반한 초기 설정이며 실제 가용성과 비용·품질을 비교한다. 나머지는 상위 모델·추론을 상속하거나 역할별 effort를 적용한다.
 
-현재 공식 custom-agent 계약은 부모 permissions·provider·MCP 상속을 명시한다. 개별 `sandbox_mode`, `approval_policy`, `mcp_servers`가 부모 정책을 덮어쓴다고 가정하지 않는다. `agents.enabled`는 세션 설정이며 개별 Agent의 차단으로 보장하지 않는다. Specialist 하위 호출 및 Delegate 위임 금지는 현재 행동 계약으로 유지한다.
+Custom Agent는 `sandbox_mode`를 지정할 수 있으나 부모의 현재 권한 override가 우선할 수 있다. 모든 역할의 격리 실증을 보존하기 위해 초기에는 부모 Sandbox·권한·MCP를 상속한다. `read-only` 일괄 적용이나 별도 Permission Profile은 추가하지 않는다. `agents.enabled`는 세션 설정이며 개별 Agent의 차단으로 보장하지 않는다. Specialist 하위 호출과 Delegate 위임 금지는 행동 계약으로 유지한다. 실제 권한 부족·위반 사례에서 필요한 최소 네이티브 변경을 검토한다.
 
 **Pinned generator limitation:** 43.18.0의 `stringifyCodexCliSubagentToml`은 나머지 TOML을 직렬화한 뒤 `developer_instructions`를 추가한다. 중첩 TOML table이 출력되면 뒤의 지침 키가 마지막 table 소속이 될 위험이 있다. `features`, `agents`, `skills.config` 같은 중첩 설정은 실제 생성 결과에서 최상위 지침 위치를 확인하거나 생성기가 수정되기 전에는 이 자산에 추가하지 않는다. 구조적으로 표현할 수 없는 권한·호출 차단을 보장하지 않는다.
 
-Delegate/Implementation Lead의 논리적 Main Agent 활성화는 소비자의 현재 사용자 대면 세션에 해당 역할을 명시적으로 적용한다. Custom Agent 등록만으로 Main 전용 진입이나 하위 호출 차단·직접 대화가 제공된다고 가정하지 않는다. 직접 연구·자문·검증 대화, 특정 세션 재개, 지원되는 도구 제한과 병렬 실행은 실제 클라이언트에서 검증한다.
+Delegate/Implementation Lead의 논리적 Main Agent 진입은 소비자가 현재 사용자 대면 세션에 해당 자산의 본문을 명시적으로 적용해 시작한다. 이는 수동 역할 활성화이며 네이티브 Custom Main Agent 등록이나 developer-level 권한을 보장하지 않는다. Delegate를 spawn해 진입을 흉내 내지 않는다. 별도 진입 Skill이나 실행기를 만들지 않는다. Custom Agent 등록만으로 Main 전용 진입이나 하위 호출 차단·직접 대화가 제공된다고 가정하지 않는다. 직접 연구·자문·검증 대화, 특정 세션 재개, 지원되는 도구 제한과 병렬 실행은 실제 클라이언트에서 검증한다.
 
 ## Antigravity
 
@@ -40,11 +40,24 @@ Delegate는 Main 전용이며 Implementation Lead는 Main/Subagent 양쪽이다.
 
 [Custom agents configuration](https://docs.github.com/en/copilot/reference/custom-agents-configuration) · [VS Code reference](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference) · [CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference) · [Pinned IDE adapter](https://github.com/dyoshikawa/rulesync/blob/v43.18.0/src/features/subagents/copilot-subagent.ts) · [Pinned CLI adapter](https://github.com/dyoshikawa/rulesync/blob/v43.18.0/src/features/subagents/copilotcli-subagent.ts)
 
-`tools`에 문서화된 read/search/web/execute/edit/agent/todo 별칭 중 필요한 것만 제공한다. 직접 edit는 Implementation Lead·Implementation Assistant·Test Engineer에 한정하고 Delegate는 agent·todo를 유지한다. 다른 역할은 execute를 통한 격리 실험이 가능하지만 정식 산출물 변경은 허용 범위를 따른다. Specialist에는 agent를 부여하지 않는다. CLI의 `include-custom-instructions: true`를 통해 프로젝트 지침을 유지한다. VS Code의 Copilot harness 변환에서 해당 필드가 전달되지 않을 수 있으므로 실제 상속을 확인한다. 프로젝트 MCP는 설치된 이름·권한에 따라 필요한 도구를 소비자가 추가한다.
+`tools`에 문서화된 read/search/web/execute/edit/agent/todo 별칭 중 필요한 것만 제공한다. 직접 edit는 Implementation Lead·Implementation Assistant·Test Engineer에 한정하고 Delegate는 agent·todo를 유지한다. 다른 역할은 execute를 통한 격리 실험이 가능하지만 정식 산출물 변경은 허용 범위를 따른다. Specialist에는 agent를 부여하지 않는다. Human 직접 소통 역할에 `ask_user`를 명시하되 Subagent 실행 시 사용할 수 없을 수 있다. IDE·CLI 모두 `strict-tools-list: true`를 작성하여 CLI에서 명시 목록 밖 기본 도구의 자동 추가를 제한한다. VS Code harness의 변환은 이를 전달하지 않을 수 있으므로 실제 강제를 별도로 확인한다. CLI의 `include-custom-instructions: true`를 통해 프로젝트 지침을 유지한다. VS Code의 Copilot harness 변환에서 해당 필드가 전달되지 않을 수 있으므로 실제 상속을 확인한다. 프로젝트 MCP는 설치된 이름·권한에 따라 필요한 도구를 소비자가 추가한다.
 
 `user-invocable: true`는 다섯 Lead/Delegate의 Human 직접 선택을 위한 네이티브 노출이다. 논리적 Main Agent는 Delegate와 Implementation Lead뿐이다. Delegate에 `disable-model-invocation: true`, 다른 역할에는 false를 설정한다. Specialist는 `user-invocable: false`로 숨긴다. CLI에서 이 값의 실제 강제와 `infer` 호환성을 확인한다. Copilot harness는 VS Code Local 전용 `agents` allowlist를 지원하지 않으므로 사용하지 않는다. 호출 관계는 필요한 행동 계약으로 보존한다.
 
-연구·자문 모델은 초기 선호 설정이며 가용 모델 ID·계정·플랜을 확인한다. IDE `reasoning-effort`와 CLI `reasoningEffort`는 철자가 다르고 공유 출력 경로에서 상충하므로 별도 검증 전 강제하지 않는다. 모델/추론 강도는 네이티브 설정으로 조정한다. OS sandbox·권한·MCP 설정은 상위 세션과 소비 프로젝트가 소유한다. 직접 선택, 실제 중첩 호출·비동기 실행·직접 대화와 tool allowlist의 강제 여부를 확인한다.
+연구는 중급, 자문은 고성능 모델을 초기 선호 설정으로 사용한다. 모델·추론 자원은 Source가 정본이며 가용 모델 ID·계정·플랜과 실제 비용·품질을 확인한다. IDE `reasoning-effort`와 CLI `reasoningEffort`는 철자가 다르고 공유 출력 경로에서 상충하므로 별도 검증 전 강제하지 않는다. 모델/추론 강도는 네이티브 설정으로 조정한다. OS sandbox·권한·MCP 설정은 상위 세션과 소비 프로젝트가 소유한다. 직접 선택, 실제 중첩 호출·비동기 실행·직접 대화와 tool allowlist의 강제 여부를 확인한다.
+
+## Dogfooding
+
+기존 Rulesync 소비 방식으로 자산을 가져오고 한 타깃씩 생성한다. 생성 결과의 지침·필드·파일 발견을 확인한 뒤 작은 범위의 작업부터 사용한다. Antigravity와 Copilot에서는 지원되는 직접 선택을, Codex에서는 위의 수동 진입을 사용한다. 소비 프로젝트 설정과 권한은 변경하지 않고 사용자가 허용한 환경에서 시작한다. 직렬화·등록에 실패하거나 필요한 권한을 확보하지 못한 경로는 사용 가능한 것으로 간주하지 않는다.
+
+| 대표 작업 | 관찰할 결과 |
+| --- | --- |
+| 단일 수정 및 테스트 | Implementation Lead의 직접 수행, 변경 범위와 통합 책임 |
+| 독립 리뷰 및 결함 수정 | Verification Lead 직접 호출, 근거·수정 요청 반환, 재검증 |
+| 분리 가능한 보조 작업 | 부모가 실제로 자체 작업을 계속하는지, 변경 충돌·통합 비용 |
+| 복수 작업 및 독립 조사·자문 | Delegate의 필요 기반 확장, 불필요한 호출, 직접 소통과 순환 대기 |
+
+실제 발생한 문제만 재현 가능한 요청·타깃/버전·관찰 결과·기대 동작과 함께 기존 Issue 또는 PR에 남긴다. 역할·프로바이더별 정본에서 최소 수정하고 같은 요청으로 재확인한다. 별도 평가 인프라와 고정 실행 절차는 반복 필요성이 확인되기 전에는 만들지 않는다. 관찰되지 않은 기능은 미검증으로 남긴다.
 
 ## Acceptance
 

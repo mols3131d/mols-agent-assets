@@ -29,6 +29,7 @@ copilot:
   user-invocable: false
   disable-model-invocation: false
   include-custom-instructions: true
+  strict-tools-list: true
   tools:
     - read
     - search
@@ -39,6 +40,7 @@ copilotcli:
   user-invocable: false
   disable-model-invocation: false
   include-custom-instructions: true
+  strict-tools-list: true
   tools:
     - read
     - search
