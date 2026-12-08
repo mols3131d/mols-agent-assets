@@ -2,7 +2,7 @@
 name: mols-code-review-targeted
 description: >-
   Resolve a specific code review question, contract, or risk using focused evidence.
-  Read-only investigation of a named issue, hypothesis, code area, or quality concern. Not a general review of the surrounding change or codebase.
+  Read-only investigation of a specified behavior, hypothesis, contract, or quality concern. Not a whole-target review, even for a small component, or a recheck of prior findings.
 compatibility: Requires skill mols-code-review
 targets:
   - claudecode

@@ -4,14 +4,14 @@
 
 ## Architecture
 
-`mols-code-review`은 모든 코드 리뷰의 공통 판단·탐색·검증·보고 기준을 소유한다. `mols-code-review-<scope>`는 스코프 고유의 검토 목적, 중점 관점과 전략을 소유한다. 초기 멤버는 다음과 같다.
+`mols-code-review`는 모든 코드 리뷰의 공통 판단·탐색·검증·보고 기준을 소유한다. `mols-code-review-<scope>`는 스코프 고유의 검토 목적, 중점 관점과 전략을 소유한다. 초기 멤버는 다음과 같다.
 
 | Member | Scope | Distinct Decision |
 | --- | --- | --- |
 | `mols-code-review` | 공통 기준 | 발견사항의 타당성·영향·근거 판단 |
 | `mols-code-review-differential` | 변경과 그 영향 | 비교 기준에 비해 어떤 문제가 발생·악화되었는가 |
 | `mols-code-review-holistic` | 지정된 대상의 현재 상태 | 기존 결함 여부와 무관하게 어떤 중요한 문제가 존재하는가 |
-| `mols-code-review-targeted` | 특정 쟁점·영역·계약 | 명시된 질문에 어떤 결론을 내릴 수 있는가 |
+| `mols-code-review-targeted` | 특정 쟁점·계약과 관련 코드 | 명시된 질문에 어떤 결론을 내릴 수 있는가 |
 | `mols-code-review-follow-up` | 이전 발견사항과 후속 변경 | 이전 판단이 유효하며 문제가 실질적으로 해소되었는가 |
 
 각 스킬은 독립적으로 선택할 수 있다. 하위 멤버는 공통 스킬에만 의존하고 서로의 플레이북에 의존하지 않는다. 공통 의존성이 충족되는 소비 환경을 전제로 하며, 패키지 외부 상대 경로에 의존하지 않는다.
@@ -38,7 +38,7 @@ Scope는 검토 대상 및 비교 기준과 기대 결과를 결정한다. Focus
 | 특정 API 계약, 동시성 문제 등 명시된 쟁점의 확인 | Targeted |
 | 이전 리뷰 지적에 대한 수정 검토 | Follow-up |
 
-예를 들어 PR에서 특정 동시성 가설의 검증만 요구하면 Targeted를, 이전 지적의 수정과 관련 회귀를 확인하면 Follow-up을 사용한다. 변경 귀속 판단이 필요한 두 경우에는 변경 전후 근거를 사용하되 Differential의 전체 플레이북을 중복 적용하지 않는다. 이전 리뷰 이력 없이 새 PR 리뷰를 요청했다면 Differential이며, 이전 리뷰가 있었다는 사실만으로 Follow-up을 선택하지 않는다.
+예를 들어 PR에서 특정 동시성 가설의 검증만 요구하면 Targeted를, 이전 지적의 수정과 관련 회귀를 확인하면 Follow-up을 사용한다. 변경 귀속 판단이 필요한 두 경우에는 변경 전후 근거를 사용하되 Differential의 전체 플레이북을 중복 적용하지 않는다. 새 변경 리뷰는 Differential이며, 이전 리뷰가 있었다는 사실만으로 Follow-up을 선택하지 않는다. 목적이 다른 리뷰를 함께 요청하면 필요한 플레이북을 각각 적용하고 공통 탐색·검증 결과를 재사용한다.
 
 ## Responsibility Boundaries
 
