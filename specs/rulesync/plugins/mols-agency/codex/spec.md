@@ -24,6 +24,7 @@ Rulesync v43.18.0 조사 기준 Codex 전용 플러그인 패키징 타깃이 �
 
 - Rulesync 변환과 네이티브 패키지 형식 및 설치 후 Agent 발견·설정 재로딩.
 - 사용자 대면 Delegate 활성화 및 하위 호출 대상 제외, 동일 Lead의 복수 호출 및 중첩 호출, 역할별 모델·추론 적용.
+- 순수 검토와 구현 중 검증의 호출 주체 구분, Implementation Lead의 Verification Lead 직접 호출, 기존 호출자로의 수정 요청 반환과 검증 세션 재사용·재검증, Delegate의 수평 확장 조율과 순환 대기 방지. 지원되지 않는 세션·조율 기능은 한계로 명시한다.
 - 채택된 Rule·Skill 로딩 및 [공통 권한 계약](../spec.md#context-and-permissions)의 실제 강제 여부.
 - 사용자 설정을 보존하는 설치·업데이트·제거·복구.
 

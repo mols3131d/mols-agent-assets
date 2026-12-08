@@ -8,6 +8,7 @@ Human이 위임한 권한 내에서 Delegate가 작업을 조율하고 Lead가 �
 
 - Context Isolation: 독립 판단이 필요한 업무는 판단 컨텍스트를 분리한다.
 - Context Efficiency: 기존 판단 컨텍스트를 재사용하고 불필요한 호출·전달·추론·조율 비용을 줄인다.
+- Collaboration: 구현 중 독립 검증·결함 수정·재검증은 Implementation Lead와 Verification Lead가 직접 협업하며 Delegate는 중계하지 않는다.
 - Parallelism: 독립적인 업무는 분할하여 동일 역할의 Lead를 수평 확장할 수 있어야 한다.
 - Permissions: 정식 산출물 변경 권한을 역할·위임 범위에 맞게 제한하되 모든 역할의 실증 능력을 보존한다. 가능한 제한은 네이티브 메커니즘으로 강제하고, 표현할 수 없는 행동 계약은 자연어로 명시한다.
 - Model & Reasoning: 난이도와 판단 실패 비용에 맞게 모델·추론 자원을 배분한다.

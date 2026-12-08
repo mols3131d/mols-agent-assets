@@ -22,6 +22,7 @@ Rulesync의 `antigravity-plugin` 타깃으로 채택된 Rule·Skill·Subagent를
 
 - Rulesync 변환 및 `agy plugin validate`, manifest와 네이티브 컴포넌트 로딩, Rule·Skill의 적용 범위.
 - Delegate의 사용자 직접 선택과 `invoke_subagent` 호출 거부, 다른 Agent의 발견·호출, 의존성 경로 해석, 중첩·병렬 호출, 도구 및 관리 기능.
+- 순수 검토와 구현 중 검증의 호출 주체 구분, Implementation Lead의 Verification Lead 직접 호출, 기존 호출자로의 수정 요청 반환과 검증 세션 재사용·재검증, Delegate의 수평 확장 조율과 순환 대기 방지. 지원되지 않는 세션·조율 기능은 한계로 명시한다.
 - 모델 등급과 추론 강도의 실제 적용, Main Agent와 Subagent 실행 시 차이.
 - specialist의 하위 호출·임의 Agent 정의 제한, 선언 밖 Agent 접근, 사용자화 상속·MCP 접근, 직접 편집 및 셸 경유 보호 파일 변경 방지와 임시 실험의 동시 충족.
 
