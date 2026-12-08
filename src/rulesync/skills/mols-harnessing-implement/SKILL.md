@@ -16,6 +16,8 @@ targets:
 
 # Harnessing Implementation
 
+작업에 착수하기 전에 `mols-harnessing`을 로드한다. 이미 로드했다면 재사용한다. 로드할 수 없으면 의존성 누락을 명시한다.
+
 ## Goal
 
 결정된 하네싱을 프로젝트의 실제 작업 경로에 최소 변경으로 구현한다.

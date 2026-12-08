@@ -16,6 +16,8 @@ targets:
 
 # Harnessing Maintenance
 
+작업에 착수하기 전에 `mols-harnessing`을 로드한다. 이미 로드했다면 재사용한다. 로드할 수 없으면 의존성 누락을 명시한다.
+
 ## Goal
 
 의도된 기술 계약과 기존 하네스의 정합성을 복구한다.

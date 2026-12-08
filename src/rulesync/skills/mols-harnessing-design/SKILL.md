@@ -16,6 +16,8 @@ targets:
 
 # Harnessing Design
 
+작업에 착수하기 전에 `mols-harnessing`을 로드한다. 이미 로드했다면 재사용한다. 로드할 수 없으면 의존성 누락을 명시한다.
+
 ## Goal
 
 보호할 계약에 맞는 경제적 하네싱 설계를 결정한다.

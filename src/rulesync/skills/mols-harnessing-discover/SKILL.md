@@ -16,6 +16,8 @@ targets:
 
 # Harnessing Discovery
 
+작업에 착수하기 전에 `mols-harnessing`을 로드한다. 이미 로드했다면 재사용한다. 로드할 수 없으면 의존성 누락을 명시한다.
+
 ## Goal
 
 하네싱으로 개선할 가치가 있는 문제와 근거를 식별한다.
