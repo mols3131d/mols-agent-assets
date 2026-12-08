@@ -1,6 +1,6 @@
 # Mols Agency Spec
 
-[PRD](prd.md) · [Provider Mapping](providers.md) · [Notion design](https://app.notion.com/p/42d13d7e58b98187b1cef9d7459e3b6f)
+[Design](design.md) · [PRD](prd.md) · [Provider Mapping](providers.md)
 
 ## Architecture
 
