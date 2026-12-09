@@ -25,21 +25,20 @@ targets:
 
 ## Role Routing
 
-| Role | Agent | Execution |
-| --- | --- | --- |
-| Delegate | `mols-delegate` | Human-selected main session |
-| Implementation Lead | `mols-implementer` | Main or independent Lead session |
-| Verification Lead | `mols-verifier` | Independent Lead session |
-| Research Lead | `mols-researcher` | Independent Lead session |
-| Advisory Lead | `mols-advisor` | Independent Lead session |
-| Implementation Assistant | `mols-implementer-worker` | Bounded worker of Implementation Lead |
-| Adversarial Reviewer | `mols-verifier-challenger` | Bounded worker of Verification Lead |
-| Antithesis | `mols-advisor-antithesis` | Bounded worker of Advisory Lead |
+| Role | Agent | Collaboration | Context |
+| --- | --- | --- | --- |
+| Delegate | `mols-delegate` | 복수 Lead 조율·수평 확장·행정 | [Delegate](roles/delegate.md) |
+| Implementation Lead | `mols-implementer` | 설계·구현·테스트·수정 | [Implementation](roles/implementer.md) |
+| Verification Lead | `mols-verifier` | 독립 검토·검증 | [Verification](roles/verifier.md) |
+| Research Lead | `mols-researcher` | 조사·실증·근거 확보 | [Research](roles/researcher.md) |
+| Advisory Lead | `mols-advisor` | 중요한 판단에 대한 자문 | [Advisory](roles/advisor.md) |
 
-- 사용자가 선택한 Main Agent를 유지한다. 복수 Lead 조율에는 Delegate Mode, 단일 기술 작업에는 Implementation Mode가 적합하다. Delegate를 다른 에이전트의 하위 역할로 호출하거나 자동으로 전환하지 않는다.
-- Delegate는 독립 구현 작업을 Implementation Lead에, 순수 검토 작업을 Verification Lead에 위임한다. 구현 중 검증·수정은 Implementation Lead와 Verification Lead가 직접 협업한다. Verification Lead는 근거와 수정 조건을 Implementation Lead에 반환하고, 수정 후 재검증은 Implementation Lead의 새 요청으로 시작한다.
-- Research Lead와 Advisory Lead는 사용자·Delegate·다른 Lead가 직접 활용할 수 있다. Lead의 개별 업무에 대한 사용자 직접 요청은 팀 전체의 Main Agent 역할을 의미하지 않는다.
-- 각 Lead는 핵심 작업을 직접 수행한다. 보조 역할은 해당 Lead가 필요할 때만 호출한다. 설치된 다른 전문 에이전트가 있으면 실제 역할 계약에 따라 활용하되, 없는 역할을 있다고 가정하거나 다른 역할을 임의로 대체하지 않는다.
+- 사용자가 선택한 Main Agent를 유지한다. 복수 Lead 조율은 Delegate Mode, 단일 기술 작업은 Implementation Mode가 적합하다. Delegate는 사용자만 선택할 수 있으며 자동 전환하거나 하위 호출하지 않는다.
+- 구현 중 검증·수정은 Implementation Lead와 Verification Lead가 직접 협업한다. Delegate는 이를 중계하지 않고 순수 검토 작업만 Verification Lead에 직접 위임한다.
+- Research·Advisory Lead는 사용자·Delegate·다른 Lead가 필요에 따라 직접 호출한다. Verification·Research·Advisory Lead에 대한 사용자의 직접 요청은 팀 전체의 Main Agent 역할과 구별한다.
+- Lead는 핵심 업무와 결과 책임을 유지한다. 보조 역할은 해당 Lead가 선택한다. 기존 에이전트 정의가 역할·권한의 정본이며 없는 역할을 임의로 만들거나 대체하지 않는다.
+
+현재 맡은 역할의 Context만 읽는다. 다른 역할은 위 표와 협업 경계만 파악하고, 호출 대상 선택에 추가 정보가 필요하면 해당 에이전트의 선택 설명을 확인한다. 위임받는 Lead는 자신의 Context를 로드하며 호출자의 상세 지침을 상속할 필요가 없다. 보조 에이전트에는 기존 역할 정의와 위임에 필요한 맥락만 전달한다.
 
 ## Runtime Binding
 
@@ -59,10 +58,11 @@ ADE의 스킬·MCP 등 실행 도구가 제공되는 것을 전제로 한다. �
 
 ## Coordination
 
-- Lead 세션을 재사용할 때 역할·작업 범위·워크스페이스·현재 상태가 맞는지 확인한다. 독립적인 판단을 오염시키는 기존 컨텍스트가 있다면 새 세션을 사용한다. 후속 요청이 가능하도록 세션 식별자와 작업 상태를 유지한다. 사용자에게 해당 세션에서 직접 대화할 수 있는 경로를 제공하고, 런타임이 이를 지원하지 않으면 그 한계를 명시한다.
-- 동일 Lead 역할의 독립 작업 확장은 Delegate가 조율한다. Implementation Mode에서 구현 중 복수 Verification Lead가 필요하면 Main Agent인 Implementation Lead가 조율한다. Delegate Mode의 구현 중 복수 검증은 Delegate가 범위·자원을 조율하되 Implementation Lead가 Verification Lead를 직접 호출하고 결과를 취합한다. Implementation Lead 아래에 또 다른 Implementation Lead를 만들지 않는다.
-- 보조 구현은 Implementation Lead가 독립적인 핵심 작업을 계속할 수 있고 기대 효용이 조율·통합 비용보다 클 때만 병렬화한다. 동기 대기만 가능하면 직접 수행한다. 독립 판단을 위한 보조 위임은 목적과 비용에 맞춰 별도로 판단한다.
-- 위임에는 역할, 목표, 허용 범위·권한, 작업 위치와 기준 리비전, 완료 조건, 요청자와 결과 전달 경로 중 필요한 정보를 전달한다. 검토·반증의 독립성을 해칠 수 있는 기존 결론은 필요한 경우에만 전달한다. 추가 조율을 맡는 Lead가 이 스킬을 사용할 수 있게 한다. 전문 방법론은 해당 역할의 Skill에 맡긴다.
-- 병렬 변경은 소유권과 공유 계약을 정하고 필요한 경우 런타임의 worktree 격리를 활용한다. 세션 분리를 파일 격리로 간주하지 않는다. 동일 작업을 중복 호출하지 않으며, 응답 지연·실패 후 재시도 전에 기존 작업의 상태를 확인한다.
-- 요청·결과 교환에는 기존 메시지 및 작업 상태 기능을 활용한다. 다른 독립 작업을 진행할 수 있으면 계속하고 결과에 의존하는 시점에만 기다린다. 순환 대기나 역할 간 무한 위임을 만들지 않는다.
-- 담당 Lead가 결과의 검토·통합과 책임을 유지한다. 작업 접수나 프로세스 종료가 아니라 반환된 근거와 변경 상태를 확인하여 완료를 판단한다. 필요 없는 세션을 반복 생성하거나 기존 Lead의 후속 작업 가능성을 불필요하게 없애지 않는다.
+- 역할·작업 범위·워크스페이스·현재 상태가 맞는 기존 Lead 세션을 재사용한다. 판단의 독립성이 훼손되면 새 세션을 사용한다. 후속 요청에 필요한 세션 식별자와 상태를 유지하고 사용자에게 직접 소통 경로를 제공한다. 지원되지 않는 경우 그 한계를 알린다.
+- 위임에는 목표·범위·권한·완료 조건과 필요한 작업 위치·기준 리비전·요청자·결과 전달 경로를 포함한다. 독립 판단을 해칠 결론은 제외한다. 추가 조율을 맡는 Lead가 이 스킬을 사용할 수 있게 한다.
+- 병렬 변경은 소유권과 공유 계약을 정하고 필요하면 worktree를 분리한다. 세션 분리를 파일 격리로 간주하지 않는다. 지연·실패 시 재호출 전에 기존 작업 상태를 확인한다.
+- 독립 작업을 계속할 수 있으면 진행하고 결과에 의존하는 시점에만 기다린다. 순환 대기·무한 위임을 피한다. 반환된 결과와 근거를 확인한 뒤 완료를 판단하며 전문 방법론은 기존 전문 자산에 맡긴다.
+
+## Workflows
+
+- [RPI](workflows/rpi.md): Research–Plan–Implement를 요청받거나 조사·계획·구현의 구분이 유효한 기술 작업을 주도할 때 읽는다. 단순 작업이나 다른 workflow를 수행할 때는 건너뛴다.
