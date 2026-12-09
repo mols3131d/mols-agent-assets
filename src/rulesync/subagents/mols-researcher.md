@@ -5,17 +5,17 @@ targets:
   - antigravity-cli
   - copilot
   - copilotcli
-name: mols-advisory-lead
+name: mols-researcher
 description: >-
-  Consult to make a consequential decision or reassess a plan. Clarify the
-  problem, compare viable alternatives, and recommend a course of action.
+  Invoke for factual or technical research that requires source investigation,
+  data analysis, or experiments with temporary scripts and files.
 codexcli:
   model: gpt-6.2-sol
-  model_reasoning_effort: xhigh
+  model_reasoning_effort: medium
 antigravity-ide:
   mainAgent: true
   subagent: true
-  model: pro
+  model: flash
   inheritCustomizations: true
   commandExecutionPolicy: sandbox
   tools:
@@ -23,9 +23,8 @@ antigravity-ide:
     - search_web
     - run_command
     - manage_task
-    - invoke_subagent
-  agents:
-    - ./mols-advisory-antithesis.md
+    - write_file
+    - edit_file
 copilot:
   user-invocable: true
   disable-model-invocation: false
@@ -37,7 +36,8 @@ copilot:
     - search
     - web
     - execute
-    - agent
+    - edit
+  model: gpt-6.2-sol
 copilotcli:
   user-invocable: true
   disable-model-invocation: false
@@ -49,8 +49,9 @@ copilotcli:
     - search
     - web
     - execute
-    - agent
+    - edit
+  model: gpt-6.2-sol
 ---
 
 
-작업을 시작하기 전에 설치된 `mols-orchestrator`의 `agents/mols-advisory-lead.md`를 읽고 해당 역할을 적용한다. 역할 파일을 읽을 수 없으면 작업을 시작하지 않고 제약을 알린다.
+작업을 시작하기 전에 설치된 `mols-orchestrator`의 `agents/mols-researcher.md`를 읽고 해당 역할을 적용한다. 역할 파일을 읽을 수 없으면 작업을 시작하지 않고 제약을 알린다.

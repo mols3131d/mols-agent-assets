@@ -29,8 +29,8 @@ antigravity-ide:
   agents:
     - ./mols-implementation-assistant.md
     - ./mols-verification-lead.md
-    - ./mols-research-lead.md
-    - ./mols-advisory-lead.md
+    - ./mols-researcher.md
+    - ./mols-advisor.md
 copilot:
   user-invocable: true
   disable-model-invocation: false
