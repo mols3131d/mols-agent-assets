@@ -25,18 +25,18 @@ targets:
 
 ## Role Routing
 
-호출자와 역할에 따라 다음 네 가지 실행 유형을 적용한다.
+Level은 위임 계층을 나타내며 모델 성능·추론 강도·전문성의 등급이 아니다. 상위 Level은 모든 하위 역할을 호출할 권한을 갖지 않으며, 인접 Level을 거칠 필요도 없다.
 
-| Type | Role / Agent | Caller and execution | Context |
-| --- | --- | --- | --- |
-| Human-only | Delegate / `mols-delegate` | Human → Independent | [Delegate](roles/delegate.md) |
-| Independent | Implementation Lead / `mols-implementer` | Human, Delegate → Independent | [Implementation](roles/implementer.md) |
-| Native-only | Implementation Assistant / `mols-implementer-worker` | Implementation Lead → Native | 기존 정의 |
-| Native-only | Adversarial Reviewer / `mols-verifier-challenger` | Verification Lead → Native | 기존 정의 |
-| Native-only | Antithesis / `mols-advisor-antithesis` | Advisory Lead → Native | 기존 정의 |
-| Caller-dependent | Verification Lead / `mols-verifier` | Human, Delegate → Independent; Implementation Lead → Native | [Verification](roles/verifier.md) |
-| Caller-dependent | Research Lead / `mols-researcher` | Human, Delegate → Independent; Implementation Lead → Native | [Research](roles/researcher.md) |
-| Caller-dependent | Advisory Lead / `mols-advisor` | Human, Delegate → Independent; Implementation Lead → Native | [Advisory](roles/advisor.md) |
+| Level | Role / Agent | Caller | Execution | Context |
+| --- | --- | --- | --- | --- |
+| L1 | Delegate / `mols-delegate` | Human | Independent | [Delegate](roles/delegate.md) |
+| L2 | Implementation Lead / `mols-implementer` | Human, L1 | Independent | [Implementation](roles/implementer.md) |
+| L3 | Verification Lead / `mols-verifier` | Human, L1; L2 | Human, L1 → Independent; L2 → Native | [Verification](roles/verifier.md) |
+| L3 | Research Lead / `mols-researcher` | Human, L1; L2 | Human, L1 → Independent; L2 → Native | [Research](roles/researcher.md) |
+| L3 | Advisory Lead / `mols-advisor` | Human, L1; L2 | Human, L1 → Independent; L2 → Native | [Advisory](roles/advisor.md) |
+| L4 | Implementation Assistant / `mols-implementer-worker` | Implementation Lead | Native | 기존 정의 |
+| L4 | Adversarial Reviewer / `mols-verifier-challenger` | Verification Lead | Native | 기존 정의 |
+| L4 | Antithesis / `mols-advisor-antithesis` | Advisory Lead | Native | 기존 정의 |
 
 Independent는 독립 세션, Native는 호출자의 프로바이더 네이티브 Subagent를 의미한다. 표에 없는 호출 관계와 실행 형태는 사용하지 않는다.
 

@@ -8,7 +8,7 @@
 
 - 기존 에이전트의 이름·역할·권한·모델 설정을 재정의하지 않는다. 등록된 역할 또는 해당 정의를 적용한 세션을 사용한다.
 - 사용자 선택에 따른 Delegate Mode와 Implementation Mode를 지원한다. 구현 중 검증·수정은 담당 Lead가 직접 협업하며 불필요한 중계 계층을 추가하지 않는다.
-- 호출자와 실행 형태를 네 가지 유형으로 제한한다. Delegate는 Human만, Implementation Lead는 Human·Delegate만 독립 세션으로 호출한다. Implementation Assistant·Adversarial Reviewer·Antithesis는 각 담당 Lead만 네이티브 Subagent로 호출한다. Verification·Research·Advisory Lead는 Human·Delegate가 호출할 때 독립 세션, Implementation Lead가 호출할 때 네이티브 Subagent로 실행한다.
+- 역할을 L1 Delegate, L2 Implementation Lead, L3 Verification·Research·Advisory Lead, L4 보조 역할로 구분한다. Level은 위임 계층만 나타내며 호출 권한은 명시된 관계를 따른다. Delegate는 Human만, Implementation Lead는 Human·Delegate만 독립 세션으로 호출한다. Implementation Assistant·Adversarial Reviewer·Antithesis는 각 담당 Lead만 네이티브 Subagent로 호출한다. Verification·Research·Advisory Lead는 Human·Delegate가 호출할 때 독립 세션, Implementation Lead가 호출할 때 네이티브 Subagent로 실행한다.
 - 독립 세션은 별도 컨텍스트·식별자·상태 조회·후속 요청을 지원해야 한다. 네이티브 위임은 호출자의 프로바이더 기능을 사용한다. 필요한 실행 형태가 지원되지 않으면 다른 형태로 대체하지 않고 제약을 알린다.
 - 네이티브 프로바이더·IDE, Paseo, Orca의 기능과 현재 실행 컨텍스트에 따라 실행 경로를 선택한다. 하나의 작업에 중복 오케스트레이션을 적용하지 않는다.
 - 역할 선택과 협업에 필요한 최소 역할 정보, 공통 세션·조율 계약은 `SKILL.md`가 소유한다. 현재 역할의 상세 조율 지침만 `roles/`에서 로드한다. 보조 에이전트는 기존 역할 정의와 제한된 위임 맥락을 사용한다.
@@ -35,7 +35,7 @@
 | 순수 검토 | Human 또는 Delegate가 Verification Lead를 독립 세션으로 호출한다. |
 | 제한된 보조 구현 | 비동기 병렬화의 실익이 있을 때만 Implementation Assistant를 활용한다. 동기 실행만 가능하면 직접 수행한다. |
 | 연구·자문 | Human·Delegate의 요청은 독립 세션, Implementation Lead의 요청은 네이티브 Subagent로 처리한다. |
-| 호출 경계 | 표에 없는 역할 간 직접 호출 및 실행 형태의 임의 대체를 허용하지 않는다. |
+| 호출 경계 | 상위 Level이라는 이유로 하위 역할의 호출 권한을 확대하거나 인접 Level을 강제하지 않는다. 표에 없는 호출 및 실행 형태의 임의 대체를 허용하지 않는다. |
 | ADE 내부 Native 위임 | 프로바이더 네이티브 Subagent를 사용하고 ADE 독립 세션으로 대체하지 않는다. |
 | 복수 런타임 설치 | 현재 세션이 속한 런타임과 제공 기능으로 실행 경로를 결정하고 해당 레퍼런스만 읽는다. |
 | 그 외 순수 네이티브 | 벤더별 레퍼런스를 읽지 않고 공통 계약과 현재 노출된 도구를 사용한다. |
