@@ -35,7 +35,7 @@ Delegate–Lead 역할과 협업 계약을 네이티브·ADE 환경에서 일관
 | Native가 기록 열람만 지원 | Lead의 Human 직접 요청 기능으로 간주하지 않음; 적합한 Independent 검토 |
 | L4 호출 | 담당 Lead의 Native 호출만 허용; 별도 역할 파일·Lead 지속성 요구 없음 |
 | 역할 정본 또는 권한 미적용 | 작업·위임을 시작하지 않고 제약 보고 |
-| 재요청·실패 | 기존 적합한 세션 재사용; 중복 호출 방지 |
+| 재요청·실패 | 역할·작업 범위·권한·Main Agent·Mode가 맞는 세션 재사용; 중복 호출 방지 |
 
 ## Context Loading Scenarios
 
