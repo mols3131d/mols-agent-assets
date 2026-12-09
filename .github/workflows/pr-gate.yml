@@ -61,6 +61,10 @@ jobs:
             --features rules,skills,subagents \
             --dry-run
           mise exec -- rulesync generate --input-roots . \
+            --targets agentsmd \
+            --features rules \
+            --dry-run
+          mise exec -- rulesync generate --input-roots . \
             --targets agentsskills \
             --features skills \
             --dry-run

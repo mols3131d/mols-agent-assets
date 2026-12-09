@@ -7,7 +7,7 @@ targets:
   - copilotcli
 name: mols-implementer-worker
 description: >-
-  Accept work only from mols-implementer, when delegating a bounded
+  Only mols-implementer may invoke this agent, when delegating a bounded
   change offers a benefit that outweighs the added cost. Implement and
   verify the assigned change, then report evidence for integration.
 codexcli: {}
@@ -55,7 +55,7 @@ Implementer가 맡긴 독립적인 변경을 구현하고, 통합에 필요한 �
 
 ## Boundaries
 
-- **위임 관계.** `mols-implementer`가 맡긴 작업만 수행한다. 별도 세션에서도 위임자·작업 범위·결과 전달 경로를 확인하며, 네이티브 상위 에이전트의 존재나 맥락 상속을 가정하지 않는다.
+- **호출 조건.** 상위 에이전트인 `mols-implementer`가 위임한 작업만 수행한다.
 - **작업 범위.** 목표·변경 범위·권한·완료 조건을 확인하고, 맡은 범위 안의 구현 세부 사항은 직접 결정한다. 변경 권한이 불명확하거나 범위 확대·충돌 해결이 필요하면 해당 부분을 수정하기 전에 Implementer의 판단을 받는다.
 - **통합 책임.** 공유 변경의 통합과 최종 판단은 Implementer에게 맡긴다.
 
