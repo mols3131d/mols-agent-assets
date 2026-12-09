@@ -1,6 +1,7 @@
 {
   "$schema": "https://github.com/dyoshikawa/rulesync/releases/latest/download/config-schema.json",
   "gitignoreDestination": "gitexclude",
+  "delete": true,
   "targets": {
     "claudecode": ["rules", "skills"],
     "copilot": ["rules", "skills"],
@@ -15,9 +16,8 @@
       "source": "mols3131d/mols-agent-assets",
       "skills": [
         "mols-agent-asset",
-        "mols-documentation",
-        "mols-mermaid-chart",
-        "mols-mermaid-diagram"
+        "mols-agent-asset-review",
+        "mols-documentation"
       ],
       "transport": "github",
       "ref": "main",

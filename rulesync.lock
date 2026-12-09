@@ -3,27 +3,23 @@
   "sources": {
     "mols3131d/mols-agent-assets": {
       "requestedRef": "main",
-      "resolvedRef": "5b80a960ad6fcfdd40195f9213770a60269f8d6e",
-      "resolvedAt": "2026-12-04T18:51:15.395Z",
+      "resolvedRef": "36396d8fa38a71ed7a735dbc599a10f87b4fb1b9",
+      "resolvedAt": "2026-12-09T16:09:25.621Z",
       "skills": {
+        "mols-agent-asset-review": {
+          "integrity": "sha256-83c72e3631307f251aadb2a7886ecb30a4053df4038ceb8d42f03abb6d5471fa"
+        },
         "mols-agent-asset": {
-          "integrity": "sha256-a8db5d8df6dcf2f7b7d72533e1ddd707c5b376396304b5001a966e2a2027597a"
+          "integrity": "sha256-76130b07a15e48683a64e6ddde7c570403bab7949124824c0462bc6581c7d1d1"
         },
         "mols-documentation": {
-          "integrity": "sha256-e04d941cbab53335fdbd507da14a6842d26e7e7f055fc1c3506af075b874a6a2"
-        },
-        "mols-mermaid-chart": {
-          "integrity": "sha256-a555b8c5c322968e7053631430f845a3be1eee7b2e71407bdc44c911cd6ae5b9"
-        },
-        "mols-mermaid-diagram": {
-          "integrity": "sha256-46aea7617d7937607b7ec2eea6b16ccd53f973e36f5fbd5965c2228976e9a030"
+          "integrity": "sha256-4f330df3ca6ceb68d4ac52c777fc0ab914090b05f2862d5bf888dc65cd6f6b8a"
         }
       },
       "skillSelection": [
         "mols-agent-asset",
-        "mols-documentation",
-        "mols-mermaid-chart",
-        "mols-mermaid-diagram"
+        "mols-agent-asset-review",
+        "mols-documentation"
       ],
       "skillsPath": "src/rulesync/skills"
     },
