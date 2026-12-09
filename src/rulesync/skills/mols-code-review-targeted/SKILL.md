@@ -1,8 +1,9 @@
 ---
 name: mols-code-review-targeted
 description: >-
-  Resolve a specific code review question, contract, or risk using focused evidence.
-  Read-only investigation of a specified behavior, hypothesis, contract, or quality concern. Not a whole-target review, even for a small component, or a recheck of prior findings.
+  Answer a specific code review question about a stated behavior, contract, or failure hypothesis.
+  Use for read-only investigation aimed at resolving that question, including questions about a change in a PR.
+  Use Follow-up to recheck specific prior findings.
 compatibility: Requires skill mols-code-review
 targets:
   - claudecode
@@ -24,11 +25,11 @@ targets:
 
 ## Focus
 
-요청한 관점, 판단할 계약·가설, 그 가설의 성립 여부에 직접 영향을 주는 인접 경계.
+질문의 판단 기준, 관련 동작·계약·가설, 판단에 직접 영향을 주는 인접 경계.
 
 ## Playbook
 
-1. 질문이 무엇을 의미하는지와 판단 기준을 명확히 한다. 단일 결함 가설이면 발생 조건과 반증 조건을, 특정 품질 관점이면 평가할 주요 계약과 위험을 정한다.
+1. 질문과 판단 기준을 명확히 한다. 특정 계약에 관한 질문이면 기대 동작과 위반 조건을, 결함 가설이면 발생 조건과 반증 조건을 정한다.
 2. 대상 코드·계약·실제 호출자·검증 증거에서 가장 가까운 결정적 근거를 찾는다. 필요한 경우 관찰 가능한 결과까지 실행 경로를 추적한다.
 3. 주어진 가설을 사실로 취급하지 않는다. 반례와 보호 장치, 대안 설명을 대조하며 판단을 바꿀 검증을 우선한다. 변경 귀속이 질문의 일부라면 관련 비교 기준도 확인한다.
 4. 근거가 충분하면 쟁점의 성립·기각 또는 조건부 판단을 설명한다. 결정적 근거가 부족하면 필요한 정보나 검증 한계를 남긴다.

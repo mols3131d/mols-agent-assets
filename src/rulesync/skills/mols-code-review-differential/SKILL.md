@@ -1,8 +1,10 @@
 ---
 name: mols-code-review-differential
 description: >-
-  Review code changes and their effects against a defined comparison baseline.
-  Read-only PR, commit, patch, or worktree review for introduced or worsened defects, regressions, intent, and unnecessary changes. Not a whole-codebase audit or recheck of specific prior findings.
+  Review a PR, commit, patch, or worktree change set against a defined baseline.
+  Use for read-only review across the requested changes, including when focused on one quality aspect such as concurrency.
+  Assess change intent, unnecessary changes, regressions, and introduced or worsened defects.
+  Use Follow-up to recheck specific prior findings.
 compatibility: Requires skill mols-code-review
 targets:
   - claudecode
