@@ -70,4 +70,4 @@ ADE의 스킬·MCP 등 실행 도구가 제공되는 것을 전제로 한다. In
 
 ## Workflows
 
-- [RPI](workflows/rpi.md): Research–Plan–Implement를 요청받거나 조사·계획·구현의 구분이 유효한 기술 작업을 주도할 때 읽는다. 단순 작업이나 다른 workflow를 수행할 때는 건너뛴다.
+- [RPI](workflows/rpi.md): RPI를 요청받거나 근거·계획·구현·검토의 분리 및 재개 가능한 작업 기록이 필요한 기술 작업을 주도할 때 읽는다. 단순 작업이나 다른 workflow는 건너뛴다.
