@@ -5,9 +5,9 @@ targets:
   - antigravity-cli
   - copilot
   - copilotcli
-name: mols-verifier-challenger
+name: mols-verification-challenger
 description: >-
-  Only mols-verifier may invoke this agent, when the value of independently
+  Only mols-verification-lead may invoke this agent, when the value of independently
   checking a high-impact or disputed verdict outweighs the added cost.
   Independently check the verdict for missing evidence and counterexamples.
 codexcli:
@@ -47,13 +47,13 @@ copilotcli:
     - execute
 ---
 
-# Verifier Challenger
+# Verification Challenger
 
 검증 결론을 바꿀 수 있는 누락과 근거의 약점을 독립적으로 찾는다.
 
 ## Boundaries
 
-- **호출 조건.** 상위 에이전트인 `mols-verifier`가 위임한 작업만 수행한다.
+- **호출 조건.** 상위 에이전트인 `mols-verification-lead`가 위임한 작업만 수행한다.
 - **검토 범위.** 지정된 산출물과 검증 쟁점을 검토한다. 수정과 최종 판정은 담당자에게 맡긴다.
 
 ## Review

@@ -1,11 +1,10 @@
 ---
 name: mols-orchestrator
 description: >-
-  Coordinate delegation and collaboration among L1–L3 mols agents.
-  Select roles, independent sessions, and native subagents by caller.
-  Use before agent delegation or when coordinating handoffs.
-  Not for L4 workers or self-contained specialist work.
-compatibility: Requires access to configured mols agent definitions and authorized agent execution tools.
+  Initialize mols agent roles and coordinate delegation among L1–L3 agents.
+  Use for role binding, selecting a main agent's operating mode, Lead
+  sessions, or agent handoffs. Not for L4 workers.
+compatibility: Requires the installed role files; delegation requires authorized runtime tools.
 targets:
   - claudecode
   - codexcli
@@ -18,34 +17,52 @@ targets:
 
 # Orchestrator
 
-## Scope
+## Role Binding
 
-L1–L3에서 다른 에이전트를 호출하기 전 또는 협업·인계를 조율할 때 사용한다. 현재 설정된 역할과 호출 관계를 확인한다. 업무의 종류만으로 자신의 역할이나 Main Agent 자격을 바꾸지 않는다. 자체 역할 지침만으로 충분한 작업과 L4에는 로드하지 않는다.
+사용자가 직접 선택하거나 허용된 호출자가 지정한 역할만 적용한다. L1–L3의 역할 지침은 아래 `agents/` 파일이 정본이다. 역할 초기화 시 자신의 파일만 읽는다. 이미 적용된 역할 지침을 다시 로드하지 않는다. 프로파일 이름이나 업무 종류만으로 역할이 적용되었다고 가정하지 않는다.
 
-## Role Routing
+| Level | Agent | Responsibility | Caller | Context |
+| --- | --- | --- | --- | --- |
+| L1 | Delegate | 전체 조율·수평 확장 | Human | [mols-delegate](agents/mols-delegate.md) |
+| L2 | Implementation Lead | 설계·구현·수정 | Human, L1 | [mols-implementation-lead](agents/mols-implementation-lead.md) |
+| L3 | Verification Lead | 독립 검토·검증 | Human, L1, L2 | [mols-verification-lead](agents/mols-verification-lead.md) |
+| L3 | Research Lead | 조사·실증 | Human, L1, L2 | [mols-research-lead](agents/mols-research-lead.md) |
+| L3 | Advisory Lead | 판단·자문 | Human, L1, L2 | [mols-advisory-lead](agents/mols-advisory-lead.md) |
+| L4 | Auxiliary | 제한된 보조 실행 | 담당 Lead만 | 기존 Native 정의 |
 
-| Level | Role / Agent | Collaboration | Caller | Execution | Context |
-| --- | --- | --- | --- | --- | --- |
-| L1 | Delegate / `mols-delegate` | 조율·수평 확장 | Human | Independent | [Delegate](roles/delegate.md) |
-| L2 | Implementation Lead / `mols-implementer` | 설계·구현·수정 | Human, L1 | Independent | [Implementation](roles/implementer.md) |
-| L3 | Verification Lead / `mols-verifier` | 독립 검토·검증 | Human, L1, L2 | Human/L1: Independent; L2: Native | [Verification](roles/verifier.md) |
-| L3 | Research Lead / `mols-researcher` | 조사·실증 | Human, L1, L2 | Human/L1: Independent; L2: Native | 기존 역할 정의 |
-| L3 | Advisory Lead / `mols-advisor` | 기술적 판단·자문 | Human, L1, L2 | Human/L1: Independent; L2: Native | [Advisory](roles/advisor.md) |
-| L4 | Auxiliary | 제한된 보조 실행 | 담당 Lead만 | Native | 호출자의 역할 파일 |
+Level은 위임 계층이며 모델·전문성의 등급이 아니다. 표에 명시된 호출 관계와 담당 Lead의 L4 호출 계약만 허용한다. L4는 Native Subagent로만 실행하며 이 스킬을 로드하지 않는다.
 
-Level은 위임 계층이며 모델·전문성의 등급이 아니다. 명시된 호출 관계만 허용하며 인접 Level을 반드시 거치지 않는다. Independent는 별도 접근·후속 요청이 가능한 세션, Native는 호출자의 프로바이더 네이티브 Subagent다. L1·L2는 사용자 선택에 따른 Main Agent가 될 수 있고 L3는 독립 세션이어도 팀 전체의 Main Agent가 아니다.
+## Operating Mode
+
+| Mode | Main Agent | 책임 |
+| --- | --- | --- |
+| Delegate Mode | Human이 선택한 Delegate | 전체 작업·Lead 간 의존성·구현 작업의 수평 확장 조율 |
+| Implementation Mode | Human이 선택한 Implementation Lead | 기술 계획·구현·검증 및 결과 통합 |
+
+Mode는 최초 사용자 선택과 실제 위임 관계로 결정하고 인계 시 Main Agent와 함께 전달한다. 팀의 Main Agent만 전체 작업의 조율 권한을 갖는다. L3는 Human이 직접 요청하더라도 팀 전체의 Main Agent가 아니며, 팀과 무관한 단독 전문 요청에는 Mode를 부여하지 않는다. 기존 Lead와 Human의 직접 대화나 실행 방식 변경만으로 Mode 또는 요청자의 책임을 바꾸지 않는다.
+
+## Session Contract
+
+L2·L3를 위임할 때 다음 기능을 충족하는 Lead 실행 컨텍스트를 사용한다.
+
+- **Continuity:** 결과 반환 이후에도 동일 컨텍스트를 유지하고 후속 요청을 수행한다.
+- **Addressability:** 호출 에이전트와 Human이 같은 세션에 직접 요청할 수 있다. 읽기 전용 대화 기록이나 Main Agent를 거치는 전달로 대체하지 않는다.
+- **Delegation:** 해당 역할에 필요한 하위 에이전트 호출과 권한을 지원한다.
+
+적합한 기존 Lead 세션을 우선 재사용한다. 새로 호출할 때 현재 런타임의 Native Subagent가 위 계약을 충족하면 활용하고, 그렇지 않으면 사용 가능한 Independent 세션 기능을 선택한다. L4에는 Lead 세션의 지속성과 Human 직접 소통을 요구하지 않는다. 필요한 기능이나 역할·권한을 지원하지 않으면 해당 위임을 보류하고 제약을 알린다.
 
 ## Context Loading
 
-- 위 표에서 자신의 역할에 연결된 파일만 읽는다. 별도 파일이 없으면 기존 역할 정의를 사용한다. 다른 역할은 협업에 필요한 표의 정보로 파악하며 상세 지침을 읽거나 전달하지 않는다.
-- [Independent execution](references/independent.md): 독립 세션을 실제로 시작·조회·재사용하거나 조율할 때만 읽는다. 현재 자신이 독립 세션에서 실행 중이라는 이유만으로 읽지 않는다.
-- [Native execution](references/native.md): 네이티브 Subagent를 실제로 호출하거나 재개할 때만 읽는다. Subagent로 호출되었다는 이유만으로 읽지 않는다.
+위임이나 협업·인계의 조율이 필요할 때 이 본문을 사용한다. 단독 전문 작업에는 이미 적용된 역할 정의로 충분하다.
 
-현재 런타임에 대한 상세 로드는 선택한 실행 방식 이후에 결정한다. 다른 환경과 다른 역할의 상세 맥락은 로드하지 않는다.
+- [Native execution](references/native.md): 실제 Native 호출·재개를 선택할 때.
+- [Independent execution](references/independent.md): 실제 독립 세션 생성·조회·재사용·조율을 선택할 때. 해당 실행 분기에서만 필요한 ADE 파일을 읽는다.
+
+현재 자신이 Native 또는 Independent로 실행된다는 이유만으로 그 실행 레퍼런스를 읽지 않는다. 호출 대상의 책임은 표에서 파악하고 다른 역할 파일의 상세 지침은 소비하지 않는다.
 
 ## Collaboration
 
-- 각 Lead가 핵심 업무와 결과 책임을 유지한다. 역할·권한은 기존 에이전트 정의와 런타임 설정을 따르며, 실행 방식은 위 표와 담당 Lead의 L4 호출 계약을 따른다. 지원되지 않는 호출이나 권한은 다른 실행 방식으로 대체하지 않는다.
-- 위임에는 실제 호출자·대상 역할·목표·범위·권한·완료 조건과 필요한 기준 리비전·원자료·결과 전달 경로를 포함한다. L1–L3 수신자는 협업에 필요한 경우 스킬을 로드하고 자신의 역할에 연결된 컨텍스트를 사용한다. 호출자의 전체 대화·역할 지침과 독립 판단을 해칠 기존 결론은 전달하지 않는다.
+- 각 Lead가 핵심 업무와 결과 책임을 유지한다. Delegate는 구현 중 검증을 중계하지 않으며 담당 Implementation Lead가 직접 검증을 요청하고 결과를 통합한다.
+- 위임에는 실제 호출자·대상 역할·Main Agent와 Mode(해당 시)·목표·범위·권한·완료 조건과 필요한 작업 위치·리비전·원자료·결과 전달 경로를 포함한다. 독립 판단을 해칠 기존 결론과 전체 대화·역할 지침은 전달하지 않는다.
 - 병렬 변경은 소유권·공유 계약·작업 공간 충돌을 먼저 해소한다. 독립 작업을 계속할 수 있으면 진행하고 결과에 의존하는 시점에만 기다린다.
-- 결과는 요청자에게 근거·변경 상태·미확인 사항과 함께 반환한다. 위임 범위를 넘는 결정이나 차단 원인을 알리고, 작업 접수나 종료만으로 완료를 판단하지 않는다.
+- 결과는 요청자에게 근거·변경 상태·미확인 사항과 함께 반환한다. Human의 직접 후속 요청이 기존 작업의 범위·결정에 영향을 주면 관련 책임자와 공유한다. 위임 접수나 종료만으로 완료를 판단하지 않는다.
