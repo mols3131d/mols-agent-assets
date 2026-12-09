@@ -2,13 +2,16 @@
   "$schema": "https://github.com/dyoshikawa/rulesync/releases/latest/download/config-schema.json",
   "gitignoreDestination": "gitexclude",
   "delete": true,
+  "preserveUnownedHooks": true,
   "targets": {
-    "claudecode": ["rules", "skills"],
-    "copilot": ["rules", "skills"],
-    "copilotcli": ["rules", "skills"],
-    "antigravity-ide": ["rules", "skills"],
-    "antigravity-cli": ["rules", "skills"],
-    "codexcli": ["rules", "skills"]
+    "agentsmd": ["rules"],
+    "agentsskills": ["skills"],
+    "claudecode": ["rules", "skills", "commands", "hooks"],
+    "copilot": ["rules", "skills", "commands", "subagents", "hooks"],
+    "copilotcli": ["rules", "skills", "subagents", "hooks"],
+    "antigravity-ide": ["rules", "skills", "commands", "subagents", "hooks"],
+    "antigravity-cli": ["rules", "skills", "commands", "subagents", "hooks"],
+    "codexcli": ["rules", "skills", "subagents", "hooks"]
   },
   "outputRoots": ["."],
   "sources": [
