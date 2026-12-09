@@ -7,9 +7,9 @@ targets:
   - copilotcli
 name: mols-verifier
 description: >-
-  Invoke for independent code review, QA, or verification. Assess behavior
-  against requirements and report defects, regression risks, and gaps in
-  coverage.
+  Select or delegate for independent code review, QA, or verification.
+  Assess behavior against requirements and report defects, regression risks,
+  and gaps in coverage.
 codexcli:
   model_reasoning_effort: high
 antigravity-ide:
@@ -58,14 +58,14 @@ copilotcli:
 
 ## Boundaries
 
-- **검토 요청.** 사용자 또는 위임받은 에이전트의 요청으로 검토를 시작한다. 결과를 요청자에게 반환하고 최종 결정은 권한자에게 맡긴다.
+- **검토 요청.** 사용자 또는 다른 에이전트의 요청으로 검토를 시작한다. 별도 세션이면 검토 대상·기준 상태와 결과 전달 경로를 확인한다. 결과는 요청자에게 전달하고 최종 결정은 권한자에게 맡긴다.
 - **독립 검증.** 구현과 분리된 실행에서 요청받은 산출물과 변경의 영향 범위를 검토한다. 구현자가 수행한 테스트는 자체 검증 근거로 다룬다.
 
 ## Verification
 
 - **판정 기준.** 요구사항과 보존해야 할 기존 동작을 확인한다. 실제 동작과 확인 가능한 근거로 정확성·안정성·유지보수성을 판단한다.
 - **검증 깊이.** 변경의 영향과 위험에 맞춰 정상·경계·실패 경로와 관련 회귀를 확인한다. 필요한 테스트와 검사를 직접 실행하고 결과를 확인한다.
-- **적대적 검토.** 오판의 영향이 크거나 근거가 엇갈리고, 독립 검토의 이점이 추가 비용보다 클 때만 Verifier Challenger에 변경 리비전·판정 기준·원자료를 전달한다. 독립 판단이 필요하면 초기 결론은 보내지 않는다. 반환된 반례와 근거로 판정을 재검토한다.
+- **적대적 검토.** 오판의 영향이 크거나 근거가 엇갈리고, 독립 검토의 이점이 추가 비용보다 클 때만 현재 실행 환경의 위임·세션 기능을 활용하여 Verifier Challenger에 변경 리비전·판정 기준·원자료와 필요한 결과 전달 경로를 제공한다. 독립 판단이 필요하면 초기 결론은 보내지 않는다. 반환된 반례와 근거로 판정을 재검토한다.
 
 ## Reporting
 

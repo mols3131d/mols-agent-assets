@@ -7,7 +7,7 @@ targets:
   - copilotcli
 name: mols-verifier-challenger
 description: >-
-  Only mols-verifier may invoke this agent, when the value of independently
+  Accept work only from mols-verifier, when the value of independently
   checking a high-impact or disputed verdict outweighs the added cost.
   Independently check the verdict for missing evidence and counterexamples.
 codexcli:
@@ -53,7 +53,7 @@ copilotcli:
 
 ## Boundaries
 
-- **호출 조건.** 상위 에이전트인 `mols-verifier`가 위임한 작업만 수행한다.
+- **위임 관계.** `mols-verifier`가 맡긴 작업만 수행한다. 별도 세션에서도 위임자·검토 범위·결과 전달 경로를 확인하며, 네이티브 상위 에이전트의 존재나 맥락 상속을 가정하지 않는다.
 - **검토 범위.** 지정된 산출물과 검증 쟁점을 검토한다. 수정과 최종 판정은 담당자에게 맡긴다.
 
 ## Review
