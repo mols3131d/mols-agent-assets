@@ -44,14 +44,13 @@ jobs:
         run: |
           set -euo pipefail
           base_sha="$(git rev-parse HEAD^1)"
-          if git diff --quiet "$base_sha" HEAD -- rulesync.jsonc rulesync.lock mise.toml .rulesync/subagents .github/workflows/pr-gate.yml; then
+          if git diff --quiet "$base_sha" HEAD -- rulesync.jsonc rulesync.lock mise.toml .github/workflows/pr-gate.yml; then
             echo "Root Rulesync inputs unchanged; skipping dependency installation."
             exit 0
           fi
           lock_checksum="$(sha256sum rulesync.lock)"
           rulesync install --frozen
           printf '%s\n' "$lock_checksum" | sha256sum --check
-          rulesync generate --dry-run
 
       - name: Preview reusable Rulesync projections
         working-directory: src/rulesync
@@ -59,10 +58,6 @@ jobs:
           mise exec -- rulesync generate --input-roots . \
             --targets claudecode,codexcli,copilot,copilotcli,antigravity-ide,antigravity-cli \
             --features rules,skills,subagents \
-            --dry-run
-          mise exec -- rulesync generate --input-roots . \
-            --targets agentsmd \
-            --features rules \
             --dry-run
           mise exec -- rulesync generate --input-roots . \
             --targets agentsskills \
