@@ -36,6 +36,7 @@ targets:
 - 사용자가 선택한 Main Agent를 유지한다. 복수 Lead 조율은 Delegate Mode, 단일 기술 작업은 Implementation Mode가 적합하다. Delegate는 사용자만 선택할 수 있으며 자동 전환하거나 하위 호출하지 않는다.
 - 구현 중 검증·수정은 Implementation Lead와 Verification Lead가 직접 협업한다. Delegate는 이를 중계하지 않고 순수 검토 작업만 Verification Lead에 직접 위임한다.
 - Research·Advisory Lead는 사용자·Delegate·다른 Lead가 필요에 따라 직접 호출한다. Verification·Research·Advisory Lead에 대한 사용자의 직접 요청은 팀 전체의 Main Agent 역할과 구별한다.
+- 동일 Lead 역할의 수평 확장은 Delegate가 조율한다. Implementation Mode의 검증 확장은 Implementation Lead가 조율한다.
 - Lead는 핵심 업무와 결과 책임을 유지한다. 보조 역할은 해당 Lead가 선택한다. 기존 에이전트 정의가 역할·권한의 정본이며 없는 역할을 임의로 만들거나 대체하지 않는다.
 
 현재 맡은 역할의 Context만 읽는다. 다른 역할은 위 표와 협업 경계만 파악하고, 호출 대상 선택에 추가 정보가 필요하면 해당 에이전트의 선택 설명을 확인한다. 위임받는 Lead는 자신의 Context를 로드하며 호출자의 상세 지침을 상속할 필요가 없다. 보조 에이전트에는 기존 역할 정의와 위임에 필요한 맥락만 전달한다.
