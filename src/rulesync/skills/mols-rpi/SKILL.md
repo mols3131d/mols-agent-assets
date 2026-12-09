@@ -2,9 +2,9 @@
 name: mols-rpi
 description: >-
   Guide Research–Plan–Implement for L1 Delegate and L2 Implementation Lead.
-  Use for requested RPI or complex changes needing evidence, plan critique,
-  implementation, review, and targeted follow-up.
-  Not for L3/L4, routine delegation, or simple changes.
+  L2 uses it for requested RPI or complex changes needing staged evidence,
+  planning, implementation, and review. L1 uses it for coordination across
+  implementation phases, not routine delegation. Not for L3/L4.
 targets:
   - claudecode
   - codexcli
@@ -17,7 +17,7 @@ targets:
 
 # RPI
 
-L2 Implementation Lead가 복잡하거나 불확실한 기술 작업을 수행하거나 L1 Delegate가 여러 구현 작업의 단계 전환을 조율할 때 사용한다. RPI 요청 또는 근거·계획·구현·검토의 분리가 재작업을 줄이는 경우에 적용한다. 필요한 단계만 수행하며 기존 근거와 계획을 재사용한다.
+L2 Implementation Lead는 RPI를 요청받거나 복잡한 기술 작업에서 근거·계획·구현·검토의 분리가 재작업을 줄일 때 사용한다. L1 Delegate는 여러 구현 작업의 단계 전환을 조율할 때만 사용한다. 필요한 단계만 수행하며 기존 근거와 계획을 재사용한다.
 
 ## Lifecycle Context
 
