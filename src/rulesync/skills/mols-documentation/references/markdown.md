@@ -60,4 +60,3 @@ Markdown surface가 frontmatter나 description metadata를 사용하면 해당 s
 
 - source에서만 예쁘고 rendered view에서 의미가 깨지는 표현을 피한다.
 - renderer-specific 기능이 독자 경험을 크게 개선하고 target이 명확하면 사용할 수 있지만 지원되지 않는 surface에서 필요한 fallback이 있는지 판단한다.
-- Markdown의 deterministic formatting, heading/link lint, frontmatter schema와 index generation mechanics는 `mols-markdown-maintenance`가 소유한다.

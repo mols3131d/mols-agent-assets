@@ -103,6 +103,6 @@ Reference를 읽지 않아도 독자, 목적, 정보 구조, 신뢰성, ownershi
 
 ## Boundary
 
-- deterministic Markdown formatting, lint, frontmatter schema, link와 index mechanics → `mols-markdown-maintenance`
+- Markdown formatting, lint, frontmatter 검증과 index 생성은 대상 저장소의 도구와 계약을 따른다.
 - source file 내부의 comments, docstrings와 declaration documentation → `mols-clarify-code`
 - 문서가 사용하는 domain-specific diagram, chart, template 또는 형식의 의미는 해당 전문 owner가 있으면 그 owner가 소유한다.

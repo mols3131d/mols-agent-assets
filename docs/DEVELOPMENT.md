@@ -4,57 +4,24 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 
 # Development
 
-## Setup
+## Tasks
 
-```bash
-mise install --locked
-mise exec -- lefthook install
-mise exec -- uv python install
-mise exec -- uv sync --locked --all-groups --no-python-downloads
-```
-
-## Git hooks
-
-`mise exec -- lefthook install` installs the repository's Lefthook-managed Git hooks. The pre-commit hook formats staged files, applies safe lint fixes, and stages the results. Repository-wide configuration checks run separately in PR Gate.
-
-## Update
-
-```bash
-mise upgrade
-mise exec -- uv sync --upgrade --all-groups
-mise exec -- rulesync install --update
-mise exec -- rulesync generate
-mise exec -- rulesync gitignore
-```
-
-## Verification
-
-```bash
-mise run check
-mise run test
-```
-
-## Formatting
-
-```bash
-mise run format
-```
-
-### Format Tools
-
-| File Type | Tool |
+| Task | Role |
 | --- | --- |
-| Python | Ruff |
-| Markdown | rumdl |
-| TOML | Tombi |
-| JSON·JSONC·JavaScript·TypeScript | Biome |
+| `mise run setup` | 초기 환경 구성·Git Hook 설치 |
+| `mise run update` | 도구·의존성·루트 소비 자산 갱신 |
+| `mise run sync` | Lockfile 기반 환경·루트 소비 자산 동기화 |
+| `mise run format` | 전체 포맷팅·안전한 Auto-fix |
+| `mise run check` | 설정·Lockfile 검증 |
+
+커밋 시 `lefthook.yml`이 staged 파일의 포맷팅·Auto-fix·재스테이징을 처리합니다.
 
 ## Repository Layout
 
 | Path | Role |
 | --- | --- |
 | `src/` | 재사용 Agent Asset 작성 원본 |
-| `specs/` | 자산별 요구사항(`prd.md`)·설계 명세(`spec.md`) |
+| `specs/` | 자산별 요구사항(`prd.md`, 필수)·설계 명세(`spec.md`, 선택) |
 | `tests/` | 자산 및 스크립트 검증 구현 |
 | `docs/` | 저장소 전체의 개발·사용·운영 문서 |
 | `catalog/` | 재사용 패턴·템플릿 |
@@ -80,7 +47,7 @@ mise run format
 
 ## Package management
 
-- `mise`가 주로 담당한다. `uv`는 `Python` 관련을 담당한다.
+CLI 도구는 mise, Python 환경·의존성은 uv로 관리합니다.
 
 ## Git (VCS)
 
