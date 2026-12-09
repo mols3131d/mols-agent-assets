@@ -59,8 +59,7 @@ ADE의 스킬·MCP 등 실행 도구가 제공되는 것을 전제로 한다. In
 
 - [Paseo](references/paseo.md): Paseo에서 독립 세션을 다룰 때.
 - [Orca](references/orca.md): Orca에서 독립 세션을 다룰 때.
-- [VS Code](references/vscode.md): VS Code 자체의 독립 세션 기능을 사용할 때.
-- 순수 네이티브 환경과 Native 위임은 별도의 런타임 레퍼런스를 읽지 않는다.
+- 그 외 환경과 Native 위임은 별도의 런타임 레퍼런스를 읽지 않는다.
 
 ## Coordination
 
