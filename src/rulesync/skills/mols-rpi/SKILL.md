@@ -1,11 +1,29 @@
+---
+name: mols-rpi
+description: >-
+  Guide Research–Plan–Implement for L1 Delegate and L2 Implementation Lead.
+  Use for requested RPI or complex changes needing evidence, plan critique,
+  implementation, review, and targeted follow-up.
+  Not for L3/L4, routine delegation, or simple changes.
+targets:
+  - claudecode
+  - codexcli
+  - copilot
+  - copilotcli
+  - antigravity-ide
+  - antigravity-cli
+  - agentsskills
+---
+
 # RPI
 
-복잡하거나 불확실한 기술 작업을 근거 기반의 Research → Plan → Implement → Review로 진행하고, 발견된 문제를 원인을 해결할 수 있는 단계로 돌려보낸다. 요청 범위에 필요한 단계만 수행하며 기존 근거와 계획을 재사용한다.
+L2 Implementation Lead가 복잡하거나 불확실한 기술 작업을 수행하거나 L1 Delegate가 여러 구현 작업의 단계 전환을 조율할 때 사용한다. RPI 요청 또는 근거·계획·구현·검토의 분리가 재작업을 줄이는 경우에 적용한다. 필요한 단계만 수행하며 기존 근거와 계획을 재사용한다.
 
 ## Lifecycle Context
 
 - 하나의 작업 식별자 아래 요구사항·완료 조건·결정·근거·진행 상태를 연결한다. 인계와 재개에 필요한 내용을 기존 작업 문서나 런타임의 지속 가능한 기록에 남긴다. 별도 경로·파일 형식·문서 수를 강제하지 않는다.
-- Implementation Lead가 기술 계획과 구현 결과를 책임진다. Delegate는 독립 작업의 배분·통합 경계를 조율한다. 전문 에이전트 호출은 공통 호출자·실행 유형 계약을 따른다.
+- Implementation Lead가 기술 계획·구현·검증 결과를 책임진다. Delegate는 독립 작업의 배분·의존성·단계 전환을 조율한다. 단순 위임이면 RPI 요청과 완료 조건만 Implementation Lead에 전달한다. Delegate가 구현 중 검증을 중계하지 않는다.
+- 위임 시 호출자의 역할 정의에 연결된 호출 계약을 적용한다. L3·L4에는 전체 RPI 지침 대신 현재 맡은 질문·대상 산출물·판정 기준과 필요한 근거만 전달한다. RPI는 별도의 호출 권한을 부여하지 않는다.
 - 단계 전환 시 다음 단계에 필요한 사실·결정·미결 사항·원자료 위치만 전달한다. 컨텍스트가 과도하게 누적되면 기록에서 재개하고 이미 완료된 작업을 반복하지 않는다.
 - 사용자에게 승인받은 실행 범위 안에서 진행한다. 추가 결정이나 권한이 필요할 때만 요청하고, 특정 단계만 요청받았다면 해당 결과에서 종료한다.
 

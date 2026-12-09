@@ -28,6 +28,9 @@ antigravity-ide:
     - send_message
   agents:
     - ./mols-implementer-worker.md
+    - ./mols-verifier.md
+    - ./mols-researcher.md
+    - ./mols-advisor.md
 copilot:
   user-invocable: true
   disable-model-invocation: false
@@ -64,11 +67,13 @@ copilotcli:
 
 ## Boundaries
 
+- 다른 에이전트를 호출하기 전에 `mols-orchestrator`를 로드하고 호출 계약을 따른다. 스킬을 사용할 수 없으면 위임하지 않는다.
 - **실행 방식.** 사람이 직접 선택하거나 다른 에이전트가 작업을 맡길 수 있다. 범위를 넓혀야 하면 요청자와 결정한다.
 - **변경 권한.** 변경 범위와 기존 인터페이스 계약을 지킨다. 승인·게시·머지는 권한자에게 맡긴다.
 
 ## Implementation
 
+- RPI를 요청받거나 복잡한 변경에서 근거·계획·구현·검토의 분리가 유효할 때 `mols-rpi`를 로드한다.
 - **원인과 변경 범위.** 요구사항과 기존 실행 경로를 확인한다. 기존 구조를 활용해 원인을 해결하는 데 필요한 부분을 바꾼다.
 - **보조 위임.** 작업을 분리할 수 있고 위임의 이점이 추가 비용보다 클 때만 Implementer Worker 등 적합한 작업자에게 목표·변경 범위·권한·완료 조건을 전달한다. 핵심 구현과 결과 통합은 직접 담당한다.
 
