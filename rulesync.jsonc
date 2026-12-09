@@ -13,9 +13,7 @@
     "antigravity-cli": ["rules", "skills", "commands", "subagents", "hooks"],
     "codexcli": ["rules", "skills", "subagents", "hooks"]
   },
-  "outputRoots": [
-    "."
-  ],
+  "outputRoots": ["."],
   "sources": [
     {
       "source": "mols3131d/mols-agent-assets",
@@ -30,9 +28,7 @@
     },
     {
       "source": "dyoshikawa/rulesync",
-      "skills": [
-        "rulesync"
-      ],
+      "skills": ["rulesync"],
       "transport": "github",
       "ref": "main",
       "path": "skills"
