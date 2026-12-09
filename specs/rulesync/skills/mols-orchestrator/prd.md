@@ -8,7 +8,8 @@
 
 - 기존 에이전트의 이름·역할·권한·모델 설정을 재정의하지 않는다. 등록된 역할 또는 해당 정의를 적용한 세션을 사용한다.
 - 사용자 선택에 따른 Delegate Mode와 Implementation Mode를 지원한다. 구현 중 검증·수정은 담당 Lead가 직접 협업하며 불필요한 중계 계층을 추가하지 않는다.
-- Lead의 독립 세션은 별도 컨텍스트, 식별자, 상태 조회 및 후속 요청이 가능해야 한다. 사용자의 직접 소통 경로를 제공하되 런타임이 제한하면 이를 명시한다. 보조 Subagent에는 동일한 세션 지속성을 강제하지 않는다.
+- 호출자와 실행 형태를 네 가지 유형으로 제한한다. Delegate는 Human만, Implementation Lead는 Human·Delegate만 독립 세션으로 호출한다. Implementation Assistant·Adversarial Reviewer·Antithesis는 각 담당 Lead만 네이티브 Subagent로 호출한다. Verification·Research·Advisory Lead는 Human·Delegate가 호출할 때 독립 세션, Implementation Lead가 호출할 때 네이티브 Subagent로 실행한다.
+- 독립 세션은 별도 컨텍스트·식별자·상태 조회·후속 요청을 지원해야 한다. 네이티브 위임은 호출자의 프로바이더 기능을 사용한다. 필요한 실행 형태가 지원되지 않으면 다른 형태로 대체하지 않고 제약을 알린다.
 - 네이티브 프로바이더·IDE, Paseo, Orca의 기능과 현재 실행 컨텍스트에 따라 실행 경로를 선택한다. 하나의 작업에 중복 오케스트레이션을 적용하지 않는다.
 - 역할 선택과 협업에 필요한 최소 역할 정보, 공통 세션·조율 계약은 `SKILL.md`가 소유한다. 현재 역할의 상세 조율 지침만 `roles/`에서 로드한다. 보조 에이전트는 기존 역할 정의와 제한된 위임 맥락을 사용한다.
 - Research–Plan–Implement는 선택적 workflow로 `workflows/rpi.md`에 둔다. RPI 단계마다 별도 역할이나 세션을 강제하지 않는다.
@@ -30,15 +31,17 @@
 | 역할별 로딩 | 모든 Lead의 협업에 필요한 요약은 공유하되 자신의 상세 조율 지침만 로드한다. 보조 에이전트에 다른 역할의 상세 맥락을 전달하지 않는다. |
 | RPI | 조사·계획·구현 단계가 필요한 경우에만 로드하며 기존 근거·계획과 Implementation Lead 세션을 재사용한다. |
 | 복수 독립 구현 | Delegate가 Implementation Lead 세션별 소유권과 범위를 조율한다. |
-| 구현 중 검증 | Implementation Lead가 독립 Verification Lead에 직접 요청하며 수정 후 같은 세션을 재사용할 수 있다. |
-| 순수 검토 | Delegate가 Verification Lead에 요청한다. 기존 구현 작업을 임의로 시작하지 않는다. |
+| 구현 중 검증 | Implementation Lead가 Verification Lead를 네이티브 Subagent로 호출한다. 수정 후 재검증은 지원되는 네이티브 후속 호출로 수행한다. |
+| 순수 검토 | Human 또는 Delegate가 Verification Lead를 독립 세션으로 호출한다. |
 | 제한된 보조 구현 | 비동기 병렬화의 실익이 있을 때만 Implementation Assistant를 활용한다. 동기 실행만 가능하면 직접 수행한다. |
-| 연구·자문 | 필요한 전문 Lead를 선택한다. 요청에 맞지 않는 역할이나 반증 워커를 일률적으로 호출하지 않는다. |
+| 연구·자문 | Human·Delegate의 요청은 독립 세션, Implementation Lead의 요청은 네이티브 Subagent로 처리한다. |
+| 호출 경계 | 표에 없는 역할 간 직접 호출 및 실행 형태의 임의 대체를 허용하지 않는다. |
+| ADE 내부 Native 위임 | 프로바이더 네이티브 Subagent를 사용하고 ADE 독립 세션으로 대체하지 않는다. |
 | 복수 런타임 설치 | 현재 세션이 속한 런타임과 제공 기능으로 실행 경로를 결정하고 해당 레퍼런스만 읽는다. |
 | 그 외 순수 네이티브 | 벤더별 레퍼런스를 읽지 않고 공통 계약과 현재 노출된 도구를 사용한다. |
-| 독립 세션 미지원 | 일회성 네이티브 Subagent를 Lead 세션으로 오인하지 않고 제약을 보고한다. |
+| 실행 형태 미지원 | 독립 세션이 필요한 역할을 일회성 Subagent로, 네이티브 역할을 ADE 세션으로 대체하지 않고 제약을 보고한다. |
 | 역할·권한 매핑 실패 | 다른 런타임으로 제한을 우회하거나 이름만 같은 범용 에이전트를 사용하지 않는다. |
-| 재요청·실패 | 적합한 세션을 재사용하고 중복 실행, 순환 대기 및 근거 없는 완료 보고를 방지한다. |
+| 재요청·실패 | 적합한 독립 세션이나 지원되는 네이티브 후속 호출을 재사용하고 중복 실행 및 근거 없는 완료 보고를 방지한다. |
 
 ## Validation
 
