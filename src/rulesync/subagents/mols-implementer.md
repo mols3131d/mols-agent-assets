@@ -7,7 +7,7 @@ targets:
   - copilotcli
 name: mols-implementer
 description: >-
-  Deliver software changes as the human-selected main agent or as delegated by mols-lead.
+  Deliver software changes for humans or mols-lead in Delegate Mode.
   Design, implement, debug, and verify the change.
 codexcli: {}
 antigravity-ide:

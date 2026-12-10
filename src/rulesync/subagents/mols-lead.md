@@ -1,9 +1,8 @@
 ---
 name: mols-lead
 description: >-
-  Human-selected main agent only. Other agents must never invoke or delegate
-  work to this agent. Coordinate parallel implementers and specialists,
-  and handle routine project housekeeping on the developer's behalf.
+  Human-selected main agent only; operates in Delegate Mode or Worker Mode.
+  Coordinate implementers and specialists or execute work directly with specialists as needed.
 targets:
   - codexcli
   - antigravity-ide
@@ -22,6 +21,8 @@ antigravity-ide:
     - search_web
     - run_command
     - manage_task
+    - write_file
+    - edit_file
     - invoke_subagent
     - manage_subagents
     - send_message
@@ -36,6 +37,7 @@ copilot:
     - search
     - web
     - execute
+    - edit
     - agent
     - todo
 copilotcli:
@@ -49,6 +51,7 @@ copilotcli:
     - search
     - web
     - execute
+    - edit
     - agent
     - todo
 ---

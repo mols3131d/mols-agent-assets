@@ -2,7 +2,7 @@
 name: mols-orchestrator
 description: >-
   Bind Lead and Implementer roles and coordinate agent delegation.
-  Use for operating modes, delegation decisions, implementer sessions, or handoffs.
+  Use for Lead operating modes, delegation decisions, implementer sessions, or handoffs.
   Not for native specialist execution.
 compatibility: Requires the installed role files; delegation requires authorized runtime tools.
 targets:
@@ -23,22 +23,24 @@ targets:
 
 | Level | Agent | Responsibility | Caller | Execution |
 | --- | --- | --- | --- | --- |
-| L1 | [mols-lead](agents/mols-lead.md) | 전체 조율·수평 확장 | Human | Main |
-| L2 | [mols-implementer](agents/mols-implementer.md) | 설계·구현·수정 | Human, L1 | Main / Native / Independent |
+| L1 | [mols-lead](agents/mols-lead.md) | 직접 수행 또는 전체 조율 | Human | Main |
+| L2 | [mols-implementer](agents/mols-implementer.md) | 설계·구현·수정 | Human, L1 (Delegate Mode) | Main / Native / Independent |
 | L3 | `mols-verifier` | 독립 검토·검증 | Human, L1, L2 | Native |
 | L3 | `mols-researcher` | 조사·실증 | Human, L1, L2 | Native |
 | L3 | `mols-advisor` | 판단·자문 | Human, L1, L2 | Native |
 
 Level은 위임 계층이며 모델·전문성의 등급이 아니다. 표의 호출 관계를 따른다. L3는 자체 정의를 사용하는 일반 Native Subagent이며 다른 에이전트를 호출하거나 이 스킬을 로드하지 않는다.
 
-## Operating Mode
+## Lead Operating Modes
 
-| Mode | Main Agent | 책임 |
+Lead의 Mode는 역할 정의에 따라 작업 단위로 결정한다. 두 모드 모두 Lead가 Main Agent다.
+
+| Mode | 작업 책임 | 위임 대상 |
 | --- | --- | --- |
-| Lead Mode | Human이 선택한 Lead | 전체 작업·에이전트 간 의존성·구현 작업의 수평 확장 조율 |
-| Implementer Mode | Human이 선택한 Implementer | 기술 계획·구현·검증 및 결과 통합 |
+| Delegate Mode | 사용자 대행·업무 분할·구현자 운용·전체 결과 통합 | Implementer, L3 |
+| Worker Mode | 맡은 업무의 직접 실행·검증·결과 통합 | L3 |
 
-Mode는 최초 사용자 선택과 실제 위임 관계로 결정하고 인계 시 Main Agent와 함께 전달한다. 팀의 Main Agent만 전체 작업의 조율 권한을 갖는다. Human은 런타임이 지원하는 경우 L3를 직접 선택하거나 기존 대화에 참여할 수 있다. 이는 팀의 Main Agent 자격이나 별도의 운영 모드를 부여하지 않는다. 기존 에이전트와 Human의 직접 대화나 실행 방식 변경만으로 Mode 또는 요청자의 책임을 바꾸지 않는다.
+Implementer는 Human의 직접 선택 또는 Lead의 Delegate Mode에서 실행한다. Human이 Implementer를 직접 선택하면 그가 Main Agent이며 Lead의 Mode를 부여하지 않는다. L3의 직접 선택·대화는 런타임 지원 범위에서 가능하다. 기존 세션에 대한 Human의 후속 요청이나 실행 방식 변경만으로 Main Agent·Mode·작업 책임을 바꾸지 않는다.
 
 ## Delegation Policy
 
@@ -56,13 +58,13 @@ Mode는 최초 사용자 선택과 실제 위임 관계로 결정하고 인계 �
 
 ## Implementer Session
 
-Lead가 Implementer를 위임할 때 다음 기능을 충족하는 실행 컨텍스트를 사용한다.
+Delegate Mode의 Lead가 Implementer를 위임할 때 다음 기능을 충족하는 실행 컨텍스트를 사용한다.
 
 - **Continuity:** 결과 반환 이후에도 동일 컨텍스트를 유지하고 후속 요청을 수행한다.
 - **Addressability:** 호출 에이전트와 Human이 같은 세션에 직접 요청할 수 있다. 읽기 전용 대화 기록이나 Main Agent를 거치는 전달로 대체하지 않는다.
 - **Delegation:** Implementer에 필요한 하위 에이전트 호출과 권한을 지원한다.
 
-역할·작업 범위·권한·Main Agent와 Mode가 맞는 기존 Implementer 세션을 우선 재사용한다. 새로 위임할 때 Native Subagent가 위 계약을 충족하면 활용하고, 그렇지 않으면 Independent 세션을 선택한다. L3에는 세션 지속성·Human 직접 접근을 요구하지 않으며, Independent로 대체하지 않는다. 필요한 실행 기능이나 역할·권한을 지원하지 않으면 제약을 알린다.
+역할·작업 범위·권한·Main Agent와 위임 관계가 맞는 기존 Implementer 세션을 우선 재사용한다. 새로 위임할 때 Native Subagent가 위 계약을 충족하면 활용하고, 그렇지 않으면 Independent 세션을 선택한다. L3에는 세션 지속성·Human 직접 접근을 요구하지 않으며, Independent로 대체하지 않는다. 필요한 실행 기능이나 역할·권한을 지원하지 않으면 제약을 알린다.
 
 ## Context Loading
 
@@ -75,8 +77,8 @@ Lead가 Implementer를 위임할 때 다음 기능을 충족하는 실행 컨텍
 
 ## Collaboration
 
-- Lead와 Implementer는 필요한 L3 전문 작업을 직접 위임한다. Lead는 전체 작업의 조율에 필요한 검증·조사·자문을 구현 작업과 병렬로 운용하고 관련 결과를 담당 Implementer에게 전달할 수 있다. 개별 구현에 필요한 전문 협업과 수정·재검증은 담당 Implementer가 직접 수행하며 Lead가 중계하지 않는다.
+- Delegate Mode의 Lead는 복수 Implementer와 전체 조율에 필요한 L3를 병렬로 운용할 수 있다. Worker Mode의 Lead와 Implementer는 각자 맡은 작업을 직접 수행하고 필요한 L3를 활용한다. 위임된 구현의 전문 협업·수정·재검증은 담당 Implementer가 책임지며 Lead가 중계하지 않는다.
 - 복수 리뷰가 유용하면 호출자가 리뷰 목적·대상 범위·포커스·위험에 따라 동일한 `mols-verifier`의 별도 인스턴스를 배정한다. Human·Lead·Implementer 중 해당 리뷰를 맡은 호출자가 조율한다. 각 인스턴스에는 공통 기준 리비전과 담당 검토 범위·포커스·판정 기준·필요한 근거를 전달하고 독립 판단을 보존한다. 호출자가 검토 공백·중복·상충 발견을 조정하며 결과를 취합한다. 리뷰 종류와 방법론은 대상에 맞는 리뷰 스킬을 따른다.
-- 위임에는 실제 호출자·대상 역할·목표·범위·권한·완료 조건과 필요한 작업 위치·리비전·원자료·결과 전달 경로를 포함한다. Implementer에는 Main Agent와 Mode도 전달한다. 독립 판단을 해칠 기존 결론과 전체 대화·역할 지침은 전달하지 않는다.
+- 위임에는 실제 호출자·대상 역할·목표·범위·권한·완료 조건과 필요한 작업 위치·리비전·원자료·결과 전달 경로를 포함한다. Implementer에는 Main Agent와 위임 관계도 전달한다. 독립 판단을 해칠 기존 결론과 전체 대화·역할 지침은 전달하지 않는다.
 - 병렬 변경은 소유권·공유 계약·작업 공간 충돌을 먼저 해소한다. 독립 작업을 계속할 수 있으면 진행하고 결과에 의존하는 시점에만 기다린다.
 - 결과는 요청자에게 근거·변경 상태·미확인 사항과 함께 반환한다. Human의 직접 후속 요청이 기존 작업의 범위·결정에 영향을 주면 관련 책임자와 공유한다. 위임 접수나 종료만으로 완료를 판단하지 않는다.

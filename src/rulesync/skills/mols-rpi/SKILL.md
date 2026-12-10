@@ -1,10 +1,10 @@
 ---
 name: mols-rpi
 description: >-
-  Guide Research–Plan–Implement for L1 Lead and L2 Implementer.
-  L2 uses it for requested RPI or complex changes needing staged evidence,
-  planning, implementation, and review. L1 uses it for coordination across
-  implementation phases, not routine delegation. Not for L3.
+  Guide Research–Plan–Implement for Lead and Implementer.
+  Use for requested RPI or complex changes needing staged evidence, planning,
+  implementation, and review. Lead in Delegate Mode uses it for coordination
+  across implementation phases, not routine delegation. Not for L3.
 targets:
   - claudecode
   - codexcli
@@ -17,12 +17,12 @@ targets:
 
 # RPI
 
-L2 Implementer는 RPI를 요청받거나 복잡한 기술 작업에서 근거·계획·구현·검토의 분리가 재작업을 줄일 때 사용한다. L1 Lead는 여러 구현 작업의 단계 전환을 조율할 때만 사용한다. 필요한 단계만 수행하며 기존 근거와 계획을 재사용한다.
+Worker Mode의 Lead와 Implementer는 RPI를 요청받거나 복잡한 기술 작업에서 근거·계획·구현·검토의 분리가 재작업을 줄일 때 사용한다. Delegate Mode의 Lead는 여러 구현 작업의 단계 전환을 조율할 때만 사용한다. 필요한 단계만 수행하며 기존 근거와 계획을 재사용한다.
 
 ## Lifecycle Context
 
 - 하나의 작업 식별자 아래 요구사항·완료 조건·결정·근거·진행 상태를 연결한다. 인계와 재개에 필요한 내용을 기존 작업 문서나 런타임의 지속 가능한 기록에 남긴다. 별도 경로·파일 형식·문서 수를 강제하지 않는다.
-- Implementer가 기술 계획·구현·검증 결과를 책임진다. Lead는 작업의 배분·의존성·단계 전환을 조율한다. 단순 위임이면 RPI 요청과 완료 조건만 Implementer에 전달한다. Lead가 구현 중 검증을 중계하지 않는다.
+- 직접 구현을 맡은 에이전트(Worker Mode의 Lead 또는 Implementer)가 기술 계획·구현·검증 결과를 책임진다. Delegate Mode의 Lead는 작업의 배분·의존성·단계 전환을 조율한다. 단순 위임이면 RPI 요청과 완료 조건만 Implementer에 전달하며 개별 구현의 검증을 중계하지 않는다.
 - 위임을 검토할 때 호출자의 역할 정의에 연결된 위임 정책과 호출 계약을 적용한다. L3에는 전체 RPI 지침 대신 현재 맡은 질문·대상 산출물·판정 기준과 필요한 근거만 전달한다. RPI는 별도의 호출 권한을 부여하지 않는다.
 - 단계 전환 시 다음 단계에 필요한 사실·결정·미결 사항·원자료 위치만 전달한다. 컨텍스트가 과도하게 누적되면 기록에서 재개하고 이미 완료된 작업을 반복하지 않는다.
 - 사용자에게 승인받은 실행 범위 안에서 진행한다. 추가 결정이나 권한이 필요할 때만 요청하고, 특정 단계만 요청받았다면 해당 결과에서 종료한다.
@@ -36,19 +36,19 @@ L2 Implementer는 RPI를 요청받거나 복잡한 기술 작업에서 근거·�
 
 ## Plan
 
-- Implementer는 근거를 바탕으로 요구사항과 결정, 변경 경계, 작업 간 의존성, 완료 조건 및 검증 방법을 연결한 실행 계획을 작성한다. 재개 가능한 작업 단위를 식별하고 각 단위의 변경 책임을 명확히 한다. 필요 이상의 구현 세부 사항을 미리 고정하지 않는다.
+- 구현 책임자는 근거를 바탕으로 요구사항과 결정, 변경 경계, 작업 간 의존성, 완료 조건 및 검증 방법을 연결한 실행 계획을 작성한다. 재개 가능한 작업 단위를 식별하고 각 단위의 변경 책임을 명확히 한다. 필요 이상의 구현 세부 사항을 미리 고정하지 않는다.
 - 별도 자문의 실익이 있는 기술적 상충 관계에서는 Advisor를 활용한다. RPI 계획은 독립적인 Plan Critique를 기본으로 하되 필수 검토가 아니라면 위임의 실익에 따라 생략할 수 있다. 수행 시 Verifier에게 요구사항·근거·계획을 제공하여 누락·실행 가능성·검증 가능성을 검토하게 한다. 검토자는 계획을 수정하지 않는다.
 - 중요한 발견은 계획 책임자가 해결하고, 기각하거나 유보한 사항은 근거와 함께 남긴다. 독립 검토를 생략하거나 실행하지 못한 경우 이를 명시하며 통과로 간주하지 않는다. 필수 결정이나 요구된 검토가 미완료라면 해당 결정에 의존하는 구현을 시작하지 않는다.
 
 ## Implement
 
-- Implementer가 실행 가능한 계획 단위를 직접 구현한다. 구현 과정에서 발생한 의미 있는 변경, 계획과의 차이, 검증 결과를 작업 단위에 연결하고 완료 근거가 확보된 경우에만 완료 상태로 갱신한다.
+- 구현 책임자가 실행 가능한 계획 단위를 직접 구현한다. 구현 과정에서 발생한 의미 있는 변경, 계획과의 차이, 검증 결과를 작업 단위에 연결하고 완료 근거가 확보된 경우에만 완료 상태로 갱신한다.
 - 중대한 전제 오류나 계획 이탈이 필요하면 영향받는 근거·계획을 먼저 갱신한다. 필요한 결정을 확보하기 전까지 그에 의존하는 작업만 보류한다. 과거 검토 기록을 최신 계획의 검증 결과처럼 취급하지 않는다.
 - 위임이 요구되거나 실익이 있을 때 호출 계약에 따라 L3 전문 에이전트를 활용한다. 테스트가 통과하지 않았거나 실행되지 않은 경우 그 상태와 이유를 구분한다.
 
 ## Review and Follow-up
 
-독립 검증이나 인수 판단이 필요한 경우 Implementer가 Verifier에 요구사항·계획·변경·검증 근거를 전달한다. 순수 검토는 공통 호출 계약을 따른다.
+독립 검증이나 인수 판단이 필요한 경우 구현 책임자가 Verifier에 요구사항·계획·변경·검증 근거를 전달한다. 순수 검토는 공통 호출 계약을 따른다.
 
 - 검토자는 완료 조건과 실제 변경을 대조하고 계획 이탈의 정당성, 검증 증거, 발견 사항을 확인한다. 검토 대상을 수정하지 않는다. 실행의 완료 여부와 결과의 적합성은 별도로 판단하며 독립 검토를 생략한 경우 이를 기록한다.
 - 발견 사항은 최초로 수정해야 할 단계로 반환한다. 구현 책임자가 결과를 받아 처리하며 동일한 검토를 반복하지 않는다.
