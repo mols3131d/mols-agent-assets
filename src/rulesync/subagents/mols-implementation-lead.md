@@ -28,7 +28,7 @@ antigravity-ide:
     - send_message
   agents:
     - ./mols-implementation-assistant.md
-    - ./mols-verification-lead.md
+    - ./mols-verifier.md
     - ./mols-researcher.md
     - ./mols-advisor.md
 copilot:

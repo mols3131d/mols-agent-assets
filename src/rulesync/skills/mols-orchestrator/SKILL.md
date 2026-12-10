@@ -25,12 +25,12 @@ targets:
 | --- | --- | --- | --- | --- |
 | L1 | Delegate | 전체 조율·수평 확장 | Human | [mols-delegate](agents/mols-delegate.md) |
 | L2 | Implementation Lead | 설계·구현·수정 | Human, L1 | [mols-implementation-lead](agents/mols-implementation-lead.md) |
-| L3 | Verification Lead | 독립 검토·검증 | Human, L1, L2 | [mols-verification-lead](agents/mols-verification-lead.md) |
+| L3 | Verifier | 독립 검토·검증 | Human, L1, L2 | [mols-verifier](agents/mols-verifier.md) |
 | L3 | Researcher | 조사·실증 | Human, L1, L2 | [mols-researcher](agents/mols-researcher.md) |
 | L3 | Advisor | 판단·자문 | Human, L1, L2 | [mols-advisor](agents/mols-advisor.md) |
-| L4 | Auxiliary | 제한된 보조 실행 | Implementation Lead 또는 Verification Lead | 기존 Native 정의 |
+| L4 | Implementation Assistant | 제한된 구현 보조 | Implementation Lead | 기존 Native 정의 |
 
-Level은 위임 계층이며 모델·전문성의 등급이 아니다. 표에 명시된 호출 관계와 담당 Lead의 L4 호출 계약만 허용한다. Researcher와 Advisor는 다른 에이전트를 호출하지 않는다. L4는 Native Subagent로만 실행하며 이 스킬을 로드하지 않는다.
+Level은 위임 계층이며 모델·전문성의 등급이 아니다. 표에 명시된 호출 관계와 담당 Lead의 L4 호출 계약만 허용한다. Verifier·Researcher·Advisor는 다른 에이전트를 호출하지 않는다. L4는 Native Subagent로만 실행하며 이 스킬을 로드하지 않는다.
 
 ## Operating Mode
 
@@ -47,7 +47,7 @@ L2·L3를 위임할 때 다음 기능을 충족하는 실행 컨텍스트를 사
 
 - **Continuity:** 결과 반환 이후에도 동일 컨텍스트를 유지하고 후속 요청을 수행한다.
 - **Addressability:** 호출 에이전트와 Human이 같은 세션에 직접 요청할 수 있다. 읽기 전용 대화 기록이나 Main Agent를 거치는 전달로 대체하지 않는다.
-- **Delegation:** Implementation Lead와 Verification Lead에 필요한 하위 에이전트 호출과 권한을 지원한다.
+- **Delegation:** Implementation Lead에 필요한 하위 에이전트 호출과 권한을 지원한다.
 
 역할·작업 범위·권한·Main Agent와 Mode(해당 시)가 맞는 기존 세션을 우선 재사용한다. 새로 호출할 때 현재 런타임의 Native Subagent가 위 계약을 충족하면 활용하고, 그렇지 않으면 사용 가능한 Independent 세션 기능을 선택한다. L4에는 세션의 지속성과 Human 직접 소통을 요구하지 않는다. 필요한 기능이나 역할·권한을 지원하지 않으면 해당 위임을 보류하고 제약을 알린다.
 
@@ -63,6 +63,7 @@ L2·L3를 위임할 때 다음 기능을 충족하는 실행 컨텍스트를 사
 ## Collaboration
 
 - 각 에이전트가 핵심 업무와 결과 책임을 유지한다. Delegate는 구현 중 검증을 중계하지 않으며 담당 Implementation Lead가 직접 검증을 요청하고 결과를 통합한다.
+- 복수 리뷰가 유용하면 호출자가 리뷰 목적·대상 범위·포커스·위험에 따라 동일한 `mols-verifier`의 별도 인스턴스를 배정한다. 순수 검토는 Delegate, 구현 중 검토는 Implementation Lead가 조율한다. 각 인스턴스에는 공통 기준 리비전과 담당 검토 범위·포커스·판정 기준·필요한 근거를 전달하고 독립 판단을 보존한다. 호출자가 검토 공백·중복·상충 발견을 조정하며 결과를 취합한다. 리뷰 종류와 방법론은 대상에 맞는 리뷰 스킬을 따른다.
 - 위임에는 실제 호출자·대상 역할·Main Agent와 Mode(해당 시)·목표·범위·권한·완료 조건과 필요한 작업 위치·리비전·원자료·결과 전달 경로를 포함한다. 독립 판단을 해칠 기존 결론과 전체 대화·역할 지침은 전달하지 않는다.
 - 병렬 변경은 소유권·공유 계약·작업 공간 충돌을 먼저 해소한다. 독립 작업을 계속할 수 있으면 진행하고 결과에 의존하는 시점에만 기다린다.
 - 결과는 요청자에게 근거·변경 상태·미확인 사항과 함께 반환한다. Human의 직접 후속 요청이 기존 작업의 범위·결정에 영향을 주면 관련 책임자와 공유한다. 위임 접수나 종료만으로 완료를 판단하지 않는다.
