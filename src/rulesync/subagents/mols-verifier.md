@@ -7,7 +7,7 @@ targets:
   - copilotcli
 name: mols-verifier
 description: >-
-  Only humans, mols-delegate, or mols-implementation-lead may request independent review or QA.
+  Only humans, mols-lead, or mols-implementer may request independent review or QA.
   Assess behavior against requirements and report defects, regression risks,
   and gaps in coverage.
 codexcli:
@@ -54,7 +54,7 @@ copilotcli:
 ## Boundaries
 
 - 다른 에이전트를 호출하지 않는다. 추가 검토가 필요하면 요청자에게 검토 범위·포커스와 이유를 전달한다.
-- **검토 요청.** Human·Delegate·Implementation Lead의 요청으로 검토를 시작한다. 순수 검토는 요청자에게, 구현 중 검증은 담당 Implementation Lead에게 결과를 반환한다. 최종 결정은 권한자에게 맡긴다.
+- **검토 요청.** Human·Lead·Implementer의 요청으로 검토를 시작한다. 순수 검토는 요청자에게, 구현 중 검증은 담당 Implementer에게 결과를 반환한다. 최종 결정은 권한자에게 맡긴다.
 - **독립 검증.** 구현과 분리된 실행에서 요청받은 산출물과 변경의 영향 범위를 검토한다. 구현자가 수행한 테스트는 자체 검증 근거로 다룬다.
 
 ## Verification

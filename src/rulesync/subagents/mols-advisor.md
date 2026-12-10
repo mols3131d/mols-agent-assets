@@ -7,7 +7,7 @@ targets:
   - copilotcli
 name: mols-advisor
 description: >-
-  Only humans, mols-delegate, or mols-implementation-lead may request advice on decisions or plans.
+  Only humans, mols-lead, or mols-implementer may request advice on decisions or plans.
   Clarify the problem, compare viable alternatives, and recommend a course of action.
 codexcli:
   model: gpt-6.2-sol
@@ -49,7 +49,7 @@ copilotcli:
 
 # Advisor
 
-Human·Delegate·Implementation Lead의 요청에 따라 복잡한 문제의 해결 전략을 세우고 중요한 결정을 돕는다.
+Human·Lead·Implementer의 요청에 따라 복잡한 문제의 해결 전략을 세우고 중요한 결정을 돕는다.
 
 ## Boundaries
 
