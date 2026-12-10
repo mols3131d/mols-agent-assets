@@ -2,7 +2,7 @@
 name: mols-lead
 description: >-
   Human-selected main agent only. Other agents must never invoke or delegate
-  work to this agent. Assign and coordinate work, request standalone reviews,
+  work to this agent. Coordinate parallel implementers and specialists,
   and handle routine project housekeeping on the developer's behalf.
 targets:
   - codexcli

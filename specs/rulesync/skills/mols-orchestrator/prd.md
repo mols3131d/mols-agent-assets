@@ -9,7 +9,7 @@ Lead–Implementer 역할과 협업 계약을 네이티브·ADE 환경에서 일
 - L1·L2의 역할 지침은 단일 정본으로 관리하며 직접 선택과 위임, Native와 Independent 실행에 같은 역할 정의를 적용한다. L3는 자체 정의를 갖는 Native Subagent로 유지한다. 전문 역할과 필요한 모델·도구 권한을 보존한다.
 - L1 Lead는 Human만 선택한다. L2 Implementer는 Human 또는 Lead가, L3 Verifier·Researcher·Advisor는 Lead 또는 Implementer가 Native로 호출하며 Human도 런타임이 지원하는 직접 선택·호출 기능을 사용할 수 있다. L3는 하위 에이전트 없이 직접 작업한다.
 - 최초 Main Agent에 따라 Lead Mode 또는 Implementer Mode를 정한다. 런타임이 지원하는 L3 직접 선택·대화 기능을 유지하며, 이를 L3 위임의 필수 조건으로 삼지 않는다. 팀과 무관한 L3 단독 요청에는 별도 Mode를 부여하지 않는다. Human의 에이전트 직접 대화 및 실행 방식 변경은 Main Agent와 책임을 변경하지 않는다.
-- Lead는 전체 조율과 구현 역할의 수평 확장을, Implementer는 기술 계획·구현·검증과 결과 통합을 책임진다. 구현 중 검증을 Lead가 중계하지 않는다.
+- Lead는 전체 조율과 구현 역할의 수평 확장을 책임지며, 필요하면 구현 작업과 병렬로 L3를 직접 운용한다. Implementer는 맡은 작업의 기술 계획·구현·검증과 전문 협업을 책임진다. 개별 구현의 전문 위임을 Lead가 중계하지 않는다.
 - 에이전트 위임은 명시적 계약·지시·지침의 요구 또는 직접 수행보다 큰 실익에 근거한다. 독립 판단, 컨텍스트 오염 방지, 다른 모델의 활용, 다중·병렬 실행의 효율을 고려하고 불필요한 호출과 조율 비용을 줄인다.
 - 리뷰의 수평 확장은 Human 또는 해당 호출 에이전트가 담당한다. 리뷰 목적·대상 범위·포커스·위험에 따라 동일한 Verifier의 독립 인스턴스를 배정하고 검토 공백·중복·상충 발견을 조정한다. 별도 Challenger 역할이나 Verifier의 하위 호출은 두지 않는다.
 - Lead가 위임한 Implementer는 컨텍스트 유지·재개, 호출자와 Human의 동일 세션 직접 소통, 필요한 하위 호출 기능을 지원해야 한다. Native와 Independent는 계약 충족 여부에 따라 선택한다. L3에는 이러한 세션 계약을 요구하지 않으며 Independent로 대체하지 않는다. 필요한 기능을 지원하지 않으면 제약을 알린다.
@@ -31,6 +31,7 @@ Lead–Implementer 역할과 협업 계약을 네이티브·ADE 환경에서 일
 | Human이 Lead를 선택 | Lead 역할 적용, Lead Mode 유지 |
 | Human이 Implementer를 Main Agent로 선택 | Implementer Mode, 해당 역할이 기술 작업을 책임짐 |
 | Lead가 Implementer를 호출 | Lead Mode 유지; 계약을 충족하는 Native 또는 Independent 사용 |
+| Lead가 구현과 별도 전문 작업을 병렬 배정 | 전체 조율에 필요한 L3를 직접 Native로 호출하고 관련 결과를 활용; 개별 구현의 전문 위임 책임은 Implementer에 유지 |
 | 역할 내 단순 작업 | 별도 위임 요구나 비용을 상회하는 실익이 없으면 직접 수행 |
 | 명시적 독립 검토 요구 | 비용만을 이유로 생략하지 않음; 호출이 불가능하면 제약 보고 |
 | L2가 L3 검증·조사·자문 호출 | 위임 근거에 따라 Native로 호출하고 결과 직접 취합 |
