@@ -3,7 +3,7 @@ name: mols-orchestrator
 description: >-
   Bind Delegate and Implementation Lead roles and coordinate agent delegation.
   Use for operating modes, delegation decisions, lead sessions, or handoffs.
-  Not for native specialist or assistant execution.
+  Not for native specialist execution.
 compatibility: Requires the installed role files; delegation requires authorized runtime tools.
 targets:
   - claudecode
@@ -28,9 +28,8 @@ targets:
 | L3 | `mols-verifier` | 독립 검토·검증 | Human, L1, L2 | Native |
 | L3 | `mols-researcher` | 조사·실증 | Human, L1, L2 | Native |
 | L3 | `mols-advisor` | 판단·자문 | Human, L1, L2 | Native |
-| L4 | `mols-implementation-assistant` | 제한된 구현 보조 | L2 | Native |
 
-Level은 위임 계층이며 모델·전문성의 등급이 아니다. 표의 호출 관계와 Implementation Assistant의 호출 계약을 따른다. L3·L4는 자체 정의를 사용하는 일반 Native Subagent이며 다른 에이전트를 호출하거나 이 스킬을 로드하지 않는다.
+Level은 위임 계층이며 모델·전문성의 등급이 아니다. 표의 호출 관계를 따른다. L3는 자체 정의를 사용하는 일반 Native Subagent이며 다른 에이전트를 호출하거나 이 스킬을 로드하지 않는다.
 
 ## Operating Mode
 
@@ -63,7 +62,7 @@ Delegate가 Implementation Lead를 위임할 때 다음 기능을 충족하는 �
 - **Addressability:** 호출 에이전트와 Human이 같은 세션에 직접 요청할 수 있다. 읽기 전용 대화 기록이나 Main Agent를 거치는 전달로 대체하지 않는다.
 - **Delegation:** Implementation Lead에 필요한 하위 에이전트 호출과 권한을 지원한다.
 
-역할·작업 범위·권한·Main Agent와 Mode가 맞는 기존 Implementation Lead 세션을 우선 재사용한다. 새로 위임할 때 Native Subagent가 위 계약을 충족하면 활용하고, 그렇지 않으면 Independent 세션을 선택한다. L3·L4에는 세션 지속성·Human 직접 접근을 요구하지 않으며, Independent로 대체하지 않는다. 필요한 실행 기능이나 역할·권한을 지원하지 않으면 제약을 알린다.
+역할·작업 범위·권한·Main Agent와 Mode가 맞는 기존 Implementation Lead 세션을 우선 재사용한다. 새로 위임할 때 Native Subagent가 위 계약을 충족하면 활용하고, 그렇지 않으면 Independent 세션을 선택한다. L3에는 세션 지속성·Human 직접 접근을 요구하지 않으며, Independent로 대체하지 않는다. 필요한 실행 기능이나 역할·권한을 지원하지 않으면 제약을 알린다.
 
 ## Context Loading
 

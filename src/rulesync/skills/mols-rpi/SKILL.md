@@ -4,7 +4,7 @@ description: >-
   Guide Research–Plan–Implement for L1 Delegate and L2 Implementation Lead.
   L2 uses it for requested RPI or complex changes needing staged evidence,
   planning, implementation, and review. L1 uses it for coordination across
-  implementation phases, not routine delegation. Not for L3/L4.
+  implementation phases, not routine delegation. Not for L3.
 targets:
   - claudecode
   - codexcli
@@ -23,7 +23,7 @@ L2 Implementation Lead는 RPI를 요청받거나 복잡한 기술 작업에서 �
 
 - 하나의 작업 식별자 아래 요구사항·완료 조건·결정·근거·진행 상태를 연결한다. 인계와 재개에 필요한 내용을 기존 작업 문서나 런타임의 지속 가능한 기록에 남긴다. 별도 경로·파일 형식·문서 수를 강제하지 않는다.
 - Implementation Lead가 기술 계획·구현·검증 결과를 책임진다. Delegate는 작업의 배분·의존성·단계 전환을 조율한다. 단순 위임이면 RPI 요청과 완료 조건만 Implementation Lead에 전달한다. Delegate가 구현 중 검증을 중계하지 않는다.
-- 위임을 검토할 때 호출자의 역할 정의에 연결된 위임 정책과 호출 계약을 적용한다. L3·L4에는 전체 RPI 지침 대신 현재 맡은 질문·대상 산출물·판정 기준과 필요한 근거만 전달한다. RPI는 별도의 호출 권한을 부여하지 않는다.
+- 위임을 검토할 때 호출자의 역할 정의에 연결된 위임 정책과 호출 계약을 적용한다. L3에는 전체 RPI 지침 대신 현재 맡은 질문·대상 산출물·판정 기준과 필요한 근거만 전달한다. RPI는 별도의 호출 권한을 부여하지 않는다.
 - 단계 전환 시 다음 단계에 필요한 사실·결정·미결 사항·원자료 위치만 전달한다. 컨텍스트가 과도하게 누적되면 기록에서 재개하고 이미 완료된 작업을 반복하지 않는다.
 - 사용자에게 승인받은 실행 범위 안에서 진행한다. 추가 결정이나 권한이 필요할 때만 요청하고, 특정 단계만 요청받았다면 해당 결과에서 종료한다.
 
@@ -44,7 +44,7 @@ L2 Implementation Lead는 RPI를 요청받거나 복잡한 기술 작업에서 �
 
 - Implementation Lead가 실행 가능한 계획 단위를 직접 구현한다. 구현 과정에서 발생한 의미 있는 변경, 계획과의 차이, 검증 결과를 작업 단위에 연결하고 완료 근거가 확보된 경우에만 완료 상태로 갱신한다.
 - 중대한 전제 오류나 계획 이탈이 필요하면 영향받는 근거·계획을 먼저 갱신한다. 필요한 결정을 확보하기 전까지 그에 의존하는 작업만 보류한다. 과거 검토 기록을 최신 계획의 검증 결과처럼 취급하지 않는다.
-- 위임이 요구되거나 실익이 있을 때 호출 계약에 따라 전문 에이전트와 보조 위임을 활용한다. 테스트가 통과하지 않았거나 실행되지 않은 경우 그 상태와 이유를 구분한다.
+- 위임이 요구되거나 실익이 있을 때 호출 계약에 따라 L3 전문 에이전트를 활용한다. 테스트가 통과하지 않았거나 실행되지 않은 경우 그 상태와 이유를 구분한다.
 
 ## Review and Follow-up
 

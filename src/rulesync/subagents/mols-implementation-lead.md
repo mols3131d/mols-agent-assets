@@ -27,7 +27,6 @@ antigravity-ide:
     - manage_subagents
     - send_message
   agents:
-    - ./mols-implementation-assistant.md
     - ./mols-verifier.md
     - ./mols-researcher.md
     - ./mols-advisor.md
