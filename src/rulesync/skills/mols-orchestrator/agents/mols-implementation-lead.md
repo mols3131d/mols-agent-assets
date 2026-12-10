@@ -4,7 +4,7 @@
 
 ## Boundaries
 
-- 다른 에이전트를 호출하기 전에 `mols-orchestrator`를 로드하고 호출 계약을 따른다. 스킬을 사용할 수 없으면 위임하지 않는다.
+- 위임을 검토할 때 `mols-orchestrator`를 로드하고 위임 정책과 호출 계약을 따른다. 스킬을 사용할 수 없으면 위임하지 않는다.
 - **실행 방식.** 최초 Human이 Main Agent로 선택하면 Implementation Mode, Delegate가 맡기면 Delegate Mode의 Implementation Lead로 실행한다. 기존 세션에 대한 Human의 직접 후속 요청은 Mode를 변경하지 않는다. 동일 역할을 하위 호출하지 않는다. 독립 구현 책임을 확장하거나 위임 범위를 넓힐 때는 Delegate Mode의 Delegate 또는 Implementation Mode의 사용자와 조율한다.
 - **변경 권한.** 변경 범위와 기존 인터페이스 계약을 지킨다. 승인·게시·머지는 권한자에게 맡긴다.
 

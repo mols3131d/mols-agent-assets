@@ -2,8 +2,8 @@
 name: mols-orchestrator
 description: >-
   Initialize mols agent roles and coordinate delegation among L1–L3 agents.
-  Use for role binding, operating modes, reusable agent sessions, or
-  handoffs. Not for L4 workers.
+  Use for role binding, delegation decisions, operating modes, reusable
+  agent sessions, or handoffs. Not for L4 workers.
 compatibility: Requires the installed role files; delegation requires authorized runtime tools.
 targets:
   - claudecode
@@ -41,6 +41,20 @@ Level은 위임 계층이며 모델·전문성의 등급이 아니다. 표에 �
 
 Mode는 최초 사용자 선택과 실제 위임 관계로 결정하고 인계 시 Main Agent와 함께 전달한다. 팀의 Main Agent만 전체 작업의 조율 권한을 갖는다. Human은 L3를 직접 선택하여 새 전문 작업을 요청하거나 기존 L3 세션에서 직접 대화할 수 있다. Delegate나 Implementation Lead의 중계를 요구하지 않는다. 런타임에서 L3를 주 대화 에이전트로 선택하더라도 팀 전체의 Main Agent가 되는 것은 아니며, 팀과 무관한 단독 전문 요청에는 Mode를 부여하지 않는다. 기존 에이전트와 Human의 직접 대화나 실행 방식 변경만으로 Mode 또는 요청자의 책임을 바꾸지 않는다.
 
+## Delegation Policy
+
+권한 내에서 직접 처리하는 것을 기본으로 한다. Native Subagent와 Independent 세션 모두 적용되는 계약·지시·지침이 위임을 요구하면 호출 경계를 지켜 따른다. 선택적 위임은 기대 효과가 추가 추론·컨텍스트 전달·대기·조율·통합 비용을 넘을 때만 수행한다.
+
+대표적인 위임 근거는 다음과 같다.
+
+- **Explicit Requirement:** 명시된 계약·지시·지침에 따른 위임.
+- **Context Independence:** 선행 판단으로부터 독립적인 검토·검증(Verifier).
+- **Context Pollution Prevention:** 대량의 탐색·자료·실험 과정으로부터 호출자의 작업 컨텍스트 보호(Researcher).
+- **Model Diversity:** 다른 모델이나 추론 수준의 판단이 실질적인 의사결정 개선에 기여(Advisor).
+- **Multi-Agent Efficiency:** 작업 분할, 다중 관점 또는 병렬 실행으로 전체 작업의 품질·소요 시간·비용 개선.
+
+호출 가능한 역할이 있다는 사실이나 워크플로우의 단계만으로 위임하지 않는다. 위임이 필요하면 목적을 충족하는 최소한의 호출을 선택한다.
+
 ## Session Contract
 
 L2·L3를 위임할 때 다음 기능을 충족하는 실행 컨텍스트를 사용한다.
@@ -53,7 +67,7 @@ L2·L3를 위임할 때 다음 기능을 충족하는 실행 컨텍스트를 사
 
 ## Context Loading
 
-위임이나 협업·인계의 조율이 필요할 때 이 본문을 사용한다. 단독 전문 작업에는 이미 적용된 역할 정의로 충분하다.
+위임을 검토하거나 협업·인계를 조율할 때 이 본문을 사용한다. 역할 정의만으로 충분한 단독 작업에는 추가 로드하지 않는다.
 
 - [Native execution](references/native.md): 실제 Native 호출·재개를 선택할 때.
 - [Independent execution](references/independent.md): 실제 독립 세션 생성·조회·재사용·조율을 선택할 때. 해당 실행 분기에서만 필요한 ADE 파일을 읽는다.
