@@ -7,8 +7,8 @@ targets:
   - copilotcli
 name: mols-researcher
 description: >-
-  Invoke for factual or technical research that requires source investigation,
-  data analysis, or experiments with temporary scripts and files.
+  Only humans, mols-delegate, or mols-implementation-lead may request factual or technical research.
+  Investigate sources, analyze data, or conduct experiments with temporary scripts and files.
 codexcli:
   model: gpt-6.2-sol
   model_reasoning_effort: medium

@@ -8,9 +8,9 @@ Delegate–Lead 역할과 협업 계약을 네이티브·ADE 환경에서 일관
 
 - L1–L3의 역할 지침은 단일 정본으로 관리한다. 직접 선택과 위임, Native와 Independent 실행 모두 같은 역할 정의를 적용한다. 전문 역할과 필요한 모델·도구 권한을 보존한다. 이름은 역할에 맞게 정규화하며 단일 전문 역할에는 직책 접미사를 붙이지 않는다.
 - L1 Delegate는 Human만 선택한다. L2 Implementation Lead는 Human 또는 Delegate가, L3 Verifier·Researcher·Advisor는 Human·Delegate·Implementation Lead가 호출한다. Verifier·Researcher·Advisor는 하위 에이전트 없이 직접 작업한다. L4 Implementation Assistant는 Implementation Lead만 Native로 호출한다.
-- 최초 Main Agent에 따라 Delegate Mode 또는 Implementation Mode를 정한다. 팀과 무관한 L3 단독 요청은 별도 Mode를 요구하지 않는다. Human의 에이전트 직접 대화 및 실행 방식 변경은 Main Agent와 책임을 변경하지 않는다.
+- 최초 Main Agent에 따라 Delegate Mode 또는 Implementation Mode를 정한다. Human은 L3를 직접 선택·호출하고 기존 L3 세션에서 다른 에이전트의 중계 없이 직접 대화할 수 있어야 한다. 팀과 무관한 L3 단독 요청은 별도 Mode를 요구하지 않는다. Human의 에이전트 직접 대화 및 실행 방식 변경은 Main Agent와 책임을 변경하지 않는다.
 - Delegate는 전체 조율과 구현 역할의 수평 확장을, Implementation Lead는 기술 계획·구현·검증과 결과 통합을 책임진다. 구현 중 검증을 Delegate가 중계하지 않는다.
-- 리뷰의 수평 확장은 호출자가 담당한다. 리뷰 목적·대상 범위·포커스·위험에 따라 동일한 Verifier의 독립 인스턴스를 배정하고 검토 공백·중복·상충 발견을 조정한다. 별도 Challenger 역할이나 Verifier의 하위 호출은 두지 않는다.
+- 리뷰의 수평 확장은 Human 또는 해당 호출 에이전트가 담당한다. 리뷰 목적·대상 범위·포커스·위험에 따라 동일한 Verifier의 독립 인스턴스를 배정하고 검토 공백·중복·상충 발견을 조정한다. 별도 Challenger 역할이나 Verifier의 하위 호출은 두지 않는다.
 - 위임된 L2·L3의 실행 컨텍스트는 결과 반환 이후의 컨텍스트 유지·재개, 호출자와 Human의 동일 세션 직접 소통, Implementation Lead에 필요한 하위 호출 기능을 지원해야 한다. Native와 Independent는 계약 충족 여부에 따라 선택한다. 필요한 기능을 지원하지 않으면 해당 위임을 보류한다.
 - L1–L3의 역할 정의를 초기화할 때 자신의 파일만 읽는다. 위임·협업의 조율이 필요할 때 공통 계약을 사용하며, 실제 실행 분기와 관련 환경의 컨텍스트만 추가 로드한다. L4는 기존 Native 정의만 적용한다.
 - 역할 정본, 실제 런타임의 모델·권한 설정, 전문 workflow의 책임을 구분한다. RPI는 `mols-rpi`가 소유하며 L1·L2의 필요에 따라 별도로 로드한다.
@@ -31,8 +31,9 @@ Delegate–Lead 역할과 협업 계약을 네이티브·ADE 환경에서 일관
 | Human이 Implementation Lead를 Main Agent로 선택 | Implementation Mode, 해당 역할이 기술 작업을 책임짐 |
 | Delegate가 Implementation Lead를 호출 | Delegate Mode 유지; 계약을 충족하는 Native 또는 Independent 사용 |
 | L2가 L3 검증·조사·자문 호출 | 필요한 세션 계약에 맞춰 실행하고 결과 직접 취합 |
-| Human이 위임된 Advisor에 후속 질문 | 동일 세션에서 대화, Main Agent·Mode·기존 작업 책임 보존 |
-| Human의 단독 L3 요청 | 해당 역할만 적용; 팀 전체 Main Agent로 승격하지 않음 |
+| Human이 위임된 L3에 후속 질문 | 동일 세션에서 직접 대화, Main Agent·Mode·기존 작업 책임 보존 |
+| Human의 단독 L3 요청 | 다른 에이전트의 중계 없이 직접 선택·호출; 해당 역할만 적용 |
+| Human의 복수 리뷰 요청 | Human이 독립 Verifier의 범위·포커스를 지정하고 결과를 직접 취합 |
 | Verifier·Researcher·Advisor | 맡은 전문 업무와 반증을 직접 수행하고 하위 에이전트를 호출하지 않음 |
 | 복수 리뷰 | 호출자가 동일 Verifier를 범위·포커스에 따라 독립 배정하고 결과를 취합; 리뷰 내부 계층 없음 |
 | Native가 기록 열람만 지원 | L2·L3의 Human 직접 요청 기능으로 간주하지 않음; 적합한 Independent 검토 |

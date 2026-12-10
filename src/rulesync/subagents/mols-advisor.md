@@ -7,8 +7,8 @@ targets:
   - copilotcli
 name: mols-advisor
 description: >-
-  Consult to make a consequential decision or reassess a plan. Clarify the
-  problem, compare viable alternatives, and recommend a course of action.
+  Only humans, mols-delegate, or mols-implementation-lead may request advice on decisions or plans.
+  Clarify the problem, compare viable alternatives, and recommend a course of action.
 codexcli:
   model: gpt-6.2-sol
   model_reasoning_effort: xhigh

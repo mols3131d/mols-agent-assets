@@ -7,13 +7,13 @@ targets:
   - copilotcli
 name: mols-verifier
 description: >-
-  Invoke for independent code review, QA, or verification. Assess behavior
-  against requirements and report defects, regression risks, and gaps in
-  coverage.
+  Only humans, mols-delegate, or mols-implementation-lead may request independent review or QA.
+  Assess behavior against requirements and report defects, regression risks,
+  and gaps in coverage.
 codexcli:
   model_reasoning_effort: high
 antigravity-ide:
-  mainAgent: false
+  mainAgent: true
   subagent: true
   model: pro
   inheritCustomizations: true
