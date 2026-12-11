@@ -1,7 +1,9 @@
-# Python Harnessing
+# Python Harnessing Design
 
-- **Static typing.** 중요한 타입 경계에서 annotation 누락, 불완전한 generic 및 검사되지 않은 동적 타입의 전파를 탐지할 수 있는 검사를 고려한다. 검사기가 untyped function의 본문과 의존성 타입을 어디까지 분석하는지 확인한다. 의도된 `Any`와 `cast`는 허용하며 사용 자체를 결함으로 취급하지 않는다.
-- **Suppression.** 광범위하거나 불필요한 검사 억제, 타입 검사 비활성화, 진단을 숨기는 검사 범위 변경을 구분할 수 있는 수단을 선택한다. 프레임워크, 생성 코드, 외부 라이브러리에 필요한 예외는 보존한다.
-- **Import boundaries.** `__init__.py`의 re-export와 `__all__`은 공개 API의 의도를 표현할 수 있지만 내부 모듈 접근을 막지는 않는다. 공개 interface, 허용된 의존성, 순환 의존성 등의 계약을 실제 import 관계로 검사한다. 상대·절대 import, alias, 동적 import에 대한 검출 범위를 확인한다.
-- **Runtime invariants.** annotation, `TypedDict`, `cast`는 값의 런타임 적합성을 보장하지 않는다. 신뢰 경계에서 검증한 값이나 생성 경로를 제한한 타입으로 불변식을 보호한다. 이미 보장된 내부 불변식을 중복 검사하지 않는다.
-- **Execution and packaging.** 검사 환경의 Python 버전, 의존성, import 해석을 지원 실행 환경과 일치시킨다. 패키징 및 공개 API가 계약에 포함되면 설치된 배포물의 import와 실행 경로를 검증한다.
+이미 정해진 계약에 대응하는 메커니즘만 선택한다.
+
+- **Type analysis.** 타입 계약은 annotation의 존재가 아니라 실제 타입 관계를 검사하는 방식으로 설계한다. 동적 타입과 미분석 함수·의존성으로 인한 검사 사각지대를 확인하여 검사 범위를 정한다. 의도된 동적 경계까지 제한할 필요는 없다.
+- **Import analysis.** 의존성 계약은 모듈 그래프 검사, 공개 API 계약은 import 경로 또는 symbol 단위 검사로 설계한다. `__all__`과 re-export는 접근 제한이 아니다. import 해석에 alias·상대 경로·re-export가 미치는 영향을 고려하고, 동적 import가 관련되면 정적 검사의 한계를 별도로 다룬다.
+- **Semantic linting.** 특정 API나 코드 구조를 제한하는 계약은 이름 해석·AST 기반 검사로 표현할 수 있는지 판단한다. 같은 이름의 다른 symbol과 간접 참조를 구분해야 한다면 문자열 검사로 대체하지 않는다.
+- **Runtime enforcement.** 값의 유효성이나 실제 접근을 보장하는 계약은 annotation만으로 강제할 수 없다. 검증된 생성 경로 또는 부수 효과 이전의 경계에 검사를 배치하고, 우회 가능한 진입점과 실제 차단 시점을 확인한다.
+- **Verification environment.** 배포물이나 entrypoint가 보호 대상이면 소스 트리에서의 성공 대신 격리된 환경에 설치한 배포물을 검사한다. 타입·import 검사의 해석 환경과 지원 런타임이 다르면 그 차이를 설계 범위에 반영한다.

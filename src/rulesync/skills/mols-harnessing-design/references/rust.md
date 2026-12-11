@@ -1,8 +1,9 @@
-# Rust Harnessing
+# Rust Harnessing Design
 
-- **Structural guarantees.** 소유권, lifetime, 타입, 필드·모듈 가시성, crate 경계로 유효하지 않은 상태나 접근을 예방할 수 있는지 먼저 판단한다. re-export만으로 다른 접근 경로가 차단된다고 가정하지 않는다. 필요한 경우 compile-fail 검증으로 금지된 사용을 확인한다.
-- **Static enforcement.** 컴파일러와 린터가 판별할 수 있는 계약을 활용한다. 미구현 경로, 사용되지 않은 결과, 금지 API 및 불필요한 의존성 등은 보호할 계약과 관련된 경우 검사한다. restriction 계열 규칙은 정상적인 사용과 충돌할 수 있으므로 개별 규칙의 적용 범위를 확인한다.
-- **Failure and numeric contracts.** 패닉, 인덱싱, 산술 오버플로, 손실성 형변환은 계약상 위험한 영역에서 검사한다. 테스트 assertion, 증명된 인덱싱, 의도적인 wrapping·saturation을 구분한다. 오버플로 검출에 따른 패닉은 복구 가능한 오류 전파를 대신하지 않는다.
-- **Unsafe boundaries.** 안전한 API로 충분한 영역의 unsafe 사용을 제한하고, 필요한 unsafe와 FFI는 안전성 불변식 및 호출자 계약을 검증 대상으로 삼는다. 린트나 실행된 경로에서의 undefined behavior 검사만으로 soundness가 증명되지는 않는다.
-- **Suppression.** 근거 없는 린트 억제와 더 이상 필요하지 않은 예외를 검출할 수 있는지 확인한다. Rust의 lint expectation을 활용할 수 있으며, 정당한 예외와 미검사 영역을 구분한다.
-- **Build and compatibility.** Workspace 정책의 실제 멤버 상속 여부와 검사 대상 crate, target, feature, profile을 확인한다. 동시에 활성화할 수 없는 feature를 무조건 합치지 않는다. 필요한 경우 doctest, 공개 API 호환성, 실행 프로파일 간 동작, unsafe 및 동시성에 특화된 검증을 선택한다.
+이미 정해진 계약에 대응하는 메커니즘만 선택한다.
+
+- **Compile-time prevention.** 유효하지 않은 상태·호출·접근을 타입, ownership, 필드·모듈 가시성으로 표현할 수 있으면 컴파일 단계의 구조적 제약을 설계한다. 모듈 가시성만으로 필요한 경계를 표현하기 어렵다면 crate 경계와 비교한다. 의도한 호출자 위치에서 허용된 사용은 컴파일되고 금지된 사용은 해당 제약으로 실패하는지 검증한다.
+- **Compiler diagnostics.** 구조적으로 예방하지 못하는 계약은 컴파일러 진단, lint, 의미 분석의 검출 범위를 비교한다. API 제한에는 해석된 symbol을 사용하고, 억제 가능 여부와 lint expectation의 적용 범위를 고려한다. 소스 패턴 검사로 동작 계약 전체를 강제했다고 판단하지 않는다.
+- **Unsafe enforcement.** unsafe 금지가 계약이면 컴파일러 제약의 적용 단위와 지역 예외 허용 여부를 선택한다. unsafe 사용이 허용된 경우에는 별도의 안전성 검증을 설계한다. lint 통과와 실행 경로의 undefined behavior 검사는 soundness 보장과 구분한다.
+- **Behavioral verification.** 오류 전파, 수치 연산, 동시성 등 정적 분석만으로 판별하기 어려운 계약은 실제 관찰 결과나 불변식을 기준으로 검사한다. 컴파일러가 구분하지 못하는 정상·위반 사례에 대해 실행 검증을 설계한다.
+- **Build coverage.** workspace 정책이 각 crate에 실제 적용되는지 확인하고 계약에 해당하는 target, feature, profile 조합을 검사 범위로 정한다. 하나의 빌드 성공을 전체 조합의 검증으로 간주하지 않는다. 공개 API 호환성이 계약이면 해당 API를 사용하는 소비자 관점의 검증을 포함한다.
