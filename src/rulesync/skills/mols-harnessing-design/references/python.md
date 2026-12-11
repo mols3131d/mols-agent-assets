@@ -1,9 +1,6 @@
 # Python Harnessing Design
 
-이미 정해진 계약에 대응하는 메커니즘만 선택한다.
-
-- **Type analysis.** 타입 계약은 annotation의 존재가 아니라 실제 타입 관계를 검사하는 방식으로 설계한다. 동적 타입과 미분석 함수·의존성으로 인한 검사 사각지대를 확인하여 검사 범위를 정한다. 의도된 동적 경계까지 제한할 필요는 없다.
-- **Import analysis.** 의존성 계약은 모듈 그래프 검사, 공개 API 계약은 import 경로 또는 symbol 단위 검사로 설계한다. `__all__`과 re-export는 접근 제한이 아니다. import 해석에 alias·상대 경로·re-export가 미치는 영향을 고려하고, 동적 import가 관련되면 정적 검사의 한계를 별도로 다룬다.
-- **Semantic linting.** 특정 API나 코드 구조를 제한하는 계약은 이름 해석·AST 기반 검사로 표현할 수 있는지 판단한다. 같은 이름의 다른 symbol과 간접 참조를 구분해야 한다면 문자열 검사로 대체하지 않는다.
-- **Runtime enforcement.** 값의 유효성이나 실제 접근을 보장하는 계약은 annotation만으로 강제할 수 없다. 검증된 생성 경로 또는 부수 효과 이전의 경계에 검사를 배치하고, 우회 가능한 진입점과 실제 차단 시점을 확인한다.
-- **Verification environment.** 배포물이나 entrypoint가 보호 대상이면 소스 트리에서의 성공 대신 격리된 환경에 설치한 배포물을 검사한다. 타입·import 검사의 해석 환경과 지원 런타임이 다르면 그 차이를 설계 범위에 반영한다.
+- **Type analysis.** 타입 검사 범위는 untyped function, 동적 타입, 외부 stub의 완전성, import 해석에 따라 달라진다. 타입 관계에 대한 검사와 annotation 존재 여부에 대한 검사는 서로 다른 보장을 제공한다.
+- **Import and symbol analysis.** 모듈 의존성은 import graph로, 공개 API 경계와 금지 API는 경로 또는 해석된 symbol로 판별할 수 있다. `__all__`과 re-export 자체는 접근 제한이 아니다. alias, 상대 import, re-export 및 동적 바인딩이 판정에 미치는 영향을 고려한다.
+- **Runtime enforcement.** 타입 표기는 런타임 제약이 아니며 `assert`는 최적화 실행에서 제거될 수 있다. 실제 차단이 필요한 계약은 해당 실행 경로에서 유지되는 메커니즘을 선택한다. 동적 코드에서 정적 검사로 보장할 수 없는 범위를 구분한다.
+- **Environment coverage.** 타입·import 분석은 Python 버전, 모듈 탐색 경로, 의존성 및 stub 환경에 영향을 받는다. 배포물의 계약을 검사할 때는 소스 트리에서의 import 성공과 설치된 배포물에서의 성공을 구분한다.
