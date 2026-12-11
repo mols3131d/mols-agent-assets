@@ -22,7 +22,10 @@ targets:
 
 보호할 계약에 맞는 경제적 하네싱 설계를 결정한다.
 
-Rust의 계약을 하네싱할 때에는 [Rust harnessing](references/rust.md)을 참고한다. 이미 로드했다면 재사용한다.
+언어별 계약을 하네싱할 때에는 해당 reference를 참고한다. 이미 로드했다면 재사용한다.
+
+- [Python harnessing](references/python.md)
+- [Rust harnessing](references/rust.md)
 
 ## Playbook
 
