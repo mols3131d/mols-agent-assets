@@ -1,9 +1,9 @@
 ---
 name: mols-harnessing-discover
 description: >-
-  Discover worthwhile mechanical harnessing opportunities in codebases and agent workflows.
-  Use when asked to identify what to harness, including coding-agent anti-patterns.
-  Not for general code review or designing, implementing, or reviewing a specific harness.
+  Identify and prioritize candidates for mechanical harnessing.
+  Use when discovering what to harness, not for general code review, defect fixing,
+  or harness design, implementation, or review.
 compatibility: Requires skill mols-harnessing
 targets:
   - claudecode
