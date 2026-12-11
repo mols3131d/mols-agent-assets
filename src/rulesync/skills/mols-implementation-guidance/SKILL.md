@@ -20,6 +20,8 @@ Apply only material guidance. User requirements, correctness, safety, security, 
 
 When Python semantics or runtime behavior materially affect the task, read [Python guidance](references/python.md) unless already in context.
 
+When Rust semantics or runtime behavior materially affect the task, read [Rust guidance](references/rust.md) unless already in context.
+
 - **Trade-offs.** Rank viable alternatives by effectiveness → operability → simplicity → elegance. Prefer established conventions and mechanisms when equivalent, and reversible choices under substantial uncertainty. Evaluate proposed remedies independently of the claims they address. Challenge existing designs or proposals when evidence favors a materially better alternative.
 - **Smallest coherent change.** Minimize changed concepts, owners, and contract surface, not LOC. Prefer deletion, directness, and reuse; avoid layers that obscure flow or ownership without meaningful invariants or reuse. Judge maintainability by coupling, mutable-state scope, and the cost of tracing, changing, and diagnosing code. Justify abstractions, configuration, dependencies, and automation by net benefit to current needs. Separate large mechanical refactors from functional changes when mixing them impairs review, verification, or rollback.
 - **Data and state modeling.** Match representations to domain semantics, invariants, and access patterns. Prefer structures that constrain invalid states over repeated branching and synchronization.
