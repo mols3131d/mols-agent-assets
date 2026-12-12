@@ -2,11 +2,11 @@
 name: mols-agent-asset
 description: >-
   Choose agent-asset types, judge harnessing, and author Rules, Skills, and
-  Subagents. Covers writing effective instructions, sentences, and sections,
-  optimizing model-loaded Skills, scoping Rules, harnessing Subagent
-  permissions, scope, and roles, and shared cost, description, and
-  progressive-loading standards. Do not use for read-only asset reviews, eval
-  suites, host sync tooling, or general product code.
+  Subagents. Define when to load assets and context and how to act on them.
+  Covers instructions, sentences, sections, descriptions, progressive
+  loading, cost optimization, Rule scope, and Subagent roles and permissions.
+  Do not use for read-only asset reviews, eval suites, host sync tooling,
+  or general product code.
 targets:
   - claudecode
   - codexcli
@@ -50,6 +50,14 @@ targets:
 ## Writing Effective Assets
 
 Rule, Skill, Subagent 본문을 작성·개선할 때 지침·문장·섹션에 공통 적용한다.
+
+### Loading and Behavior Scenarios
+
+대표 요청에서 기대하는 결과와 허용 범위를 먼저 정한다. 비슷해도 자산을 적용하지 않아야 하는 경우와, 같은 자산을 쓰되 필요한 자료나 행동이 달라지는 경우를 함께 살핀다.
+
+- 요청, 대상 경로, `description` 등 로드 전에 보이는 정보만으로 어떤 자산을 언제 적용하고 제외할지 구분할 수 있게 한다.
+- 각 분기에서 이미 확보한 정보를 기준으로 어떤 컨텍스트를 언제 더 읽고 무엇을 건너뛸지 정한다. 필수 자료를 얻지 못할 때는 허용된 대안이나 보류할 판단을 명시한다.
+- 로드한 내용이 어떤 판단에 쓰이는지, 그 판단에 따라 무엇을 수행하거나 생략하고 어떤 결과에서 멈출지 지침에 반영한다.
 
 ### Instructions
 
