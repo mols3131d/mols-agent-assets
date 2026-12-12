@@ -1,11 +1,12 @@
 ---
 name: mols-agent-asset-review
 description: >-
-  Run a read-only stepwise review playbook for agent assets. Applies native
-  tools, an optional personal-convention check script, doc alignment, and
-  one-by-one hypothesis verification, with optional permission-gated eval
-  checks, reporting only Confirmed and Hypothesis findings without edits or
-  suggestions. Focused on mols-agent-asset assets, not specialized for
+  Run a read-only, stepwise review of agent assets.
+  Trace asset selection, context loading, and resulting behavior.
+  Use native tools, optional convention checks, and project documentation.
+  Assess one hypothesis at a time, with optional permission-gated evals.
+  Report only Confirmed and Hypothesis findings without edits or suggestions.
+  Focused on assets authored with mols-agent-asset, not specialized for
   third-party assets or standalone eval suites.
 compatibility: Requires skill mols-agent-asset
 targets:
@@ -59,6 +60,12 @@ targets:
 
 기계 검증이나 문서 정합성 확인만 요청된 경우 건너뛴다. 가설을 한 번에 몰아 세우지 않고, 1개 수립할 때마다 즉시 검증·판정하는 과정을 새 가설이 나오지 않을 때까지 반복한다.
 
+자산의 역할과 요청 범위를 기준으로 시나리오별 기대 결과를 먼저 정한다. 대표 요청과 자산 선택·추가 자료·후속 행동이 달라지는 사례를 비교하며 지침을 따라간다.
+
+- 본문을 열기 전에 보이는 정보만으로 필요한 자산을 선택하고 적용 범위 밖의 자산을 제외할 수 있는가?
+- 각 분기에서 그때까지 얻은 정보만으로 필요한 자료를 제때 읽고 나머지는 건너뛸 수 있는가? 필수 자료를 얻지 못하면 허용된 대안을 쓰거나 관련 판단을 보류하는가?
+- 로드한 내용이 필요한 판단에 반영되고 요청한 결과를 낸 뒤 멈추는가? 지침을 그대로 따라도 필수 행동이 빠지거나 요청 범위를 넘는 경로가 있는가?
+
 1. 가설 수립: 1단계 기준과 대조해 대상 운영 환경에서 현실적으로 발생 가능한 결함·모순 가설을 1개 세운다. 전제하지 않은 오프라인·특수 격리처럼 과도하게 방어적이거나 비현실적인 가설은 세우지 않는다.
    - 표준·규칙: 표준·기술 계약, 프로젝트 규칙, `mols-agent-asset` 원칙 미준수
    - 의미·구조: 문구·규칙 모순, 비용 낭비·과잉 지침, 점진적 공개·구조 결함
@@ -85,4 +92,4 @@ targets:
 
 ### Step 7. Report
 
-수집한 `Confirmed`·`Hypothesis` Findings와 미검증 한계를 보고한다.
+수집한 `Confirmed`·`Hypothesis` Findings와 미검증 한계를 보고한다. 시나리오에서 발견한 문제는 기대와 처음 어긋나는 지점과 그 근거, 이후 행동에 미치는 영향을 함께 밝힌다.
