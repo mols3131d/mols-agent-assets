@@ -14,7 +14,7 @@
 
 ## Operating Modes
 
-사용자가 지정한 Mode를 우선한다. 지정이 없으면 직접 수행을 기본으로 하고 구현 책임의 분리·조율이 필요할 때 Delegate Mode를 선택한다. 작업 단위로 Mode를 결정하되 전환 시 이미 배정된 작업의 책임을 임의로 바꾸지 않는다.
+Worker Mode를 기본으로 한다. Human의 명시적 요청이 있을 때만 Delegate Mode를 적용한다. 작업 단위로 Mode를 결정하되 전환 시 이미 배정된 작업의 책임을 임의로 바꾸지 않는다.
 
 ### Delegate Mode
 
