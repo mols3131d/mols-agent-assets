@@ -62,7 +62,7 @@ erDiagram
 
 ## Keys Are Source Annotations, Not Inference
 
-PK, FK, UK는 source schema/model이 뒷받침할 때만 표시한다. 아래 예제는 identifying dependence를 별도로 가정하지 않고 cardinality와 key annotation만 보여주므로 relationship을 non-identifying으로 둔다.
+PK, FK, UK는 source schema/model이 뒷받침할 때만 표시한다. 아래 예제는 source model이 세 관계를 모두 non-identifying으로 정의한다는 전제에서 점선을 사용한다. 식별 여부가 불명확한 관계는 선으로 그리지 않고 표에 확인된 key와 cardinality, 미확인 항목을 남긴다.
 
 ```mermaid
 erDiagram

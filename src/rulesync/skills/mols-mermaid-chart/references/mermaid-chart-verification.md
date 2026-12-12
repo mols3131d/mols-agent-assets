@@ -50,7 +50,7 @@ Chrome/Puppeteer 오류는 environment setup failure다. 올바른 source나 dat
 
 ### Kroki Fallback
 
-Network access가 허용되고 private data가 아닐 때만 사용한다.
+네트워크 사용과 해당 서비스로의 전송이 허용되고, 값·라벨·주석·메타데이터를 포함한 전체 소스를 외부에 공개할 수 있을 때만 사용한다. 하나라도 불분명하면 전송하지 않는다. 로컬 렌더링이나 소스 검토로 한정하고 확인하지 못한 항목을 밝힌다.
 
 ```bash
 curl -fSs -X POST \

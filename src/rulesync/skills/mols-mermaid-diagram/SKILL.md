@@ -1,6 +1,12 @@
 ---
 name: mols-mermaid-diagram
-description: "Use for Mermaid diagrams whose main job is to explain structure or relationships: procedures, branching, handoffs, message order, lifecycle, chronology, dependencies, boundaries, models, requirements, cardinality, or unweighted hierarchy. Also use when the user names a non-quantitative Mermaid diagram type. Do not use when numeric magnitude, trend, proportion, quantified flow, weighted hierarchy, profile, or normalized positioning is the main question; route those to mols-mermaid-chart. Do not use for whole-dashboard design."
+description: >-
+  Create Mermaid diagrams for structure, relationships, processes, or event order.
+  Use for branching, handoffs, messages, lifecycles, dependencies, boundaries,
+  models, requirements, cardinality, unweighted hierarchies, and named
+  non-quantitative diagram types. Route numeric magnitudes, trends, proportions,
+  quantified flows, weighted hierarchies, profiles, and normalized positions
+  to mols-mermaid-chart. Excludes whole-dashboard design.
 targets:
   - claudecode
   - codexcli
