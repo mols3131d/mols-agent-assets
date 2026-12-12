@@ -3,11 +3,11 @@ name: mols-agent-asset-review
 description: >-
   Run a read-only, stepwise review of agent assets.
   Trace asset selection, context loading, and resulting behavior.
-  Check assets against native tools, optional personal conventions, and docs.
+  Use native tools, optional convention checks, and project documentation.
   Assess one hypothesis at a time, with optional permission-gated evals.
   Report only Confirmed and Hypothesis findings without edits or suggestions.
-  Focused on mols-agent-asset assets, not specialized for third-party assets
-  or standalone eval suites.
+  Focused on assets authored with mols-agent-asset, not specialized for
+  third-party assets or standalone eval suites.
 compatibility: Requires skill mols-agent-asset
 targets:
   - claudecode
@@ -64,7 +64,7 @@ targets:
 
 - 본문을 열기 전에 보이는 정보만으로 필요한 자산을 선택하고 적용 범위 밖의 자산을 제외할 수 있는가?
 - 각 분기에서 그때까지 얻은 정보만으로 필요한 자료를 제때 읽고 나머지는 건너뛸 수 있는가? 필수 자료를 얻지 못하면 허용된 대안을 쓰거나 관련 판단을 보류하는가?
-- 해당 분기에서 로드한 지침만 따라도 기대한 결과에 도달하는가? 필수 판단이나 행동을 건너뛰거나 요청한 범위를 넘어 계속 진행할 수 있는가?
+- 로드한 내용이 필요한 판단에 반영되고 요청한 결과를 낸 뒤 멈추는가? 지침을 그대로 따라도 필수 행동이 빠지거나 요청 범위를 넘는 경로가 있는가?
 
 1. 가설 수립: 1단계 기준과 대조해 대상 운영 환경에서 현실적으로 발생 가능한 결함·모순 가설을 1개 세운다. 전제하지 않은 오프라인·특수 격리처럼 과도하게 방어적이거나 비현실적인 가설은 세우지 않는다.
    - 표준·규칙: 표준·기술 계약, 프로젝트 규칙, `mols-agent-asset` 원칙 미준수
