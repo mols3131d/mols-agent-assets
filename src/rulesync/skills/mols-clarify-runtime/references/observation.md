@@ -154,17 +154,13 @@ Source edit를 disposable probe로 쓰는 것은 기본값이 아니다. 필요�
 
 ## Stop Or Escalate
 
-다음이면 maintained code/evidence 변경 없이 중단할 수 있다.
+질문이 현재 조사에 한정되면 결과와 남은 한계를 보고하고 중단한다. 잡음·중복·누락만으로 소스를 수정하지 않는다.
 
-- 기존 scenario와 evidence만으로 복원 질문에 답할 수 있다.
-- 질문이 현재 조사에 한정되고 future consumer가 같은 evidence를 반복해서 필요로 하지 않는다.
-- 사용자가 future execution에 유지할 evidence surface를 별도로 요구하지 않았다.
+다음 중 하나에 해당하면 [Evidence](evidence.md)에서 유지할 정보를 검토한다.
 
-다음이면 [Evidence](evidence.md)로 넘어간다.
+- 사용자가 logging, metadata, result context처럼 이후 실행에도 남길 정보를 명시적으로 요청했다.
+- 같은 질문에 답하려고 반복해서 소스를 추적해야 하거나 실행 후 사라지는 사실이 매번 필요하다.
 
-- 같은 질문 때문에 사람이나 Agent가 반복해서 source를 재추적해야 한다.
-- 필요한 사실이 execution 후 사라지고 future reconstruction에도 필요하다.
-- existing evidence가 noisy, duplicated, misowned, disconnected 또는 실제 path에서 unavailable하다.
-- 사용자가 logging, metadata, result context처럼 유지되는 evidence surface의 개선을 명시적으로 요구했다.
+임시 probe와 마찬가지로 실제 변경에는 해당 편집 권한이 필요하다.
 
 실행 중 defect가 의심되거나 correctness 판단이 필요해지면 관찰 결과를 evidence로 넘기고 debugging/review 책임으로 route한다. 이 Skill 안에서 defect를 수정하지 않는다.

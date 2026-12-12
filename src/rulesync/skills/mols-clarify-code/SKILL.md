@@ -1,6 +1,10 @@
 ---
 name: mols-clarify-code
-description: Use this skill to make code easier to understand by improving code-adjacent explanatory text such as declaration documentation (including docstrings or doc comments), implementation comments, and source-level module/package explanations without changing executable code. Trigger when caller contracts, rationale, invariants, ordering, side effects, unusual implementation choices, or other non-obvious meaning should be explained inside source files. Do not use to rename symbols, change types or signatures, restructure control or state flow, change representations, or remove indirection; executable refactoring is outside this skill. Do not use for standalone user-facing documentation outside source files.
+description: >-
+  Improve source comments, docstrings, and declaration or module documentation.
+  Use for non-obvious caller contracts, rationale, invariants, ordering, side
+  effects, and implementation choices. Excludes executable refactoring, symbol
+  or signature changes, and standalone user documentation.
 targets:
   - claudecode
   - codexcli
@@ -60,13 +64,13 @@ Python docstring, Go/Rust/Java documentation comment처럼 구체적인 syntax�
 3. **Prose가 맡을 concern을 분리한다.** 이름, representation, control/state flow, responsibility 또는 indirection 자체가 이해 비용의 원인이면 그 structural concern을 prose로 해설해 덮지 않고 별도의 executable refactoring concern으로 분리한다. 같은 target에 독립적인 caller contract·constraint·consequence·rationale가 있으면 해당 prose concern은 계속 처리한다. 사용자가 executable change를 허용하지 않았다면 임의로 수행하지 않고 structural limitation이나 handoff candidate만 보고한다.
 4. **Evidence before Explanation.** Candidate meaning을 source prose로 고정하기 전에 target behavior, caller, test, canonical contract/spec, current config·schema·protocol, 그리고 현재 task에서 명시적으로 제공된 domain·operational fact 등 필요한 가장 좁은 current evidence로 확인한다. User-provided fact도 evidence candidate지만 applicable canonical/current evidence와 material하게 충돌하면 그대로 canonize하지 않는다. 수정 대상의 기존 explanation은 candidate context일 뿐이며, 그 surface 자체가 canonical contract라는 authority가 확인되지 않는 한 자기 claim의 유일한 evidence로 사용하지 않는다. Evidence read는 적용되는 explicit scope와 authority를 넘지 않으며, 필요한 evidence가 그 밖에 있다면 조용히 범위를 넓히지 않고 uncertainty나 필요한 handoff를 남긴다.
 5. Current evidence가 지지하는 의미만 설명한다. Git history나 old discussion은 candidate rationale를 찾는 supporting context일 수 있지만 current invariant의 단독 근거가 아니다. **설명하려는 claim 자체**에 material conflict가 있으면 하나를 편의상 선택하거나 그 disputed claim을 permanent explanation으로 굳히지 않는다. Conflict와 무관하게 확인된 current meaning은 필요한 경우 별도로 설명할 수 있다. 현재 constraint·consequence만 확인되고 historical reason은 확인되지 않으면 확인 가능한 현재 의미만 남긴다.
-6. 같은 semantic이 적절한 owner에 이미 충분히 있는지 확인한다. 그래도 해당 caller나 maintainer가 그 지점에서 알아야 하는 local projection이 필요하거나 explanation이 없다면 가장 작은 설명을 추가·개선한다. 반대로 code, name, type이 이미 충분하거나 prose가 읽기·유지 비용만 늘리면 추가하지 않거나 불필요한 설명을 제거한다.
+6. 대화에서 설명만 요청받았거나 소스 편집이 허용되지 않으면 확인된 의미와 한계를 답하고 멈춘다. 편집할 때는 code, name, type과 기존 설명이 충분한지 먼저 확인한다. 해당 위치에서 필요한 최소한의 설명만 남긴다.
 7. reader와 semantic scope에 맞는 language/repository-native surface를 선택한다. Placement, owner, contract projection 또는 evidence conflict가 단순하지 않으면 [Documentation](references/documentation.md)을 따른다.
-8. 선택한 설명 surface만 수정한다. 실행 statement, identifier, signature, type, control flow와 data representation은 변경하지 않는다.
-9. 설명이 runtime, tooling 또는 validation에 소비되는지 확인한다. doctest, reflection-dependent docstring, documentation directive, pragma, linter/type-check directive, magic comment는 일반 prose처럼 수정하지 않는다.
+8. 편집 전에 runtime·tooling이 설명을 소비하는지 확인한다. doctest, reflection 대상 docstring, directive, pragma, magic comment는 [소비자와 필요한 검증](references/documentation.md#machine-consumed-text)을 확인하고 검증할 수 없으면 그대로 둔다.
+9. 선택한 설명만 수정하고 필요한 검증을 실행한다. 실행 statement, identifier, signature, type, control flow와 data representation은 변경하지 않는다.
 10. 코드와 설명을 다시 읽어 unsupported claim, 중복, stale claim과 구현을 그대로 번역한 문장을 제거한다. 변경한 설명, 보존한 code boundary, 수행한 validation과 남은 uncertainty만 짧게 보고한다.
 
-Evidence-backed durable meaning이 남아 있는데 explanation을 피하기 위해 no-op으로 조기 종료하지 않는다. 반대로 설명하려는 semantic claim을 뒷받침할 evidence가 없거나 그 claim의 material conflict가 해소되지 않았거나 필요한 evidence가 허용된 scope 밖에 있거나 추가 prose가 제거하는 이해 비용보다 읽기·유지 비용이 크면 그 claim을 invent하지 않고 중단할 수 있다.
+허용된 편집 범위에 evidence-backed durable meaning이 남아 있는데 explanation을 피하기 위해 no-op으로 조기 종료하지 않는다. 반대로 설명하려는 semantic claim을 뒷받침할 evidence가 없거나 그 claim의 material conflict가 해소되지 않았거나 필요한 evidence가 허용된 scope 밖에 있거나 추가 prose가 제거하는 이해 비용보다 읽기·유지 비용이 크면 그 claim을 invent하지 않고 중단할 수 있다.
 
 ## Progressive Disclosure
 

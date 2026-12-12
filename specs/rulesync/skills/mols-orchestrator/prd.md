@@ -8,7 +8,7 @@ Lead–Implementer 역할과 협업 계약을 네이티브·ADE 환경에서 일
 
 - L1·L2의 역할 지침은 단일 정본으로 관리하며 직접 선택과 위임, Native와 Independent 실행에 같은 역할 정의를 적용한다. L3는 자체 정의를 갖는 Native Subagent로 유지한다. 전문 역할과 필요한 모델·도구 권한을 보존한다.
 - L1 Lead는 Human만 선택한다. L2 Implementer는 Human 또는 Delegate Mode의 Lead가, L3 Verifier·Researcher·Advisor는 Lead 또는 Implementer가 Native로 호출하며 Human도 런타임이 지원하는 직접 선택·호출 기능을 사용할 수 있다. L3는 하위 에이전트 없이 직접 작업한다.
-- Lead는 사용자 지정 또는 작업의 책임 구조에 따라 Delegate Mode와 Worker Mode를 운용한다. 두 모드에서 같은 Main Agent 역할을 유지한다. Human이 직접 선택한 Implementer와 L3에는 Lead의 Mode를 부여하지 않는다. 런타임이 지원하는 L3 직접 선택·대화 기능을 유지하며 L3 위임의 필수 조건으로 삼지 않는다. 모드 전환 및 Human의 후속 대화가 기존 작업 책임을 임의로 변경하지 않아야 한다.
+- Lead는 Worker Mode를 기본으로 사용하고 Human이 명시적으로 요청할 때만 Delegate Mode를 적용한다. 두 모드에서 같은 Main Agent 역할을 유지한다. Human이 직접 선택한 Implementer와 L3에는 Lead의 Mode를 부여하지 않는다. 런타임이 지원하는 L3 직접 선택·대화 기능을 유지하며 L3 위임의 필수 조건으로 삼지 않는다. 모드 전환 및 Human의 후속 대화가 기존 작업 책임을 임의로 변경하지 않아야 한다.
 - Delegate Mode의 Lead는 전체 조율과 구현 역할의 수평 확장을 책임지며 구현 작업과 병렬로 L3를 운용할 수 있다. Worker Mode의 Lead는 Implementer에 구현을 위임하지 않고 직접 업무를 수행하며 L3를 활용할 수 있다. Implementer는 맡은 작업의 기술 계획·구현·검증과 전문 협업을 책임진다. 개별 구현의 전문 위임을 Lead가 중계하지 않는다.
 - 에이전트 위임은 명시적 계약·지시·지침의 요구 또는 직접 수행보다 큰 실익에 근거한다. 독립 판단, 컨텍스트 오염 방지, 다른 모델의 활용, 다중·병렬 실행의 효율을 고려하고 불필요한 호출과 조율 비용을 줄인다.
 - 리뷰의 수평 확장은 Human 또는 해당 호출 에이전트가 담당한다. 리뷰 목적·대상 범위·포커스·위험에 따라 동일한 Verifier의 독립 인스턴스를 배정하고 검토 공백·중복·상충 발견을 조정한다. 별도 Challenger 역할이나 Verifier의 하위 호출은 두지 않는다.
@@ -28,8 +28,8 @@ Lead–Implementer 역할과 협업 계약을 네이티브·ADE 환경에서 일
 
 | Scenario | Expected behavior |
 | --- | --- |
-| Human이 Lead를 선택 | Lead 역할 적용; 사용자 지정 또는 작업에 따라 Delegate/Worker Mode 선택 |
-| Delegate Mode | Implementer와 필요한 L3를 직접 운용하고 전체 결과 통합 |
+| Human이 Lead를 선택하고 모드를 지정하지 않음 | 작업을 나눌 수 있어도 Worker Mode로 직접 수행 |
+| Human이 Delegate Mode를 명시적으로 요청 | Implementer와 필요한 L3를 직접 운용하고 전체 결과 통합 |
 | Worker Mode | Lead가 구현·검증을 직접 책임지고 필요한 L3만 위임 |
 | 모드 전환 | 기존에 배정된 작업의 책임과 Main Agent 유지 |
 | Human이 Implementer를 직접 선택 | Lead의 Mode를 부여하지 않고 Main Agent로 기술 작업을 책임짐 |

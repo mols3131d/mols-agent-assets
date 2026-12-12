@@ -1,9 +1,10 @@
 ---
 name: mols-implementation-guidance
 description: >-
-  Engineering guidance for resolving non-obvious implementation
-  trade-offs, uncertain behavior contracts, or complex failure modes.
-  Skip routine tasks with established solutions.
+  Guide non-obvious software implementation decisions.
+  Use for trade-offs, unclear behavior contracts, or complex failure modes
+  in existing or proposed code. Skip routine tasks with established solutions
+  and purely conceptual questions. Reuse while in context.
 targets:
   - claudecode
   - codexcli

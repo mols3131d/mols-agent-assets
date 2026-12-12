@@ -17,7 +17,7 @@ Mermaid chart는 **수치가 있는 비교·추세·구성·이동량·계층 �
 | Level | Types | Policy |
 | --- | --- | --- |
 | Core | `pie`, `xychart` | 우선 고려하되 target renderer를 확인한다 |
-| Version-sensitive | `quadrantChart`, `sankey` | 실제 render를 확인한다 |
+| Version-sensitive | `quadrantChart`, `sankey-beta`, `sankey` | 실제 render를 확인한다 |
 | New / Beta | `radar-beta`, `treemap-beta` | fallback 없이 문서 이해를 의존하지 않는다 |
 
 ## Type Catalog
@@ -27,7 +27,7 @@ Mermaid chart는 **수치가 있는 비교·추세·구성·이동량·계층 �
 | Category별 값을 비교하는가? | XY bar | `xychart` | category가 너무 많거나 label이 매우 길 때 |
 | 시간 또는 순서에 따른 변화를 보는가? | XY line | `xychart` | 순서가 없는 category 비교 |
 | 하나의 전체가 어떻게 구성되는가? | Pie | `pie` | 정확한 순위, 많은 slice, 시간 변화 |
-| Source에서 target으로 얼마가 이동하는가? | Sankey | `sankey` | 값이 없거나 topology가 핵심일 때 |
+| Source에서 target으로 얼마가 이동하는가? | Sankey | `sankey-beta` 또는 `sankey` | 값이 없거나 topology가 핵심일 때 |
 | 계층별 크기와 구성은 어떠한가? | Treemap | `treemap-beta` | 음수 값, 깊은 계층, 정확한 순위 |
 | 동일 dimension의 profile을 비교하는가? | Radar | `radar-beta` | dimension이 많거나 scale 방향이 다를 때 |
 | 두 축에서 항목의 위치를 비교하는가? | Quadrant | `quadrantChart` | 축 정의나 좌표 근거가 불명확할 때 |
@@ -63,6 +63,7 @@ Mermaid chart는 **수치가 있는 비교·추세·구성·이동량·계층 �
 
 ### Sankey
 
+- Mermaid 10.3.0에서는 `sankey-beta`로 선언한다. `sankey`는 대상 renderer가 지원할 때만 쓴다.
 - band thickness가 실제 quantity를 뜻할 때만 사용한다.
 - source가 conserved flow를 의미하면 intermediate node의 incoming/outgoing 합계를 대조한다. 실제 leak, creation 또는 loss가 있으면 그 예외를 label이나 caveat로 드러낸다.
 - 작은 flow를 `Other`로 합칠 때는 **한쪽 endpoint와 stage를 공유하고, 반대쪽 endpoints가 실제로 하나의 의미 있는 category로 묶일 수 있을 때만** aggregation한다. 양쪽 endpoint가 모두 다른 flow를 하나의 synthetic path로 합치거나 direction·stage를 바꾸지 않는다.

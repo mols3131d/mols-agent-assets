@@ -1,7 +1,13 @@
 ---
 name: mols-text-optimizer
 description: >-
-  Use this Skill to reduce wording cost in provided or clearly identified text while preserving material meaning, behavior, exact technical content, and existing structure. Apply only as a generic fallback when no more specific Skill, instruction, document/domain guidance, framework contract, or procedure governs the target or task. Trigger on meaning-preserving shortening, compression, deduplication, or requests to reduce token footprint. A more specific owner takes precedence even when this Skill is named explicitly. Do not use for response brevity, summarization, translation, grammar/style/humanization, Markdown/document restructuring, caveman-style speech, or latent context compression.
+  Shorten or deduplicate specified text while preserving meaning and structure.
+  Reduce token use without changing behavior or exact technical content.
+  Use only as a fallback. More specific skills, instructions, domain or document
+  guidance, framework contracts, and procedures take precedence even if this
+  skill is named. Excludes response brevity, summaries, translation, grammar
+  and style edits, humanization, Markdown or document restructuring,
+  caveman-style speech, and latent context compression.
 targets:
   - claudecode
   - codexcli
