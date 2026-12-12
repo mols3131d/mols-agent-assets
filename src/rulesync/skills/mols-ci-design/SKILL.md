@@ -2,8 +2,9 @@
 name: mols-ci-design
 description: >-
   Design or review lightweight, risk-proportional CI with strict admission to main.
-  Use for tests, evals, change-impact routing, evidence boundaries, and
-  maintenance automation. Report findings for assessment-only requests.
+  Use for CI planning, assessment, or redesign involving tests, evals,
+  change-impact routing, evidence boundaries, or maintenance automation.
+  Report findings for assessment-only requests.
   Produce an implementation-ready handoff for design or refresh. Implement
   workflows only on explicit request.
 targets:
@@ -74,7 +75,7 @@ Read only what the current mode and scope require.
 5. For `review`, check the existing CI against the applicable criteria below. Report each gap with its location, evidence, and impact, or state that none was found. Identify unverified risks and stop here.
 6. For `design` and `refresh`, choose the cheapest sufficient checks and maintainable routing. Keep broader, expensive, stochastic, or maintenance work outside the merge gate when it does not affect admission.
 7. Define triggers, permissions, secrets, concurrency, caching, matrices, and timeouts only where they materially affect the design.
-8. Produce one repository-specific handoff using [Handoff](references/handoff.md). Review it against [Principles](references/principles.md) and remove duplication, speculative machinery, stale path coupling, and unsupported claims.
+8. Produce one repository-specific handoff. Review it against the principles and remove duplication, speculative machinery, stale path coupling, and unsupported claims.
 
 ## Validation
 
