@@ -3,17 +3,17 @@
   "sources": {
     "mols3131d/mols-agent-assets": {
       "requestedRef": "main",
-      "resolvedRef": "36396d8fa38a71ed7a735dbc599a10f87b4fb1b9",
-      "resolvedAt": "2026-12-09T16:09:25.621Z",
+      "resolvedRef": "a706c1a9fd43a8d7b4945511484671b5957165dc",
+      "resolvedAt": "2026-12-12T08:59:05.673Z",
       "skills": {
         "mols-agent-asset-review": {
-          "integrity": "sha256-83c72e3631307f251aadb2a7886ecb30a4053df4038ceb8d42f03abb6d5471fa"
+          "integrity": "sha256-d5588fb4109df989b0549c49355ed2eabbbbe9969b7b5f50d097c3ad3cb596bf"
         },
         "mols-agent-asset": {
-          "integrity": "sha256-76130b07a15e48683a64e6ddde7c570403bab7949124824c0462bc6581c7d1d1"
+          "integrity": "sha256-27285ca00344a6525a195974aa48942e857cd4e7b97b21f9d69d666a1ce058b6"
         },
         "mols-documentation": {
-          "integrity": "sha256-4f330df3ca6ceb68d4ac52c777fc0ab914090b05f2862d5bf888dc65cd6f6b8a"
+          "integrity": "sha256-21f8f36f0960328da3ff1281cd6255638f2b65d787525791e2d2eb6c2f28b929"
         }
       },
       "skillSelection": [
