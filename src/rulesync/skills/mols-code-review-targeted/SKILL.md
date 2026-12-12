@@ -19,6 +19,8 @@ targets:
 
 작업에 착수하기 전에 `mols-code-review`를 로드한다. 이미 로드했다면 재사용한다.
 
+보고 형식이 정해지지 않은 항목은 [Targeted Review](templates/review.md)를 참고해 각 질문에 대한 판단과 근거를 제시한다.
+
 ## Goal
 
 명시된 쟁점에 대한 판단을 결정할 수 있는 근거와 반례를 확보한다.

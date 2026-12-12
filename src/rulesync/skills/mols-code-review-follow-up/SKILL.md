@@ -18,6 +18,8 @@ targets:
 
 작업에 착수하기 전에 `mols-code-review`를 로드한다. 이미 로드했다면 재사용한다.
 
+보고 형식이 정해지지 않은 항목은 [Follow-up Review](templates/review.md)를 참고해 이전 지적의 타당성과 해소 여부를 구분한다.
+
 ## Goal
 
 이전 발견사항이 현재 기준에서도 타당한지와 실제로 해소되었는지 판단한다.
