@@ -1,12 +1,10 @@
 ---
 name: mols-clarify-runtime
 description: >-
-  Reconstruct runtime paths, decisions, state changes, external actions, or failures.
-  Start with existing evidence from code or tests. Use the smallest safe scenario
-  if needed. Source edits require permission. Retain evidence for future runs
-  only on explicit request or for a recurring need. Preserve observable behavior
-  and consumer contracts. Excludes defect debugging, correctness review, test
-  design, monitoring, telemetry platform design, profiling, and feature work.
+  Reconstruct what happened in a specific run and why, without editing code.
+  Trace taken or skipped paths, state changes, failures, retries, fallbacks,
+  and causal links across asynchronous work using existing runtime evidence.
+  Excludes correctness judgments, fixes, instrumentation, and monitoring.
 targets:
   - claudecode
   - codexcli
@@ -18,66 +16,29 @@ targets:
 
 # Mols Clarify Runtime
 
-**실행을 복원할 핵심 질문 하나를 고르고 기존 runtime evidence부터 확인한다.** 조사만 요청받았다면 소스를 수정하지 않는다. 사용자가 이후 실행에도 남길 정보를 명시적으로 요청했거나 같은 질문에 반복해서 답할 필요가 확인되면, 허용된 편집 범위 안에서만 최소한의 변경을 검토한다.
+## Goal
 
-코드의 정적 의미, 구조 또는 caller contract를 읽는 것 자체가 주된 병목이면 이 Skill의 범위가 아니다. Defect 판단도 review/debugging 책임이다. 이 Skill은 기존 소스 코드와 테스트 코드가 실제로 어떻게 실행되는지 관찰하고, 실행 경로·결정·상태 변화·외부 작업·실패 원인을 복원하는 데 집중한다.
-
-## Arguments
-
-```yaml
-target: auto
-scope: auto
-evidence: auto
-validation: auto
-```
-
-| Argument | `auto` 동작 |
-| --- | --- |
-| `--target <value\|auto>` | 요청이나 실행 경계에서 runtime 이해 대상을 식별한다. |
-| `--scope <value,...\|auto>` | target과 직접 관련된 entrypoint, caller, runtime surface와 test까지만 포함한다. |
-| `--evidence <value\|auto>` | 먼저 기존 runtime evidence를 사용하고, 필요성과 편집 권한을 확인한 뒤에만 변경을 검토한다. |
-| `--validation <command\|auto\|none>` | behavior 보존과 evidence 유효성을 확인할 가장 작은 기존 validation을 선택한다. |
-
-명시된 argument를 우선한다. 실행 의미나 책임 경계가 불명확하면 추측으로 instrumentation을 확대하지 않는다.
-
-## Workflow
-
-1. 적용되는 project instructions와 target, entrypoint/caller, 관련 test, 기존 result·exception·artifact·metadata·history·log·trace 등 현재 runtime evidence를 읽어 실행 경계를 복원한다.
-2. 먼저 문제를 분류한다. 주된 병목이 runtime understanding이 아니면 instrumentation하지 않고 해당 책임으로 넘긴다. 경계가 애매하면 [Diagnosis](references/diagnosis.md)를 따른다.
-3. **복원 질문 하나**를 정한다: 어떤 경로를 탔거나 타지 않았는가, 왜 결정됐는가, 어떤 input/context가 영향을 줬는가, 무엇이 바뀌거나 만들어졌는가, 무엇이 실패했는가, 어떤 실행·attempt와 연결되는가.
-4. **Observe before instrument.** 먼저 현재 revision과 질문에 적용되는 existing result·exception·state/artifact·framework history·trace/coverage 등 이미 남아 있는 evidence를 사용한다. Gap이 남고 실제 execution이 필요할 때만 현재 권한과 safety boundary 안에서 가장 작은 기존 test, command 또는 request를 실행한다. 관찰 목적만으로 destructive·externally consequential execution 권한을 새로 가정하지 않는다. 세부 선택은 [Observation](references/observation.md)을 따른다.
-5. 조사만 요청받았거나 편집 권한이 없으면 소스 수정 없이 관찰 결과와 한계를 보고하고 멈춘다. 임시 probe도 작업 범위와 workspace가 해당 편집을 허용할 때만 사용하고 조사 후 제거한다.
-6. 사용자가 이후 실행에 남길 정보를 명시적으로 요청했거나 반복 필요성이 확인됐을 때만 [Evidence](references/evidence.md)에서 변경을 검토한다. 어느 쪽도 해당하지 않거나 기존 evidence가 요청을 충족하면 변경 없이 마친다.
-7. 변경이 필요하고 허용된 경우 실제 생성·가용성·durability·completeness를 확인해 책임이 있는 지점만 수정한다. 추가보다 재사용·보강·이동·병합·제거를 먼저 고려한다. 실행 간 연결은 [Correlation](references/correlation.md)을 따른다.
-8. 변경했다면 가능한 경우 같은 좁은 executable scenario로 observable behavior와 기존 contract가 보존되고, 변경 후 남은 evidence만으로 복원 질문에 답할 수 있는지 다시 확인한다. 불필요한 field·event를 제거하고 질문이 해소되면 중단한다.
-
-넓은 audit에서 여러 공백을 발견해도 실제 변경은 복원 질문 하나씩 같은 절차로 처리한다. 실행할 수 없으면 관찰하지 않은 사실을 추측하지 말고 가능한 static evidence와 limitation을 명시한다.
-
-## Progressive Disclosure
-
-현재 판단에 필요한 reference만 읽는다.
-
-| Need | Reference |
-| --- | --- |
-| 복원 질문, 문제 형태, 우선순위 또는 책임 경계 진단 | [Diagnosis](references/diagnosis.md) |
-| 기존 evidence와 필요할 때의 code/test 실행으로 현재 behavior를 관찰 | [Observation](references/observation.md) |
-| result, exception, artifact/metadata, history, log 등 future runtime evidence의 owner와 viability 선택 | [Evidence](references/evidence.md) |
-| retry, async, batch, cross-process 실행의 operation·attempt·causal relation | [Correlation](references/correlation.md) |
-| 좋은 log event, context, level, 중복과 noise 판단 | [Logging](references/logging.md) |
-| behavior와 contract 보존, evidence 검증 | [Validation](references/validation.md) |
-
-언어·framework·runtime별 구현 방식은 해당 project convention과 현재 authoritative documentation을 따른다. 이 Skill은 특정 test runner, debugger, coverage tool, logging library, telemetry stack 또는 framework artifact schema를 범용 contract로 고정하지 않는다.
+특정 실행에서 어떤 경로를 탔는지, 무엇이 결과에 영향을 줬는지, 기대한 동작이 왜 일어나지 않았는지 설명한다.
 
 ## Boundaries
 
-- runtime clarification 명목으로 domain behavior, public contract, acceptance criteria 또는 architecture를 변경하지 않는다.
-- **실행을 관찰하는 것과 correctness를 판단하는 것을 구분한다.** 기존 test를 scenario로 실행할 수 있지만 새 test 설계, defect 판정과 수정은 testing 또는 review/debugging 책임이다.
-- observation은 별도 실행 권한을 부여하지 않는다. destructive, irreversible 또는 externally consequential action은 현재 authority와 safety gate를 그대로 따른다.
-- logging이나 future runtime evidence 추가를 기본 해법으로 가정하지 않는다. 기존 evidence와 실행 관찰, 정리·이동·병합·제거가 더 작은 해법이면 그것을 사용한다.
-- 한 test/run에서 관찰한 behavior를 다른 input, environment 또는 concurrency 조건으로 일반화하지 않는다.
-- 모든 함수 entry/exit, branch, 상태를 기록하지 않는다.
-- 같은 사건을 여러 계층이나 surface에 반복 기록하지 않는다.
-- secret, credential, 불필요한 raw payload 또는 대용량 데이터를 남기지 않는다.
-- clarification만을 위해 새로운 debugger, coverage, logging, tracing, metrics framework나 dependency를 도입하지 않는다.
-- 지속적인 상태 감시, alert, SLO와 aggregate health는 monitoring/observability 책임이며 per-execution reconstruction과 혼합하지 않는다.
-- 실행하지 않은 validation이나 runtime observation을 수행했다고 보고하지 않는다.
+- 결함 판정·수정이나 향후 진단 개선도 요청받았다면 실행 복원 결과와 남은 의문을 그 작업에 넘긴다.
+- 소스·설정을 바꾸거나 계측을 추가하지 않는다. 지정된 조사 범위와 실행 제한을 지킨다.
+
+## Playbook
+
+1. 설명할 결과와 대상 실행을 특정한다. 실행 ID, 입력, 코드 버전, 실제 적용된 설정 등 필요한 단서로 다른 실행의 기록을 구분한다. 구분할 수 없는 기록을 하나의 실행으로 합치지 않는다.
+2. 결과·예외, 상태 변화, 산출물, 실행 이력, 로그·트레이스 중 질문에 답할 수 있는 기존 기록부터 읽는다. 해당 버전의 코드나 테스트로 가능한 경로를 좁히고, 당시 기록으로 실제 경로를 확인한다.
+3. 결과에서 거슬러 올라가 그 결과에 영향을 준 판단과 입력을 연결한다. 여러 원인이 가능하면 각 원인을 구별할 근거를 찾는다. 답이 충분하면 재실행하지 않는다.
+4. 남은 의문을 좁히는 데 필요하고 실행이 허용될 때만 가장 작은 기존 테스트나 명령으로 재현한다. 외부 호출·공유 상태 변경·비용 등 부작용을 통제할 수 없으면 건너뛴다. 재현 결과는 해당 조건에서 관찰한 사실로 한정한다. 원래 실행에서 빠진 근거를 재현 결과로 대신하지 않는다.
+
+## Causality
+
+- **분기와 이유.** 경로 기록은 어떤 분기를 탔는지 보여 준다. 선택 이유는 당시 판정에 사용한 입력·상태·설정 또는 기록된 사유와 대조한다. 기대한 작업이 없으면 선행 조건과 중단 지점을 확인한다. 기록 누락이나 샘플링 가능성이 있으면 로그가 없다는 이유로 미실행을 단정하지 않는다.
+- **상태와 효과.** 요청, 실제 수행, 결과 반영을 구분한다. 쓰기를 시도했다면 해당 실행에 연결된 상태 변화, 커밋·롤백 기록이나 산출물에서 반영 여부를 확인한다.
+- **재시도와 대체 경로.** 하나의 작업과 개별 시도를 구분한다. 어느 시도의 어떤 결과가 재시도나 fallback을 촉발했고 어느 시도가 최종 결과를 만들었는지 연결한다. 중간 실패와 전체 작업의 결과를 따로 판단한다.
+- **비동기·배치.** 발행과 소비, 분기와 합류를 실행 이력이나 메시지·항목별 연결로 추적한다. 같은 배치나 트레이스에 속한다는 사실, 시각이 가깝다는 사실만으로 인과관계를 단정하지 않는다. 개별 항목의 결과와 묶음 전체의 결과를 구분한다.
+
+## Result
+
+질문에 직접 답하고 근거가 된 기록이나 코드 위치를 민감한 값 없이 제시한다. 관찰한 사실과 추론을 구분한다. 원인을 특정할 수 없으면 어디까지 확인했으며 어떤 근거가 부족한지 밝히고 멈춘다.
