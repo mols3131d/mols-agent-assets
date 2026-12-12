@@ -3,8 +3,9 @@ name: mols-agent-asset
 description: >-
   Choose agent-asset types, judge harnessing, and author Rules, Skills, and
   Subagents. Define when to load assets and context and how to act on them.
-  Covers instructions, sentences, sections, descriptions, progressive
-  loading, cost optimization, Rule scope, and Subagent roles and permissions.
+  Correct asset selection and behavior. Covers instructions, sentences,
+  sections, descriptions, progressive loading, cost optimization, Rule scope,
+  and Subagent roles and permissions.
   Do not use for read-only asset reviews, eval suites, host sync tooling,
   or general product code.
 targets:
@@ -54,6 +55,11 @@ targets:
 - 요청, 대상 경로, `description` 등 로드 전에 보이는 정보만으로 어떤 자산을 언제 적용하고 제외할지 구분할 수 있게 한다.
 - 각 분기에서 이미 확보한 정보를 기준으로 어떤 컨텍스트를 언제 더 읽고 무엇을 건너뛸지 정한다. 필수 자료를 얻지 못할 때는 허용된 대안이나 보류할 판단을 명시한다.
 - 로드한 내용이 어떤 판단에 쓰이는지, 그 판단에 따라 무엇을 수행하거나 생략하고 어떤 결과에서 멈출지 지침에 반영한다.
+
+교정을 받으면 이번 요청에만 해당하는 조건과 계속 적용할 요구를 구분한다. 요청부터 실제 행동까지 근거를 따라 처음 어긋난 지점을 찾는다.
+
+- 잘못된 자산을 골랐거나 필요한 자산을 놓쳤다면 선택·제외 조건과 당시 보인 설명을 살핀다.
+- 선택이 맞았다면 필요한 지침이 제때 로드됐는지, 해당 분기에서 무엇을 하고 언제 멈추도록 했는지 확인한다. 올바른 지침이 이미 있다면 경고를 덧붙이기 전에 다른 행동을 유도한 진입점·기본값·예제를 찾는다.
 
 ## Writing Effective Assets
 
