@@ -1,6 +1,6 @@
 # Evidence
 
-Runtime evidence는 목적이 아니라 **복원 질문에 답하기 위한 surface**다. 먼저 기존 execution을 관찰하고, future execution에서도 같은 질문을 반복해서 답해야 하거나 사용자가 유지되는 evidence surface를 명시적으로 요구할 때만 maintained runtime evidence를 바꾼다.
+기존 실행을 먼저 관찰한다. 사용자가 이후 실행에도 유지할 evidence를 명시적으로 요청했거나 같은 질문에 반복해서 답할 필요가 확인되면 적절한 surface를 고른다. 실제 변경은 작업 범위와 workspace가 해당 편집을 허용할 때만 한다.
 
 ## Observation And Maintained Evidence
 
