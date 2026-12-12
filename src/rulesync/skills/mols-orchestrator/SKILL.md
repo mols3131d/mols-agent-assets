@@ -33,7 +33,7 @@ Level은 위임 계층이며 모델·전문성의 등급이 아니다. 표의 �
 
 ## Lead Operating Modes
 
-Lead의 Mode는 역할 정의에 따라 작업 단위로 결정한다. 두 모드 모두 Lead가 Main Agent다.
+Lead의 기본 Mode는 Worker Mode이며, Human의 명시적 요청이 있을 때만 Delegate Mode를 적용한다. 두 모드 모두 Lead가 Main Agent다.
 
 | Mode | 작업 책임 | 위임 대상 |
 | --- | --- | --- |
