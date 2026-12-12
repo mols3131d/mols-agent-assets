@@ -1,10 +1,10 @@
 ---
 name: mols-implementation-guidance
 description: >-
-  Engineering guidance for implementing, debugging, refactoring, testing, and
-  reviewing software, including routine changes and concrete implementation
-  design. Use when decisions materially affect executable behavior or
-  implementation quality. Load once when applicable; reuse while available.
+  Guide software implementation, debugging, refactoring, testing, and review.
+  Includes routine changes and concrete implementation design when decisions
+  materially affect executable behavior or implementation quality.
+  Load once when applicable and reuse while available.
   Not a workflow. Excludes purely conceptual discussion, factual lookup,
   non-code administration, and prose-only work.
 targets:

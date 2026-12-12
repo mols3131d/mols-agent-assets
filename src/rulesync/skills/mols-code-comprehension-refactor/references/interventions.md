@@ -122,7 +122,7 @@ Local navigation을 줄인다는 이유로 shared policy를 여러 caller에 복
 
 변경 후 다음을 대조한다.
 
-### 줄어든 reader work
+### Reader Effort Removed
 
 - lexical/domain decoding
 - representation decoding
@@ -131,7 +131,7 @@ Local navigation을 줄인다는 이유로 shared policy를 여러 caller에 복
 - control-flow simulation
 - state/temporal tracking
 
-### 새로 생긴 reader work
+### Reader Effort Added
 
 - 새 concept/type/helper/file을 학습함
 - repository terminology와 다른 local vocabulary를 번역함

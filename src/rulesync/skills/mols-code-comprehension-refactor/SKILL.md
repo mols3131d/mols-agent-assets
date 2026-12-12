@@ -1,6 +1,11 @@
 ---
 name: mols-code-comprehension-refactor
-description: Use this skill to refactor existing code so it is easier to understand while preserving observable behavior, caller-visible contracts, and material performance characteristics. Trigger for code with opaque representations, hidden conventions, difficult control or state reasoning, unnecessary indirection, abstraction mismatch, mixed responsibilities, or code that is short but mentally expensive to decode. Do not use when only docstrings or comments need improvement; code-adjacent explanation without executable changes is outside this skill. Do not use for feature work, correctness fixes, performance optimization, public API redesign, or architecture redesign.
+description: >-
+  Refactor hard-to-understand code while preserving behavior, caller contracts, and performance.
+  Use for opaque representations, hidden conventions, tangled control or state,
+  unnecessary indirection, mismatched abstractions, mixed responsibilities, or
+  terse code that is hard to decode. Excludes comment-only or docstring edits,
+  features, bug fixes, optimization, and public API or architecture redesign.
 targets:
   - claudecode
   - codexcli

@@ -1,11 +1,11 @@
 ---
 name: mols-documentation
 description: >-
-  README, 가이드, 정책, 계획, 보고서, 설명 문서 등 사람이 읽고 유지보수하는 문서를
-  새로 작성하거나 구조, 내용, 가독성을 개선할 때 사용한다. 문서의 목적, 독자,
-  정보 구조, 탐색성, 신뢰성, ownership 또는 유지보수성이 주된 문제일 때 선택한다.
-  단순 Markdown formatting이나 lint, engineering dashboard, source-code comment나
-  docstring, 이메일·메시지·소셜 문구 또는 문체만 윤문하는 작업에는 사용하지 않는다.
+  Write or improve human-readable documentation, guides, policies, plans, and reports.
+  Use for READMEs and other documents when purpose, audience, structure,
+  navigation, accuracy, readability, ownership, or maintainability matters.
+  Excludes Markdown formatting or lint alone, engineering dashboards, source
+  comments, docstrings, emails, messages, social posts, and style-only edits.
 targets:
   - claudecode
   - codexcli
