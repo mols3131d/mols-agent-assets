@@ -1,12 +1,11 @@
 ---
 name: mols-test-design
 description: >-
-  Design or review software tests for observable behavior, failure paths, and regression
-  risk. Use when selecting tests, oracles, levels and isolation, or reviewing
-  test validity, cross-component coupling, flakiness, mocking and gaps.
-  Also apply to a material test-design subtask within coding work, but not to ordinary
-  implementation, test-runner debugging, module redesign, CI gates or agent/LLM evaluation
-  when independent test-design judgment is not requested.
+  Design or assess test cases and oracles that distinguish correct behavior from regressions.
+  Use for independent judgments about failure paths, missing cases, isolation,
+  coupling, mocking, or flakiness, including material design subtasks in coding.
+  Excludes level selection alone, routine implementation, runner debugging,
+  module redesign, CI gates, and agent or LLM evaluation.
 targets:
   - claudecode
   - codexcli
@@ -47,4 +46,4 @@ targets:
 
 ## Boundary
 
-이 Skill은 **software test selection, oracle, design sufficiency and quality**에 대한 판단을 소유한다. 일반적인 코드 구현·디버깅, 모듈 아키텍처 자체의 재설계, test runner 운영, CI trigger·merge admission, 에이전트/LLM의 routing·behavior evaluation 체계, 저장소별 정책은 소유하지 않는다. 해당 업무에서는 적용되는 프로젝트·도구·전문 owner를 우선하며, 이 Skill은 테스트 설계가 실질적인 하위 문제일 때만 보조한다. 다른 Skill, vendor, 언어, 프레임워크 또는 저장소 파일에 의존하지 않는다.
+이 Skill은 **사례와 기대값이 중요한 결함을 구별하는지** 판단한다. 그 판단에 필요한 관찰 경계와 격리를 검토하되, 레벨 선택이나 레벨별 구현·실행만 필요하면 해당 테스트 절차를 따른다. 일반적인 코드 구현·디버깅, 모듈 아키텍처 자체의 재설계, test runner 운영, CI trigger·merge admission, 에이전트/LLM의 routing·behavior evaluation 체계, 저장소별 정책은 소유하지 않는다. 해당 업무에서는 적용되는 프로젝트·도구·전문 owner를 우선하며, 이 Skill은 테스트 설계가 실질적인 하위 문제일 때만 보조한다. 다른 Skill, vendor, 언어, 프레임워크 또는 저장소 파일에 의존하지 않는다.

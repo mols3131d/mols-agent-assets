@@ -2,9 +2,10 @@
 name: mols-testing
 description: >-
   Choose a software test level and apply shared test-quality criteria.
-  Use for cross-level test planning, test design, implementation, and verification
-  as common context for level-specific skills. For a known level, use the
-  corresponding level-specific skill with this common context.
+  Use for cross-level planning and as common context for level-specific
+  design, implementation, and verification. When the level is known, use
+  its playbook with this context. A standalone assessment of a test case
+  or oracle does not require a level-specific workflow.
 targets:
   - claudecode
   - codexcli

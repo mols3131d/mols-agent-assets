@@ -1,6 +1,6 @@
 # CI Design Handoff
 
-Produce one implementation-ready design artifact. It should preserve the repository discovery and decisions an implementer would otherwise have to repeat.
+For `design` and `refresh`, produce one implementation-ready design artifact. It should preserve the repository discovery and decisions an implementer would otherwise have to repeat.
 
 Use the sections below as a default shape, not a mandatory form. Omit optional sections that add no implementation value.
 

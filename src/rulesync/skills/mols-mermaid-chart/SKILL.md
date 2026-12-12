@@ -1,6 +1,12 @@
 ---
 name: mols-mermaid-chart
-description: "Use for Mermaid bar, line, XY, pie, Sankey, treemap, radar, or quadrant requests when the reader must compare numeric categories, inspect an ordered or time-based trend, explain part-to-whole composition, trace quantified flow, compare weighted hierarchy, evaluate same-scale profiles, or position items on normalized axes. Preserve source values, units, order, population, and time basis. Do not use for procedures, handoffs, states, architecture, schema, unweighted hierarchy, or event order; route those to mols-mermaid-diagram. Do not use for whole-dashboard design."
+description: >-
+  Create Mermaid charts for numeric comparisons, trends, proportions, and flows.
+  Use for bar, line, XY, pie, Sankey, treemap, radar, and quadrant charts,
+  including weighted hierarchies, same-scale profiles, and normalized positions.
+  Preserve values, units, order, population, and time basis. Route procedures,
+  handoffs, states, architecture, schema, unweighted hierarchy, and event order
+  to mols-mermaid-diagram. Excludes whole-dashboard design.
 targets:
   - claudecode
   - codexcli

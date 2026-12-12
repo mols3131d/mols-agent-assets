@@ -1,16 +1,12 @@
 ---
 name: mols-clarify-runtime
 description: >-
-  Use this skill to understand or reduce runtime understanding debt when actual
-  execution paths, decisions, state transitions, external actions, or failure
-  causes in existing code or tests are hard to reconstruct. Start with existing
-  native runtime evidence; when execution is still needed, use the smallest safe
-  existing executable scenario. Use bounded transient observation only when
-  needed, and maintain runtime evidence only when the same question should remain
-  answerable on future executions or the user explicitly requests that surface.
-  Preserve observable behavior and existing caller or consumer contracts. Do not
-  use for defect debugging, correctness review, test design, monitoring or
-  telemetry-platform design, performance profiling, or feature implementation.
+  Reconstruct runtime paths, decisions, state changes, external actions, or failures.
+  Start with existing evidence from code or tests. Use the smallest safe scenario
+  if needed. Source edits require permission. Retain evidence for future runs
+  only on explicit request or for a recurring need. Preserve observable behavior
+  and consumer contracts. Excludes defect debugging, correctness review, test
+  design, monitoring, telemetry platform design, profiling, and feature work.
 targets:
   - claudecode
   - codexcli
@@ -22,7 +18,7 @@ targets:
 
 # Mols Clarify Runtime
 
-기능이나 domain behavior를 추가하지 않고 runtime 이해 부채를 줄인다. **실행 후 답하기 어려운 가장 중요한 복원 질문 하나를 고르고, 먼저 이미 남아 있는 runtime evidence를 관찰한다. 부족할 때만 가장 작은 안전한 기존 scenario를 실행한다. 현재 조사만으로 충분하면 변경하지 않고, future execution에서도 같은 질문을 반복해서 복원해야 할 때만 가장 작은 runtime evidence를 유지한다.**
+**실행을 복원할 핵심 질문 하나를 고르고 기존 runtime evidence부터 확인한다.** 조사만 요청받았다면 소스를 수정하지 않는다. 사용자가 이후 실행에도 남길 정보를 명시적으로 요청했거나 같은 질문에 반복해서 답할 필요가 확인되면, 허용된 편집 범위 안에서만 최소한의 변경을 검토한다.
 
 코드의 정적 의미, 구조 또는 caller contract를 읽는 것 자체가 주된 병목이면 이 Skill의 범위가 아니다. Defect 판단도 review/debugging 책임이다. 이 Skill은 기존 소스 코드와 테스트 코드가 실제로 어떻게 실행되는지 관찰하고, 실행 경로·결정·상태 변화·외부 작업·실패 원인을 복원하는 데 집중한다.
 
@@ -39,7 +35,7 @@ validation: auto
 | --- | --- |
 | `--target <value\|auto>` | 요청이나 실행 경계에서 runtime 이해 대상을 식별한다. |
 | `--scope <value,...\|auto>` | target과 직접 관련된 entrypoint, caller, runtime surface와 test까지만 포함한다. |
-| `--evidence <value\|auto>` | 기존 runtime evidence를 먼저 사용하고, 필요하면 future execution에 유지할 가장 작은 evidence 변경을 선택한다. |
+| `--evidence <value\|auto>` | 먼저 기존 runtime evidence를 사용하고, 필요성과 편집 권한을 확인한 뒤에만 변경을 검토한다. |
 | `--validation <command\|auto\|none>` | behavior 보존과 evidence 유효성을 확인할 가장 작은 기존 validation을 선택한다. |
 
 명시된 argument를 우선한다. 실행 의미나 책임 경계가 불명확하면 추측으로 instrumentation을 확대하지 않는다.
@@ -50,9 +46,9 @@ validation: auto
 2. 먼저 문제를 분류한다. 주된 병목이 runtime understanding이 아니면 instrumentation하지 않고 해당 책임으로 넘긴다. 경계가 애매하면 [Diagnosis](references/diagnosis.md)를 따른다.
 3. **복원 질문 하나**를 정한다: 어떤 경로를 탔거나 타지 않았는가, 왜 결정됐는가, 어떤 input/context가 영향을 줬는가, 무엇이 바뀌거나 만들어졌는가, 무엇이 실패했는가, 어떤 실행·attempt와 연결되는가.
 4. **Observe before instrument.** 먼저 현재 revision과 질문에 적용되는 existing result·exception·state/artifact·framework history·trace/coverage 등 이미 남아 있는 evidence를 사용한다. Gap이 남고 실제 execution이 필요할 때만 현재 권한과 safety boundary 안에서 가장 작은 기존 test, command 또는 request를 실행한다. 관찰 목적만으로 destructive·externally consequential execution 권한을 새로 가정하지 않는다. 세부 선택은 [Observation](references/observation.md)을 따른다.
-5. 기존 observation만으로 질문에 답할 수 있고 future execution에 유지할 evidence 변경이 명시적으로 필요하지 않으면 수정하지 않는다. 부족하면 이번 조사에만 필요한 transient observation인지 future execution에도 evidence를 유지해야 하는지 구분하고, 관찰 공백의 형태를 진단한다.
-6. Future execution에 evidence를 유지해야 하면 가장 작은 변경 방식과 owner를 고른다. 기존 evidence를 재사용·보강·이동·병합·제거하는 것을 새 evidence 추가보다 먼저 고려하고, semantic owner뿐 아니라 실제 생성·가용성·필요한 durability·completeness와 correlation도 확인한다. [Evidence](references/evidence.md)와 필요한 경우 [Correlation](references/correlation.md)을 따른다.
-7. 선택한 책임 경계만 수정한다. 같은 사실을 여러 surface에 반복하거나 포괄적인 observability 체계를 만들지 않는다.
+5. 조사만 요청받았거나 편집 권한이 없으면 소스 수정 없이 관찰 결과와 한계를 보고하고 멈춘다. 임시 probe도 작업 범위와 workspace가 해당 편집을 허용할 때만 사용하고 조사 후 제거한다.
+6. 사용자가 이후 실행에 남길 정보를 명시적으로 요청했거나 반복 필요성이 확인됐을 때만 [Evidence](references/evidence.md)에서 변경을 검토한다. 어느 쪽도 해당하지 않거나 기존 evidence가 요청을 충족하면 변경 없이 마친다.
+7. 변경이 필요하고 허용된 경우 실제 생성·가용성·durability·completeness를 확인해 책임이 있는 지점만 수정한다. 추가보다 재사용·보강·이동·병합·제거를 먼저 고려한다. 실행 간 연결은 [Correlation](references/correlation.md)을 따른다.
 8. 변경했다면 가능한 경우 같은 좁은 executable scenario로 observable behavior와 기존 contract가 보존되고, 변경 후 남은 evidence만으로 복원 질문에 답할 수 있는지 다시 확인한다. 불필요한 field·event를 제거하고 질문이 해소되면 중단한다.
 
 넓은 audit에서 여러 공백을 발견해도 실제 변경은 복원 질문 하나씩 같은 절차로 처리한다. 실행할 수 없으면 관찰하지 않은 사실을 추측하지 말고 가능한 static evidence와 limitation을 명시한다.
