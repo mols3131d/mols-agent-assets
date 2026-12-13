@@ -100,7 +100,6 @@ Skill은 모델의 판단으로 동일 컨텍스트에 동적 로드되므로 �
 필요한 판단에 해당하는 레퍼런스만 선택 로드한다.
 
 - [Cost Efficiency](references/cost-efficiency.md) (공통): 토큰·추론·탐색 비용, 도구·런너 중립성, 고비용 실행 게이트를 판단할 때만 읽는다. 단순 문구 다듬기나 배치만 다룰 때는 건너뛴다.
-- [Description Authoring](references/description-authoring.md) (공통): `description`·색인 요약·도구 설명처럼 탐색·소비 판단용 한정 문자열을 작성·검토할 때만 읽는다. 본문만 수정할 때는 건너뛴다.
 - [Progressive Loading](references/progressive-loading.md) (공통): 컨텍스트 계층화, 파일 분리·통합, 동적 CLI 분기 로딩, 로드 트리거를 설계할 때만 읽는다. 단일 짧은 문서를 다듬을 때는 건너뛴다.
 - [Placement, Harnessing, and Rules](references/placement-and-rules.md) (하네싱·Rule): 기계적 하네싱 여부, 자산 유형 소유 결정, Rule 배치·정본·안전한 중복 정리가 필요할 때만 읽는다. Skill·Subagent 본문이나 공통 기준만 다룰 때는 건너뛴다.
 - [Subagent Authoring](references/subagent.md) (Subagent): 권한·범위·역할 중심의 Subagent 설계(런타임 하네싱, 컨텍스트 격리·최소 인계, 모델 분리, 병렬 조정·종료)를 다룰 때만 읽는다. Rule·Skill 작업이나 공통 기준만 다룰 때는 건너뛴다.
