@@ -36,4 +36,4 @@ flowchart TD
 | `references/system-integration.md` | 별도 시스템 간 계약 정본·버전·전달 의미·실패 복구 및 대역 증거 한계 구분 | 상위 활동 경계 따름 | 시스템 간 연동 테스트 작업 시에만 |
 | `references/acceptance.md` | 이해관계자 인수 기준·도메인 언어 시나리오·사람 확인 항목 분리 | 상위 활동 경계 따름 (인수 승인 대행 불가) | 사용자·비즈니스 인수 테스트 작업 시에만 |
 | `mols-test-design` | 레벨 절차 없이 개별 테스트 사례·Oracle의 결함 변별력 단독 판단 | 해당 스킬 기준 | 사례·Oracle 변별력 단독 검토 시 |
-| `mols-harnessing` / `mols-code-review*` | 기계적 계약 보호 하네스·작업 경로 / 일반 코드 리뷰 | 해당 스킬 기준 | 해당 전문 작업 수행 시 |
+| `mols-harnessing` / `mols-code-review` | 기계적 계약 보호 하네스·작업 경로 / 일반 코드 리뷰 | 해당 스킬 기준 | 해당 전문 작업 수행 시 |

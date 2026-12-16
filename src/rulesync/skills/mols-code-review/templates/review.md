@@ -7,7 +7,29 @@
 - **Scope**
   - {{REVIEWED_TARGET_AND_STATE}}
 - **Comparison**
-  - {{OPTIONAL_COMPARED_REVISIONS_OR_STATES}}
+  - Base: {{BASE_REVISION_OR_STATE}}
+  - Head: {{REVIEWED_REVISION_OR_STATE}}
+- **Previous Review**
+  - {{PRIOR_REVIEW_REFERENCE_AND_STATE}}
+
+## Assessment
+
+### {{QUESTION}}
+
+{{CONCLUSION_AND_BASIS}}
+
+## Previous Findings
+
+### {{ORIGINAL_ID_OR_LOCATION}}: {{ORIGINAL_FINDING_TITLE}}
+
+- {{OPTIONAL_PRIOR_REVIEW_REFERENCE}}
+- {{FILE_AND_LINE_OR_SYMBOL}}
+- **Validity**
+  - {{PRIOR_FINDING_JUDGMENT_AND_BASIS}}
+- **Resolution**
+  - {{CURRENT_STATUS_AND_BASIS}}
+- **Verification**
+  - {{OPTIONAL_FINDING_SPECIFIC_CHECK_AND_RESULT}}
 
 ## Findings
 
@@ -25,6 +47,11 @@
 - **Verification**
   - {{OPTIONAL_FINDING_SPECIFIC_CHECK_AND_RESULT}}
 
+## Existing Risks
+
+- {{LOCATION_AND_PREEXISTING_RISK}}
+  - {{EVIDENCE_OF_PRIOR_STATE_AND_CURRENT_IMPACT}}
+
 ## Follow-up Checks
 
 ### F-{{NUMBER}}: {{HYPOTHESIS_TITLE}}
@@ -38,6 +65,8 @@
 
 ## Coverage and Verification
 
+- **Reviewed Areas**
+  - {{REVIEWED_COMPONENTS_FLOWS_OR_BOUNDARIES}}
 - **Checks**
   - {{ACTUAL_CHECKS_AND_RESULTS_OR_NOT_RUN}}
 - **Limitations**
