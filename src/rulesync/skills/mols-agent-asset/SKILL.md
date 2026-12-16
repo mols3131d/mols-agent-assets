@@ -1,6 +1,6 @@
 ---
 name: mols-agent-asset
-description: Designing, writing, or reviewing Agent Rules, Skills, and Subagents.
+description: Designing, writing, revising, or reviewing Agent Rules, Skills, and Subagents.
 targets: ["*"]
 ---
 
@@ -18,7 +18,7 @@ targets: ["*"]
 - 공통 실행 차단은 `runtime 권한`, `sandbox`, `hook`에 위임한다.
 - 반복되는 기계 작업은 `scripts/`에 위임한다.
 - SBE(Specification by Example) / BDD 방식으로 구체적 적용 사례와 제외·경계 반례(`Given` 맥락·입력 → `When` 선택·로드·action → `Then` 관측 가능한 종료 결과)를 먼저 세워 규칙을 도출하고 검증한다.
-- 구체 사례는 설계·리뷰 판정 기준으로만 쓰고, 배포 자산 본문에는 특정 예시·숫자에 과적합되지 않는 최소한의 일반 규칙만 남긴다.
+- 구체 사례는 설계·개편·리뷰 판정 기준으로만 쓰고, 배포 자산 본문에는 특정 예시·숫자에 과적합되지 않는 최소한의 일반 규칙만 남긴다.
 - 미결정 사항, 가정, 미확인 조건은 추측으로 메우지 않고 명시한다.
 - 복잡도와 실패 위험에 비례해 구조·명세·검증의 엄밀성을 조절한다.
 - 지워도 구체적인 실패나 오동작이 떠오르지 않는 문장은 삭제한다.
@@ -29,7 +29,7 @@ targets: ["*"]
 
 ## Boundaries
 
-- read-only 리뷰 요청에서는 대상을 편집하거나 개선 제안을 내지 않고 [Review Playbook](references/review.md)만 따른다.
+- 요청한 결과로 리뷰와 개편을 구분한다. 결함·역할 적합성 판정만 요청하면 편집·개선 제안 없이 보고한다. 개편 타당성이나 대안만 요청하면 근거·권장안·제약을 제시하고 멈춘다.
 - 단독 문장·어휘 단순화, 단독 라우팅 문구·길이 검증, 일반 사람 대상 문서·범용 문서 템플릿 설계, 독립 Eval 스위트 구축은 다루지 않는다.
 - LLM이 이미 아는 표준 지식, 일회성 지시, 쉽게 낡는 file 목록과 line 번호는 넣지 않는다.
 - 생성·투영된 파생 사본은 직접 수정하지 않는다. 편집 정본만 수정한다.
@@ -38,10 +38,11 @@ targets: ["*"]
 
 ## References
 
-대상 자산 유형과 수행할 action에 해당하는 자료만 선택해 읽는다.
+대상 유형과 요청한 작업에 해당하는 자료만 읽는다. 유형을 전환할 때는 기존 유형과 전환할 유형의 기준을 함께 확인한다.
 
-- [Rule Design and Deduplication](references/rule.md): Rule을 설계·정리하거나 Rule 리뷰의 세부 기준을 확인할 때 읽는다. Skill·Subagent만 다룰 때는 skip한다.
-- [Skill Design](references/skill.md): Skill을 설계·개편하거나 Skill 리뷰의 세부 기준을 확인할 때 읽는다. Rule·Subagent만 다룰 때는 skip한다.
-- [Subagent Design](references/subagent.md): Subagent를 설계하거나 Subagent 리뷰의 세부 기준을 확인할 때 읽는다. Rule·Skill만 다룰 때는 skip한다.
-- [Review Playbook](references/review.md): 에이전트 자산이나 개발 문서를 read-only로 리뷰하거나 역할 적합성을 평가할 때만 읽는다. 설계·편집 작업에서는 skip한다.
+- [Rule Design and Deduplication](references/rule.md): Rule 설계·개편·리뷰에만 적용한다. Skill·Subagent만 다루면 건너뛴다.
+- [Skill Design](references/skill.md): Skill 설계·개편·리뷰에만 적용한다. Rule·Subagent만 다루면 건너뛴다.
+- [Subagent Design](references/subagent.md): Subagent 설계·개편·리뷰에만 적용한다. Rule·Skill만 다루면 건너뛴다.
+- [Asset Transformation](references/transformation.md): 기존 자산의 개편 방안을 판단하거나 실행할 때 읽는다. 신규 작성이나 결함·역할 적합성 판정만 요청하면 건너뛴다.
+- [Review Playbook](references/review.md): 자산이나 개발 문서의 결함·역할 적합성을 검증할 때 읽는다. 설계·개편만 요청하면 건너뛴다.
 - [Development Docs](references/dev-docs.md): 대상 환경의 정책이나 명시적 요청으로 개발 문서를 작성·갱신하거나, 대응 개발 문서가 존재하는 대상을 리뷰할 때만 읽는다. 개발 문서를 쓰지 않거나 불필요하면 skip한다.

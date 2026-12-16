@@ -2,8 +2,8 @@
 
 ## Steps
 
-1. Split: 독립된 요청 의도나 역할이 섞여 있으면 별도 Skill로 먼저 분리한다.
-2. Examples: 본문을 쓰기 전에 반증 가능한 구체 사례 쌍(`Given` 요청·status → `When` 선택·자료 로드/skip·action → `Then` 관측 결과)을 정의한다. 호출 전(`Select` 적용 사례 vs `Exclude` 인접 반례 → `description`), 호출 후(`Action` & `Branch`), 예외·종료(`Fallback` & `Stop`)를 포함한다. 분기나 상호작용이 복잡하면 Mermaid(`flowchart`, `stateDiagram-v2`, `sequenceDiagram`)로 흐름을 검증한다.
+1. Examples: 본문을 쓰기 전에 반증 가능한 구체 사례 쌍(`Given` 요청·status → `When` 선택·자료 로드/skip·action → `Then` 관측 결과)을 정의한다. 호출 전(`Select` 적용 사례 vs `Exclude` 인접 반례 → `description`), 호출 후(`Action` & `Branch`), 예외·종료(`Fallback` & `Stop`)를 포함한다. 분기나 상호작용이 복잡하면 Mermaid(`flowchart`, `stateDiagram-v2`, `sequenceDiagram`)로 흐름을 검증한다.
+2. Selection: 독립 호출이 필요한 책임은 별도 Skill로 두고, 호출 전 요청과 `description`만으로 구분할 수 있는지 확인한다. 공통 진입점 선택 후에만 필요한 작업은 내부 분기로 두고 필요에 따라 조합한다.
 3. Shape: 사례의 분기 복잡도에 비례해 가장 단순한 구조를 선택한다.
    - `Flat Context`: 분기 없이 원칙·기준·문체를 주입할 때 선택한다. `Goal`·`Workflow` 없이 단일 `SKILL.md` 목록으로 적는다.
    - `Flat Playbook`: 분기 없는 단일 목적 절차나 판단 loop일 때 선택한다. 단일 `SKILL.md`에 짧은 선형 step, skip·종료 조건, 경계를 적는다.
