@@ -28,7 +28,7 @@ run = [
   "mise upgrade --no-global --no-prune",
   "mise exec uv -- uv sync --upgrade --all-groups",
   "mise exec npm:rulesync -- rulesync install --update",
-  "mise exec npm:rulesync -- rulesync generate",
+  "mise run generate-root-assets",
   "mise exec npm:rulesync -- rulesync gitignore",
 ]
 
@@ -39,8 +39,15 @@ run = [
   "mise exec uv -- uv python install --no-bin",
   "mise exec uv -- uv sync --locked --all-groups --no-python-downloads",
   "mise exec npm:rulesync -- rulesync install --frozen",
-  "mise exec npm:rulesync -- rulesync generate",
+  "mise run generate-root-assets",
   "mise exec npm:rulesync -- rulesync gitignore",
+]
+
+[tasks.generate-root-assets]
+description = "Generate root agent assets from the checkout and installed dependencies"
+run = [
+  "mise exec node -- node scripts/prepare-root-skills.ts",
+  "mise exec npm:rulesync -- rulesync generate",
 ]
 
 [tasks.format]
