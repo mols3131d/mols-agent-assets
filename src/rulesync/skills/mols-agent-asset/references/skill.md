@@ -2,34 +2,34 @@
 
 ## Steps
 
-1. Examples: 본문을 쓰기 전에 반증 가능한 구체 사례 쌍(`Given` 요청·status → `When` 선택·자료 로드/skip·action → `Then` 관측 결과)을 정의한다. 호출 전(`Select` 적용 사례 vs `Exclude` 인접 반례 → `description`), 호출 후(`Action` & `Branch`), 예외·종료(`Fallback` & `Stop`)를 포함한다. 분기나 상호작용이 복잡하면 Mermaid(`flowchart`, `stateDiagram-v2`, `sequenceDiagram`)로 흐름을 검증한다.
-2. Selection: 독립 호출이 필요한 책임은 별도 Skill로 두고, 호출 전 요청과 `description`만으로 구분할 수 있는지 확인한다. 공통 진입점 선택 후에만 필요한 작업은 내부 분기로 두고 필요에 따라 조합한다.
-3. Shape: 사례의 분기 복잡도에 비례해 가장 단순한 구조를 선택한다.
-   - `Flat Context`: 분기 없이 원칙·기준·문체를 주입할 때 선택한다. `Goal`·`Workflow` 없이 단일 `SKILL.md` 목록으로 적는다.
-   - `Flat Playbook`: 분기 없는 단일 목적 절차나 판단 loop일 때 선택한다. 단일 `SKILL.md`에 짧은 선형 step, skip·종료 조건, 경계를 적는다.
-   - `Complex`: 실행 중 대상·action·status에 따라 필요한 context와 action이 갈라질 때만 선택한다. `Complex Skills` 기준을 적용한다.
-4. Package: 구체 사례들을 통과시키는 최소한의 일반 규칙만 남기고, 실행에 소비되는 file만 package에 둔다.
-   - package 안의 경로는 내부 상대 path로 적는다.
-   - 호출 trigger는 `description`에만 적는다.
-   - 자연어 지침에 특정 script runner를 고정하지 않는다. 반복 기계 작업은 대상 환경의 toolchain으로 독립 실행 가능한 단일 script로 작성해 `scripts/`에 분리한다.
-   - 다른 family의 자산에는 의존하지 않는다. 불가피하면 외부 의존과 일부 흡수 중 더 단순한 쪽을 택한다. 필수 선행 skill이나 runtime 전제는 `compatibility`에 명시한다.
+1. Examples. 본문을 쓰기 전에 반증 가능한 구체 사례 쌍을 정한다. `Given`에는 요청과 상태를 적는다. `When`에는 선택, 자료 로드 또는 생략, 행동을 적는다. `Then`에는 관측 결과를 적는다. 호출 전 적용 사례(`Select`)와 인접 반례(`Exclude`)를 `description`의 근거로 삼는다. 호출 후 행동과 분기(`Action`과 `Branch`), 예외와 종료(`Fallback`과 `Stop`)를 사례에 포함한다. 분기나 상호작용이 복잡하면 Mermaid(`flowchart`, `stateDiagram-v2`, `sequenceDiagram`)로 흐름을 검증한다.
+2. Selection. 독립 호출이 필요한 책임은 별도 Skill로 둔다. 호출 전에 요청과 `description`만으로 각 Skill을 구분할 수 있는지 확인한다. 공통 진입점을 선택한 뒤에만 필요한 작업은 내부 분기로 둔다. 필요한 분기를 조합한다.
+3. Shape. 사례의 분기를 처리할 수 있는 가장 단순한 구조를 고른다.
+   - `Flat Context`. 분기 없이 원칙, 기준, 문체를 주입할 때 선택한다. 단일 `SKILL.md`에 목록으로 적는다. `Goal`과 `Workflow`는 생략한다.
+   - `Flat Playbook`. 분기 없이 하나의 목적을 수행하는 절차나 반복 판단에 사용한다. 단일 `SKILL.md`에 짧은 순차 단계, 생략·종료 조건, 경계를 적는다.
+   - `Complex`. 실행 중 대상, 행동, 상태에 따라 필요한 맥락과 행동이 달라질 때만 선택한다. `Complex Skills` 기준을 적용한다.
+4. Package. 구체 사례를 통과하는 데 필요한 일반 규칙만 남긴다. 실행에 필요한 파일만 패키지에 둔다.
+   - 패키지 안의 파일은 상대 경로로 참조한다.
+   - 호출 조건은 `description`에만 적는다.
+   - 자연어 지침에서 특정 스크립트 실행 도구를 고정하지 않는다. 반복 기계 작업은 대상 환경의 도구로 독립 실행할 수 있는 단일 스크립트로 작성한다. 스크립트는 `scripts/`에 둔다.
+   - 다른 family의 자산에는 의존하지 않는다. 의존을 피하기 어렵다면 외부 자산에 의존하는 방법과 필요한 부분을 포함하는 방법 중 더 단순한 쪽을 고른다. 필수 선행 Skill과 런타임 전제는 `compatibility`에 적는다.
 
 ## Complex Skills
 
-- 성격에 맞는 구조 패턴을 선택한다.
-  - `Router`형: 공통 원칙·경계만 `SKILL.md`에 둔다. 대상 유형이나 요청 action별 플레이북은 `## References`에서 선택 로드한다.
-  - `Branching Playbook`형: 실행 흐름(`분기 판별 → 조건부 로드 → 분기별 action → 종료`)을 `SKILL.md`의 뼈대로 둔다. 각 분기 step에서 필요한 자료나 동적 조회만 호출한다.
-- 상세 자료를 열기 전에 요청, 대상, 현재 status로 분기를 먼저 확정한다.
-- `Progressive Disclosure`로 현재 분기에 필요한 최소 context만 적시에 로드한다.
-- 모든 하위 link와 조회 command에는 진입 조건과 skip 조건을 함께 적는다.
-- 분기가 단순하고 기준이 안정적이면 정적 `references/` file이나 특정 section만 읽는다.
-- 조건 조합이 많거나 환경·입력·status에 따라 맥락이 달라지면 정적 문서를 늘리지 않는다. CLI(`--help`, status·schema·catalog 조회)나 filter script로 현재 분기 조각만 동적 조회한다.
-- 로드한 정보가 쓰이는 판단, 필수 자료 부재 시 대안·보류 조건, 멈출 결과를 각 분기에 명시한다.
-- 상위 층(`description`, `SKILL.md`)과 하위 층(`references/`) 사이에 같은 내용을 요약 복제하지 않는다.
-- 읽을 범위를 좁혀주지 못하고 다음 문서만 가리키는 중간 경유 문서나 연쇄 link는 제거한다.
+- 실행 흐름에 맞는 구조를 고른다.
+  - `Router`형. 공통 원칙과 경계만 `SKILL.md`에 둔다. 대상 유형이나 요청 행동에 맞는 플레이북만 `## References`에서 골라 로드한다.
+  - `Branching Playbook`형. `SKILL.md`에 분기 판별, 조건부 로드, 분기별 행동, 종료를 순서대로 적는다. 각 분기에서 필요한 자료나 동적 조회만 호출한다.
+- 상세 자료를 열기 전에 요청, 대상, 현재 상태로 분기를 확정한다.
+- `Progressive Disclosure`를 적용한다. 현재 분기의 판단에 필요한 맥락만 해당 단계에서 로드한다.
+- 각 하위 링크와 조회 명령에 진입 조건과 생략 조건을 적는다.
+- 분기가 단순하고 기준이 안정적이면 정적 `references/` 파일이나 필요한 섹션만 읽는다.
+- 조건 조합이 많거나 환경, 입력, 상태에 따라 맥락이 달라지면 동적으로 조회한다. CLI(`--help`, 상태·스키마·카탈로그 조회)나 필터 스크립트로 현재 분기에 필요한 부분만 가져온다.
+- 각 분기에서 로드한 정보를 어떤 판단에 쓰는지 적는다. 필수 자료가 없을 때의 대안과 보류 조건을 적는다. 분기를 끝낼 결과를 적는다.
+- 상위 층(`description`, `SKILL.md`)과 하위 층(`references/`)에 같은 내용을 반복하지 않는다.
+- 읽을 범위를 좁히지 않고 다른 문서로 안내만 하는 경유 문서와 연쇄 링크는 제거한다.
 
 ## Diagnosis and Correction
 
-- 기존 Skill을 교정할 때는 실패한 구체 사례에서 일회성 조건과 지속 요구를 먼저 구분한다.
-- 요청부터 실제 action까지 근거를 따라 처음 어긋난 지점(`description` 선택·제외 vs 하위 자료 로드 시점 vs 분기별 종료 조건)을 찾는다.
-- 올바른 지침이 이미 있는데도 오동작했다면 경고를 덧붙이기 전에 다른 action을 유도한 진입점, 기본값, 예제를 먼저 고친다.
+- 기존 Skill을 교정할 때는 실패한 사례에서 일회성 조건과 계속 적용할 요구를 먼저 구분한다.
+- 요청에서 실제 행동까지 근거를 추적한다. 기대와 처음 어긋난 지점을 찾는다. `description`의 선택·제외 조건, 하위 자료의 로드 시점, 분기별 종료 조건을 확인한다.
+- 올바른 지침이 있는데도 오동작했다면 경고를 추가하기 전에 다른 행동을 유도한 진입점, 기본값, 예제를 고친다.

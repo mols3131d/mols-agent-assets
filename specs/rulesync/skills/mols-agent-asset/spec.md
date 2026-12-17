@@ -54,5 +54,5 @@ flowchart TD
 | `references/review.md` | `Confirmed` / `Supported` / `Hypothesis` 3단계 판정, 구체 사례 대입 및 단건 가설 루프 기반 읽기 전용 리뷰 플레이북 | 읽기 전용 리뷰 시에만 |
 | `references/dev-docs.md` | 선택적 개발 문서(`prd.md`, `spec.md`) 작성 기준, `templates/` 연결, 개발 문서 자체 결함 및 정합성 평가 기준 | 개발 문서 작성 또는 개발 문서가 존재하는 리뷰 시에만 |
 | `templates/prd.md` / `spec.md` | 선택적 패키지 외부 개발 문서 템플릿 (`spec.md`에 공유 `Acceptance Examples` 포함, `prd.md`만으로 자명하면 `spec.md` 생략) | `dev-docs.md`를 통해 개발 문서 작성 시에만 |
-| `mols-blurb` / `mols-stl` | 탐색·라우팅 문구 작성·길이 검증 / 범용 문장·어휘 단문화·토큰 효율 | 해당 전문 작업 단독 수행 시 |
+| `mols-blurb`, `mols-stl` 및 같은 역할의 자료·도구 | 탐색·라우팅 문구 작성·길이 검증 / 범용 문장·어휘 단문화·토큰 효율 | 해당 전문 작업 단독 수행 시 또는 [Supporting Resources](../../../../src/rulesync/skills/mols-agent-asset/SKILL.md#supporting-resources) 조건에 해당할 때 |
 | `mols-documentation` / `mols-documentation-template` | 일반 사람 대상 문서 거시 구조 설계 / 범용 재사용 문서 템플릿 설계 | 일반 문서·템플릿 작업 시 |
