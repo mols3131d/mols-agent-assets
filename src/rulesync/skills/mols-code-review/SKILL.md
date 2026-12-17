@@ -1,8 +1,10 @@
 ---
 name: mols-code-review
 description: >-
-  Apply shared, read-only software code review methods and finding criteria.
-  Use for general code review and as common context for scope-specific reviews. Excludes specialized reviews of standalone design documents, agent assets, and harnesses.
+  Review PRs, commits, patches, worktree changes, or current code in read-only mode.
+  Assess specific behaviors, contracts, or failure hypotheses and recheck prior
+  findings as a reviewer. Excludes author responses to feedback and specialized
+  reviews of standalone design documents, agent assets, or harnesses.
 targets:
   - claudecode
   - codexcli
@@ -31,12 +33,20 @@ targets:
 - 리뷰 대상의 정본을 수정하지 않는다. 임시 테스트·실패 유도·변경 전후 비교는 허용된 격리 환경에서 수행하고 정리한다.
 - 적용되는 실행 권한과 테스트 분류를 준수한다. 유료 API, 추가 과금, 고성능·고부하 연산은 자동 실행하지 않는다. 실제 서비스·공유 데이터에 영향을 주는 실행은 명시적으로 승인된 안전한 환경에서만 수행한다.
 - 탐색한 관련 코드·문서는 검토 대상이나 수정 권한의 확대를 의미하지 않는다. 승인·머지·수정은 별도 작업이다.
+- 작성자가 받은 리뷰 의견을 수용하거나 반영할지 결정하는 작업은 제외한다.
 
 ## Scope and Focus
 
-스코프 선택이 필요하면 주된 리뷰 목적을 따른다. 변경과 그 영향은 Differential, 현재 상태 전반은 Holistic, 명시된 쟁점은 Targeted, 이전 발견사항의 해소는 Follow-up이다. 목적이 다른 리뷰를 함께 요청하면 필요한 플레이북을 각각 적용하고 공통 탐색·검증을 재사용한다. 중점 관점은 실제 위험과 요청에 맞춰 조정한다.
+요청한 판단에 따라 검토 범위(Scope)를 정하고 해당 플레이북만 읽는다. 중점 관점(Focus)은 그 범위 안에서 탐색 우선순위를 정한다.
 
-기준 상태 또는 리뷰 대상이 불명확하면 확인 가능한 범위를 정하고 판단에 영향을 주는 불확실성을 명시한다. 관점·전략을 일률적으로 전수 수행하지 않는다.
+- [Differential](references/differential.md) — PR·커밋·패치·작업 트리의 변경과 영향을 검토한다. 한 관점으로 변경 전반을 검토할 때도 적용한다. 특정 질문이나 이전 지적만 확인할 때는 건너뛴다.
+- [Holistic](references/holistic.md) — 지정된 코드의 현재 상태 전반을 평가한다. 변경분이나 개별 쟁점만 검토할 때는 건너뛴다.
+- [Targeted](references/targeted.md) — 명시된 동작·계약·실패 가설에 관한 질문에 답한다. PR 안의 질문도 포함한다. 관점만 지정했거나 이전 지적만 재검증할 때는 건너뛴다.
+- [Follow-up](references/follow-up.md) — 리뷰어로서 이전 지적의 타당성·해소 여부와 수정에 따른 회귀를 확인한다. 이전 리뷰가 있어도 새 리뷰만 요청하면 건너뛴다.
+
+서로 다른 판단을 함께 요청하면 해당 플레이북을 조합하고 공통 탐색·검증 결과를 재사용한다. 각 판단의 종료 조건은 해당 범위에만 적용한다. 변경 전후 비교가 필요하다는 이유만으로 Differential을 추가하지 않는다.
+
+기준 상태 또는 리뷰 대상이 불명확하면 확인 가능한 범위를 정하고 판단에 영향을 주는 불확실성을 명시한다. 공통 판단 기준만 요청하면 개별 플레이북을 건너뛴다.
 
 ## Playbook
 
@@ -62,4 +72,6 @@ targets:
 
 개선 방향은 가치가 있을 때 제시하되 유일한 해결책으로 강제하지 않는다. 실제 검토 범위, 실행한 검증과 중요한 한계를 드러낸다. 발견사항이 없다는 판단을 전체 정확성의 보증으로 표현하지 않는다.
 
-호출자·다른 에이전트 자산·도구·저장소의 보고 규약을 우선한다. 정해지지 않은 항목에만 선택한 스코프의 양식을 적용한다. 여러 스코프를 함께 검토하면 필요한 항목만 합치고, 공통 스킬만 사용하면 [Default Review](templates/review.md)를 따른다.
+호출자·다른 에이전트 자산·도구·저장소의 보고 규약을 우선한다. 형식이 정해지지 않은 항목에만 [Review Template](templates/review.md)을 참고한다. 외부 규약이 형식을 모두 정하면 읽지 않는다.
+
+선택한 플레이북의 보고 항목을 한 보고서에 담는다. 공통 근거는 한 번만 적는다. 이전 지적과 새 발견사항의 식별자가 겹치지 않게 한다. 해당하지 않는 항목과 빈 섹션, 미치환 표시는 생략한다.

@@ -1,28 +1,6 @@
 {
   "lockfileVersion": 1,
   "sources": {
-    "mols3131d/mols-agent-assets": {
-      "requestedRef": "main",
-      "resolvedRef": "a706c1a9fd43a8d7b4945511484671b5957165dc",
-      "resolvedAt": "2026-12-12T08:59:05.673Z",
-      "skills": {
-        "mols-agent-asset-review": {
-          "integrity": "sha256-d5588fb4109df989b0549c49355ed2eabbbbe9969b7b5f50d097c3ad3cb596bf"
-        },
-        "mols-agent-asset": {
-          "integrity": "sha256-27285ca00344a6525a195974aa48942e857cd4e7b97b21f9d69d666a1ce058b6"
-        },
-        "mols-documentation": {
-          "integrity": "sha256-21f8f36f0960328da3ff1281cd6255638f2b65d787525791e2d2eb6c2f28b929"
-        }
-      },
-      "skillSelection": [
-        "mols-agent-asset",
-        "mols-agent-asset-review",
-        "mols-documentation"
-      ],
-      "skillsPath": "src/rulesync/skills"
-    },
     "dyoshikawa/rulesync": {
       "requestedRef": "main",
       "resolvedRef": "d8aeed443109be69028aee08784d382f202c87bf",
