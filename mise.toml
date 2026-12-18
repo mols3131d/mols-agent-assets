@@ -2,7 +2,7 @@
 PYTHONUTF8 = "1"
 
 [tools]
-arbitre = "latest"
+arbitre = "3"
 uv = "latest"
 node = "latest"
 rumdl = "latest"
