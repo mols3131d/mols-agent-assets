@@ -2,6 +2,7 @@
 PYTHONUTF8 = "1"
 
 [tools]
+arbitre = "latest"
 uv = "latest"
 node = "latest"
 rumdl = "latest"
@@ -46,6 +47,7 @@ run = [
   "rumdl fmt .",
   "tombi format .",
   "biome check --write .",
+  "arbitre --fix",
   "uv run --locked ruff check .",
 ]
 
@@ -54,6 +56,7 @@ description = "Validate repository configuration, lockfiles, and agent assets"
 run = [
   "mise lock --check",
   "uv lock --check",
+  "arbitre",
   "rulesync doctor --strict",
   "rulesync generate --check",
   "lefthook validate",
