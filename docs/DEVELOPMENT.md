@@ -17,7 +17,18 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 
 커밋 시 `lefthook.yml`이 staged 파일의 포맷팅·Auto-fix·재스테이징을 처리합니다.
 
-루트에서 쓰는 `mols-agent-asset`과 `mols-documentation`은 현재 체크아웃의 `src/rulesync/skills/`에서 가져옵니다. `mise run sync`와 `mise run update`는 생성 전에 두 스킬을 준비하고, 이전에 가져온 로컬 스킬 캐시와 폐기된 `mols-agent-asset-review` 캐시를 제거합니다. `rulesync.lock`은 외부 의존성을 고정합니다.
+## Project Skills
+
+루트에서 사용할 스킬은 [준비 스크립트](../scripts/prepare-root-skills.ts)의 `localSkills`에서 선택합니다. `mise run generate-root-assets`는 현재 체크아웃의 [스킬 원본](../src/rulesync/skills/)을 사용하므로 배포 전에 변경 사항을 확인할 수 있습니다.
+
+| Task | Skills |
+| --- | --- |
+| 에이전트 자산 설계·검토, 선택 설명과 지침 작성 | `mols-agent-asset`, `mols-blurb`, `mols-stl` |
+| 개발 문서와 재사용 템플릿 작성 | `mols-documentation`, `mols-documentation-template` |
+| 스크립트와 PR의 코드 검토 | `mols-code-review` |
+| 독립 리뷰 조율과 리뷰 의견 수용 판단 | `mols-code-review-multi-perspective`, `mols-code-review-response` |
+
+생성 전에 선택한 스킬과 폐기된 `mols-agent-asset-review`의 이전 외부 캐시를 제거합니다. 외부 스킬 `rulesync`의 버전은 `rulesync.lock`으로 고정합니다.
 
 ## Repository Layout
 

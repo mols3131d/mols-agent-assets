@@ -2,7 +2,16 @@ import { cpSync, mkdirSync, mkdtempSync, renameSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const localSkills = ["mols-agent-asset", "mols-documentation"];
+const localSkills = [
+  "mols-agent-asset",
+  "mols-blurb",
+  "mols-stl",
+  "mols-documentation",
+  "mols-documentation-template",
+  "mols-code-review",
+  "mols-code-review-multi-perspective",
+  "mols-code-review-response",
+];
 const source = fileURLToPath(
   new URL("../src/rulesync/skills/", import.meta.url),
 );
