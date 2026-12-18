@@ -3,7 +3,8 @@ name: mols-code-review-response
 description: >-
   Respond to code review findings as the author. Verify each claim.
   Decide whether and how to act. Apply only authorized changes.
-  Skip this skill when conducting a review or rechecking fixes as the reviewer.
+  Use Verify and Decide when synthesizing independent code reviews.
+  Skip this skill for individual reviews and reviewer-side fix checks.
 targets:
   - claudecode
   - codexcli
@@ -37,14 +38,6 @@ targets:
 - 재현 실패나 기존 테스트 통과만으로 지적을 기각하지 마라.
 - 실행 없이 판단할 때는 계약과 구현 경로, 문서 원문, 구체적 반례 등으로 판단을 뒷받침하라.
 
-## Confidence
-
-주장별로 근거의 강도(Confidence)를 영향의 심각도(Severity)와 별도로 평가하라.
-
-- High — 핵심 전제와 결과를 확인했다.
-- Medium — 구체적인 근거가 있지만 핵심 전제가 불확실하거나 다른 설명도 가능하다.
-- Low — 추측이나 간접 단서에 의존한다.
-
 ## Decide
 
 - 입증한 부분은 수용하라.
@@ -65,10 +58,16 @@ targets:
 
 ## Report
 
+사용자가 별도 문서를 명시적으로 요청했다면 별도 문서를 작성하라.
+그 외에는 기존 리뷰 문서에 해당 지적에 대한 작성자의 응답을 추가하거나 갱신하라.
+갱신할 리뷰 문서가 없고 별도 문서 요청도 없으면 대화에서 보고하라. 선택한 문서에 기록할 수 없는 경우에도 대화에서 보고하라.
+
+보고 형식과 라벨의 종류·판정 기준·갱신 방식은 우선하는 지시와 리뷰 정책을 따르라.
+기본값이 필요할 때만 [Response Template](templates/review-response.md)을 읽고 정해지지 않은 항목에만 적용하라.
+
 - 각 판단을 리뷰 원문과 연결하라.
 - 여러 리뷰에서 지적 번호가 겹치면 출처도 밝혀라.
-- 범위 밖이거나 기각한 부분은 지적 내용·처리 이유·결과만 한 문장으로 보고하라.
+- 범위 밖 의견과 기각한 의견을 구분하라. 두 경우 모두 지적 내용, 처리 이유와 결과를 간단히 보고하라.
 - 수용·보류한 부분은 사실과 추론을 구분해 판단 근거·반영 결과·검증 한계를 보고하라.
 - 현상을 재현했다면 입력이나 실행 명령과 함께 기대값과 실제 결과를 제시하라.
 - 수정 여부와 원래 문제의 해결 여부를 구분하라.
-- 해결 여부를 확인할 수 없으면 미검증으로 표시하라.
