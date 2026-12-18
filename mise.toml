@@ -13,7 +13,7 @@ tombi = "latest"
 
 [settings]
 task.run_auto_install = false
-lockfile = true
+lockfile = false
 
 [tasks.setup]
 description = "Set up the development environment and Git hooks"
@@ -30,9 +30,9 @@ run = [
 ]
 
 [tasks.sync]
-description = "Sync the development environment and agent assets from lockfiles"
+description = "Sync project tools, locked dependencies, and agent assets"
 run = [
-  "mise install --locked",
+  "mise install",
   "mise exec -- uv python install --no-bin",
   "mise exec -- uv sync --locked --all-groups --no-python-downloads",
   "mise exec -- rulesync install --frozen",
@@ -52,9 +52,8 @@ run = [
 ]
 
 [tasks.check]
-description = "Validate repository configuration, lockfiles, and agent assets"
+description = "Validate repository configuration, Python lockfile, and agent assets"
 run = [
-  "mise lock --check",
   "uv lock --check",
   "arbitre",
   "rulesync doctor --strict",
