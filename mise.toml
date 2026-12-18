@@ -1,7 +1,6 @@
 [env]
 PYTHONUTF8 = "1"
 
-# Track current CLI releases; mise.lock records the resolved versions.
 [tools]
 uv = "latest"
 node = "latest"
