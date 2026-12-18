@@ -17,7 +17,7 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 
 커밋 시 `lefthook.yml`이 staged 파일의 포맷팅·Auto-fix·재스테이징을 처리합니다.
 
-루트 스킬은 [rulesync.jsonc](../rulesync.jsonc)의 원격 저장소에서 가져옵니다. `mise run sync`는 `rulesync.lock`에 고정된 커밋을 사용합니다. 폐기된 스킬이 계속 생성되면 `.rulesync/skills/.curated/mols-agent-asset-review/` 캐시를 한 번 제거하고 다시 생성하세요.
+루트 스킬은 [rulesync.jsonc](../rulesync.jsonc)의 원격 저장소에서 가져옵니다. `mise run sync`는 `rulesync.lock`에 고정된 커밋을 사용합니다.
 
 ## Repository Layout
 

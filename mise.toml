@@ -45,7 +45,10 @@ run = [
 
 [tasks.generate-root-assets]
 description = "Generate root agent assets from installed Rulesync sources"
-run = "mise exec npm:rulesync -- rulesync generate"
+run = [
+  "mise exec node -- node -e \"require('node:fs').rmSync('.rulesync/skills/.curated/mols-agent-asset-review', { recursive: true, force: true })\"",
+  "mise exec npm:rulesync -- rulesync generate",
+]
 
 [tasks.format]
 description = "Format and apply safe fixes across the repository"
