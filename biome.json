@@ -15,6 +15,7 @@
       "!**/.local",
       "!/.gemini",
       "!/.codex",
+      "!.mise/locks",
       "!/.rulesync/*/.curated",
       "!**/.tmp",
       "!**/tmp",
