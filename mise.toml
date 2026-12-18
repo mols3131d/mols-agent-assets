@@ -23,7 +23,7 @@ run = "lefthook install"
 [tasks.update]
 description = "Update project tools, dependencies, and agent assets"
 run = [
-  "mise upgrade --no-global --no-prune",
+  "mise upgrade --no-global",
   "mise exec -- uv sync --upgrade --all-groups",
   "mise exec -- rulesync install --update",
   "mise exec -- rulesync generate",
