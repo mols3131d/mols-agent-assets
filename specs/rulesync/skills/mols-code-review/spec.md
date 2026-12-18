@@ -15,6 +15,8 @@
 | `references/follow-up.md` | 이전 발견사항과 후속 변경 | 이전 판단이 유효하며 문제가 실질적으로 해소되었는가 |
 | `templates/review.md` | 공통 보고 양식 | 외부 규약이 정하지 않은 항목 중 어떤 항목을 포함할 것인가 |
 
+[Multi-Perspective Code Review](../mols-code-review-multi-perspective/prd.md)는 이미 정해진 Scope 안에서 여러 독립 리뷰의 Focus와 Strategy를 조합하고 결과를 종합하는 별도 가이드다. 개별 리뷰에는 `mols-code-review`의 해당 범위 플레이북을 적용한다. 역할·권한과 위임 실행은 호출자가 관리한다.
+
 ## Scope and Focus
 
 Scope는 검토 대상 및 비교 기준과 기대 결과를 결정한다. Focus는 해당 스코프에서 중요한 판단 관점이며 복수로 적용할 수 있다. Strategy는 선택된 스코프와 관점에 맞는 탐색·검증 수단이다.
