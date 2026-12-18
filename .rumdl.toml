@@ -4,6 +4,12 @@ disable = ["MD013", "MD025", "MD033", "MD041"]
 exclude = [
   "**/.git/",
   "**/.local/**",
+  ".agents/rules/**",
+  ".agents/skills/**",
+  ".claude/rules/**",
+  ".claude/skills/**",
+  ".github/instructions/**",
+  ".github/skills/**",
   "/.gemini/**",
   "/.codex/**",
   "/.rulesync/*/.curated/**",

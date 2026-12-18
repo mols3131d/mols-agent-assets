@@ -29,15 +29,16 @@ jobs:
           minimum_release_age: 0s
           install_args: "uv node lefthook tombi arbitre npm:@biomejs/biome npm:rulesync"
 
-      - name: Validate repository
-        run: mise run check
-
-      - name: Validate root Rulesync
+      - name: Install root Rulesync sources
         env:
           GITHUB_TOKEN: ${{ github.token }}
+        run: mise exec -- rulesync install --frozen
+
+      - name: Generate root assets and validate repository
         run: |
-          mise exec -- rulesync install --frozen
-          mise exec -- rulesync generate --dry-run
+          mise exec -- rulesync generate
+          git diff --exit-code HEAD
+          mise run check
 
       - name: Validate reusable Rulesync projections
         working-directory: src/rulesync
