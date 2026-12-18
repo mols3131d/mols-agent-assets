@@ -5,17 +5,31 @@
   "preserveUnownedHooks": true,
   "targets": {
     "agentsmd": ["rules"],
-    "agentsskills": ["skills"],
-    "claudecode": ["rules", "skills", "commands", "hooks"],
-    "copilot": ["rules", "skills", "commands", "subagents", "hooks"],
-    "copilotcli": ["rules", "skills", "subagents", "hooks"],
-    "antigravity-ide": ["rules", "skills", "commands", "subagents", "hooks"],
-    "antigravity-cli": ["rules", "skills", "commands", "subagents", "hooks"],
-    "codexcli": ["rules", "skills", "subagents", "hooks"]
+    "claudecode": ["rules", "skills", "commands"],
+    "copilot": ["rules", "skills", "commands", "subagents"],
+    "copilotcli": ["rules", "skills", "subagents"],
+    "antigravity-ide": ["rules", "skills", "commands", "subagents"],
+    "antigravity-cli": ["rules", "skills", "commands", "subagents"],
+    "codexcli": ["rules", "skills", "subagents"]
   },
-  "inputRoots": [".rulesync", ".local/rulesync-root"],
   "outputRoots": ["."],
   "sources": [
+    {
+      "source": "https://github.com/mols3131d/mols-agent-assets.git",
+      "skills": [
+        "mols-agent-asset",
+        "mols-blurb",
+        "mols-stl",
+        "mols-documentation",
+        "mols-documentation-template",
+        "mols-code-review",
+        "mols-code-review-multi-perspective",
+        "mols-code-review-response"
+      ],
+      "transport": "git",
+      "ref": "main",
+      "path": "src/rulesync/skills"
+    },
     {
       "source": "dyoshikawa/rulesync",
       "skills": ["rulesync"],

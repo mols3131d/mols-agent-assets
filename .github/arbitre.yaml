@@ -1,0 +1,5 @@
+rules:
+  unpinned-uses:
+    policies:
+      actions/checkout: ref-pin
+      jdx/mise-action: ref-pin

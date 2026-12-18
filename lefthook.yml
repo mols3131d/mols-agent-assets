@@ -22,5 +22,6 @@ pre-commit:
 
     - name: biome
       glob: "**/*.{json,jsonc,js,jsx,ts,tsx,css,scss,html,svg,graphql,yaml,yml}"
+      exclude: ".mise/locks/**"
       run: mise exec -- biome check --write -- {staged_files}
       stage_fixed: true

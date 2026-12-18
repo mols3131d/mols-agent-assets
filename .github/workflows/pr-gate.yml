@@ -17,46 +17,30 @@ jobs:
     name: PR Gate
     runs-on: ubuntu-slim
     timeout-minutes: 10
+
     steps:
-      - name: Checkout PR merge
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-          fetch-depth: 0
 
-      - name: Set up mise
-        uses: jdx/mise-action@v3
+      - uses: jdx/mise-action@v5
         with:
-          version: "2026.10.25"
-          install: false
-          cache: true
+          auto_update: true
+          minimum_release_age: 0s
+          install_args: "uv node lefthook tombi arbitre npm:@biomejs/biome npm:rulesync"
 
-      - name: Install validation tools
-        run: mise install --locked uv node lefthook tombi "npm:@biomejs/biome" "npm:rulesync"
-
-      - name: Validate repository configuration and locks
-        run: mise run check
-
-      - name: Validate root Rulesync installation and projection
-        shell: bash
+      - name: Install root Rulesync sources
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          base_sha="$(git rev-parse HEAD^1)"
-          if git diff --quiet "$base_sha" HEAD -- \
-            rulesync.jsonc rulesync.lock mise.toml \
-            scripts/prepare-root-skills.ts .github/workflows/pr-gate.yml; then
-            echo "Root Rulesync inputs unchanged; skipping root validation."
-            exit 0
-          fi
-          lock_checksum="$(sha256sum rulesync.lock)"
-          rulesync install --frozen
-          printf '%s\n' "$lock_checksum" | sha256sum --check
-          node scripts/prepare-root-skills.ts
-          rulesync generate --dry-run
+        run: mise exec -- rulesync install --frozen
 
-      - name: Preview reusable Rulesync projections
+      - name: Generate root assets and validate repository
+        run: |
+          mise exec -- rulesync generate
+          git diff --exit-code HEAD
+          mise run check
+
+      - name: Validate reusable Rulesync projections
         working-directory: src/rulesync
         run: |
           mise exec -- rulesync generate --input-roots . \
