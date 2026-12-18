@@ -5,13 +5,12 @@
   "preserveUnownedHooks": true,
   "targets": {
     "agentsmd": ["rules"],
-    "agentsskills": ["skills"],
-    "claudecode": ["rules", "skills", "commands", "hooks"],
-    "copilot": ["rules", "skills", "commands", "subagents", "hooks"],
-    "copilotcli": ["rules", "skills", "subagents", "hooks"],
-    "antigravity-ide": ["rules", "skills", "commands", "subagents", "hooks"],
-    "antigravity-cli": ["rules", "skills", "commands", "subagents", "hooks"],
-    "codexcli": ["rules", "skills", "subagents", "hooks"]
+    "claudecode": ["rules", "skills", "commands"],
+    "copilot": ["rules", "skills", "commands", "subagents"],
+    "copilotcli": ["rules", "skills", "subagents"],
+    "antigravity-ide": ["rules", "skills", "commands", "subagents"],
+    "antigravity-cli": ["rules", "skills", "commands", "subagents"],
+    "codexcli": ["rules", "skills", "subagents"]
   },
   "outputRoots": ["."],
   "sources": [
