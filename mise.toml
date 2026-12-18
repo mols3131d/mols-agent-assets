@@ -17,35 +17,27 @@ lockfile = true
 
 [tasks.setup]
 description = "Set up the development environment and Git hooks"
-run = [
-  "mise run sync",
-  "mise exec lefthook -- lefthook install",
-]
+depends = ["sync"]
+run = "lefthook install"
 
 [tasks.update]
 description = "Update project tools, dependencies, and agent assets"
 run = [
   "mise upgrade --no-global --no-prune",
-  "mise exec uv -- uv sync --upgrade --all-groups",
-  "mise exec npm:rulesync -- rulesync install --update",
-  "mise run generate-root-assets",
-  "mise exec npm:rulesync -- rulesync gitignore",
+  "mise exec -- uv sync --upgrade --all-groups",
+  "mise exec -- rulesync install --update",
+  "mise exec -- rulesync generate",
 ]
 
 [tasks.sync]
 description = "Sync the development environment and agent assets from lockfiles"
 run = [
-  "mise install --locked uv node rumdl \"npm:@biomejs/biome\" \"npm:rulesync\" lefthook tombi",
-  "mise exec uv -- uv python install --no-bin",
-  "mise exec uv -- uv sync --locked --all-groups --no-python-downloads",
-  "mise exec npm:rulesync -- rulesync install --frozen",
-  "mise run generate-root-assets",
-  "mise exec npm:rulesync -- rulesync gitignore",
+  "mise install --locked",
+  "mise exec -- uv python install --no-bin",
+  "mise exec -- uv sync --locked --all-groups --no-python-downloads",
+  "mise exec -- rulesync install --frozen",
+  "mise exec -- rulesync generate",
 ]
-
-[tasks.generate-root-assets]
-description = "Generate root agent assets from installed Rulesync sources"
-run = "mise exec npm:rulesync -- rulesync generate"
 
 [tasks.format]
 description = "Format and apply safe fixes across the repository"
@@ -59,25 +51,14 @@ run = [
 ]
 
 [tasks.check]
-description = "Validate repository configuration and lock state"
+description = "Validate repository configuration, lockfiles, and agent assets"
 run = [
+  "mise lock --check",
+  "uv lock --check",
+  "rulesync doctor --strict",
+  "rulesync generate --check",
   "lefthook validate",
-  "mise doctor project",
   "tombi format --check .",
   "tombi lint .",
   "biome check biome.json",
 ]
-
-# Project state inspection only; never install dependencies or rewrite outputs.
-# Project diagnostics require mise >= 2026.9.6.
-[doctor.checks.python-lock]
-description = "Python lockfile is consistent with pyproject.toml"
-run = "uv lock --check"
-hint = "Review pyproject.toml and uv.lock; update explicitly when approved"
-timeout = "30s"
-
-[doctor.checks.rulesync-root]
-description = "Root Rulesync configuration is structurally valid"
-run = "rulesync doctor --strict"
-hint = "Inspect root rulesync.jsonc and the pinned Rulesync CLI"
-timeout = "30s"
