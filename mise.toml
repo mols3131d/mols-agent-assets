@@ -44,11 +44,8 @@ run = [
 ]
 
 [tasks.generate-root-assets]
-description = "Generate root agent assets from the checkout and installed dependencies"
-run = [
-  "mise exec node -- node scripts/prepare-root-skills.ts",
-  "mise exec npm:rulesync -- rulesync generate",
-]
+description = "Generate root agent assets from installed Rulesync sources"
+run = "mise exec npm:rulesync -- rulesync generate"
 
 [tasks.format]
 description = "Format and apply safe fixes across the repository"

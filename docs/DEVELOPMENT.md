@@ -11,13 +11,13 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 | `mise run setup` | 초기 환경 구성·Git Hook 설치 |
 | `mise run update` | 도구·의존성·루트 소비 자산 갱신 |
 | `mise run sync` | Lockfile 기반 환경·루트 소비 자산 동기화 |
-| `mise run generate-root-assets` | 현재 체크아웃과 설치된 외부 의존성에서 루트 자산 생성 |
+| `mise run generate-root-assets` | 설치된 Rulesync 자산으로 루트 파일 생성 |
 | `mise run format` | 전체 포맷팅·안전한 Auto-fix |
 | `mise run check` | 설정·Lockfile 검증 |
 
 커밋 시 `lefthook.yml`이 staged 파일의 포맷팅·Auto-fix·재스테이징을 처리합니다.
 
-[루트에서 쓰는 스킬](../scripts/prepare-root-skills.ts)은 현재 체크아웃의 `src/rulesync/skills/`에서 가져옵니다. `mise run sync`와 `mise run update`는 생성 전에 해당 스킬을 준비하고, 이전에 가져온 로컬 스킬 캐시와 폐기된 `mols-agent-asset-review` 캐시를 제거합니다. `rulesync.lock`은 외부 의존성을 고정합니다.
+루트 스킬은 [rulesync.jsonc](../rulesync.jsonc)의 원격 저장소에서 가져옵니다. `mise run sync`는 `rulesync.lock`에 고정된 커밋을 사용합니다. 폐기된 스킬이 계속 생성되면 `.rulesync/skills/.curated/mols-agent-asset-review/` 캐시를 한 번 제거하고 다시 생성하세요.
 
 ## Repository Layout
 
