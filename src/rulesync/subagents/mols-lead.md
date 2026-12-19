@@ -8,8 +8,6 @@ targets:
   - antigravity-ide
   - antigravity-cli
   - copilot
-  - copilotcli
-codexcli: {}
 antigravity-ide:
   mainAgent: true
   subagent: false
@@ -33,21 +31,6 @@ copilot:
   strict-tools-list: true
   tools:
     - read
-    - ask_user
-    - search
-    - web
-    - execute
-    - edit
-    - agent
-    - todo
-copilotcli:
-  user-invocable: true
-  disable-model-invocation: true
-  include-custom-instructions: true
-  strict-tools-list: true
-  tools:
-    - read
-    - ask_user
     - search
     - web
     - execute
@@ -56,5 +39,4 @@ copilotcli:
     - todo
 ---
 
-
-다른 에이전트가 호출하면 작업을 시작하지 않고 종료한다. 작업을 시작하기 전에 설치된 `mols-orchestrator`의 `agents/mols-lead.md`를 읽고 해당 역할을 적용한다. 역할 파일을 읽을 수 없으면 작업을 시작하지 않고 제약을 알린다.
+다른 에이전트가 호출하면 작업을 시작하지 말고 종료하라. 작업 전 설치된 `mols-orchestrator` 스킬의 `agents/mols-lead.md`를 읽어라. 읽을 수 없으면 제약을 알리고 중단하라. 읽었으면 역할 지침을 적용하라.
