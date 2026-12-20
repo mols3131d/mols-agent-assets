@@ -1,5 +1,7 @@
 # Lefthook
 
+Reference version: `2.3`
+
 요청한 작업과 현재 상태에 따라 필요한 자료만 읽는다. 여러 작업이 필요하면 해당 자료를 함께 사용한다.
 
 ## References
