@@ -4,14 +4,16 @@ description: >-
   <What this skill does and when to select it, in consumer wording.
   Include clear exclusion boundaries against adjacent candidates.
   Do not include internal workflow steps, categories, or paths.>
-# Optional (Agent Skills Specification): compatibility, license, metadata, allowed-tools
-# compatibility: <Required runtime, tools, prerequisite skills, or optional companion skills>
-# Optional (Provider extensions): add only fields defined by the target provider's official schema.
+license: "<Optional: License name or bundled license file path; omit if unused>"
+compatibility: >-
+  <Optional: Environment/runtime requirements, required tools, or prerequisite/optional companion skills (max 500 chars); omit if unused>
+metadata:
+  version: "<Optional: Omit by default; if needed, prefer CalVer YYYY-MM-MICRO and use SemVer only when better suited; do not bump on minor commits>"
 ---
 
-< Flat Skill 템플릿. 분기 없는 단일 SKILL.md(Flat Context 또는 Flat Playbook)에 사용한다. 완성 시 이 안내와 사용하지 않는 선택 섹션, 모든 < ... > 안내를 제거한다. >
+< Flat Skill 템플릿. 분기 없는 단일 SKILL.md에 사용한다. 사용하지 않는 선택 frontmatter 필드는 제거하고, 대상 프로바이더 확장 필드가 필요하면 공식 스키마에 따라 추가한다. 완성 시 이 안내와 사용하지 않는 선택 섹션, 모든 < ... > 안내를 제거한다. >
 
-< Optional: 원칙·기준·문체만 주입하는 Flat Context라면 아래 섹션 제목 없이 규칙 목록만 두고 Steps를 생략할 수 있다. >
+< Optional: 원칙·기준·문체만 주입한다면 아래 섹션 제목 없이 규칙 목록만 두고 Steps를 생략할 수 있다. >
 
 ## Scope
 
@@ -36,7 +38,7 @@ description: >-
 
 ## Steps
 
-< Optional: 분기 없는 단일 목적 절차·반복 판단(Flat Playbook)일 때만 둔다. Flat Context면 생략한다. >
+< Optional: 분기 없는 단일 목적 절차·반복 판단이 있을 때만 둔다. 없으면 생략한다. >
 
 1. < 입력·대상·상태 확인. 필수 전제가 빠지면 즉시 보류하거나 중단 >
 2. < 핵심 판단 또는 실행 단계. 조건·예외·위험은 행동 앞에 명시 >

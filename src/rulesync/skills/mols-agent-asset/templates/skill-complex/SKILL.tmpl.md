@@ -4,12 +4,14 @@ description: >-
   <What this skill does and when to select it, in consumer wording.
   Include clear exclusion boundaries against adjacent candidates.
   Do not include internal workflow steps, categories, or paths.>
-# Optional (Agent Skills Specification): compatibility, license, metadata, allowed-tools
-# compatibility: <Required runtime, tools, prerequisite skills, or optional companion skills>
-# Optional (Provider extensions): add only fields defined by the target provider's official schema.
+license: "<Optional: License name or bundled license file path; omit if unused>"
+compatibility: >-
+  <Optional: Environment/runtime requirements, required tools, or prerequisite/optional companion skills (max 500 chars); omit if unused>
+metadata:
+  version: "<Optional: Omit by default; if needed, prefer CalVer YYYY-MM-MICRO and use SemVer only when better suited; do not bump on minor commits>"
 ---
 
-< Complex Skill 템플릿. 실행 중 대상·행동·상태에 따라 맥락이나 행동이 달라질 때(Router 또는 Branching Playbook) 사용한다. 완성 시 이 안내와 사용하지 않는 선택 섹션, 모든 < ... > 안내를 제거한다. >
+< Complex Skill 템플릿. 실행 중 대상·행동·상태에 따라 맥락이나 행동이 달라질 때(Router 또는 Branching Playbook) 사용한다. 사용하지 않는 선택 frontmatter 필드는 제거하고, 대상 프로바이더 확장 필드가 필요하면 공식 스키마에 따라 추가한다. 완성 시 이 안내와 사용하지 않는 선택 섹션, 모든 < ... > 안내를 제거한다. >
 
 ## Scope
 
