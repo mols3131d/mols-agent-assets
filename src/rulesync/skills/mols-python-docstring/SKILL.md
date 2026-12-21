@@ -1,6 +1,9 @@
 ---
 name: mols-python-docstring
-description: Writing, revising, or reviewing Python docstrings and deciding when to omit them. Excludes inline comments and standalone documentation.
+description: >-
+  Apply mols's preferences only when the task specifically concerns Python
+  docstrings and the project has no Python docstring rules. Do not invoke for
+  general coding, code comments, or documentation writing.
 targets: ["*"]
 ---
 
