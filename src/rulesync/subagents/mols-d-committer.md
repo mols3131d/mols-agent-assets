@@ -1,5 +1,5 @@
 ---
-name: mols-committer
+name: mols-d-committer
 description: Inspect changes, stage files, and create local Git commits.
 targets:
   - copilot

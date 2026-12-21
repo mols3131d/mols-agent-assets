@@ -4,7 +4,7 @@ targets:
   - codexcli
   - antigravity-ide
   - antigravity-cli
-name: mols-worker-low
+name: mols-d-worker-low
 description: >-
   General-purpose worker for routine edits or checks with clear scope and done criteria.
   Use when delegation saves time or effort after handoff and verification.

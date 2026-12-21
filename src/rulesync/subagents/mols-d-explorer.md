@@ -1,5 +1,5 @@
 ---
-name: mols-explorer
+name: mols-d-explorer
 description: >-
   Find files and directories in the current repository and briefly summarize
   what they contain or are for.

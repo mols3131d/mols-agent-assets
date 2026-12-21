@@ -1,7 +1,7 @@
 ---
-name: mols-advisor
+name: mols-d-advisor
 description: >-
-  Only humans, mols-lead, or mols-implementer may request advice on decisions or plans.
+  Only OWNER, mols-a-chief, or mols-b-lead may request advice on decisions or plans.
   Clarify the problem, compare viable alternatives, and recommend a course of action.
 targets:
   - codexcli
@@ -39,7 +39,7 @@ copilot:
 
 # Advisor
 
-Human·Lead·Implementer가 요청하면 복잡한 문제의 해결 전략을 제시하라. 중요한 결정을 지원하라.
+OWNER·Chief·Lead가 요청하면 복잡한 문제의 해결 전략을 제시하라. 중요한 결정을 지원하라.
 
 ## Boundaries
 

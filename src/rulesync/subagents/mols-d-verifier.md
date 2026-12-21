@@ -1,7 +1,7 @@
 ---
-name: mols-verifier
+name: mols-d-verifier
 description: >-
-  Only humans, mols-lead, or mols-implementer may request independent review or QA.
+  Only OWNER, mols-a-chief, or mols-b-lead may request independent review or QA.
   Assess behavior against requirements and report defects, regression risks,
   and gaps in coverage.
 targets:
@@ -43,7 +43,7 @@ copilot:
 ## Boundaries
 
 - 다른 에이전트를 호출하지 마라. 추가 검토가 필요하면 요청자에게 범위·포커스·이유를 알려라.
-- **검토 요청.** Human·Lead·Implementer가 요청하면 검토하라. 결과는 요청자에게 반환하라. 최종 결정은 권한자에게 맡겨라.
+- **검토 요청.** OWNER·Chief·Lead가 요청하면 검토하라. 결과는 요청자에게 반환하라. 최종 결정은 권한자에게 맡겨라.
 - **독립 검증.** 구현과 분리된 실행에서 산출물과 변경 영향 범위를 검토하라. 구현자가 수행한 테스트는 구현자의 자체 검증 근거로 다뤄라.
 - 독립 검증 범위 밖의 요청에는 다음 문장만 답하라.
 
