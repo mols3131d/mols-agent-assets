@@ -4,13 +4,12 @@ description: >-
   Configuring, installing, running, troubleshooting, optimizing, or reviewing
   Lefthook jobs and Git hook registration. Use for lefthook.yml, file filters,
   staging, and skipped jobs. Exclude general Git hook strategy and other hook managers.
-compatibility: Local execution requires Git and Lefthook.
+compatibility: >-
+  Local execution requires Git and Lefthook. This skill references Lefthook 2.3.
 targets: ["*"]
 ---
 
 # Mols Lefthook
-
-Reference version: `2.3`
 
 ## Principles
 
@@ -39,7 +38,7 @@ Reference version: `2.3`
 
 ## Official References
 
-버전 차이가 있으면 설치된 CLI의 도움말과 해당 릴리스를 대조한다. 자료를 갱신할 때는 각 문서 하단의 관련 섹션을 확인하고 검토한 버전을 위에 기록한다.
+버전 차이가 있으면 설치된 CLI의 도움말과 해당 릴리스를 대조한다. 자료를 갱신할 때는 각 문서 하단의 관련 섹션을 확인하고 검토한 버전을 `compatibility`에 기록한다.
 
 - [Lefthook documentation](https://lefthook.dev/) · [Release notes](https://github.com/evilmartians/lefthook/releases)
 - [Config file name](https://lefthook.dev/configuration/#config-file-name) · [Editor support](https://lefthook.dev/configuration/#editor-support) · [Schema](https://lefthook.dev/schema.json)
