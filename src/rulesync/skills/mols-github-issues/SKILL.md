@@ -1,9 +1,8 @@
 ---
 name: mols-github-issues
 description: >-
-  Drafting, creating, or modifying GitHub Issues, including
-  metadata and relationships. Excludes read-only retrieval,
-  search, and summarization.
+  Drafting, creating, or updating GitHub issues, including their metadata
+  and relationships. Excludes requests to only read, search, or summarize issues.
 targets: ["*"]
 ---
 
