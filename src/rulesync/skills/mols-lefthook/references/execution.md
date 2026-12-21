@@ -34,4 +34,5 @@
 ## Official References
 
 - [run](https://lefthook.dev/usage/commands/run/), [validate](https://lefthook.dev/usage/commands/validate/), [dump](https://lefthook.dev/usage/commands/dump/)
-- [Output](https://lefthook.dev/configuration/output/)
+- [Run specific jobs](https://lefthook.dev/usage/commands/run/#run-specific-jobs) · [Specify files](https://lefthook.dev/usage/commands/run/#specify-files)
+- [Git arguments](https://lefthook.dev/configuration/run/#git-arguments) · [Output](https://lefthook.dev/configuration/output/)
