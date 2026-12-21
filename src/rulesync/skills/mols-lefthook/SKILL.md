@@ -7,6 +7,8 @@ description: >-
 compatibility: >-
   Local execution requires Git and Lefthook. This skill references Lefthook 2.3.
   Optionally uses mols-dev-automation for repository automation design.
+metadata:
+  version: "2026.12.1"
 targets: ["*"]
 ---
 
