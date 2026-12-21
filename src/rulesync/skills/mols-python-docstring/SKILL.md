@@ -1,9 +1,9 @@
 ---
 name: mols-python-docstring
 description: >-
-  Apply mols's preferences only when the task specifically concerns Python
-  docstrings and the project has no Python docstring rules. Do not invoke for
-  general coding, code comments, or documentation writing.
+  Apply mols’s preferences to explicit Python docstring requests only when
+  the project has no docstring rules for Python. Exclude general coding,
+  code comments, and documentation writing.
 targets: ["*"]
 ---
 
