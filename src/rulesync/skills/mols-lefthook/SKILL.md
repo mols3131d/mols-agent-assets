@@ -32,6 +32,7 @@ targets: ["*"]
 
 작업에 해당하는 자료만 읽는다. 여러 작업이 필요하면 해당 자료를 함께 사용한다.
 
+- [Git Events](references/git-events.md) — Git 이벤트를 선택하거나 실행 시점, 인자, 표준 입력, Git 상태, 실패 영향을 판단할 때 읽는다.
 - [Configuration](references/configuration.md) — job 구성, 필터, 실행 순서, 자동 수정을 설계하거나 검토할 때 읽는다.
 - [Execution](references/execution.md) — 훅을 실행하거나 실패·생략 원인을 진단할 때 읽는다.
 - [Installation](references/installation.md) — 설치, 동기화, 설정 병합, worktree, 실행 환경 문제를 다룰 때 읽는다.
