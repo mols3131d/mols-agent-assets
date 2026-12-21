@@ -1,0 +1,11 @@
+{
+  "codexcli": {
+    "approval_policy": "never",
+    "base_permission_profile": ":workspace",
+    "permission": {
+      "webfetch": {
+        "*": "allow"
+      }
+    }
+  }
+}

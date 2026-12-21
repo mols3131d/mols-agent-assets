@@ -49,6 +49,18 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 
 CLI 도구는 mise, Python 환경·의존성은 uv로 관리합니다. CLI 도구는 `mise.toml`의 버전 지정으로 설치하고 별도의 mise Lockfile을 유지하지 않습니다.
 
+## Codex Permissions
+
+`.rulesync/permissions.jsonc`에서 프로젝트의 Codex 권한을 관리합니다. `rulesync generate`는 `.codex/config.toml`에 `rulesync` 권한 프로필을 생성합니다.
+
+- `approval_policy = "never"`: 사용자 승인 요청 없이 실행합니다.
+- `base_permission_profile = ":workspace"`: 워크스페이스 쓰기 권한을 기본값으로 사용합니다.
+- `webfetch: { "*": "allow" }`: 생성된 권한 프로필의 네트워크 접근을 허용합니다.
+- 모델, 추론 강도, 서비스 티어, `features.memories`는 Rulesync 권한 관리 범위 밖이며 Codex 설정에서 별도로 관리합니다.
+- 전역 Codex 설정은 변경하지 않습니다. 네트워크 접근 및 파일 쓰기는 Codex 실행 환경의 별도 제한을 따릅니다.
+
+Reference: [Rulesync permissions](https://rulesync.dyoshikawa.com/reference/file-formats.html#rulesync-permissions-jsonc).
+
 ## Git (VCS)
 
 - Branch 형식은 `<owner>/<type>/<topic>`입니다.
