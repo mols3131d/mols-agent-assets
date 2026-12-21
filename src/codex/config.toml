@@ -1,0 +1,12 @@
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+
+approval_policy = "never"
+sandbox_mode = "workspace-write"
+service_tier = "default"
+
+[sandbox_workspace_write]
+network_access = true
+
+[features]
+memories = true
