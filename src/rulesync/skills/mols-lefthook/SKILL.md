@@ -1,45 +1,52 @@
 ---
 name: mols-lefthook
 description: >-
-  Configuring, installing, running, troubleshooting, optimizing, or reviewing
-  Lefthook jobs and Git hook registration. Use for lefthook.yml, file filters,
-  staging, and skipped jobs. Exclude general Git hook strategy and other hook managers.
+  Configure, run, or review Lefthook jobs, or install Git hooks with Lefthook.
+  Use for lefthook.yml and to diagnose file selection, staging, skipped jobs,
+  or slow hooks. Exclude general Git hook strategy and other hook managers.
 compatibility: >-
   Local execution requires Git and Lefthook. This skill references Lefthook 2.3.
+  Optionally uses mols-dev-automation for repository automation design.
 targets: ["*"]
 ---
 
 # Mols Lefthook
 
+## Repository Automation
+
+Git 훅 검증 범위나 Git 훅·task·CI 역할 분담 설계 시 `mols-dev-automation` 기준 적용한다. `mols-dev-automation` 사용 불가 시 저장소 기존 자동화 정책 따른다. Lefthook 설정·실행 시 이 스킬 참조 문서 따른다.
+
 ## Principles
 
-- 프로젝트가 지정한 Lefthook 버전과 실행 환경을 사용한다. 설정이 여러 곳에 있으면 병합 결과에서 대상 job을 확인한다.
-- 파일 선택, 필터링, 실행 순서, 재스테이징은 Lefthook 옵션으로 먼저 표현한다. 각 job은 기존 프로젝트 명령을 호출한다.
-- 독립적인 job만 병렬로 실행한다. 같은 파일을 수정하거나 선행 결과에 의존하는 job은 순서대로 실행한다.
-- 설정 변경 후 구문을 검증하고 대표적인 포함·제외 사례에서 어떤 job이 어떤 파일을 처리하는지 확인한다.
+- 프로젝트 지정 Lefthook 버전과 실행 환경 사용한다.
+- 설정 여러 곳에 있으면 병합된 설정에서 대상 job 확인한다.
+- 파일 선택, 필터, 실행 순서, 재스테이징에 Lefthook 옵션 우선 사용한다. 각 job에서 기존 프로젝트 명령 호출한다.
+- 독립적인 job만 병렬 실행한다. 같은 파일 수정하거나 선행 job 결과 쓰는 job은 순차 실행한다.
+- 설정 변경 후 구문 검증한다. 대표 포함·제외 사례별 실행 job과 각 job 처리 파일 확인한다.
 
 ## Anti-Patterns
 
-- 필터를 통과한 job이 전체 프로젝트를 수정할 수 있다. 호출한 명령이 받는 파일 인자까지 확인한다.
-- 설정 검증 성공이나 모든 job의 생략을 실행 성공으로 보고하지 않는다. 실패를 피하려고 훅을 끄거나 대상을 줄이지 않는다.
+- job 파일 필터 있어도 명령이 프로젝트 전체 수정할 수 있다. 명령에 전달할 파일 인자 확인한다.
+- 설정 검증만 성공하거나 모든 job 건너뛰면 실행 성공으로 보고하지 않는다.
+- 실패 피하려고 훅 끄거나 검사 대상 줄이지 않는다.
 
 ## Boundaries
 
-- 조회·리뷰에서는 설정, 훅 설치 상태, 작업 트리와 인덱스를 변경하지 않는다.
-- 자동 수정 전후에 작업 트리와 인덱스의 차이를 각각 확인한다. 사용자가 선택한 변경을 보존할 수 없으면 재스테이징을 중단한다.
+- 조회·리뷰 시 설정, 훅 설치 상태, 작업 트리와 인덱스 변경하지 않는다.
+- 자동 수정 전후 작업 트리와 인덱스 diff 각각 확인한다. 사용자 선택 변경 보존 불가 시 재스테이징 중단한다.
 
 ## References
 
-작업에 해당하는 자료만 읽는다. 여러 작업이 필요하면 해당 자료를 함께 사용한다.
+작업별 필요 참조 문서만 읽는다.
 
-- [Git Events](references/git-events.md) — Git 이벤트를 선택하거나 실행 시점, 인자, 표준 입력, Git 상태, 실패 영향을 판단할 때 읽는다.
-- [Configuration](references/configuration.md) — job 구성, 필터, 실행 순서, 자동 수정을 설계하거나 검토할 때 읽는다.
-- [Execution](references/execution.md) — 훅을 실행하거나 실패·생략 원인을 진단할 때 읽는다.
-- [Installation](references/installation.md) — 설치, 동기화, 설정 병합, worktree, 실행 환경 문제를 다룰 때 읽는다.
+- [Git Events](references/git-events.md) — Git 이벤트 선택, 실행 시점, 인자, 표준 입력, Git 상태, 실패 영향
+- [Configuration](references/configuration.md) — job 구성, 파일 필터, 실행 순서, 자동 수정
+- [Execution](references/execution.md) — 훅 실행, 실패·생략 원인 진단
+- [Installation](references/installation.md) — 설치, 동기화, 설정 병합, worktree, 실행 환경 문제
 
 ## Official References
 
-버전 차이가 있으면 설치된 CLI의 도움말과 해당 릴리스를 대조한다. 자료를 갱신할 때는 각 문서 하단의 관련 섹션을 확인하고 검토한 버전을 `compatibility`에 기록한다.
+버전 차이 있으면 설치된 CLI 도움말과 해당 버전 릴리스 노트 대조한다. 자료 갱신 전 각 참조 문서 하단 공식 자료 확인한다. 검토한 버전은 `compatibility`에 기록한다.
 
 - [Lefthook documentation](https://lefthook.dev/) · [Release notes](https://github.com/evilmartians/lefthook/releases)
 - [Config file name](https://lefthook.dev/configuration/#config-file-name) · [Editor support](https://lefthook.dev/configuration/#editor-support) · [Schema](https://lefthook.dev/schema.json)
