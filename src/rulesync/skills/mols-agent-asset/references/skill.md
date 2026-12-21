@@ -24,8 +24,15 @@
 | `Flat Playbook` | 분기 없는 단일 목적 절차·반복 판단 | 단일 `SKILL.md` 순차 단계, 생략·종료 조건, 경계 |
 | `Complex` | 실행 중 대상·행동·상태에 따라 맥락·행동이 달라질 때 | `Complex Skills` 기준 적용 |
 
+신규 `SKILL.md`를 작성할 때만 선택한 구조의 템플릿을 참고하고, 실제 파일명은 `SKILL.md`로 저장한다.
+
+- `Flat Context` · `Flat Playbook`: [skill-flat/SKILL.tmpl.md](../templates/skill-flat/SKILL.tmpl.md)
+- `Complex`: [skill-complex/SKILL.tmpl.md](../templates/skill-complex/SKILL.tmpl.md)
+
 ### 4. Package
 
+- `SKILL.md` frontmatter와 패키지 구조는 [Agent Skills Specification](https://agentskills.io/specification)을 기본으로 따른다.
+- 대상 프로바이더가 확장 필드를 요구하거나 지원하면 해당 프로바이더의 공식 스키마에 따라 필요한 필드를 추가로 따른다.
 - 실행에 필요한 파일만 패키지에 둔다.
 - 패키지 안의 파일은 상대 경로로 참조한다.
 - 호출 조건은 `description`에만 적는다.
