@@ -6,6 +6,12 @@ description: >-
   docs. Excludes mechanical harnesses, standalone prose or
   instruction simplification, routing blurb edits or length checks alone,
   general human documentation or templates, and standalone eval suites.
+compatibility: >-
+  Optionally references mols-stl, mols-blurb, mols-documentation,
+  mols-mermaid-diagram, mols-mermaid-chart, mols-text-optimizer, and
+  caveman-compress when available; none are required. Uses mols-mermaid-diagram
+  and mols-mermaid-chart only when diagrams or charts are needed, and
+  caveman-compress only on explicit request for aggressive compression.
 targets: ["*"]
 ---
 
