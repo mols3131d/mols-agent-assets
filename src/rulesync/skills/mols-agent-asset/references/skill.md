@@ -25,18 +25,18 @@
 
 ### 3. Shape
 
-사례의 분기를 처리할 수 있는 가장 단순한 구조를 고른다. 신규 `SKILL.md`를 작성할 때만 해당 템플릿을 참고하고, 결과 파일은 `SKILL.md`로 저장한다.
+사례의 분기를 처리할 수 있는 가장 단순한 구조를 고른다.
 
-| Shape | When to Use | Layout | Template |
-| --- | --- | --- | --- |
-| `Flat` | 분기 없는 원칙·기준·문체 주입 또는 단일 목적 절차·반복 판단 | 단일 `SKILL.md` (목록 또는 순차 단계, 생략·종료 조건, 경계) | [skill-flat](../templates/skill-flat/SKILL.tmpl.md) |
-| `Complex` | 실행 중 대상·행동·상태에 따라 맥락·행동 분기 | `Complex Skills` 기준 적용 | [skill-complex](../templates/skill-complex/SKILL.tmpl.md) |
+| Shape | When to Use | Layout |
+| --- | --- | --- |
+| `Flat` | 분기 없는 원칙·기준·문체 주입 또는 단일 목적 절차·반복 판단 | 단일 `SKILL.md` (목록 또는 순차 단계, 생략·종료 조건, 경계) |
+| `Complex` | 실행 중 대상·행동·상태에 따라 맥락·행동 분기 | `Complex Skills` 기준 적용 |
 
 ### 4. Package
 
 - **Spec & Frontmatter**: `SKILL.md` frontmatter와 패키지 구조는 [Agent Skills Specification](https://agentskills.io/specification)을 기본으로 따른다. 대상 프로바이더가 확장 필드를 요구하거나 지원하면 해당 프로바이더의 공식 스키마에 따라 필요한 필드를 추가로 따른다.
 - **Version**: `metadata.version`은 기본적으로 생략한다. 필요할 때만 CalVer(`YYYY-MM-MICRO`)를 우선 쓰고, SemVer가 더 나은 경우에만 SemVer를 쓴다. 단순 커밋 정도로는 버전을 올리지 않는다.
-- **Triggers**: 호출 조건은 `description`에만 적는다.
+- **Triggers**: 스킬 진입 조건만 `description`에 적는다. 진입 후 선택 적용하는 내부 분기와 하위 자료 로드 조건은 본문에만 적는다.
 - **Files & Paths**: 실행에 필요한 파일만 패키지에 두고, 패키지 내부 파일은 상대 경로로 참조한다.
 - **Scripts**: 반복 기계 작업은 대상 환경의 도구로 독립 실행할 수 있는 단일 스크립트로 작성해 `scripts/`에 둔다. 자연어 지침에서 특정 스크립트 실행 도구를 고정하지 않는다.
 - **Dependencies**: 다른 family의 자산에는 의존하지 않는다. 의존을 피하기 어렵다면 외부 의존과 필요한 부분 포함 중 더 단순한 쪽을 고르고, 필수 선행 Skill과 런타임 전제는 `compatibility`에 적는다.

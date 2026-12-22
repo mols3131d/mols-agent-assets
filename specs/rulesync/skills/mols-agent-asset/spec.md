@@ -76,5 +76,5 @@ flowchart TD
 | `templates/eval.yaml` | Promptfoo 스키마를 따르는 Skill 계약·행동 설계 문서. 고정 디렉터리 없음 | 기본 양식으로 Skill 계약 작성 |
 | `templates/prd.md` | 요구·결정 문서 | 기본 양식으로 요구 정리 |
 | `mols-stl`, `mols-blurb` | 지침 문장·용어, 선택 문구·길이 | [Supporting Resources](../../../../src/rulesync/skills/mols-agent-asset/SKILL.md#supporting-resources) 기준에 따라 해당 항목 편집 |
-| `mols-text-optimizer`, `caveman-compress` | 추가 표현 정리, 승인된 전보체 압축 | 다듬기의 토큰 절감 조건을 충족할 때만 |
+| `caveman-compress` | 승인된 전보체 압축 | 다듬기의 토큰 절감 조건을 충족할 때만 |
 | `mols-documentation`, `mols-documentation-template` | 사람 대상 문서 구조, 재사용 문서 템플릿 | 일반 문서·템플릿 작업 |
