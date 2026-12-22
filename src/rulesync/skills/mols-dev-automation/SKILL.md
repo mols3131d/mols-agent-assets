@@ -2,10 +2,11 @@
 name: mols-dev-automation
 description: >-
   Design or implement repository dev automation across tasks, hooks, and CI
-  pipelines. Use when planning, creating, or coordinating shared verification
-  entrypoints, Git hooks, CI gates, triggers, scoping, permissions, or job
-  layout. Not for debugging a single failed run, host environment bootstrap,
-  standalone test design, or trivial one-off edits.
+  pipelines. Use when planning, creating, simplifying, or coordinating project
+  commands, runner targets, package scripts, Git hooks, CI gates, triggers,
+  scoping, permissions, or job layout. Not for debugging a single failed run,
+  host environment bootstrap, standalone test design, single-command how-to,
+  personal tasks, or trivial one-off edits.
 targets:
   - claudecode
   - codexcli
@@ -21,6 +22,7 @@ targets:
 ## Principles
 
 - 반복 작업을 없애거나 단순화할 수 있는지 먼저 확인한다. 남은 작업은 저장소의 기존 명령과 도구 기능을 우선 활용한다.
+- 개발자가 문서로 기억해야 하는 반복 절차와 규칙은 설정, 스크립트, 훅, 검증으로 옮겨 문서와 인지 부담을 줄인다. 설정과 스크립트는 별도 설명 없이도 목적과 동작을 이해할 수 있게 작성한다.
 - 같은 검증 기준은 저장소 한 곳에서 관리한다. 로컬, 에이전트, Git 훅, CI에서 같은 기준을 적용할 때는 같은 명령을 호출한다.
 - 결함을 차단해야 하는 시점을 정한다. 그 전에 같은 위험을 가장 적은 비용으로 발견할 수 있는 검사를 배치한다.
 - 실행에 필요한 도구 버전과 입력을 명시한다. 외부 상태에 따라 결과가 달라지는 검사는 실패 원인을 구분할 수 있도록 분리한다.
@@ -45,7 +47,7 @@ targets:
 
 설계하거나 변경할 대상의 자료만 읽는다. 여러 대상을 함께 바꾸면 해당 자료를 조합한다. 기존 명령을 호출만 하면 그 명령의 구현 자료는 생략한다.
 
-- [Tasks](references/tasks.md) — 명령의 입출력, 의존 관계, 재실행 동작을 정할 때 읽는다.
+- [Tasks](references/tasks.md) — 명령 인터페이스를 설계·정리하거나 입출력, 의존 관계, 재실행 동작을 정할 때 읽는다.
 - [Git Hooks](references/git-hooks.md) — Git 이벤트별 검사 범위와 파일 처리 방식을 정할 때 읽는다.
 - [CI](references/ci.md) — 실행 조건, 작업 배치, 필수 검사 판정이나 권한을 정할 때 읽는다.
 
