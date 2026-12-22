@@ -59,6 +59,7 @@
 #### Skill
 
 - `description` 선택·제외 구분
+- `description`에 내부 분기·하위 자료 로드 조건 혼입
 - 권한 격리 목적의 Skill 분할 오용
 - 분기별 `Progressive Disclosure`·생략 조건
 - 상위·하위 중복 요약·경유 링크·고아 파일

@@ -1,16 +1,16 @@
 ---
 name: mols-agent-asset
 description: >-
-  Design, write, transform, restructure, refine, or review agent Rules, Skills,
-  and Subagents. Choose asset types and maintain or review their development
-  docs. Excludes mechanical harnesses, standalone prose or
-  instruction simplification, routing blurb edits or length checks alone,
-  general human documentation or templates, and standalone eval suites.
+  Design, author, revise, refine, or review agent Rules, Skills, and Subagents
+  when shaping asset types, behavior contracts, structure, instruction quality,
+  or role fitness (and paired specs). Skip trivial or mechanical edits, using,
+  configuring, or syncing existing assets, harnesses, standalone prose or blurb
+  edits, general docs or templates, and standalone eval suites.
 compatibility: >-
   Optionally references mols-stl, mols-blurb, mols-documentation,
-  mols-mermaid-diagram, mols-mermaid-chart, mols-text-optimizer, and
-  caveman-compress when available; none are required. Uses mols-mermaid-diagram
-  and mols-mermaid-chart only when diagrams or charts are needed, and
+  mols-mermaid-diagram, mols-mermaid-chart, and caveman-compress when
+  available; none are required. Uses mols-mermaid-diagram and
+  mols-mermaid-chart only when diagrams or charts are needed, and
   caveman-compress only on explicit request for aggressive compression.
 targets: ["*"]
 ---
