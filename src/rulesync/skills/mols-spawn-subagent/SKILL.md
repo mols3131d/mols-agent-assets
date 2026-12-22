@@ -31,14 +31,14 @@ targets: ["*"]
 
 ### 2.2 Agent Class
 
-대상 이름(`mols-<class>-<name>`)의 클래스로 실행 방식을 결정한다.
+대상 이름의 클래스(`mols-<a|b|c>-<name>`)로 실행 방식을 결정한다. 클래스 접두사가 없으면 `D`(Leaf)로 본다.
 
 | Class | Condition | Mode |
 | --- | --- | --- |
 | `B` | — | `Independent` |
 | `C` | Native가 세션 유지를 지원함 | `Native` |
 | `C` | Native가 세션 유지를 지원하지 않음 | `Independent` |
-| `D` 또는 클래스 없음 | — | `Native` |
+| `D` (접두사 없음) | — | `Native` |
 
 ## 3. Execute
 

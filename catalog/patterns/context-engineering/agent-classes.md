@@ -8,7 +8,7 @@ description: 에이전트를 위임 계층과 세션 계약에 따라 A–D 클�
 
 ## Naming Convention
 
-에이전트 이름의 `<class>` 접두사(`mols-<class>-<name>`, 소문자 `a`–`d`)로 소속 클래스를 식별한다.
+`A`–`C` 클래스는 이름의 `<class>` 접두사(`mols-<class>-<name>`, 소문자 `a`–`c`)로 소속 클래스를 식별한다. `D` 클래스(Leaf)는 클래스 접두사를 생략한다(`mols-<name>`).
 
 ## Class Definitions
 
