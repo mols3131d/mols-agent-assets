@@ -1,8 +1,9 @@
 ---
 name: mols-stl
 description: >-
-  Writing technical prose or instructions in Simplified
-  Technical Language.
+  Write or revise technical prose and instructions in Simplified Technical
+  Language. Excludes document IA, Markdown formatting, creative or persuasive
+  writing, and lossy summarization.
 targets: ["*"]
 ---
 
@@ -33,7 +34,7 @@ targets: ["*"]
 - 동작을 명사로 굳힌 표현은 동사로 푼다.
 - 낯선 term과 비표준 약어는 처음 쓸 때 풀어 쓴다.
 
-## Boundaries
+## Preservation
 
 - 길이를 줄이려고 조건·예외·근거·정확도·안전 경계를 삭제하지 않는다.
 - 식별자, tool 이름, 기술/고유 term, 인용문, 표준 문구, 외부 계약은 원형을 유지한다.
@@ -42,3 +43,4 @@ targets: ["*"]
 ## References
 
 - [Token Efficiency](references/token-efficiency.md) LLM 소비용으로 token cost를 줄일 때 적용한다.
+- [Korean](references/korean.md) 한국어 기술 문서·지침을 작성하거나 다듬을 때 적용한다.
