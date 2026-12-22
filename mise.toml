@@ -14,6 +14,7 @@ rumdl = "latest"
 "npm:rulesync" = "latest"
 lefthook = "latest"
 tombi = "latest"
+shellcheck = "latest"
 
 [tasks.setup]
 description = "Set up the development environment and Git hooks"

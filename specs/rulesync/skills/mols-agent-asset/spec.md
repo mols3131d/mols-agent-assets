@@ -4,10 +4,24 @@
 
 ## Acceptance Examples
 
-- Skill 신규 설계 (`Given` 분기 없는 단일 절차 스킬 설계 요청, 개발 문서 미요청): `When` `SKILL.md` + `references/skill.md`만 읽는다 → `Then` `Given/When/Then` 적용·반례로 검증된 `Flat Playbook` 단일 `SKILL.md`만 생성하고 개발 문서는 만들지 않는다.
-- 개발 문서 없는 외부 자산 리뷰 (`Given` `specs/`가 없는 제3자 외부 Skill의 읽기 전용 리뷰 요청): `When` `SKILL.md` + `references/review.md` + `references/skill.md`만 로드하고 `dev-docs.md`는 skip → `Then` 자산 목적에서 도출한 구체 사례 대입과 보편 계약 기준으로만 `Confirmed` / `Supported` / `Hypothesis`를 구분해 보고하고 내부 STL/`Flat` 관행 강제나 개선 제안 없이 종료한다.
-- 개발 문서 포함 자산 리뷰 (`Given` `prd.md`에 구현 절차가 혼입되고 자산과 드리프트된 내부 자산 리뷰 요청): `When` `review.md` Step 2에서 `references/dev-docs.md`를 추가 로드해 문서 자체 결함과 자산 정합성을 함께 평가하고 유효한 수용 사례를 Step 3 추적에 재사용 → `Then` 개발 문서 결함과 자산 결함을 구분해 `Confirmed`로 보고한다.
-- 비목표 제외 반례 (`Given` 일반 README 문장만 STL로 다듬거나 단일 `description` 글자 수만 검증하는 요청): `When` `SKILL.md` `Boundaries`의 제외 경계 확인 → `Then` `mols-agent-asset` 범위를 넘기지 않고 전문 스킬(`mols-stl`, `mols-blurb`) 영역으로 구분한다.
+### Design
+
+- **단순 Skill 작성** — 개발 문서를 운영하지 않는 저장소에서 분기 없는 절차를 요청하면 사례 쌍만 정하고 `Flat` 형태의 `SKILL.md`만 만든다.
+- **복합 Skill 작성** — 개발 문서 정책이나 지정된 임시 경로가 없고 `.local/`이 Git에서 무시되면 `.local/<asset-name>/eval.yaml`에 계약을 정리한다. 무시되지 않으면 설정을 바꾸지 않고 허용된 다른 임시 경로나 답변을 쓴다.
+- **설계안만 요청** — 파일 저장 요청이 없으면 복합 자산도 계약·행동 설계, 유형 배분, 경계, 대안과 미결 사항을 답변에만 담는다. 임시 파일도 만들지 않는다.
+- **분기별 로드** — 정상 분기에서만 템플릿을 읽고 전제 누락 시 즉시 멈추는 Skill이라면 정상 사례의 `load`와 중단 사례의 `skip`에 해당 경로가 있어야 한다.
+
+### Review
+
+- **외부 자산** — 대응 문서도 문서 의무도 없으면 `dev-docs.md`를 건너뛴다. 내부 문체·구조 관행을 강제하지 않는다. 필수 문서만 빠졌다면 정책을 근거로 누락을 보고한다.
+- **문서 단독 리뷰** — 설계 문서를 검토할 때 문서 자체의 모순과 자산과의 불일치를 구분한다. 외부 실행 설정의 `providers`나 자체 메타데이터만으로 결함을 판정하지 않는다.
+- **불확실한 결과** — 기존 Eval이 가설을 입증하거나 반증하지 못하면 근거에 맞는 등급을 유지하고 검증 한계를 밝힌다.
+
+### Refinement and Restructuring
+
+- **다듬기** — 지침과 `description`을 다듬을 때 규칙 충돌이나 불필요한 경유 링크를 발견해도 동의 없이 우선순위나 링크를 바꾸지 않는다. 편집 마무리 중이라면 남은 문제로 보고한다.
+- **재구조화** — 동작을 보존하며 섹션을 하위 파일로 옮길 때는 `transformation.md`를 건너뛴다. 이동 전후 같은 사례로 호출 경로와 필요한 지침의 로드 시점을 대조한다.
+- **제외** — 일반 문장이나 지침의 표현만 단순화하거나 `description` 길이만 검사하면 각각 `mols-stl`, `mols-blurb` 영역으로 구분한다.
 
 ### Transformation
 
@@ -21,38 +35,46 @@
 
 ## Behavior Flow
 
-`SKILL.md`에서 요청한 결과와 대상 유형에 따라 필요한 자료만 선택한다. 유형 전환 시 양쪽 유형의 기준을 적용한다.
+[진입 문서](../../../../src/rulesync/skills/mols-agent-asset/SKILL.md)에서 요청한 결과와 대상 유형으로 자료를 선택한다. 편집을 이어서 수행하면 최초 플레이북이 최종 검증을 맡는다.
 
 ```mermaid
 flowchart TD
-    A["에이전트 자산 요청 (SKILL.md 공통 원칙·유형 표 로드)"] --> B{"요청 행동이 무엇인가?"}
-    B -- "읽기 전용 리뷰" --> R1["references/review.md + 대상 유형 reference만 선택 로드"]
-    R1 --> R2{"대응 개발 문서가 존재하는가?"}
-    R2 -- 예 --> R3["references/dev-docs.md 로드 (문서 결함 평가 + 정합성 대조 + 수용 사례 재사용)"]
-    R2 -- 아니오 --> R4["dev-docs.md skip + 자산 목적에서 구체 사례(Given/When/Then) 도출"]
-    R3 --> R5["Confirmed / Supported / Hypothesis 판정 후 편집·제안 없이 보고"]
-    R4 --> R5
-    B -- "기존 자산 개편" --> T["transformation.md + 관련 유형 자료로 변경 효과와 보존할 동작 판단"]
-    T --> U{"실행을 요청했고 적합한 변경안이 있는가?"}
-    U -- 아니오 --> V["근거·권장안·제약 보고"]
-    U -- 예 --> W["정본과 참조 갱신 후 동일 사례·반례로 전후 결과 비교"]
-    B -- "신규 설계·작성" --> C{"기계적 harness로 해결 가능한가?"}
-    C -- 예 --> Z1["linter / CI / hook / runtime 권한 / scripts로 위임 후 종료"]
-    C -- 아니오 --> D["대상 유형 reference 로드 + 구체 사례·반례(Given/When/Then) 먼저 정의"]
-    D --> E["과적합 없는 최소 일반 규칙 작성 (개발 문서 필요 시에만 dev-docs.md + templates/ 로드)"]
+    A{"요청한 결과"} -->|읽기 전용 리뷰| R["필수 문서 누락 확인 · 대응 문서와 자산 대조"]
+    R --> R1["근거별 판정과 한계 보고"]
+    A -->|신규 설계·작성| D{"기존 수단으로 해결 가능한가?"}
+    D -->|기계적 수단| Z["해당 수단에 위임"]
+    D -->|기존 자산| T["개편 방식과 호출자 영향 판단"]
+    D -->|아니오| C["행동 계약과 유형·구조 설계"]
+    A -->|개편| T
+    C --> G{"구현 또는 변경 요청과 타당한 방안이 있는가?"}
+    T --> G
+    G -->|아니오| H["판단 근거와 대안 보고"]
+    G -->|예| E["정본과 참조 갱신"]
+    A -->|재구조화| S["섹션·하위 자료 재배치와 참조 갱신"]
+    E --> F{"다듬기가 필요한가?"}
+    S --> F
+    A -->|다듬기| P["동작·구조·링크를 보존하며 표현 정리"]
+    F -->|예| P
+    F -->|아니오| V["최종본 검증과 사례 대조"]
+    P --> V
 ```
 
 ## Structure and Boundaries
 
 | File / Sibling | Role | Load Timing |
 | --- | --- | --- |
-| `SKILL.md` | 유형 선택 표, 공통 원칙(SBE/BDD + STL + 기계 위임), 공통 경계, `References` 라우터 | `mols-agent-asset` 선택 시 상시 |
-| `references/rule.md` | 전역·`glob` Rule의 적용·반례 도출, 범위 배치, 4단계 안전 중복 정리 플레이북 | Rule 설계·개편·리뷰 시에만 |
-| `references/skill.md` | 독립 선택과 내부 분기 판단, 사례 쌍 도출, 구조 선택, 패키징, 실패 사례 기반 교정 | Skill 설계·개편·리뷰 시에만 |
-| `references/subagent.md` | Subagent 격리 정당성(동일 모델 상속 vs 모델 분리), 위임·반례 도출, 런타임 권한 필드, 최소 인계, 조정 플레이북 | Subagent 설계·개편·리뷰 시에만 |
-| `references/transformation.md` | 개편 방식 선택, 호출자 영향과 전후 동작 비교 | 기존 자산의 개편 방안 판단·실행 시에만 |
-| `references/review.md` | `Confirmed` / `Supported` / `Hypothesis` 3단계 판정, 구체 사례 대입 및 단건 가설 루프 기반 읽기 전용 리뷰 플레이북 | 읽기 전용 리뷰 시에만 |
-| `references/dev-docs.md` | 선택적 개발 문서(`prd.md`, `spec.md`) 작성 기준, `templates/` 연결, 개발 문서 자체 결함 및 정합성 평가 기준 | 개발 문서 작성 또는 개발 문서가 존재하는 리뷰 시에만 |
-| `templates/prd.md` / `spec.md` | 선택적 패키지 외부 개발 문서 템플릿 (`spec.md`에 공유 `Acceptance Examples` 포함, `prd.md`만으로 자명하면 `spec.md` 생략) | `dev-docs.md`를 통해 개발 문서 작성 시에만 |
-| `mols-blurb`, `mols-stl` 및 같은 역할의 자료·도구 | 탐색·라우팅 문구 작성·길이 검증 / 범용 문장·어휘 단문화·토큰 효율 | 해당 전문 작업 단독 수행 시 또는 [Supporting Resources](../../../../src/rulesync/skills/mols-agent-asset/SKILL.md#supporting-resources) 조건에 해당할 때 |
-| `mols-documentation` / `mols-documentation-template` | 일반 사람 대상 문서 거시 구조 설계 / 범용 재사용 문서 템플릿 설계 | 일반 문서·템플릿 작업 시 |
+| `SKILL.md` | 유형 선택, 공통 원칙·경계, 편집 검증, 자료 선택 | 자산 작업 진입 시 |
+| `references/rule.md` | 적용 범위와 예외, 중복 정리 | Rule 설계·작성·개편·재구조화·리뷰 |
+| `references/skill.md` | 선택·분기, 구조, 패키징, 교정 | Skill 설계·작성·개편·재구조화·리뷰 |
+| `references/subagent.md` | 격리·권한, 인계, 병렬 조정 | Subagent 설계·작성·개편·재구조화·리뷰 |
+| `references/playbooks/design.md` | 행동 계약과 책임 배분, 설계 전용 종료 조건 | 신규 설계·작성 |
+| `references/playbooks/transformation.md` | 개편 방식, 호출자 영향, 전후 동작 | 개편 판단·실행 |
+| `references/playbooks/restructuring.md` | 섹션·계층, 진입점·하위 자료 배치 | 동작을 보존하는 구조 변경 |
+| `references/playbooks/refinement.md` | 문장·선택 문구·가독성·비용 | 단독 또는 편집 후 다듬기 |
+| `references/playbooks/review.md` | 사례 추적과 근거별 판정 | 읽기 전용 리뷰 |
+| `references/dev-docs.md` | 문서 정책, 임시 경로, 기본 양식, 정합성 | 정책 판단, 문서 작성·갱신·리뷰, 대응 문서 대조 |
+| `templates/eval.yaml` | Promptfoo 스키마를 따르는 Skill 계약·행동 설계 문서. 고정 디렉터리 없음 | 기본 양식으로 Skill 계약 작성 |
+| `templates/prd.md` | 요구·결정 문서 | 기본 양식으로 요구 정리 |
+| `mols-stl`, `mols-blurb` | 지침 문장·용어, 선택 문구·길이 | [Supporting Resources](../../../../src/rulesync/skills/mols-agent-asset/SKILL.md#supporting-resources) 기준에 따라 해당 항목 편집 |
+| `caveman-compress` | 승인된 전보체 압축 | 다듬기의 토큰 절감 조건을 충족할 때만 |
+| `mols-documentation`, `mols-documentation-template` | 사람 대상 문서 구조, 재사용 문서 템플릿 | 일반 문서·템플릿 작업 |
