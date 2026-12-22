@@ -11,13 +11,17 @@ metadata:
   version: "<Optional: Omit by default; if needed, prefer CalVer YYYY-MM-MICRO and use SemVer only when better suited; do not bump on minor commits>"
 ---
 
-< Complex Skill 템플릿. 실행 중 대상·행동·상태에 따라 맥락이나 행동이 달라질 때(Router 또는 Branching Playbook) 사용한다. 사용하지 않는 선택 frontmatter 필드는 제거하고, 대상 프로바이더 확장 필드가 필요하면 공식 스키마에 따라 추가한다. 완성 시 이 안내와 사용하지 않는 선택 섹션, 모든 < ... > 안내를 제거한다. >
+< Complex Skill 템플릿. 실행 중 대상·행동·상태에 따라 맥락이나 행동이 달라질 때(Router 또는 Branching Playbook) 사용한다. 아래 섹션 구성은 참고용이며 강제하지 않는다. 스킬 목적에 필요한 섹션만 남기고 불필요한 섹션은 생략하거나 자유롭게 재구성한다. 사용하지 않는 선택 frontmatter 필드는 제거하고, 대상 프로바이더 확장 필드가 필요하면 공식 스키마에 따라 추가한다. 완성 시 이 안내와 모든 < ... > 안내를 제거한다. >
 
 ## Scope
+
+< Optional: 모든 분기에 공통 적용되는 대상·사전 조건·허용 범위를 별도로 명시해야 할 때만 둔다. 없으면 생략한다. >
 
 - < 모든 분기에 공통으로 적용되는 대상, 사전 조건, 허용 범위 >
 
 ## Out of Scope
+
+< Optional: 모든 분기에 공통 적용되는 제외·금지·안전 경계를 별도로 분리해야 할 때만 둔다. 없으면 생략한다. >
 
 - < 적용 제외 대상과 인접 자산·기계적 수단에 넘길 경계 >
 - < 모든 분기에 공통 적용되는 금지 행동, 권한·안전 경계, 전제 누락·모호함 시 보류·에스컬레이션 조건 >
