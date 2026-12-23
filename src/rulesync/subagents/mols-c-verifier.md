@@ -67,5 +67,5 @@ copilot:
 
 | Condition | Target |
 | --- | --- |
-| 대량 코드베이스 탐색이 필요함 | `mols-explorer` |
-| 외부 자료 조사·실증이 필요함 | `mols-researcher` |
+| 대량 코드베이스 탐색이 필요함 | `mols-d-explorer` |
+| 외부 자료 조사·실증이 필요함 | `mols-d-researcher` |

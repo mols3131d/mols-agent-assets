@@ -1,5 +1,5 @@
 ---
-name: mols-researcher
+name: mols-d-researcher
 description: >-
   Perform factual or technical research. Cross-check multiple sources, analyze
   evidence, and run isolated experiments in temporary paths to protect caller

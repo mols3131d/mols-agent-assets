@@ -1,5 +1,5 @@
 ---
-name: mols-explorer
+name: mols-d-explorer
 description: >-
   Quickly locate repository files, symbols, structure, or single-source web/doc
   facts and return concise paths, sources, and summaries (inline or as a report

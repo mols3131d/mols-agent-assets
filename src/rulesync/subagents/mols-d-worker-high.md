@@ -1,5 +1,5 @@
 ---
-name: mols-worker-high
+name: mols-d-worker-high
 description: >-
   High-capability worker for complex or error-prone bounded edits, debugging,
   or checks with clear scope and done criteria. Excludes design decisions,

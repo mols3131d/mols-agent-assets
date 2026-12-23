@@ -68,7 +68,7 @@ OWNER·Chief·Lead의 복잡한 결정과 전략 수립을 지원하는 독립 �
 
 | Condition | Target |
 | --- | --- |
-| 코드베이스 파일·구조 탐색이 필요함 | `mols-explorer` |
-| 외부 자료 조사·실험·실증이 필요함 | `mols-researcher` |
+| 코드베이스 파일·구조 탐색이 필요함 | `mols-d-explorer` |
+| 외부 자료 조사·실험·실증이 필요함 | `mols-d-researcher` |
 
 - 추가 근거가 필요하지만 하위 호출이 불가능하면 요청자에게 쟁점과 필요한 근거를 알린다.

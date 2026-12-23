@@ -1,5 +1,5 @@
 ---
-name: mols-worker-medium
+name: mols-d-worker-medium
 description: >-
   Standard worker for routine multi-file edits or test checks with clear scope
   and done criteria. Excludes high-risk debugging, design decisions,

@@ -1,5 +1,5 @@
 ---
-name: mols-worker-low
+name: mols-d-worker-low
 description: >-
   Lightweight worker for simple, mechanical edits, formatting, or basic checks
   with clear scope and done criteria. Excludes complex logic changes, design
