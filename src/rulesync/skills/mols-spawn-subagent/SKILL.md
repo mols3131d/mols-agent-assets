@@ -2,37 +2,41 @@
 name: mols-spawn-subagent
 description: >-
   Load before spawning, delegating to, or reusing a subagent or independent
-  agent session. Decides whether to spawn, selects Native vs Independent mode
-  by host capability and agent class, and guides execution. Excludes standalone
-  work without subagent calls or designing new subagent definitions.
+  agent session. Even without an explicit request to delegate, load when a task
+  risks polluting the main context, calls for independent ownership or review,
+  or would benefit from another agent working in parallel or in the background.
+  Skip requests limited to designing subagents.
 compatibility: Spawning requires authorized runtime delegation tools or independent session tools.
 targets: ["*"]
 ---
 
 ## 1. Spawn Gate
 
-| Condition | Action |
-| --- | --- |
-| OWNER 또는 적용 지침이 호출·독립 검증을 요구함 | `2`로 진행 |
-| 병렬·백그라운드 실행으로 소요 시간을 줄일 수 있음 | `2`로 진행 |
-| 대량 탐색·실험·독립 판단으로 컨텍스트 오염·과잉을 막을 수 있음 | `2`로 진행 |
-| 위 조건에 모두 해당하지 않음 | 호출하지 않고 직접 처리 |
+다음 중 하나에 해당하면 위임 가능 여부와 실행 방식을 확인한다. 해당하지 않으면 직접 처리한다.
 
-## 2. Select Execution Mode
+- OWNER나 적용 지침이 에이전트 호출 또는 독립 검증을 요구한다.
+- 대량 탐색이나 실험의 중간 결과가 주 작업의 맥락을 흐릴 수 있다.
+- 별도 에이전트가 작업을 책임지거나 독립적으로 판단할 필요가 있다.
+- 여러 작업을 병렬로 처리해 시간을 줄이거나, 오래 걸리는 작업을 백그라운드에 맡겨 다른 작업을 이어갈 수 있다.
 
-클래스는 대상 이름의 `mols-<a|b|c|d>-<name>` 표기로만 판별한다.
+## 2. Delegation and Execution Mode
 
-| 대상 | 호출 방식 |
-| --- | --- |
-| 클래스 표기 없음 | 클래스 규칙을 건너뛰고 네이티브 자산의 필드와 런타임 기본값에 따라 호출 가능 여부와 실행 방식을 결정한다. |
-| `mols-a-…` (Chief) | OWNER만 선택할 수 있다. 서브에이전트로 호출하지 않는다. |
-| `mols-b-…` (Lead) | `Independent` 우선, `Native` 차선 |
-| `mols-c-…` (Branch) | `Native` 우선, `Independent` 차선 |
-| `mols-d-…` (Leaf) | `Native` 전용. 하위 에이전트를 호출할 수 없다. |
+호출자와 대상의 클래스는 각 이름의 `mols-<a|b|c|d>-<name>` 표기로만 판별한다.
+
+- 양쪽 모두 클래스가 있을 때만 호출자 행의 위임 대상 제한을 적용한다.
+- 클래스 표기가 없는 자산의 호출 가능 여부와 실행 방식은 네이티브 필드와 런타임 기본값을 따른다.
+- 상대의 클래스 유무와 관계없이 `A`는 OWNER만 선택할 수 있고 `D`는 하위 위임을 할 수 없다.
+
+| 클래스 | 위임 대상 | 호출될 때의 실행 방식 |
+| --- | --- | --- |
+| A (Chief) | B, C, D | OWNER 직접 선택 |
+| B (Lead) | C, D | `Independent` 우선 |
+| C (Branch) | D | `Native` 우선 |
+| D (Leaf) | 없음 | `Native` 전용 |
 
 ### Session Capabilities
 
-`B`와 `C`는 현재 프로바이더에서 각 방식이 역할과 작업에 필요한 기능을 지원하는지 확인한다. 백그라운드 실행, 대화 종료 후 세션 유지, 같은 세션 재호출, 하위 위임은 각각 구분한다. Lead에게 위임하려면 세션 유지·재호출·하위 위임이 필요하다.
+호출 대상이 `B`나 `C`이면 각 방식이 역할과 작업에 필요한 기능을 지원하는지 확인한다. 백그라운드 실행, 대화 종료 후 세션 유지, 같은 세션 재호출, 하위 위임은 각각 구분한다. `B`에는 세션 유지·재호출·하위 위임이 모두 필요하다.
 
 지원 여부는 현재 세션의 도구·환경 변수·명시된 컨텍스트로 판단한다. 호출 도구의 존재만으로 개별 기능을 추정하거나 CLI·스킬 설치 여부로 호스트를 추정하지 않는다.
 

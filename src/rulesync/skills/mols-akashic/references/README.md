@@ -2,7 +2,7 @@
 
 ## Agents
 
-- [Agent Classes](agents/agent-classes.md) — 역할별 위임 범위와 세션 조건
+- [Agent Classes](agents/agent-classes.md) — 클래스별 책임과 세션 선호
 - [GPPC](agents/gppc.md) — 지침의 목적·원칙·패턴·계약 구분
 
 ## Repository
