@@ -1,6 +1,6 @@
 # mols-agent-assets
 
-AI Agent Asset과 재사용 가능한 설계·운용 지식을 관리하는 개인 라이브러리입니다. 다른 프로젝트는 필요한 자산과 지식을 선택해 사용합니다.
+Agent Asset을 관리하는 개인 저장소.
 
 ## 시작하기
 
@@ -14,4 +14,5 @@ AI Agent Asset과 재사용 가능한 설계·운용 지식을 관리하는 개�
 | 경로 | 내용 |
 | --- | --- |
 | [`src/`](src/) | 재사용 Agent Asset의 작성 원본 |
-| [`catalog/`](catalog/) | 재사용 패턴·템플릿 |
+| [`mols-akashic`](src/rulesync/skills/mols-akashic/SKILL.md) | 에이전트와 공유하는 지식과 관행 |
+| [`catalog/`](catalog/) | 재사용 템플릿 |
