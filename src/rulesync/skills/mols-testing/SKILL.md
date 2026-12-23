@@ -1,10 +1,10 @@
 ---
 name: mols-testing
 description: >-
-  Selecting software test levels and designing, implementing, or verifying
-  unit, component-integration, system, system-integration, or acceptance tests.
-  Not for product defect fixes, mechanical architecture harnesses, general code
-  review, or agent asset evaluation.
+  Select software test levels or design, implement, and verify tests.
+  Covers unit, component integration, system, system integration, and acceptance
+  testing. Excludes product defect fixes, mechanical architecture harnesses,
+  general code review, and agent asset evaluation.
 targets: ["*"]
 ---
 
@@ -54,8 +54,12 @@ targets: ["*"]
 - 고정된 level 순서 대신 위험, 추가 검증 가치, 선행 조건, cost를 기준으로 구현 순서를 정한다.
 - 버그 수정은 결함 재현에, 리팩토링은 기존 동작 보존에 집중한다.
 - 기존 test runner, 실행 entry point, 선택 기능, fixture를 활용하고 필요한 최소 실행 기반만 확보한다.
+- 검증할 동작별로 test를 나눈다. test 이름에 동작과 조건을 명시한다.
 - 공통 fixture와 유틸리티는 실제 재사용 필요가 확인될 때만 구성한다.
-- status·시간·난수·동시성·환경을 필요한 만큼 통제하고 검증할 동작이 드러나는 단위로 test를 구성한다.
+- 각 test에서 입력, 실행할 동작과 기대 결과를 함께 보여 준다.
+- 공통 fixture를 사용해도 결과를 좌우하는 전제는 각 test에 명시한다.
+- assertion이 실패하면 메시지에서 해당 사례와 위반한 계약을 식별할 수 있게 한다.
+- status·시간·난수·동시성·환경을 필요한 만큼 통제한다.
 - 작은 단위로 test를 추가하며 안전한 범위에서 관련 test를 실행해 피드백을 얻는다.
 - test가 획득한 리소스는 실패 시에도 기존 생명주기 기능으로 정리하되, test가 소유하거나 정리 권한을 가진 리소스만 정리한다.
 - 실행 조건(cost, 자원, 외부 network 의존)이 다른 test는 level과 독립적으로 기존 tag·marker·group으로 구분하고 조건이 겹치면 함께 표시한다.

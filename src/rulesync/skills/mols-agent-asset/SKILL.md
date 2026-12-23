@@ -1,17 +1,11 @@
 ---
 name: mols-agent-asset
 description: >-
-  Design, author, revise, refine, or review agent Rules, Skills, and Subagents
-  when shaping asset types, behavior contracts, structure, instruction quality,
-  or role fitness (and paired specs). Skip trivial or mechanical edits, using,
+  Design, author, revise, refine, or review agent Rules, Skills, and Subagents.
+  Covers asset types, behavior contracts, structure, instruction quality,
+  role fitness, and paired specs. Skip trivial or mechanical edits, using,
   configuring, or syncing existing assets, harnesses, standalone prose or blurb
   edits, general docs or templates, and standalone eval suites.
-compatibility: >-
-  Optionally references mols-stl, mols-blurb, mols-documentation,
-  mols-mermaid-diagram, mols-mermaid-chart, and caveman-compress when
-  available; none are required. Uses mols-mermaid-diagram and
-  mols-mermaid-chart only when diagrams or charts are needed, and
-  caveman-compress only on explicit request for aggressive compression.
 targets: ["*"]
 ---
 
@@ -66,13 +60,10 @@ targets: ["*"]
 
 ## References
 
-현재 작업과 대상 유형에 해당하는 자료만 읽고 나머지는 건너뛴다. 유형을 전환할 때는 양쪽 기준을 적용한다. 다듬기나 문서 자체 검토만 할 때는 유형별 자료를 생략한다.
+설계·작성·개편·재구조화·리뷰에서는 대상 유형에 따라 [Rule](references/rule.md), [Skill](references/skill.md), [Subagent](references/subagent.md) 중 해당 기준을 읽는다. 유형을 전환하면 양쪽 기준을 적용한다. 다듬기나 문서 자체 검토만 할 때는 유형별 자료를 생략한다.
 
 | Reference | Load When |
 | --- | --- |
-| [Rule](references/rule.md) | Rule 설계·작성·개편·재구조화·리뷰 |
-| [Skill](references/skill.md) | Skill 설계·작성·개편·재구조화·리뷰 |
-| [Subagent](references/subagent.md) | Subagent 설계·작성·개편·재구조화·리뷰 |
 | [Design](references/playbooks/design.md) | 신규 자산 설계 또는 작성 |
 | [Transformation](references/playbooks/transformation.md) | 기존 자산의 통합·분리·유형 전환·폐기·범위 변경이나 오동작 교정 판단·실행 |
 | [Restructuring](references/playbooks/restructuring.md) | 동작·범위·유형을 유지하며 섹션·계층·하위 파일·링크 재배치 |
