@@ -1,10 +1,10 @@
 ---
 name: mols-code-review-response
 description: >-
-  Respond to code review findings as the author. Verify each claim.
-  Decide whether and how to act. Apply only authorized changes.
-  Use Verify and Decide when synthesizing independent code reviews.
-  Skip this skill for individual reviews and reviewer-side fix checks.
+  Evaluate code review findings for acceptance or respond as the author.
+  Use for deciding whether and how to act on feedback, including after
+  independent reviews. Excludes conducting reviews, synthesizing reports,
+  and checking fixes as a reviewer.
 targets:
   - claudecode
   - codexcli
@@ -17,7 +17,11 @@ targets:
 
 # Responding to Code Review Findings
 
-리뷰 의견에 동의하거나 수정을 약속하기 전에 리뷰어의 주장과 자신의 판단을 같은 기준으로 검증하라.
+리뷰어의 주장과 자신의 판단을 같은 기준으로 검증하라. 중간 결과만 받았다면 단일 리뷰는 해당 리뷰가 끝날 때까지, 여러 리뷰는 최종 종합을 받을 때까지 수용 판단과 작성자 대응을 보류하라.
+
+- 리뷰 종합 중 이견 검증을 맡으면 `Verify`만 수행하고 근거를 전달하라.
+- 수용 판단만 맡으면 `Verify`와 `Decide`를 수행하라. 판단과 근거를 원래 지적에 연결해 전달하고 종료하라.
+- 작성자 대응까지 요청받으면 허용된 범위에서 `Apply`와 `Report`를 이어서 수행하라.
 
 ## Verify
 
