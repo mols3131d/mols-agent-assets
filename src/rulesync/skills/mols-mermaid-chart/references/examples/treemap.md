@@ -1,6 +1,6 @@
 # Treemap
 
-계층별 category의 크기와 구성 비율을 함께 보여줄 때 `treemap-beta`를 사용한다. 음수 값이나 깊은 계층에는 사용하지 않는다.
+계층별 category 크기와 구성 비율 표시 시 `treemap-beta` 사용. 음수 값이나 깊은 계층에는 사용 금지.
 
 ## Basic: Flat Categories
 
@@ -15,7 +15,7 @@ treemap-beta
 
 ## Advanced: Nested Hierarchy
 
-parent는 값 없이 선언하고 leaf에 동일한 단위의 값을 둔다. hierarchy는 indentation으로 표현한다.
+parent는 값 없이 선언하고 leaf에 같은 단위 값 배치. hierarchy는 indentation으로 표현.
 
 ```mermaid
 treemap-beta
@@ -33,13 +33,13 @@ treemap-beta
 
 ## Improvement: Limit Depth And Label Length
 
-- 모든 leaf value는 같은 단위와 기준 시점을 사용한다.
-- 깊은 hierarchy는 overview와 detail treemap으로 분리한다.
-- 정확한 순위가 중요하면 bar chart나 table을 사용한다.
+- 모든 leaf value에 같은 단위와 기준 시점 사용.
+- 깊은 hierarchy는 overview와 detail treemap으로 분리.
+- 정확한 순위 중요 시 bar chart나 table 사용.
 
 ## Intermediate: Value Formatting
 
-값이 비율이나 소수인 경우 renderer가 지원하는 value format을 사용하되 source precision보다 더 정밀하게 표시하지 않는다.
+비율이나 소수는 renderer가 지원하는 value format 사용. source precision보다 정밀하게 표시 금지.
 
 ```mermaid
 ---
@@ -57,4 +57,4 @@ treemap-beta
         "Metadata" : 7.5
 ```
 
-formatting은 display만 바꾸며 source value와 단위를 바꾸지 않는다. target renderer가 option을 지원하지 않으면 label이나 companion table에 단위를 적는다.
+formatting은 display만 변경. source value와 단위 유지. target renderer가 option 미지원 시 label이나 companion table에 단위 명시.

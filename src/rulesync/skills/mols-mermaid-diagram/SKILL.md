@@ -21,41 +21,41 @@ targets:
 
 ## Purpose
 
-Mermaid로 **관계·절차·책임·상태·시간·구조를 빠르고 쉽게 읽을 수 있는 diagram-as-code**를 생성하거나 개선한다.
+Mermaid로 **관계·절차·책임·상태·시간·구조를 빠르고 쉽게 읽는 diagram-as-code**를 생성·개선한다.
 
 ## References
 
-현재 Mermaid syntax, type·feature 지원 여부와 version semantics는 **실제 target renderer와 Mermaid 공식 문서**가 소유한다. 이 Skill의 reference와 example은 type 선택, 의미 보존, portability와 local design pattern을 보조하며 최신 Mermaid 문법 catalog의 정본이 아니다.
+현재 Mermaid syntax, type·feature 지원 여부, version semantics는 **실제 target renderer와 Mermaid 공식 문서**를 따른다. 이 Skill의 reference와 example은 type 선택, 의미 보존, portability, local design pattern을 보조하며 최신 Mermaid 문법 catalog의 정본은 아니다.
 
-- 새 diagram을 만들거나 type·구조를 바꿀 때 [Mermaid Diagram Reference](references/mermaid-diagrams.md)를 읽는다.
-- theme, 강조 또는 기존 diagram의 visual language를 다룰 때만 [Style Policy](references/style-policy.md)를 읽는다.
-- 문법 예제가 필요하면 [Examples](references/examples/README.md)에서 선택한 type의 문서만 읽는다.
-- render, export, syntax error, compatibility 또는 renderer trust boundary를 확인할 때 [Verification](references/mermaid-verification.md)을 읽는다.
+- diagram 생성 또는 type·구조 변경 시 [Mermaid Diagram Reference](references/mermaid-diagrams.md)를 읽는다.
+- theme, 강조, 기존 diagram의 visual language를 다룰 때만 [Style Policy](references/style-policy.md)를 읽는다.
+- 문법 예제 필요 시 [Examples](references/examples/README.md)에서 선택한 type 문서만 읽는다.
+- render, export, syntax error, compatibility, renderer trust boundary 확인 시 [Verification](references/mermaid-verification.md)을 읽는다.
 
 ## Workflow
 
-1. 독자가 diagram으로 답해야 하는 질문을 한 문장으로 정의한다.
+1. 독자가 diagram으로 답할 질문을 한 문장으로 정의한다.
 2. 중심 구조에 가장 직접적인 type을 고르고, portability나 최신 기능이 중요하면 target renderer 지원을 확인한다.
-3. source가 뒷받침하는 핵심 entity, participant, state, boundary와 relationship만 먼저 작성한다.
-4. 새 diagram 또는 구조 재설계는 width:height가 약 3:4인 portrait reading viewport에서 읽는 환경을 기본으로 한다. Vertical scroll은 허용하고, peer group을 하나의 긴 수평 흐름으로 이어 붙이기보다 group 단위로 세로로 쌓되 내부 flow direction은 정보 구조에 맞게 유지한다.
-5. 하나의 diagram에는 하나의 핵심 질문만 두고, 복잡하면 overview와 detail로 분리한다.
-6. inline Markdown, `.mmd` 또는 rendered artifact 중 필요한 output만 만든다.
-7. 필요한 수준까지 검증하고 renderer 제약, fallback 또는 검증하지 못한 부분을 보고한다.
+3. source가 뒷받침하는 핵심 entity, participant, state, boundary, relationship만 먼저 작성한다.
+4. diagram 생성·구조 재설계 시 width:height 약 3:4인 portrait reading viewport를 기본으로 한다. Vertical scroll을 허용하고, peer group은 긴 수평 연결보다 세로 배치를 우선하되 내부 flow direction은 정보 구조에 맞게 유지한다.
+5. diagram당 핵심 질문 하나만 두고, 복잡하면 overview와 detail로 분리한다.
+6. inline Markdown, `.mmd`, rendered artifact 중 필요한 output만 만든다.
+7. 필요한 만큼 검증하고 renderer 제약, fallback, 미검증 부분을 보고한다.
 
 ## Semantic Fidelity
 
-- source에 없는 relationship, direction, order, ownership, cardinality, state, dependency 또는 causal claim을 사실처럼 추가하지 않는다.
-- layout과 grouping은 readability를 위해 조정할 수 있지만 새로운 domain fact를 암시해서는 안 된다.
-- 요청상 추론이 필요하면 diagram의 source fact와 구분되도록 label 또는 주변 설명에서 assumption·inference임을 드러낸다.
-- 모호함을 보기 좋은 edge나 state로 메우지 않는다. 생략, 중립적 표현 또는 명시적 불확실성을 우선한다.
+- source에 없는 relationship, direction, order, ownership, cardinality, state, dependency, causal claim을 사실처럼 추가하지 않는다.
+- readability를 위해 layout과 grouping을 조정해도 새 domain fact를 암시하지 않는다.
+- 요청상 추론이 필요하면 label이나 주변 설명에 assumption·inference를 명시해 diagram의 source fact와 구분한다.
+- 모호함을 보기 좋은 edge나 state로 메우지 않는다. 생략, 중립적 표현, 불확실성 명시를 우선한다.
 
 ## Editing Rules
 
-- 기존 diagram은 요청 범위만 수정하고 direction, grouping, naming, theme과 visual language를 불필요하게 바꾸지 않는다.
-- 정보 구조에 맞는 type을 사용하고 익숙하다는 이유로 모든 내용을 flowchart로 만들지 않는다.
-- node, edge와 boundary는 독립적인 semantic information을 가져야 한다. 반복 unit의 **identity, responsibility, ownership, state, provenance, boundary와 relationship이 모두 별도 의미를 갖지 않을 때만** 병합을 검토한다.
-- 구조를 크게 단순화할 때 relationship, order, guard, cardinality와 boundary를 보존하고, 해석에 영향을 주는 merge·collapse·drop은 결과와 함께 짧게 보고한다.
-- layout position만으로 relationship, order 또는 ownership을 암시하지 않는다. Renderer가 배치를 바꿔도 핵심 의미가 남아야 한다.
-- 의미 없는 node, edge, subgraph와 style을 추가하지 않는다.
-- 관계를 색상만으로 표현하지 않고 label, shape, position 또는 line style을 함께 사용한다.
-- 복잡도를 style로 덮지 말고 diagram을 분리하거나 더 단순한 표현으로 전환한다.
+- 기존 diagram은 요청 범위만 수정하고 direction, grouping, naming, theme, visual language를 불필요하게 바꾸지 않는다.
+- 정보 구조에 맞는 type을 쓰고 익숙하다고 모든 내용을 flowchart로 만들지 않는다.
+- node, edge, boundary는 독립적 semantic information을 가져야 한다. 반복 unit의 **identity, responsibility, ownership, state, provenance, boundary와 relationship이 모두 별도 의미를 갖지 않을 때만** 병합을 검토한다.
+- 구조 대폭 단순화 시 relationship, order, guard, cardinality, boundary를 보존하고 해석에 영향 주는 merge·collapse·drop은 결과와 함께 짧게 보고한다.
+- layout position만으로 relationship, order, ownership을 암시하지 않는다. Renderer가 배치를 바꿔도 핵심 의미를 유지한다.
+- 의미 없는 node, edge, subgraph, style을 추가하지 않는다.
+- 관계 표현 시 색상만 쓰지 말고 label, shape, position 또는 line style을 함께 쓴다.
+- 복잡도를 style로 덮지 말고 diagram을 분리하거나 더 단순한 표현으로 바꾼다.

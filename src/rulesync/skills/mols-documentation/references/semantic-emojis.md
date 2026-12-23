@@ -1,7 +1,7 @@
-- 장식으로 쓰지 않는다.
-- emoji만으로 의미를 전달하지 않는다.
-- 같은 table·list에서 emoji set과 의미 매핑을 유지한다.
-- 의미가 비자명하면 legend를 둔다.
+- 장식으로 쓰지 말 것.
+- emoji만으로 의미 전달하지 말 것.
+- 같은 table·list 내 emoji set과 의미 매핑 유지할 것.
+- 의미 불명확하면 legend 둘 것.
 
 ## Symbols
 

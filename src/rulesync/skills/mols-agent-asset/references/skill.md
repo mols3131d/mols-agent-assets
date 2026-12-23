@@ -1,75 +1,36 @@
-# Skill Design
+# Skill Criteria
 
-## Steps
+## Selection
 
-### 1. Examples
+- 호출자는 요청과 `description`만으로 인접 Skill 선택·제외를 구분할 수 있어야 함.
+- 독립 호출이 필요하고 진입 전 구분 가능한 책임만 별도 Skill로 나눔. 진입 후 결정할 작업은 내부 분기로 두고 필요시 조합함.
 
-본문을 쓰기 전에 반증 가능한 사례를 정한다(`Given` 요청·상태 → `When` 선택·로드/생략·행동 → `Then` 관측 결과).
+## Structure
 
-| Case | Purpose |
-| --- | --- |
-| `Select` · `Exclude` | `description`의 선택·제외 근거 확보 |
-| `Action` · `Branch` | 정상 실행과 분기별 로드·생략 검증 |
-| `Fallback` · `Stop` | 전제 누락·모호함·중단 경로 검증 |
-
-- 분기나 상호작용이 복잡하면 Mermaid(`flowchart`, `stateDiagram-v2`, `sequenceDiagram`)로 흐름을 먼저 검증한다.
-
-### 2. Selection
-
-| Condition | Placement |
-| --- | --- |
-| 독립 호출이 필요한 책임 | 별도 Skill |
-| 공통 진입점을 선택한 뒤에만 필요한 작업 | 내부 분기(필요한 분기 조합) |
-
-- 별도 Skill로 나누기 전에 요청과 `description`만으로 호출 전 구분이 가능한지 확인한다.
-
-### 3. Shape
-
-사례의 분기를 처리할 수 있는 가장 단순한 구조를 고른다.
-
-| Shape | When to Use | Layout |
+| Structure | When to Use | `SKILL.md` |
 | --- | --- | --- |
-| `Flat` | 분기 없는 원칙·기준·문체 주입 또는 단일 목적 절차·반복 판단 | 단일 `SKILL.md` (목록 또는 순차 단계, 생략·종료 조건, 경계) |
-| `Complex` | 실행 중 대상·행동·상태에 따라 맥락·행동 분기 | `Complex Skills` 기준 적용 |
+| `Flat` | 분기 없는 원칙·문체 또는 단일 절차 | 원칙은 목록으로, 절차는 종료 조건과 함께 한 파일에 적음. |
+| `Complex` · `Router` | 작업별로 다른 기준이나 플레이북 선택 | 공통 원칙·경계와 자료 선택 기준을 둠. |
+| `Complex` · `Branching Playbook` | 진행 상태나 조회 결과에 따라 다음 행동 달라짐 | 판단 지점마다 자료 로드 조건, 행동, 종료 조건을 둠. |
 
-### 4. Package
+## Progressive Disclosure
 
-- **Spec & Frontmatter**: `SKILL.md` frontmatter와 패키지 구조는 [Agent Skills Specification](https://agentskills.io/specification)을 기본으로 따른다. 대상 프로바이더가 확장 필드를 요구하거나 지원하면 해당 프로바이더의 공식 스키마에 따라 필요한 필드를 추가로 따른다.
-- **Version**: `metadata.version`은 기본적으로 생략한다. 필요할 때만 CalVer(`YYYY-MM-MICRO`)를 우선 쓰고, SemVer가 더 나은 경우에만 SemVer를 쓴다. 단순 커밋 정도로는 버전을 올리지 않는다.
-- **Triggers**: 스킬 진입 조건만 `description`에 적는다. 진입 후 선택 적용하는 내부 분기와 하위 자료 로드 조건은 본문에만 적는다.
-- **Files & Paths**: 실행에 필요한 파일만 패키지에 두고, 패키지 내부 파일은 상대 경로로 참조한다.
-- **Scripts**: 반복 기계 작업은 대상 환경의 도구로 독립 실행할 수 있는 단일 스크립트로 작성해 `scripts/`에 둔다. 자연어 지침에서 특정 스크립트 실행 도구를 고정하지 않는다.
-- **Dependencies**: 다른 family의 자산에는 의존하지 않는다. 의존을 피하기 어렵다면 외부 의존과 필요한 부분 포함 중 더 단순한 쪽을 고르고, 필수 선행 Skill과 런타임 전제는 `compatibility`에 적는다.
+- 분기별로 필요한 자료와 건너뛸 자료를 구분함. 공통 선택 조건은 상위 섹션에 한 번만 적음.
+- 이름과 상위 문맥만으로 선택하기 어려울 때만 링크나 조회 명령에 조건 또는 하위 주제를 덧붙임.
+- 기준이 안정적이면 `references/` 파일이나 섹션을 연결함. 입력·환경별로 필요한 정보가 다르면 CLI나 필터 스크립트로 해당 부분만 조회함.
+- 자료 확보 실패 가능성이 있고 실패 시 후속 행동이 달라질 때만 대안이나 보류 조건을 적음.
 
-## Complex Skills
+## Packaging
 
-실행 흐름에 맞는 구조를 고른다.
+- Frontmatter와 패키지 구조는 [Agent Skills Specification](https://agentskills.io/specification)을 따름. 확장 필드는 대상 프로바이더 공식 스키마를 따름.
+- `metadata.version`은 기본 생략함. 필요시 CalVer(`YYYY-MM-MICRO`)를 우선하고 SemVer가 더 적합하면 SemVer를 씀. 커밋마다 버전을 올리지 않음.
+- 실행에 쓰는 파일만 포함함. 각 파일은 필요한 분기에서 상대 경로로 연결함.
+- 반복 작업별로 대상 환경에서 독립 실행 가능한 스크립트 하나를 `scripts/`에 둠. 지침에 특정 실행 도구를 고정하지 않음.
+- 다른 자산군 의존은 피함. 불가피하면 외부 참조와 필요 부분 직접 포함 중 더 단순한 쪽을 고름. 필수 선행 Skill과 런타임 전제는 `compatibility`에 적음.
 
-| Pattern | Structure |
-| --- | --- |
-| `Router` | 공통 원칙과 경계만 `SKILL.md`에 두고, 대상 유형·요청 행동에 맞는 플레이북만 `## References`에서 선택 로드 |
-| `Branching Playbook` | `SKILL.md`에 분기 판별, 조건부 로드, 분기별 행동, 종료를 순서대로 적고, 각 분기에서 필요한 자료나 동적 조회만 호출 |
+## Anti-Patterns
 
-### Progressive Disclosure
-
-- 하위 자료를 열기 전에 요청·대상·상태로 분기를 확정한다.
-- 현재 분기 판단에 필요한 맥락만 해당 단계에서 로드한다.
-- 모든 하위 링크와 조회 명령에 진입 조건과 생략 조건을 적는다.
-- 각 분기에 로드한 정보의 용도, 필수 자료 부재 시 대안·보류 조건, 종료 결과를 적는다.
-- 상위 층(`description`, `SKILL.md`)과 하위 층(`references/`)에 같은 내용을 반복하지 않는다.
-- 범위를 좁히지 않는 경유 문서와 연쇄 링크를 제거한다.
-
-### Static vs. Dynamic Loading
-
-| Condition | Method |
-| --- | --- |
-| 분기가 단순하고 기준이 안정적일 때 | 정적 `references/` 파일이나 필요한 섹션만 읽기 |
-| 조건 조합이 많거나 환경·입력·상태에 따라 맥락이 달라질 때 | CLI(`--help`, 상태·스키마·카탈로그 조회)나 필터 스크립트로 필요한 부분만 동적 조회 |
-
-## Diagnosis and Correction
-
-기존 Skill을 교정할 때는 다음 순서로 원인을 좁힌다.
-
-1. 실패한 사례에서 일회성 조건과 계속 적용할 요구를 구분한다.
-2. 요청에서 실제 행동까지 근거를 추적해 기대와 처음 어긋난 지점을 찾는다(`description` 선택·제외 조건, 하위 자료 로드 시점, 분기별 종료 조건 확인).
-3. 올바른 지침이 있는데도 오동작했다면 경고를 추가하기 전에 다른 행동을 유도한 진입점, 기본값, 예제를 고친다.
+- 본문에 숨은 호출 조건이나 `description`에 섞인 내부 분기·자료 로드 조건
+- 하위 내용을 반복하거나 읽을 범위를 좁히지 않는 경유 문서
+- 잘못된 행동을 유도하는 기본값·예시를 그대로 두고 덧붙인 경고
+- 권한 격리 목적의 Skill 분할

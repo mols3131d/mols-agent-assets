@@ -1,6 +1,6 @@
 # Pie Chart
 
-적은 category가 하나의 전체를 어떻게 구성하는지 보여줄 때 `pie`를 사용한다. 정확한 순위나 많은 category에는 bar chart를 우선한다.
+소수 category의 전체 구성 표시엔 `pie` 사용한다. 정확한 순위나 다수 category엔 bar chart 우선한다.
 
 ```mermaid
 pie title Incident outcomes
@@ -11,7 +11,7 @@ pie title Incident outcomes
 
 ## Intermediate: Show Exact Values
 
-slice의 비율뿐 아니라 각 category의 값을 읽어야 하면 `showData`를 사용한다. category가 많아지면 작은 slice를 억지로 추가하지 말고 `Other`로 묶거나 bar chart로 전환한다.
+slice 비율 외 각 category 값도 필요하면 `showData` 사용한다. category 많으면 작은 slice 억지로 추가하지 말고 `Other`로 묶거나 bar chart로 전환한다.
 
 ```mermaid
 pie showData title Incident outcomes
@@ -22,11 +22,11 @@ pie showData title Incident outcomes
 
 ## Improvement: Define The Whole
 
-개선된 pie chart는 모든 slice가 같은 모집단과 기준 시점을 공유하도록 한다. 비율의 합이 전체를 구성하지 않거나 category가 중복되면 pie 대신 table 또는 bar chart를 사용한다.
+모든 slice의 모집단과 기준 시점 통일한다. 비율 합이 전체와 다르거나 category 중복되면 pie 대신 table 또는 bar chart 사용한다.
 
 ## Advanced: Donut, Legend Position And Highlight
 
-Mermaid 11.16.0 이상에서는 pie config로 donut hole, legend 위치와 특정 slice 강조를 지정할 수 있다. active theme은 그대로 유지한다.
+Mermaid 11.16.0 이상에선 pie config로 donut hole, legend 위치, 특정 slice 강조 지정 가능하다. active theme 유지한다.
 
 ```mermaid
 ---
@@ -42,4 +42,4 @@ pie showData title Deployment outcomes
     "Cancelled" : 7
 ```
 
-강조는 분석 질문과 연결될 때만 사용한다. slice가 많거나 정확한 순위가 핵심이면 bar chart로 전환한다.
+분석 질문과 연결될 때만 강조 사용한다. slice 많거나 정확한 순위가 핵심이면 bar chart로 전환한다.

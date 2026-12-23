@@ -8,7 +8,7 @@
 - 언어 특성이 걸린 하네스 설계 (`Given` Rust workspace에서 모듈·crate 접근 경계를 강제할 하네스를 구현 없이 설계해달라는 요청): `When` `SKILL.md` + `references/design.md` + `references/rust.md`만 로드하고 나머지 문서는 skip → `Then` 정본 계약, 가시성·crate·lint·compile-fail 검증 조합, workspace/feature/target 분석 범위, 예외·피드백·검증 기준만 제안하고 구현으로 확대하지 않는다.
 - 정합성 복구 vs 비용 최적화 분기 (`Given` 디렉터리 이동으로 깨진 아키텍처 검사기 복구 요청 vs 중복 검사와 대체된 자연어 지침 정리 요청): `When` 전자는 `references/maintain.md`만, 후자는 `references/optimize.md`만 선택 로드 → `Then` 전자는 계약·예외 약화 없이 정합성만 복구하고, 후자는 보호 효과와 유일한 정본·재생성 안내를 보존한 채 중복·비용만 감축하고 전후 근거를 대조한다.
 - 읽기 전용 하네스 리뷰 (`Given` 기존 또는 제안된 하네스의 실효성·우회·과잉 여부 리뷰 요청): `When` `SKILL.md` + `references/review.md`(및 언어 특성이 판정에 영향을 줄 때만 해당 언어 reference)만 로드 → `Then` 대상을 수정하지 않고 의도된 계약 대비 보호 효과, 작업 부담 변화, 우회·사각지대, 순효용을 평가해 확정 문제와 미검증 위험을 구분해 보고한다.
-- 비목표 제외 반례 (`Given` 자연어 Rule/Skill/Subagent 작성 요청이나 제품 도메인 아키텍처 자체를 새로 결정해달라는 요청): `When` `SKILL.md` `Boundaries`의 제외 경계 확인 → `Then` `mols-harnessing` 범위를 넘기지 않고 전문 스킬(`mols-agent-asset`, `mols-architecture-*`) 영역으로 구분한다.
+- 비목표 제외 반례 (`Given` 자연어 Rule/Skill/Subagent 작성 요청이나 제품 도메인 아키텍처 자체를 새로 결정해달라는 요청): `When` `SKILL.md` `Boundaries`의 제외 경계 확인 → `Then` `mols-harnessing` 범위를 넘기지 않고 전문 스킬(`mols-agent-asset`, `mols-architecture`) 영역으로 구분한다.
 
 ## Behavior Flow
 
@@ -48,4 +48,4 @@ flowchart TD
 | `references/review.md` | 설계안/구현 구분, 보호 효과·우회·작업 부담·과잉 하네싱 읽기 전용 평가 절차 | 변경 없음 | 하네스 리뷰 시에만 |
 | `references/python.md` / `rust.md` | Python·Rust 언어별 정적 분석·가시성·런타임·빌드 범위 고려사항 | 변경 없음 | 해당 언어 특성이 선택·범위에 영향을 줄 때만 |
 | `mols-agent-asset` | 자연어 자산과 기계적 하네스 간 배치 판단, Rule·Skill·Subagent 설계·리뷰 | 해당 스킬 기준 | 자연어 에이전트 자산 작업 시 |
-| `mols-architecture-*` / `mols-testing` / `mols-code-review` | 제품 아키텍처 설계·리팩토링 / 일반 테스트 설계·구현 / 일반 코드 리뷰 | 해당 스킬 기준 | 해당 전문 작업 수행 시 |
+| `mols-architecture` / `mols-test-coding` / `mols-code-review` | 제품 아키텍처 설계·리팩토링 / 테스트 코드 설계·구현·검증 / 일반 코드 리뷰 | 해당 스킬 기준 | 해당 전문 작업 수행 시 |
