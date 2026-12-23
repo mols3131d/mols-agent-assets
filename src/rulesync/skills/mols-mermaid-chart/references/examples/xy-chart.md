@@ -1,6 +1,6 @@
 # XY Chart
 
-category 비교나 ordered trend가 핵심이면 안정화된 `xychart`를 사용한다. `xychart-beta`는 구버전 호환 alias로 남아 있을 수 있으나 새 예제는 `xychart`를 우선한다.
+category 비교나 ordered trend 핵심이면 안정화된 `xychart` 사용한다. `xychart-beta`는 구버전 호환 alias로 남을 수 있으나 새 예제는 `xychart` 우선한다.
 
 ## Basic: Bar Chart
 
@@ -24,7 +24,7 @@ xychart
 
 ## Advanced: Multi-Series Trend With A Target
 
-같은 단위와 시간축을 공유하는 series만 결합한다. actual, previous period와 target을 함께 보여주면 추세와 gap을 한 번에 읽을 수 있다.
+단위와 시간축 같은 series만 결합한다. actual, previous period, target 함께 보여주면 추세와 gap 한눈에 읽힌다.
 
 ```mermaid
 xychart
@@ -36,7 +36,7 @@ xychart
     line "Target" [80, 80, 80, 85, 85, 90]
 ```
 
-series가 많아져 추적이 어려워지면 핵심 비교만 남기거나 chart를 분리한다.
+series 많아 추적 어려우면 핵심 비교만 남기거나 chart 분리한다.
 
 ## Advanced: Data Labels And Horizontal Orientation
 
@@ -68,6 +68,6 @@ xychart
 
 ## Improvement: Keep The Scale Honest
 
-- y-axis 단위와 범위를 명시한다.
-- 서로 다른 단위의 metric을 하나의 axis에 섞지 않는다.
-- category 수와 모든 series의 value 수가 일치해야 한다.
+- y-axis 단위와 범위 명시한다.
+- 단위 다른 metric 한 axis에 섞지 않는다.
+- category 수와 각 series의 value 수 일치해야 한다.

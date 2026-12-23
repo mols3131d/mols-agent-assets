@@ -21,31 +21,31 @@ targets:
 
 ## Purpose
 
-Mermaid로 **수치 구조를 빠르고 쉽게 읽을 수 있는 chart-as-code**를 생성하거나 개선한다.
+Mermaid로 **수치 구조를 빠르고 쉽게 읽는 chart-as-code** 생성·개선한다.
 
-Category 비교, 시간 추세, 구성비, 양적 이동, 계층 규모, multidimensional profile과 two-axis positioning에 사용한다. Histogram, box plot, scatter처럼 Mermaid가 직접 지원하지 않는 chart는 table이나 전문 chart 도구로 보낸다.
+Category 비교, 시간 추세, 구성비, 양적 이동, 계층 규모, multidimensional profile, two-axis positioning에 사용한다. Histogram, box plot, scatter 등 Mermaid 직접 미지원 chart는 table이나 전문 chart 도구로 보낸다.
 
 ## References
 
-- 새 chart를 만들거나 type·구조를 바꿀 때 [Mermaid Chart Reference](references/mermaid-charts.md)를 읽는다.
-- theme, palette, 강조 또는 기존 chart의 visual language를 다룰 때만 [Style Policy](references/style-policy.md)를 읽는다.
-- 문법이 필요하면 [Examples](references/examples/README.md)에서 선택한 type의 문서만 읽는다.
-- render, export, syntax error 또는 compatibility 확인이 필요할 때 [Verification](references/mermaid-chart-verification.md)을 읽는다.
+- chart 생성·type·구조 변경 시 [Mermaid Chart Reference](references/mermaid-charts.md) 읽는다.
+- theme, palette, 강조, 기존 chart의 visual language 다룰 때만 [Style Policy](references/style-policy.md) 읽는다.
+- 문법 필요 시 [Examples](references/examples/README.md)에서 선택한 type 문서만 읽는다.
+- render, export, syntax error, compatibility 확인 필요 시 [Verification](references/mermaid-chart-verification.md) 읽는다.
 
 ## Workflow
 
-1. 독자가 chart로 답해야 하는 **수치 질문**을 한 문장으로 정의한다.
-2. source, 단위, 기준 시점, 모집단, 순서와 누락값을 확인한다.
-3. 질문에 가장 직접적인 chart type과 target renderer 지원 여부를 확인한다.
-4. 값·sign·scale·order를 보존하고 축, label, series를 최소한으로 설계한다.
-5. 정확한 값이 중요하면 source table을 함께 제공한다.
-6. inline Markdown, `.mmd` 또는 rendered artifact 중 필요한 output만 만든다.
-7. 필요한 수준까지 검증하고 data caveat와 renderer 제약을 보고한다.
+1. 독자가 chart로 답할 **수치 질문**을 한 문장으로 정의한다.
+2. source, 단위, 기준 시점, 모집단, 순서, 누락값 확인한다.
+3. 질문에 가장 직접적인 chart type과 target renderer 지원 여부 확인한다.
+4. 값·sign·scale·order 보존하고 축, label, series 최소화해 설계한다.
+5. 정확한 값 중요하면 source table 함께 제공한다.
+6. inline Markdown, `.mmd`, rendered artifact 중 필요한 output만 만든다.
+7. 필요한 만큼 검증하고 data caveat와 renderer 제약 보고한다.
 
 ## Editing Rules
 
-- 기존 chart는 요청 범위만 수정하고 theme, series order, label convention과 visual language를 불필요하게 바꾸지 않는다.
-- 원문에 없는 값·순위·추세·상관관계를 만들지 않는다.
-- 하나의 chart에는 하나의 핵심 수치 질문만 둔다.
-- 같은 정보를 chart와 table로 반복하지 않는다. 정확한 값 보존이 필요할 때만 table을 병기한다.
-- 복잡도를 style로 덮지 말고 chart를 분리하거나 더 단순한 표현으로 전환한다.
+- 기존 chart는 요청 범위만 수정하고 theme, series order, label convention, visual language 불필요하게 바꾸지 않는다.
+- 원문에 없는 값·순위·추세·상관관계 만들지 않는다.
+- chart당 핵심 수치 질문 하나만 둔다.
+- 같은 정보 chart와 table로 반복하지 않는다. 정확한 값 보존 필요 시만 table 병기한다.
+- 복잡도 style로 덮지 말고 chart 분리하거나 더 단순한 표현으로 전환한다.

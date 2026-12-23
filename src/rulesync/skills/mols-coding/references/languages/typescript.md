@@ -2,19 +2,19 @@
 
 ## Runtime Shape
 
-- Treat external values as unknown until the boundary establishes the fields and constraints used downstream. Neither `as T` nor a non-null assertion checks a value at runtime. Reuse an existing decoder if it already establishes the contract.
-- Assigning a wider object to a narrower type does not strip extra properties. If an API restricts output fields, project them explicitly and inspect the serialized value. Excess-property checks on fresh literals do not enforce this at a return boundary.
-- When merging patches, compare omission, an own property set to `undefined`, and any explicit clearing value. Object spread can overwrite a default with `undefined` even though JSON serialization omits that property. Check the project's `exactOptionalPropertyTypes` setting.
-- When changing a default from `||` to `??`, compare the stored or returned value for `false`, `0`, and `""`. These bypass the fallback under `??`. Converting the expression to a Boolean can also discard the operand a caller expects.
-- A dynamic lookup can miss even when its declared type is `Record<string, T>`. Check the actual key set and `noUncheckedIndexedAccess` before treating a result as present.
+- Treat external values as unknown until boundary establishes downstream fields and constraints. Neither `as T` nor non-null assertion checks values at runtime. Reuse existing decoder if it establishes contract.
+- Assigning wider object to narrower type keeps extra properties. If API restricts output fields, project them explicitly and inspect serialized value. Excess-property checks on fresh literals don't enforce return boundaries.
+- When merging patches, compare omission, own property set to `undefined`, and explicit clearing values. Object spread can overwrite default with `undefined` even though JSON serialization omits property. Check project's `exactOptionalPropertyTypes` setting.
+- When changing default from `||` to `??`, compare stored or returned value for `false`, `0`, and `""`. These bypass fallback under `??`. Boolean conversion can discard operand caller expects.
+- Dynamic lookup can miss even with declared type `Record<string, T>`. Check actual key set and `noUncheckedIndexedAccess` before assuming result present.
 
 ## Callbacks and Completion
 
-- When narrowing a callback parameter, try a value allowed by the caller but excluded by the implementation. Under `strictFunctionTypes`, method parameters can pass checks that reject the equivalent function-valued property.
-- A callback typed to return `void` may accept an async function. Inspect who awaits the promise and observes rejection. `forEach` ignores callback results. Await sequentially for ordered effects or explicitly join concurrent work.
-- A rejected `Promise.all` does not cancel work already started. If one operation must succeed before another starts, invoke the dependent operation after that success.
+- When narrowing callback parameter, try value caller allows but implementation excludes. Under `strictFunctionTypes`, method parameters can pass checks that reject equivalent function-valued property.
+- Callback typed to return `void` may accept async function. Inspect who awaits promise and observes rejection. `forEach` ignores callback results. Await sequentially for ordered effects or explicitly join concurrent work.
+- Rejected `Promise.all` doesn't cancel started work. If one operation must succeed before another starts, invoke dependent operation after success.
 
 ## Emission and Loading
 
-- Type stripping can run code without type checking it. Verify the project's type check separately from execution. Keep runtime registration imports when converting other imports to `import type`.
-- TypeScript `paths` does not rewrite emitted imports. For package entry points, resolve the built artifact with the consumer's loader. A bundler may accept aliases or extensionless imports that native Node ESM rejects.
+- Type stripping can run code without type checking. Verify project's type check separately from execution. Keep runtime registration imports when converting other imports to `import type`.
+- TypeScript `paths` doesn't rewrite emitted imports. For package entry points, resolve built artifact with consumer's loader. Bundler may accept aliases or extensionless imports native Node ESM rejects.
