@@ -1,6 +1,10 @@
 ---
-name: mols-committer
-description: Inspect changes, stage files, and create local Git commits.
+name: mols-d-committer
+description: >-
+  Create local Git checkpoints. Send `Commit <paths>` after verifying a change,
+  to save a verified baseline before widening scope, to pin a review or handoff
+  revision, or to preserve unfinished work that is costly to recreate. Reuse
+  an existing commit for the same state.
 targets:
   - copilot
   - codexcli
