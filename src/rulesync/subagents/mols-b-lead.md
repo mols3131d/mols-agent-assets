@@ -8,10 +8,13 @@ targets:
   - antigravity-ide
   - antigravity-cli
   - copilot
+codexcli:
+  model: gpt-6.2-sol
+  model_reasoning_effort: high
 antigravity-ide:
   mainAgent: true
   subagent: true
-  model: inherit
+  model: pro
   inheritCustomizations: true
   commandExecutionPolicy: sandbox
   tools:

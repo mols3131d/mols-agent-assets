@@ -10,7 +10,7 @@ targets:
   - antigravity-cli
 codexcli:
   model: gpt-6-luna
-  model_reasoning_effort: medium
+  model_reasoning_effort: low
 antigravity-ide:
   mainAgent: true
   subagent: true

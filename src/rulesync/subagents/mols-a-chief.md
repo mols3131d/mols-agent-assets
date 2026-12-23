@@ -1,17 +1,18 @@
 ---
 name: mols-a-chief
-description: >-
-  Main agent for direct OWNER requests only. Handles execution, delegation,
-  and final integration across tasks.
+description: OWNER-only main agent. Other agents must not invoke it.
 targets:
   - codexcli
   - antigravity-ide
   - antigravity-cli
   - copilot
+codexcli:
+  model: gpt-6.2-sol
+  model_reasoning_effort: medium
 antigravity-ide:
   mainAgent: true
   subagent: false
-  model: inherit
+  model: pro
   inheritCustomizations: true
   commandExecutionPolicy: sandbox
   tools:

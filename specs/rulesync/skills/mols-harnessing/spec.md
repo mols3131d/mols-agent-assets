@@ -48,4 +48,4 @@ flowchart TD
 | `references/review.md` | 설계안/구현 구분, 보호 효과·우회·작업 부담·과잉 하네싱 읽기 전용 평가 절차 | 변경 없음 | 하네스 리뷰 시에만 |
 | `references/python.md` / `rust.md` | Python·Rust 언어별 정적 분석·가시성·런타임·빌드 범위 고려사항 | 변경 없음 | 해당 언어 특성이 선택·범위에 영향을 줄 때만 |
 | `mols-agent-asset` | 자연어 자산과 기계적 하네스 간 배치 판단, Rule·Skill·Subagent 설계·리뷰 | 해당 스킬 기준 | 자연어 에이전트 자산 작업 시 |
-| `mols-architecture` / `mols-testing` / `mols-code-review` | 제품 아키텍처 설계·리팩토링 / 일반 테스트 설계·구현 / 일반 코드 리뷰 | 해당 스킬 기준 | 해당 전문 작업 수행 시 |
+| `mols-architecture` / `mols-test-coding` / `mols-code-review` | 제품 아키텍처 설계·리팩토링 / 테스트 코드 설계·구현·검증 / 일반 코드 리뷰 | 해당 스킬 기준 | 해당 전문 작업 수행 시 |

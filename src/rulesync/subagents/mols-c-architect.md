@@ -9,7 +9,7 @@ targets:
   - antigravity-cli
   - copilot
 codexcli:
-  model: gpt-6.2-sol
+  model: gpt-6.3-astra
   model_reasoning_effort: high
 antigravity-ide:
   mainAgent: true
