@@ -18,7 +18,7 @@ targets: ["*"]
 
 ## 2. Consultation
 
-독립 분석으로 풀 수 있는 쟁점이 남으면 자문 방식을 하나 고른다.
+독립 분석으로 풀 수 있는 쟁점이 남으면 필요한 관점에 따라 자문 방식을 하나 고른다.
 자문을 받은 담당자가 판단·실행·검증을 책임진다. 자문 중인 에이전트는 추가 자문 없이 분석 결과와 한계를 반환한다.
 
 - 호출 전에 역할과 런타임의 위임 제한을 확인한다. `mols-spawn-subagent`가 있으면 해당 기준을 적용한다.
@@ -27,8 +27,8 @@ targets: ["*"]
 
 | Condition | Playbook |
 | --- | --- |
-| 구체적인 판단이나 접근법에 독립 의견이 필요함 | [Advisor](references/advisor.md) |
-| 같은 관점에 갇혔거나 복수의 원인 가설을 대조해야 함 | [Committee](references/committee.md) |
+| 한 가지 전제나 접근법을 독립적으로 검토하면 충분함 | [Advisor](references/advisor.md) |
+| 같은 관점에 갇혔거나 여러 관점에서 가설·대안을 대조해야 함 | [Committee](references/committee.md) |
 
 Committee에 필요한 두 명을 확보할 수 없으면 단독 자문의 실익을 판단한다. 실익이 있으면 Advisor를 쓰고 없으면 3단계로 간다.
 각 자문자에게 새 맥락에서 목표, 제약, 관측 사실과 원자료를 제공한다. 선행 결론은 제외한다.
