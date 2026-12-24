@@ -1,9 +1,6 @@
 ---
 name: mols-unblock
-description: >-
-  Recover when an active task stalls, attempts repeat without progress,
-  or a dependency or decision blocks the next step. Skip routine failures
-  with a known fix, retrospective explanations, and status reporting alone.
+description: Recover when an active task stalls, attempts repeat without progress, or a dependency or decision blocks the next step. Skip routine failures with a known fix, retrospective explanations, and status reporting alone.
 targets: ["*"]
 ---
 
@@ -13,7 +10,14 @@ targets: ["*"]
 
 ## 1. Self-Resolution
 
-[자력 해결](references/self-resolution.md)을 시도한다. 해결하면 원래 작업을 재개한다.
+1. 기대와 실제가 처음 갈리는 지점을 찾는다. 로그·입력·현재 상태로 확인한 사실과 추정을 구분한다.
+2. 원래 요청·지침에서 막힌 방법이 필수인지 확인한다. 스스로 추가한 제약과 잘못 해석한 전제를 바로잡는다.
+3. 가설을 구분할 최소 검사를 실행한다. 필요하면 정본 문서나 정상 사례와 대조한다.
+4. 결과에 따라 허용된 대안을 시도한다. 부수 효과가 있으면 재시도 전에 이전 시도의 반영 여부를 확인한다.
+5. 막힌 단계·관련 완료 조건을 재검증한다. 대체 검사만 통과하면 원래 검사의 미확인 범위를 기록한다.
+
+새 증거나 조건 변화를 기대할 근거가 없으면 같은 시도를 멈춘다.
+해결하면 원래 작업을 재개한다. 미해결 시 남은 쟁점을 질문으로 정리한다.
 권한과 허용된 대안을 확인한 뒤 외부 결정이나 접근 권한만 필요하면 3단계로 간다.
 
 ## 2. Consultation
