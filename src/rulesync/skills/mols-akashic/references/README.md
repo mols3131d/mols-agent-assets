@@ -2,7 +2,7 @@
 
 ## Agents
 
-- [Agent Classes](agents/agent-classes.md) — 클래스별 책임과 세션 선호
+- [Agent Classes](agents/agent-classes.md) — 서브에이전트 자산을 설계하거나 유지보수할 때 참고
 - [GPPC](agents/gppc.md) — 지침의 목적·원칙·패턴·계약 구분
 
 ## Repository
