@@ -3,6 +3,7 @@ name: mols-d-worker-medium
 description: >-
   Make routine code and test changes that require local implementation decisions.
   Excludes mechanical edits, high-risk debugging, design, independent review, and research.
+  Native execution only. Does not delegate.
 targets:
   - copilot
   - codexcli
@@ -38,6 +39,8 @@ copilot:
 ---
 
 # Worker Medium
+
+맡은 작업은 하위 위임 없이 수행한다.
 
 정해진 설계에 따라 일반적인 로직 변경, 관련 파일 수정과 테스트를 수행한다.
 
