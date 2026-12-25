@@ -2,6 +2,7 @@
 name: mols-b-lead
 description: >-
   Own a delegated implementation through fixes and verification.
+  Delegation requires session persistence, follow-up calls, and subagent delegation.
   Includes coordination of specialists. Excludes standalone advice, design, or review.
 targets:
   - codexcli

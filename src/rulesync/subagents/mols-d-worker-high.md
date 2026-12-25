@@ -3,6 +3,7 @@ name: mols-d-worker-high
 description: >-
   Handle complex or error-prone edits, debugging, and verification within a defined scope.
   Excludes design decisions, independent review, and research.
+  Native execution only. Does not delegate.
 targets:
   - copilot
   - codexcli
@@ -38,6 +39,8 @@ copilot:
 ---
 
 # Worker High
+
+맡은 작업은 하위 위임 없이 수행한다.
 
 범위가 정해진 고난도 수정·디버깅·검증을 수행한다.
 

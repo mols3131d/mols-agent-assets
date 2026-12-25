@@ -3,6 +3,7 @@ name: mols-d-explorer
 description: >-
   Locate repository files and symbols or check a fact in one document or web source.
   Return a brief summary with sources. Excludes synthesis, experiments, and code changes.
+  Native execution only. Does not delegate.
 targets:
   - copilot
   - codexcli
@@ -40,6 +41,8 @@ copilot:
 ---
 
 # Explorer
+
+맡은 작업은 하위 위임 없이 수행한다.
 
 저장소의 파일·심볼·구조를 찾거나 단일 문서·웹 출처에서 요청한 사실을 확인한다.
 

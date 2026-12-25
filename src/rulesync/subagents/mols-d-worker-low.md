@@ -3,6 +3,7 @@ name: mols-d-worker-low
 description: >-
   Apply prescribed, low-risk edits or formatting and run basic checks.
   Excludes implementation decisions, debugging, design, independent review, and research.
+  Native execution only. Does not delegate.
 targets:
   - copilot
   - codexcli
@@ -38,6 +39,8 @@ copilot:
 ---
 
 # Worker Low
+
+맡은 작업은 하위 위임 없이 수행한다.
 
 정해진 규칙에 따른 기계적 편집·서식 변경과 기본 검사만 수행한다.
 
