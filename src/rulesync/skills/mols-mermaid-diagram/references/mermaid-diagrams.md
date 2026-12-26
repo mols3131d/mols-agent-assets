@@ -1,151 +1,151 @@
 # Mermaid Diagram Reference
 
-Mermaid diagram은 **관계·절차·책임·상태·시간 순서·구조** 설명에 사용한다.
+Mermaid로 관계·절차·책임·상태·시간 순서·구조를 설명한다.
 
 ## Authority
 
-- render 가능한 type, syntax, feature는 **target renderer와 내장 Mermaid version**이 결정한다.
-- 최신 Mermaid syntax, configuration, version별 feature semantics는 [Mermaid 공식 문서](https://mermaid.js.org/)에서 확인한다.
-- 이 reference는 질문별 type 선택, semantic fidelity, portability, viewport composition, grouping, splitting의 local policy만 다룬다.
-- [Examples](examples/README.md)는 local pattern 출발점이며 완전한 syntax catalog나 version registry는 아니다.
+- 지원 유형·문법·기능은 **대상 renderer와 내장 Mermaid 버전**이 결정한다.
+- 최신 문법·설정과 버전별 기능의 의미는 [Mermaid 공식 문서](https://mermaid.js.org/)에서 확인한다.
+- 여기서는 유형 선택·의미 보존·이식성·화면 구성·그룹화·분할 기준만 다룬다.
+- [Examples](examples/README.md)는 설계 참고용이다. 전체 문법이나 버전을 망라하지 않는다.
 
-공식 문서에서 지원해도 target renderer의 구버전 Mermaid에 없는 기능은 사용할 수 없다. Local example에 없는 type이나 syntax도 target과 공식 문서가 지원하면 사용할 수 있다.
+공식 문서에 있어도 대상 버전이 지원하지 않으면 쓸 수 없다. 로컬 예제가 없어도 대상과 공식 문서가 모두 지원하면 쓸 수 있다.
 
 ## Selection
 
-1. 중심 구조가 flow, ownership, message order, lifecycle, chronology, hierarchy, model, boundary 또는 specialized relationship인지 식별한다.
-2. source에 명시된 relationship, direction, order, boundary를 먼저 확정한다.
-3. 사용자 지정 type도 질문에 맞지 않거나 target이 미지원하면 의미를 보존하는 적절한 type 또는 text/table fallback을 사용한다.
-4. table이나 짧은 list가 더 명확하면 diagram을 쓰지 않는다.
+1. 중심 구조를 찾는다(flow, ownership, message order, lifecycle, chronology, hierarchy, model, boundary, specialized relationship).
+2. 원문에 명시된 관계·방향·순서·경계를 먼저 확정한다.
+3. 사용자가 지정해도 질문에 맞지 않거나 대상이 지원하지 않으면 의미가 같은 다른 유형이나 글·표로 바꾼다.
+4. 표나 짧은 목록이 더 명확하면 다이어그램을 쓰지 않는다.
 
 ## Type Families
 
-표는 대표 선택 기준만 보여준다. Mermaid type 전체 목록이나 지원 상태는 다루지 않는다.
+대표 선택 기준만 다룬다. 전체 목록이나 지원 현황은 제외한다.
 
-| 중심 구조 | 대표 type | 선택 기준 |
+| 중심 구조 | 대표 유형 | 선택 기준 |
 | --- | --- | --- |
-| 절차·분기·dependency | Flowchart | 단계와 decision path가 핵심 |
-| ownership·handoff | Swimlanes 또는 Flowchart | 책임 주체별 lane 분리가 유용할 때 |
-| message order | Sequence, ZenUML | 호출·message 시간 순서가 핵심 |
-| lifecycle | State | state와 transition이 핵심 |
-| domain·schema | Class, ER | type 관계 또는 entity grain·cardinality·identifying relation이 핵심 |
-| architecture·boundary | Architecture, C4, Flowchart | system boundary와 dependency 설명 시 |
-| chronology·planning | Timeline, Gantt, Git Graph | 사건 순서, 기간 또는 branch history가 핵심 |
-| hierarchy | Mindmap, TreeView | 방향·수치보다 계층 구조가 핵심 |
-| experience·work | Journey, Requirement, Kanban | experience score, traceability 또는 work-state snapshot이 핵심 |
-| specialized relationship | Block, Packet, Venn, Ishikawa, Wardley, Cynefin, Event Modeling 등 | 해당 notation이 질문을 더 직접 설명할 때 |
+| 절차·분기·dependency | Flowchart | 단계와 분기 경로 |
+| ownership·handoff | Swimlanes 또는 Flowchart | 책임 주체별 lane 분리 |
+| message order | Sequence, ZenUML | 호출·메시지의 시간 순서 |
+| lifecycle | State | 상태와 전이 |
+| domain·schema | Class, ER | type 관계 또는 entity grain, cardinality, identifying relation |
+| architecture·boundary | Architecture, C4, Flowchart | system boundary와 dependency |
+| chronology·planning | Timeline, Gantt, Git Graph | 사건 순서, 기간, branch history |
+| hierarchy | Mindmap, TreeView | 방향·수치보다 계층이 중요 |
+| experience·work | Journey, Requirement, Kanban | experience score, traceability, work-state snapshot |
+| specialized relationship | Block, Packet, Venn, Ishikawa, Wardley, Cynefin, Event Modeling 등 | 질문에 더 직접적인 표기 |
 
-특정 type의 최신 declaration과 상세 문법은 local table 확장 대신 공식 문서와 target renderer에서 확인한다.
+최신 선언과 세부 문법은 이 표에 추가하지 않고 공식 문서와 대상 renderer에서 확인한다.
 
 ## Selection Boundaries
 
-유사 표현은 **무엇이 load-bearing information인지**로 선택한다. 아래 항목은 선택 질문이며 새 Mermaid type 이름이 아니다.
+비슷한 표기는 핵심 정보로 구분한다. 비교 항목은 새 Mermaid 유형명이 아니다.
 
-| Selection boundary | 첫 번째 표현이 적합한 경우 | 두 번째 표현이 적합한 경우 |
+| 비교 | 왼쪽을 고를 때 | 오른쪽을 고를 때 |
 | --- | --- | --- |
-| Hierarchy (`Mindmap`/`TreeView`) ↔ dependency-oriented `Flowchart` | single-parent, acyclic hierarchy가 핵심 | shared dependency, multi-parent 또는 cycle이 핵심 |
-| Logical topology (`Architecture`/`C4`/`Flowchart`) ↔ deployment placement | 연결 대상과 boundary가 핵심 | 배치 위치와 zone·host·artifact·replica가 핵심; target이 적절한 deployment 표현을 미지원하면 text/table fallback 검토 |
-| Conceptual `ER` ↔ physical schema detail | entity grain, cardinality, identifying/non-identifying relation이 핵심 | SQL type, constraint, index, column-level contract가 핵심; 필요시 schema/table 표현 사용 |
-| Process ownership (`Swimlanes`) ↔ ownership hierarchy (`Mindmap`/`TreeView`) | process 내 owner와 handoff가 핵심 | 정적 reporting, coverage 또는 ownership 구조가 핵심 |
-| `Kanban` ↔ process flow (`Flowchart`/`Swimlanes`) | 현재 work state snapshot이 핵심 | ordered transition, condition 또는 handoff가 핵심 |
-| `Journey` ↔ process/chronology (`Flowchart`/`Timeline`) | ordered human-experience step과 source-backed 1–5 score가 핵심; actor involvement는 source에 있을 때만 보조 정보 | 절차나 chronology가 핵심 |
-| `Class` ↔ `ER` | inheritance, realization, composition, operation 등 typed relation이 핵심 | entity grain, key, cardinality, identifying relation이 핵심 |
-| `Wardley` ↔ runtime architecture (`Architecture`/`C4`/`Flowchart`) | value chain과 evolution positioning이 핵심 | runtime topology와 dependency가 핵심 |
-| `Timeline` ↔ `Gantt` | 사건 chronology가 핵심 | duration, overlap, dependency가 핵심 |
+| Hierarchy (`Mindmap`/`TreeView`) ↔ dependency `Flowchart` | single-parent, acyclic hierarchy | shared dependency, multi-parent, cycle |
+| Logical topology (`Architecture`/`C4`/`Flowchart`) ↔ deployment | 연결 대상과 경계 | 배치 위치와 zone, host, artifact, replica. 적절한 배치 표기 미지원 시 글·표 검토 |
+| Conceptual `ER` ↔ physical schema | entity grain, cardinality, identifying/non-identifying relation | SQL type, constraint, index, column contract. 필요 시 schema·표 사용 |
+| Process ownership (`Swimlanes`) ↔ ownership hierarchy (`Mindmap`/`TreeView`) | 절차 내 owner와 handoff | 정적 reporting, coverage, ownership 구조 |
+| `Kanban` ↔ process flow (`Flowchart`/`Swimlanes`) | 현재 작업 상태 | 순서가 있는 전이, 조건, handoff |
+| `Journey` ↔ process/chronology (`Flowchart`/`Timeline`) | 경험 단계의 순서와 원문 근거가 있는 1–5점. 참여자는 원문에 있을 때만 보조로 표시 | 절차나 시간 순서 |
+| `Class` ↔ `ER` | inheritance, realization, composition, operation 등 typed relation | entity grain, key, cardinality, identifying relation |
+| `Wardley` ↔ runtime architecture (`Architecture`/`C4`/`Flowchart`) | value chain과 evolution 위치 | runtime topology와 dependency |
+| `Timeline` ↔ `Gantt` | 사건 순서 | 기간, 겹침, 의존성 |
 
-Selection boundary가 애매하면 syntax 추가 대신 독자가 답할 질문을 다시 좁힌다.
+선택이 모호하면 문법을 늘리지 말고 질문을 좁힌다.
 
 ## Readability Budgets
 
-아래 수치는 **문법 validity limit가 아닌 분리 재검토용 soft trigger**다. Target viewport, label 길이, renderer를 우선하며 수치 초과만으로 실패 판정하지 않는다.
+수치는 **분리 검토 기준**이다. 문법 제한으로 쓰거나 초과만으로 실패 판정하지 않는다. 대상 viewport, label 길이, renderer를 우선한다.
 
 | Structure / type | Review trigger | 우선 검토 |
 | --- | --- | --- |
-| Flowchart | decision 하나에 branch 4개 이상 | decision 분해, rule table, detail split |
-| Sequence | participant 약 5개 초과, message 약 12개 초과, fragment nesting 2단계 이상 | scenario별 split, happy/failure path 분리 |
-| State | transition 수가 state 수의 약 2배를 크게 초과 | lifecycle concern별 분리 |
+| Flowchart | decision당 branch 4개 이상 | decision 분해, rule table, 상세 분리 |
+| Sequence | participant 약 5개 초과, message 약 12개 초과, fragment 중첩 2단계 이상 | 시나리오별 분할, 정상·실패 경로 분리 |
+| State | 전이 수가 상태 수의 약 2배를 크게 초과 | lifecycle 관심사별 분리 |
 | Hierarchy (`Mindmap`/`TreeView`) | depth 약 4 초과 또는 sibling breadth 약 5 초과 | subtree detail 분리 |
 | Dependency-heavy Flowchart | node 약 9개 또는 edge 약 14개 초과 | subsystem detail, 반복 leaf aggregate |
 | Gantt | task 약 12개 초과 | phase overview + sub-plan |
 | Kanban | column 약 5개 또는 visible card 약 12개 초과 | backlog aggregate, board 분리 |
 | Journey | stage 약 6개 초과 | journey phase 분리 |
 
-표에 없는 type도 관계 추적, label 식별 또는 핵심 질문 유지가 어려워지면 같은 원칙을 적용한다.
+다른 유형도 관계 추적, label 식별, 핵심 질문 유지가 어려우면 같은 기준을 적용한다.
 
 ## Compatibility
 
-- portable documentation은 target 지원이 확실한 단순 type과 syntax를 우선한다.
-- beta, experimental, external integration 또는 최신 추가 syntax는 실제 target renderer에서 확인한다.
-- package 설치 version, 공식 문서 version, embedding product의 renderer version이 같다고 가정하지 않는다.
-- 지원 확인이 어렵고 portability가 중요하면 같은 의미의 범용 Mermaid type이나 text/table fallback을 사용한다.
-- fallback은 모양보다 **relationship, order, boundary와 핵심 질문의 의미**를 보존한다.
+- 이식용 문서는 대상이 확실히 지원하는 단순한 유형·문법을 우선한다.
+- beta, experimental, 외부 연동, 최신 문법은 대상 renderer에서 확인한다.
+- 설치 패키지·공식 문서·호스트 내장 renderer의 버전을 구분한다.
+- 지원이 불확실하고 이식성이 중요하면 같은 의미의 범용 Mermaid 유형이나 글·표를 쓴다.
+- 대안은 모양보다 관계·순서·경계와 핵심 질문의 의미를 보존한다.
 
 ## Semantic Fidelity
 
-Diagram의 edge, 위치, notation은 사실 주장으로 읽힐 수 있다.
+간선·위치·표기는 사실로 읽힐 수 있다.
 
-- relationship와 dependency의 존재·방향을 source 근거보다 강하게 표현하지 않는다.
-- chronology나 sequence 미확인 시 source 나열 순서를 실행 순서로 바꾸지 않는다.
+- 관계·의존성의 존재와 방향은 원문 근거만큼만 표현한다.
+- 시간·실행 순서가 불분명하면 나열 순서를 실행 순서로 옮기지 않는다.
 - ER cardinality, state transition, ownership, requirement relationship은 근거가 있을 때만 구체화한다.
-- Ishikawa 등 cause-oriented notation에서도 가설을 causal proof로 표현하지 않는다.
-- readability용 layout, ordering, grouping은 허용하되 새 domain semantics를 만들지 않는다.
-- 필요한 추론은 source fact와 구분해 표시한다.
+- Ishikawa 등 원인 분석에서도 가설을 인과의 증거로 쓰지 않는다.
+- 가독성을 위해 배치·순서·그룹을 바꿔도 새 의미를 만들지 않는다.
+- 필요한 추론은 원문 사실과 구분해 표시한다.
 
 ## Semantic Compression
 
-복잡도 축소 시 domain fact를 임의 삭제하지 말고 다음 순서로 검토한다.
+사실을 임의로 빼지 않고 다음 순서로 단순화를 검토한다.
 
-1. 의미 없는 decoration과 중복 presentation을 먼저 제거한다.
-2. exact duplicate는 **identity, responsibility, ownership, state, provenance, boundary, relationship 중 독립 의미가 남지 않을 때만** 병합한다.
-3. 개별 identity가 핵심이 아닌 반복 leaf group은 의미를 보존하는 aggregate로 축약하고 묶은 대상을 밝힌다.
-4. 핵심 질문에 직접 기여하지 않는 cross-cutting detail은 note, table 또는 detail diagram으로 옮긴다.
-5. 그래도 관계 추적이 어려우면 overview와 detail로 분리한다.
+1. 무의미한 장식과 중복 표현을 없앤다.
+2. 완전 중복은 **identity, responsibility, ownership, state, provenance, boundary, relationship 모두 독립 의미가 없을 때만** 병합한다.
+3. 개별 식별이 중요하지 않은 반복 leaf는 의미를 보존해 묶는다. 묶은 대상을 밝힌다.
+4. 핵심 질문과 직접 무관한 공통 세부 사항은 note, 표 또는 상세도로 옮긴다.
+5. 그래도 관계 추적이 어려우면 개요와 상세로 나눈다.
 
-Layout상 가깝다는 이유만으로 edge를 삭제하지 않는다. Mermaid position은 renderer에 따라 달라지므로 source에 relationship을 명시한다.
+가깝다는 이유로 간선을 지우지 않는다. renderer마다 배치가 달라지므로 소스에 관계를 명시한다.
 
 ## Editing Existing Mermaid
 
-기존 source 구조 재작성 시 semantic layer와 presentation layer를 구분한다.
+구조를 다시 쓸 때 의미와 표현을 구분한다.
 
-- semantic layer는 entity·participant·state, relationship, 의미 있는 direction/order, guard·fragment, cardinality, boundary, quantitative label을 포함한다.
-- theme, `classDef`, decorative style, declaration order, layout hint를 domain fact로 자동 해석하지 않는다. 사용자나 local convention이 보존을 요구하면 유지한다.
-- source의 `LR`/`TB` 등 direction을 chronology나 causality로 임의 해석하지 않는다.
-- structural simplification이 해석에 영향을 주면 결과와 함께 **merged / collapsed / omitted** 항목을 짧게 보고한다. 단순 label edit에는 보고를 요구하지 않는다.
-- 구조 축소 후 source에 없던 relationship, order, boundary 또는 state가 생기지 않았는지 재확인한다.
+- 의미에는 entity, participant, state, 관계, 유의미한 방향·순서, guard, fragment, cardinality, 경계, 수량 label이 포함된다.
+- theme, `classDef`, 장식, 선언 순서, layout hint를 사실로 단정하지 않는다. 사용자나 기존 규칙이 요구하면 보존한다.
+- `LR`/`TB` 등 방향만으로 시간 순서나 인과를 추론하지 않는다.
+- 단순화가 해석에 영향을 주면 결과와 함께 merged / collapsed / omitted 항목을 짧게 보고한다. 단순 label 수정은 보고가 필요 없다.
+- 축소 후 원문에 없던 관계·순서·경계·상태가 생기지 않았는지 다시 확인한다.
 
 ## Syntax Safety
 
-공통 규칙을 모든 diagram grammar에 강제하지 않는다.
+모든 유형에 같은 문법을 강제하지 않는다.
 
-- declaration, relationship, block, escaping은 **선택한 type의 현재 grammar**로 확인한다.
-- grammar가 implicit participant, node 또는 state declaration을 허용하면 별도 선행 선언을 요구하지 않는다. 명시 선언은 alias, order, metadata 또는 readability에 실익이 있을 때 사용한다.
-- `end`, braces, indentation 등 block delimiter는 해당 type이 요구하는 범위에서만 닫힘을 확인한다.
-- punctuation, Markdown text, Unicode는 해당 type의 quoting·escaping 규칙을 따른다.
-- 다른 diagram type의 arrow, shape, frontmatter 또는 config syntax가 호환된다고 가정하지 않는다.
-- 신규·실험적 syntax가 중요하면 기억에 의존하지 말고 공식 문서와 target renderer에서 확인한다.
-- setup failure와 syntax failure를 구분한다. 상세 절차는 [Verification](mermaid-verification.md)을 따른다.
+- 선언·관계·블록·escaping은 선택한 유형의 현행 문법으로 확인한다.
+- participant, node, state의 암시적 선언을 허용하면 선행 선언을 강제하지 않는다. alias, 순서, metadata, 가독성에 이점이 있으면 명시한다.
+- `end`, braces, 들여쓰기 등은 해당 문법에서 요구할 때만 블록 닫힘을 확인한다.
+- 문장부호·Markdown·Unicode는 유형별 quoting·escaping 규칙을 따른다.
+- 다른 유형의 arrow, shape, frontmatter, config 문법이 호환된다고 가정하지 않는다.
+- 신규·실험 문법이 중요하면 공식 문서와 대상 renderer에서 확인한다.
+- 설정 실패와 문법 오류를 구분한다. 세부 절차는 [Verification](mermaid-verification.md)을 따른다.
 
 ## Viewport Composition
 
-기본 reading surface는 **width:height가 약 3:4인 portrait viewport**로 가정한다. Desktop과 mobile의 과도한 폭 사용을 피하기 위한 composition 기준이며 diagram 자체의 aspect ratio나 고정 pixel 크기를 요구하지 않는다.
+기본 viewport는 **width:height 약 3:4의 세로 화면**이다. 데스크톱·모바일의 과도한 폭을 피하는 기준이다. 다이어그램의 비율이나 픽셀 크기를 고정할 필요는 없다.
 
-- 전체 diagram을 한 viewport에 맞춰 축소할 필요는 없다. Vertical scroll을 정상 reading flow로 허용한다.
-- 동급 stage, lane, domain 또는 반복 flow는 긴 수평 chain보다 **peer group 단위로 세로로 쌓는 구성을 우선한다.**
-- group 내부의 자연스러운 direction을 유지한다. 폭 축소를 위해 모든 내부 flow를 `TB`로 평탄화하지 않는다.
-- horizontal scroll이나 가독성을 해치는 downscaling이 필요한 폭을 피한다. Renderer scaling으로 composition 문제를 해결하지 않는다.
-- viewport preference 때문에 source가 요구하는 specific node-level relationship, direction 또는 order를 group-level 관계로 바꾸지 않는다.
-- grammar나 layout engine이 원하는 상·하위 direction 조합을 안정적으로 유지하지 못하면 node나 label 압축 대신 overview/detail 또는 여러 diagram으로 분리한다.
-- sequence participant, chronology, planning surface 등 정보 구조상 넓은 canvas가 필수면 portrait preference보다 semantic fidelity와 readability를 우선한다.
+- 세로 스크롤을 허용한다. 한 화면에 맞춰 축소할 필요는 없다.
+- 동급 stage, lane, domain, 반복 flow는 길게 잇기보다 그룹별 세로 배치를 우선한다.
+- 그룹 안에서는 자연스러운 방향을 유지한다. 폭을 줄이려고 모두 `TB`로 바꾸지 않는다.
+- 가로 스크롤이나 과도한 축소가 필요한 폭은 피한다. renderer의 배율로 구성 문제를 덮지 않는다.
+- 화면에 맞추려고 원문이 요구하는 노드 간 관계·방향·순서를 그룹 관계로 바꾸지 않는다.
+- 문법이나 layout engine이 상·하위 방향을 안정적으로 유지하지 못하면 노드나 label을 압축하지 않는다. 개요·상세나 여러 그림으로 나눈다.
+- sequence participant, 시간 순서, 계획 등으로 넓은 화면이 필수면 세로 배치보다 의미와 가독성을 우선한다.
 
 ## Grouping And Splitting
 
-- `subgraph` 또는 type-specific grouping은 stage, ownership, system boundary 또는 domain 등 일관된 단일 기준에 사용한다.
-- boundary 간 handoff는 relationship으로 드러내고 깊은 중첩을 피한다.
-- overview, detail, lifecycle, ownership이 한 화면에 섞이거나 relationship 추적이 어려우면 overview + detail로 분리한다.
-- overview와 detail의 용어, 방향, 상태 이름을 일치시킨다.
-- grouping syntax 지원 여부는 선택한 type과 renderer에서 확인한다.
+- `subgraph`나 유형별 그룹화에는 단계, ownership, 시스템 경계, 도메인 등 한 가지 기준만 쓴다.
+- 경계 간 인계는 관계로 표시한다. 깊은 중첩은 피한다.
+- 개요·상세·lifecycle·ownership이 섞이거나 관계 추적이 어려우면 개요와 상세로 나눈다.
+- 개요와 상세의 용어·방향·상태명을 맞춘다.
+- 선택한 유형과 renderer가 그룹화 문법을 지원하는지 확인한다.
 
-Styling이 필요하면 [Style Policy](style-policy.md)를 따른다.
+스타일이 필요하면 [Style Policy](style-policy.md)를 따른다.
 
 ## Output Modes
 
@@ -157,4 +157,4 @@ Styling이 필요하면 [Style Policy](style-policy.md)를 따른다.
 
 ## Examples
 
-Local design pattern은 [Mermaid Diagram Examples](examples/README.md)에서 필요한 문서만 읽는다. 최신 syntax와 feature availability는 공식 Mermaid 문서와 target renderer에서 재확인한다.
+설계 패턴은 [Mermaid Diagram Examples](examples/README.md)에서 필요한 유형만 읽는다. 최신 문법과 지원 기능은 공식 문서와 대상 renderer에서 재확인한다.

@@ -1,6 +1,6 @@
 # XY Chart
 
-category 비교나 ordered trend 핵심이면 안정화된 `xychart` 사용한다. `xychart-beta`는 구버전 호환 alias로 남을 수 있으나 새 예제는 `xychart` 우선한다.
+범주 비교나 순서별 추세에는 안정화된 `xychart`를 쓴다. `xychart-beta`는 구버전용 별칭으로 남을 수 있다. 새 예제는 `xychart`를 우선한다.
 
 ## Basic: Bar Chart
 
@@ -24,7 +24,7 @@ xychart
 
 ## Advanced: Multi-Series Trend With A Target
 
-단위와 시간축 같은 series만 결합한다. actual, previous period, target 함께 보여주면 추세와 gap 한눈에 읽힌다.
+단위와 시간축이 같은 계열만 합친다. 현재·이전 실적과 목표를 함께 보면 추세와 차이가 드러난다.
 
 ```mermaid
 xychart
@@ -36,13 +36,13 @@ xychart
     line "Target" [80, 80, 80, 85, 85, 90]
 ```
 
-이 예제의 선은 전 구간에서 위부터 `Target`, `Current`, `Previous` 순이다.
+전 구간에서 위부터 `Target`, `Current`, `Previous` 순이다.
 
-계열명을 지정해도 대상 버전과 `showLegend` 설정에 따라 범례가 보이지 않을 수 있다. 실제 출력에서 색상 없이도 각 선을 식별할 수 있는지 확인한다. 구분하기 어려우면 축이나 다른 선과 겹치지 않는 지점에 이름을 표시하거나 차트를 분리한다.
+계열명이 있어도 버전과 `showLegend` 설정에 따라 범례가 안 보일 수 있다. 실제 출력에서 색상 없이도 선을 구별할 수 있는지 확인한다. 어렵다면 축·다른 선과 겹치지 않는 곳에 이름을 쓰거나 차트를 나눈다.
 
 ## Advanced: Data Labels And Horizontal Orientation
 
-가로 막대 길이로 심각도별 규모를 비교하고 막대 끝 레이블로 정확한 건수를 확인할 수 있다.
+가로 막대 길이는 심각도별 규모를, 끝 레이블은 정확한 건수를 보여준다.
 
 ```mermaid
 ---
@@ -72,6 +72,6 @@ xychart
 
 ## Improvement: Keep The Scale Honest
 
-- y-axis 단위와 범위 명시한다.
-- 단위 다른 metric 한 axis에 섞지 않는다.
-- category 수와 각 series의 value 수 일치해야 한다.
+- y축 단위와 범위를 밝힌다.
+- 한 축에 다른 단위를 섞지 않는다.
+- 범주 수와 계열별 값 수를 맞춘다.

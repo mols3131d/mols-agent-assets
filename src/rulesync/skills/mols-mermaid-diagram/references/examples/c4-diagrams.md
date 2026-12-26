@@ -2,16 +2,16 @@
 
 > Mermaid C4 syntax는 **experimental**이다. Syntax·property 변경 가능하므로 실제 target renderer와 최신 공식 문서를 확인한다.
 
-C4는 software architecture를 **abstraction level과 scope를 유지하며 여러 view로 설명**할 때 사용한다. Mermaid는 `C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment`를 지원하나 모두 같은 종류의 zoom level로 취급하지 않는다.
+**추상화 수준과 범위**를 유지하며 여러 뷰로 소프트웨어 아키텍처를 설명할 때 C4를 쓴다. Mermaid의 `C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment`를 구분한다.
 
-- **Mermaid 지원 static zoom**: Context → Container → Component
-- **Supporting view**: Dynamic, Deployment
+- **Mermaid의 정적 모델 확대 단계**: Context → Container → Component
+- **보조 뷰**: Dynamic, Deployment
 
-C4 core static hierarchy에는 Code level도 있으나 Mermaid C4 syntax는 별도 Code view를 지원하지 않는다. 질문에 필요한 view만 사용한다. 완전성을 위해 모든 level을 만들거나 unsupported view를 local syntax로 발명하지 않는다.
+C4 정적 계층의 Code 뷰는 Mermaid C4에서 지원하지 않는다. 질문에 필요한 뷰만 쓴다. 완전성을 위해 모든 단계를 채우거나 미지원 뷰를 임의 문법으로 만들지 않는다.
 
 ## System Context
 
-System Context는 **하나의 software system in scope**와 직접 연결된 사람·외부 software system을 보여준다. 내부 container·component를 미리 분해하지 않는다.
+System Context는 **대상 시스템 하나**와 직접 연결된 사람·외부 시스템을 보여준다. 내부 Container·Component로 미리 나누지 않는다.
 
 ```mermaid
 C4Context
@@ -24,11 +24,11 @@ C4Context
     Rel(source, pipeline, "Sends source files")
 ```
 
-Context에 technology, deployment node, 내부 service를 섞지 않는다. 내부 책임이 핵심이면 Container view로 내려간다.
+Context에 기술·배포 노드·내부 서비스를 섞지 않는다. 내부 책임이 핵심이면 Container로 확대한다.
 
 ## Container Zoom
 
-Container view는 system boundary 내 주요 application·data store와 responsibility를 확대한다. 상위 Context 전체를 반복할 필요 없으나 **현재 container와 직접 관계있는 person·external system은 relationship과 함께 유지한다.**
+Container는 시스템 경계 안의 주요 앱·데이터 저장소와 책임을 보여준다. 상위 Context 전체를 반복할 필요는 없다. **직접 연결된 사람·외부 시스템과 그 관계**는 남긴다.
 
 ```mermaid
 C4Container
@@ -50,11 +50,11 @@ C4Container
     Rel(operator, quality, "Reviews validation results")
 ```
 
-Context의 `Source System → Data Pipeline` 관계는 zoom 후 `Source System → Ingestion`처럼 구체적 endpoint로 이어질 수 있다. Zoom 시 source 근거 없는 container·relation을 만들지 않는다.
+Context의 `Source System → Data Pipeline`은 확대하면 `Source System → Ingestion`처럼 끝점이 구체화될 수 있다. 원문에 없는 Container나 관계를 만들지 않는다.
 
 ## Component Zoom
 
-Component view는 **하나의 container** 내부를 확대한다. Component와 직접 연결된 다른 container, person, software system은 supporting context로 유지할 수 있다.
+Component는 **Container 하나**의 내부를 보여준다. 직접 연결된 다른 Container·사람·시스템은 맥락을 위해 남길 수 있다.
 
 ```mermaid
 C4Component
@@ -76,13 +76,13 @@ C4Component
     Rel(operator, report, "Reviews validation results")
 ```
 
-같은 model의 여러 view에서 element identity와 abstraction type을 일관되게 유지한다. 설명 편의상 Container를 Component로 바꾸거나 Dynamic view에서 Component를 Container로 승격하지 않는다.
+뷰가 달라도 같은 요소의 식별 정보와 추상화 유형은 유지한다. 설명을 위해 Container를 Component로 바꾸거나 Dynamic에서 Component를 Container로 바꾸지 않는다.
 
 ## Dynamic View
 
-Dynamic은 static zoom level이 아닌 **기존 static model element가 특정 feature·story·use case에서 runtime에 어떻게 협력하는지** 보여주는 supporting view다. 먼저 사용할 static level을 정하고 element identity와 abstraction을 유지한다.
+Dynamic은 확대 단계가 아닌 **기능·스토리·use case별 런타임 협력**을 보여주는 보조 뷰다. 기존 정적 모델의 수준부터 정한다. 요소의 식별 정보와 추상화 수준은 유지한다.
 
-아래 예제는 Container model에 기반한다.
+예제는 Container 모델을 쓴다.
 
 ```mermaid
 C4Dynamic
@@ -97,13 +97,13 @@ C4Dynamic
     RelIndex(3, quality, store, "Publishes approved result")
 ```
 
-Mermaid `RelIndex(index, ...)`는 **`index` 인자를 sequence number로 사용하지 않는다. Relationship statement 작성 순서가 표시 번호를 결정한다.** Source로 interaction order를 확인한 경우에만 해당 순서대로 statement를 작성한다. 숫자 인자는 C4-PlantUML 호환 syntax용 값으로 보고, 번호를 바꿔 순서를 교정하지 않는다.
+Mermaid `RelIndex(index, ...)`의 **표시 번호는 `index`가 아닌 관계문 작성 순서로 정한다.** 원문에서 상호작용 순서를 확인한 경우에만 그 순서로 작성한다. 숫자는 C4-PlantUML 문법 호환용이므로 순서를 고치려고 바꾸지 않는다.
 
 ## Deployment View
 
-Deployment는 static zoom level이 아닌 **특정 deployment environment에서 system/container instance가 infrastructure에 어떻게 배치되는지** 보여주는 supporting view다. Production, staging, development 등 environment scope를 먼저 명확히 한다.
+Deployment는 **특정 환경에서 시스템·Container 인스턴스의 인프라 배치**를 보여주는 보조 뷰다. 확대 단계가 아니다. Production, staging, development 등 환경 범위부터 정한다.
 
-아래 예제의 production node와 placement는 Container view에서 자동 추론한 정보가 아닌 **별도 deployment source가 뒷받침한다고 가정한 추가 사실**이다.
+예제의 운영 노드와 배치는 Container에서 추론하지 않았다. **별도 배포 자료에 근거가 있다고 가정**한다.
 
 ```mermaid
 C4Deployment
@@ -125,35 +125,35 @@ C4Deployment
     Rel(quality, store, "Publishes approved result")
 ```
 
-Logical responsibility와 deployment placement를 동일시하지 않는다. Static model만으로 placement를 추론하지 않는다. **보기 좋게 하려고 deployment source에 없는 replica, cluster, node 또는 environment를 발명하지 않는다.**
+논리적 책임과 배포 위치를 구분한다. 정적 모델만으로 위치를 추론하지 않는다. 미관을 위해 배포 자료에 없는 replica·cluster·노드·환경을 만들지 않는다.
 
 ## Relationship Meaning
 
-Relationship label은 단순한 `uses`보다 **무엇을 제공·요청·전송하는지** 드러내는 동사를 우선한다. Arrow 의미를 source와 질문에 맞춰 dependency 또는 data flow로 일관되게 정하고, label을 방향과 일치시킨다.
+관계 레이블은 `uses`보다 **무엇을 제공·요청·전송하는지** 드러내는 동사를 우선한다. 화살표는 원문과 질문에 맞춰 의존성 또는 데이터 흐름으로 통일한다. 레이블은 방향에 맞춘다.
 
-Zoom 변경 시 relationship endpoint는 더 구체적인 element로 바뀔 수 있으나 relationship을 새로 만들거나 방향을 뒤집지 않는다.
+확대하면 끝점이 구체화될 수 있다. 관계를 추가하거나 방향을 뒤집지 않는다.
 
 ## Mermaid-Specific Layout
 
 Mermaid C4에서는 요소 선언 순서가 배치에 영향을 줄 수 있다.
 
-- 배치를 다듬을 때는 관계의 의미를 유지하면서 요소 선언 순서를 조정할 수 있다. 이 순서에서 시간 순서, 우선순위, 소유권이나 의존성을 추론하지 않는다.
-- [`C4Dynamic`](#dynamic-view)의 관계문 순서는 상호작용 순서다. 배치만 바꿀 때는 관계문 순서를 유지하고 출력 번호를 원문과 대조한다.
-- Mermaid 공식 C4 구현은 `Lay_U`, `Lay_D`, `Lay_L`, `Lay_R` 등 layout statement를 지원하지 않는다.
-- `UpdateLayoutConfig`는 row당 shape·boundary 수 조정에만 사용한다. 잘못된 scope나 과도한 element 수를 layout config로 숨기지 않는다.
-- renderer version별 wrapping behavior가 다를 수 있으므로 long label이 중요하면 실제 target에서 확인한다.
+- 관계를 유지하며 요소 선언 순서로 배치를 조정할 수 있다. 선언 순서에서 시간·우선순위·소유권·의존성을 추론하지 않는다.
+- [`C4Dynamic`](#dynamic-view)의 관계문 순서는 상호작용 순서다. 배치만 바꾸면 관계문 순서를 유지한다. 출력 번호를 원문과 대조한다.
+- Mermaid C4는 `Lay_U`, `Lay_D`, `Lay_L`, `Lay_R` 등 배치문을 지원하지 않는다.
+- `UpdateLayoutConfig`는 행당 도형·경계 수만 조정한다. 잘못된 범위나 과도한 요소 수를 설정으로 숨기지 않는다.
+- 긴 레이블이 중요하면 버전별 줄바꿈 차이를 대상 렌더러에서 확인한다.
 
 ## Rules
 
-- 먼저 **Mermaid 지원 static abstraction level(Context / Container / Component)**을 정한다.
-- Runtime interaction이 질문이면 기존 static model 기반으로 Dynamic을 추가한다.
-- 실제 deployment placement가 질문이면 environment를 정한 뒤 Deployment를 추가한다.
-- 완전성을 위해 상위 view 전체를 반복하지 않되, 현재 view의 직접 relationship 이해에 필요한 supporting element는 유지한다.
-- view 변경 시 source에 없는 system, container, component, deployment node, environment 또는 interaction을 발명하지 않는다.
-- 같은 model element의 identity와 abstraction type을 view 간 임의로 바꾸지 않는다.
-- experimental syntax의 정확한 동작은 local example 대신 최신 Mermaid 공식 문서와 target renderer를 기준으로 판단한다.
-- 실제 render 미확인 시 C4 support나 visual result를 단정하지 않는다.
+- 먼저 **Mermaid가 지원하는 정적 모델 수준(Context / Container / Component)**을 정한다.
+- 런타임 상호작용은 기존 정적 모델에 Dynamic을 추가해 보여준다.
+- 실제 배포 위치는 환경을 정한 뒤 Deployment로 보여준다.
+- 완전성을 위해 상위 뷰 전체를 반복하지 않는다. 직접 관계를 이해하는 데 필요한 보조 요소는 남긴다.
+- 뷰를 바꿀 때 원문에 없는 시스템·Container·Component·배포 노드·환경·상호작용을 만들지 않는다.
+- 뷰가 달라도 요소의 식별 정보와 추상화 유형을 유지한다.
+- 실험적 문법은 예제보다 최신 Mermaid 공식 문서와 대상 렌더러를 우선한다.
+- 실제 렌더링 전에는 C4 지원이나 출력 결과를 단정하지 않는다.
 
 ## Portable Fallback
 
-Target renderer가 C4를 지원하지 않으면 질문에 맞는 `architecture-beta`, flowchart 또는 text/table 표현으로 전환한다. Fallback은 C4 notation 모양을 흉내 내기보다 **scope, boundary, element identity와 relationship meaning**을 보존한다.
+C4 미지원 시 질문에 맞게 `architecture-beta`, flowchart, 글·표로 전환한다. C4 외형보다 **범위·경계·요소 식별 정보·관계의 의미**를 보존한다.

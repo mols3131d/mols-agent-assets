@@ -2,9 +2,9 @@
 
 > `venn-beta`는 비교적 새 syntax다. 현재 문법, layout, target 지원은 Mermaid 공식 문서와 실제 renderer에서 확인한다.
 
-여러 **set의 membership overlap**이 핵심이면 Venn diagram을 사용한다. Exact taxonomy, process, dependency, 정밀 수치 비교가 핵심이면 다른 representation을 사용한다.
+**집합 간 겹침**은 Venn으로 보여준다. 정확한 분류·절차·의존성·정밀 비교에는 다른 표현을 쓴다.
 
-Mermaid DSL의 `union` keyword는 **set-theoretic union(A ∪ B)이 아니라 두 개 이상 set의 overlap/intersection region**을 선언한다. 문서와 review에서 이 차이를 명확히 유지한다.
+Mermaid DSL의 `union`은 **두 집합 이상의 교집합**을 선언한다. 문서·검토에서 합집합(A ∪ B)과 구분한다.
 
 ## Basic: Two Sets And Overlap
 
@@ -16,31 +16,31 @@ venn-beta
     union Engineering,Analytics["Analytics Engineering"]
 ```
 
-`Analytics Engineering`은 `Engineering ∩ Analytics`의 overlap label로 읽는다. 두 set의 전체 합집합을 뜻하지 않는다.
+`Analytics Engineering`은 합집합이 아닌 `Engineering ∩ Analytics`의 레이블이다.
 
 ## Set Identity And Membership
 
-Set identifier는 diagram 내 stable identity다.
+집합 ID는 고정한다.
 
-- 각 source set에 unique identifier를 사용한다. 같은 identifier를 다른 label/size로 재선언해 별개 set처럼 보이게 하지 않는다.
-- `union` identifier는 먼저 선언된 set을 참조한다.
-- Display label과 identifier를 구분하고 rename 시 모든 intersection reference가 같은 set을 가리키는지 확인한다.
-- Source에서 item의 set 소속이 불명확하면 보기 좋은 overlap을 위해 membership을 추론하지 않는다.
-- Exact subset/superset containment가 핵심이고 overlap보다 hierarchy가 중요하면 Class/Mindmap/table 등 직접적 표현을 사용한다.
+- 집합마다 고유 ID를 쓴다. 레이블·크기만 바꿔 같은 ID를 다른 집합처럼 재선언하지 않는다.
+- `union`은 이미 선언한 집합을 참조한다.
+- 레이블과 ID를 구분한다. 이름 변경 후 교집합 참조 대상이 그대로인지 확인한다.
+- 원문이 불명확하면 소속을 임의로 추정하지 않는다.
+- 겹침보다 정확한 포함 계층이 핵심이면 Class/Mindmap이나 표를 쓴다.
 
 ## Qualitative Versus Quantitative Geometry
 
-Size 생략 시에도 renderer는 layout에 default size를 사용한다. **숫자 없이도 circle area에 의미가 있을 수 있지만, geometry를 source-backed magnitude로 읽지 않는다.**
+크기를 생략하면 기본값을 쓴다. **숫자 없이도 면적에 의미가 있을 수 있지만 원문의 수량으로 읽지 않는다.**
 
-- Qualitative diagram에서 circle area와 overlap 면적을 정확한 population ratio로 설명하지 않는다.
-- `:N` size 사용 시 source에서 N의 집계 대상과 동일 population/time basis 여부가 명확해야 한다.
-- Set size와 intersection size가 실제 count면 `intersection ≤ each contributing set` 같은 기본 consistency를 먼저 검증한다.
-- Size가 estimate, normalized weight, illustrative weight면 count처럼 표현하지 않는다.
-- Exact comparison, percentage, confidence interval, trend가 핵심이면 Venn geometry 대신 source table/chart를 사용한다.
+- 정성적 그림의 원·겹침 면적을 정확한 모집단 비율로 보지 않는다.
+- `:N`은 원문에 N의 집계 대상과 모집단·시점 일치 여부가 명확할 때만 쓴다.
+- 실제 개수면 `intersection ≤ each contributing set` 등 일관성을 먼저 검증한다.
+- 추정치·정규화 가중치·예시 가중치를 실제 개수처럼 표시하지 않는다.
+- 정밀 비교·백분율·신뢰구간·추세에는 원자료 표·차트를 쓴다.
 
 ## Advanced: Source-Backed Intersection Sizes
 
-아래 예제는 모든 size가 동일 population과 snapshot의 count라고 가정한다.
+모든 값이 같은 모집단·시점에서 집계한 개수라고 가정한다.
 
 ```mermaid
 venn-beta
@@ -54,51 +54,51 @@ venn-beta
     union Correct,Timely,Observable["Trusted"]:6
 ```
 
-Triple intersection `6`은 각 pairwise intersection과 parent set보다 클 수 없다. Diagram 작성 전 source data에서 이런 set arithmetic을 검증한다.
+세 집합의 교집합 `6`은 각 집합과 각 쌍의 교집합 크기를 넘지 못한다. 작성 전 원자료에서 검산한다.
 
 ## Higher-Arity Layout Needs Caution
 
-세 개 이상 set의 overlap을 그릴 때 renderer는 layout을 위해 **source에 없는 pairwise subset data를 내부 보충할 수 있다.** 이 synthetic data는 geometry 계산용이며 domain fact가 아니다.
+세 집합 이상이 겹치면 렌더러가 **원문에 없는 쌍별 부분집합 데이터를 보충할 수 있다.** 배치 계산용일 뿐이다.
 
-- Triple overlap만 선언한 경우 화면의 모든 pairwise overlap 면적을 실제 pairwise count로 읽지 않는다.
-- Pairwise magnitude가 중요하면 source-backed pairwise intersection을 명시하거나 matrix/table을 사용한다.
-- Higher-arity geometry가 source relation을 안정적으로 전달하는지 actual target render로 확인한다.
-- Set이 많아 declared overlap이 누락되거나 의도치 않은 overlap이 보이면 layout tuning으로 사실성을 주장하지 않는다. Intersection matrix, UpSet-style analysis 도구, table 등 더 적절한 representation을 검토한다.
+- 세 집합의 교집합만 선언했다면 쌍별 면적을 실제 개수로 읽지 않는다.
+- 쌍별 크기가 중요하면 원문의 쌍별 교집합을 명시하거나 행렬·표를 쓴다.
+- 다중 겹침이 원문 관계를 안정적으로 보여주는지 대상 출력에서 확인한다.
+- 집합이 많아 겹침이 빠지거나 잘못 보이면 배치 조정만으로 정확성을 주장하지 않는다. 교집합 행렬·UpSet 분석 도구·표 등을 검토한다.
 
 ## Text Nodes And Styling
 
-`text` node와 `style`은 overlap semantics를 보조하는 presentation layer다.
+`text` 노드와 `style`은 겹침 표시를 돕는다.
 
-- Indented text는 최근 set/overlap region에 annotation을 배치하며 membership count를 추가하지 않는다.
-- Text 위치를 region의 정확한 centroid, rank, importance로 해석하지 않는다.
-- Text node가 많거나 region이 작으면 target renderer에서 위치가 불안정할 수 있어 핵심 label만 남긴다.
-- Color/style만으로 set membership, risk, priority를 새로 만들지 않는다.
+- 들여쓴 글은 직전 집합·겹침의 주석이다. 원소 수는 늘지 않는다.
+- 글 위치는 정확한 무게중심·순위·중요도를 뜻하지 않는다.
+- 글 노드가 많거나 영역이 작으면 위치가 불안정할 수 있어 핵심 레이블만 남긴다.
+- 색·스타일만으로 소속·위험·우선순위를 부여하지 않는다.
 
 ## Viewport And Density
 
-Set과 intersection이 늘수록 Venn geometry가 빠르게 복잡해진다.
+집합·겹침이 늘면 배치가 급격히 복잡해진다.
 
-- 주요 overlap만 남긴 excerpt를 전체 set relationship의 완전한 표현이라 주장하지 않는다.
-- 많은 set을 작은 viewport에 욱여넣으려고 circle을 축소하지 않는다.
-- 관계를 삭제하는 대신 질문을 좁혀 set group을 나누거나 intersection matrix/table로 전환한다.
+- 주요 겹침만 뽑아 전체 관계로 제시하지 않는다.
+- 작은 화면에 많은 집합을 넣으려고 원을 줄이지 않는다.
+- 관계를 빼지 말고 질문을 좁혀 그룹별로 나누거나 교집합 행렬·표를 쓴다.
 
 ## Renderer-Sensitive Review
 
-Venn Diagram은 syntax validity와 **set-membership fidelity**를 따로 검증한다.
+문법과 **소속의 정확성**을 따로 검증한다.
 
-1. Mermaid `union`을 실제 set union 대신 overlap/intersection으로 사용했는가.
-2. Set identifier가 unique하고 모든 intersection이 의도한 declared set을 참조하는가.
-3. 모든 set membership과 declared intersection이 source-backed인가.
-4. Size 사용 시 population/unit/time basis가 동일하고 set arithmetic에 모순이 없는가.
-5. Size 생략 시 geometry가 실제 magnitude처럼 읽히지 않는가.
-6. Higher-arity union의 synthetic pairwise layout area를 source data로 오해하지 않았는가.
-7. Text node나 style이 membership·priority·magnitude를 대신하지 않는가.
-8. Diagram subset을 complete overlap inventory처럼 표현하지 않았는가.
-9. Set/overlap이 많아도 actual renderer가 declared relationship을 안정적으로 보여주는가.
-10. Exact quantitative comparison이 필요한데 Venn area만으로 수치를 전달하지 않는가.
+1. `union`의 교집합·합집합 혼동 여부
+2. ID 고유성과 교집합별 선언 참조 정확성
+3. 소속·선언한 교집합의 원문 근거
+4. 크기 표시 시 모집단·단위·시점 일치와 집합 연산의 일관성
+5. 기본 면적을 실제 수량으로 오인할 여지
+6. 다중 겹침의 쌍별 보충값과 원자료 혼동 여부
+7. 글·스타일로 소속·우선순위·수량을 대신할 위험
+8. 일부 겹침을 전체로 오인할 여지
+9. 집합·겹침이 많을 때 실제 출력의 관계 보존 여부
+10. 정밀 비교에 면적만 쓸 위험
 
-문제가 있으면 circle geometry로 의미를 맞추지 않는다. Source membership과 quantitative basis를 먼저 고치거나 더 적절한 representation으로 전환한다.
+원 모양으로 의미를 맞추지 않는다. 먼저 소속·수치 근거를 바로잡거나 표현을 바꾼다.
 
 ## Portable Fallback
 
-Target renderer가 Venn을 안정적으로 지원하지 않으면 **set identity, membership/intersection, size와 population basis**를 보존하는 membership/intersection table로 전환한다. Exact quantitative comparison이 핵심이면 chart 또는 dedicated set-analysis 도구를 사용한다.
+Venn 지원이 불안정하면 **집합 ID·소속·교집합·크기·모집단 기준**을 담은 표를 쓴다. 정밀 비교에는 차트나 집합 분석 전용 도구를 쓴다.

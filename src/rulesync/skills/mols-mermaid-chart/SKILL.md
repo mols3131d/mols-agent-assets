@@ -22,30 +22,30 @@ targets:
 
 ## Purpose
 
-Mermaid로 **수치 구조를 빠르고 쉽게 읽는 chart-as-code** 생성·개선한다.
+수치 구조를 한눈에 읽는 Mermaid chart-as-code를 작성·개선한다.
 
-Category 비교, 시간 추세, 구성비, 양적 이동, 계층 규모, multidimensional profile, two-axis positioning에 사용한다. Histogram, box plot, scatter 등 Mermaid 직접 미지원 chart는 table이나 전문 chart 도구로 보낸다.
+범주 비교·시간 추세·구성비·이동량·계층 규모·다차원 profile·두 축의 위치에 쓴다. 미지원 유형(Histogram, box plot, scatter 등)은 표나 전문 도구로 대체한다.
 
 ## References
 
-- chart 생성·type·구조 변경 시 [Mermaid Chart Reference](references/mermaid-charts.md) 읽는다.
-- theme, palette, 강조, 기존 chart의 visual language 다룰 때만 [Style Policy](references/style-policy.md) 읽는다.
-- 문법 필요 시 [Examples](references/examples/README.md)에서 선택한 type 문서만 읽는다.
-- 값만 편집할 때도 [데이터·소스 검토](references/mermaid-chart-verification.md#level-1-data-and-source-review)를 수행한다.
-- render, export, syntax error, compatibility 확인 필요 시 [Verification](references/mermaid-chart-verification.md) 읽는다.
+- 생성 또는 유형·구조 변경 → [Mermaid Chart Reference](references/mermaid-charts.md)
+- theme, palette, 강조, 기존 visual language에만 → [Style Policy](references/style-policy.md)
+- 문법 확인 → [Examples](references/examples/README.md)에서 해당 유형만
+- 값만 바꿔도 [데이터·소스 검토](references/mermaid-chart-verification.md#level-1-data-and-source-review) 필수
+- render, export, syntax error, 호환성 확인 → [Verification](references/mermaid-chart-verification.md)
 
 ## Workflow
 
-1. 차트마다 독자가 답할 핵심 수치 질문 하나를 한 문장으로 정의한다.
-2. source, 단위, 기준 시점, 모집단, 순서, 누락값 확인한다.
-3. 질문에 가장 직접적인 chart type과 target renderer 지원 여부 확인한다.
-4. 값·sign·scale·order 보존하고 축, label, series 최소화해 설계한다.
-5. 정확한 값이 중요하거나 사용자가 원자료 표를 요청하면 표를 함께 제공한다. 그 외에는 차트와 같은 정보를 표로 반복하지 않는다.
-6. inline Markdown, `.mmd`, rendered artifact 중 필요한 output만 만든다.
-7. 필요한 만큼 검증하고 data caveat와 renderer 제약 보고한다.
+1. 차트마다 독자의 핵심 수치 질문 하나를 한 문장으로 쓴다.
+2. 출처, 단위, 기준 시점, 모집단, 순서, 결측을 확인한다.
+3. 질문에 가장 맞는 유형과 대상 renderer 지원을 확인한다.
+4. 값·부호·척도·순서를 지키며 축·label·계열을 최소화한다.
+5. 정확한 값이 중요하거나 사용자가 원자료 표를 요청하면 표를 병기한다. 그 외엔 표로 반복하지 않는다.
+6. Inline Markdown, `.mmd`, rendered artifact 중 필요한 것만 만든다.
+7. 필요한 검증 후 데이터 유의점과 renderer 제약을 보고한다.
 
 ## Editing Rules
 
-- 기존 chart는 요청 범위만 수정하고 theme, series order, label convention, visual language 불필요하게 바꾸지 않는다.
-- 원문에 없는 값·순위·추세·상관관계 만들지 않는다.
-- 복잡도 style로 덮지 말고 chart 분리하거나 더 단순한 표현으로 전환한다.
+- 요청 범위만 고친다. theme, series order, label 규칙, visual language는 필요할 때만 바꾼다.
+- 원문에 없는 값·순위·추세·상관관계를 만들지 않는다.
+- 복잡하면 style로 덮지 말고 분할하거나 단순화한다.

@@ -2,7 +2,7 @@
 
 > Flowchart 최신 shape, edge, subgraph, styling과 animation syntax는 Mermaid 공식 문서와 target renderer에서 확인한다.
 
-**절차·분기·dependency path**처럼 node 간 directed relationship 추적이 핵심이면 `flowchart`를 사용한다. 익숙하다고 ownership, message order, lifecycle, schema처럼 더 직접적인 notation이 있는 구조까지 Flowchart로 평탄화하지 않는다.
+절차·분기·의존 경로처럼 **방향이 있는 관계**를 추적할 때 `flowchart`를 쓴다. ownership, message order, lifecycle, schema에 더 적합한 표기가 있으면 Flowchart로 통일하지 않는다.
 
 ## Basic: Decision Flow
 
@@ -14,39 +14,39 @@ flowchart LR
     revise --> validate
 ```
 
-`revise --> validate`는 실제 retry/revalidation loop를 전제한다. Layout을 닫으려고 임의의 back edge를 추가하지 않는다.
+`revise --> validate`는 실제 재시도·재검증을 전제한다. 그림을 닫으려고 back edge를 만들지 않는다.
 
 ## Edge Semantics First
 
-Flowchart arrow는 generic하다. Diagram 작성 전 edge의 주된 의미를 정한다.
+화살표는 범용이다. 먼저 간선의 주된 의미를 정한다.
 
-- process flow에서 `A --> B`는 source-backed next step/order를 뜻한다.
-- dependency view에서 `A --> B`가 `A depends on B`인지 `A enables B`인지 방향 convention을 먼저 정한다.
-- handoff에서 artifact/message/condition이 중요하면 edge label로 드러낸다.
-- 같은 diagram에서 process order, data dependency와 ownership escalation을 같은 unlabeled arrow로 섞지 않는다.
-- layout 편의로 arrow direction을 뒤집지 않는다. `LR`/`TB`는 presentation이고 edge source/destination은 semantic layer다.
-- dotted/thick/animated edge의 presentation 차이만으로 새 relationship type을 만들지 않는다. 의미가 다르면 label이나 companion legend를 우선한다.
+- 절차의 `A --> B`는 원문에 따른 다음 단계·순서다.
+- 의존 관계는 `A --> B`가 `A depends on B`인지 `A enables B`인지 먼저 정한다.
+- 인계에서 중요한 산출물·메시지·조건은 edge label에 쓴다.
+- process order, data dependency, ownership escalation을 같은 무표식 화살표로 섞지 않는다.
+- 배치 때문에 화살표를 뒤집지 않는다. `LR`/`TB`는 표현, 양 끝점은 의미다.
+- dotted/thick/animated edge만으로 관계 유형을 만들지 않는다. 의미가 다르면 label이나 범례를 우선한다.
 
 ## Stable Node Identity
 
-Node id는 graph identity, label은 reader-facing text다.
+노드는 id로 식별하고 label로 표시한다.
 
-- 같은 id를 다른 entity에 재사용하지 않는다.
-- label wording을 바꿔도 같은 entity라면 stable id를 유지하면 link/style reference가 덜 흔들린다.
-- 같은 business entity를 여러 위치에 표시하려고 duplicate id를 별도 occurrence처럼 쓰지 않는다. 반복 occurrence 자체가 의미 있으면 별도 id와 설명을 사용한다.
-- edge routing만 위해 source에 없는 intermediate node에 semantic task처럼 이름 붙이지 않는다.
+- 다른 entity에 같은 id를 쓰지 않는다.
+- 같은 entity는 label이 바뀌어도 id를 유지하면 link·style 참조가 안정적이다.
+- 같은 entity를 여러 곳에 표시하려고 id를 복제하지 않는다. 반복 자체가 의미 있으면 별도 id와 설명을 쓴다.
+- 경로 조정용으로 원문에 없는 중간 노드를 실제 작업처럼 명명하지 않는다.
 
 ## Decision Branches
 
-- decision의 outgoing edge별 condition이나 outcome이 다르면 branch마다 label로 구분한다.
-- `Yes`/`No`는 실제 rule이 binary일 때만 사용한다. Source에 `retry`, `reject`, `manual review` 같은 별도 outcome이 있으면 binary로 축약하지 않는다.
-- decision 하나에 branch가 4개 이상이면 한 node에 복합 rule을 숨겼는지 확인하고 nested decision, rule table 또는 detail diagram으로 분해를 검토한다.
-- branch 수는 readability trigger일 뿐 validity limit가 아니다. Source rule이 여러 outcome을 요구하면 의미를 줄이지 않는다.
-- diamond shape만으로 approval authority나 ownership을 추론하지 않는다. 판단 주체가 중요하면 Swimlanes나 explicit grouping을 검토한다.
+- 분기 조건이나 결과가 다르면 간선마다 label로 구분한다.
+- `Yes`/`No`는 이분법일 때만 쓴다. 원문의 `retry`, `reject`, `manual review` 등 별도 결과를 둘로 줄이지 않는다.
+- 한 결정에 분기가 4개 이상이면 복합 규칙이 숨었는지 본다. 중첩 분기·규칙표·상세도로 나눌지 검토한다.
+- 분기 수는 가독성 검토 기준이다. 상한으로 보고 원문의 결과를 줄이지 않는다.
+- 마름모만으로 승인 권한이나 책임을 추론하지 않는다. 판단 주체가 중요하면 Swimlanes나 명시적 그룹화를 검토한다.
 
 ## Viewport-Aware Composition
 
-동급 group 내부 flow가 각각 `LR`로 자연스러워도 전체를 긴 수평 chain으로 펼치지 않는다. width:height 약 3:4인 portrait reading viewport를 기본으로 삼고, 내부 direction을 유지하며 peer group을 세로로 쌓아 vertical scroll로 읽히게 한다.
+기본 viewport는 width:height 약 3:4다. 각 그룹 안에서 `LR`이 자연스러워도 전체를 가로로 길게 잇지 않는다. 내부 방향을 유지한 채 동급 그룹을 세로로 쌓아 스크롤로 읽게 한다.
 
 ```mermaid
 flowchart TB
@@ -73,25 +73,25 @@ flowchart TB
     intake --> transform --> quality --> delivery
 ```
 
-예시는 상위 composition을 `TB`, group 내부를 `LR`로 분리한다. Group-level 순서가 source fact이면 group boundary 간 관계로 표현할 수 있다. 특정 node 간 handoff가 의미상 필요하면 layout 때문에 group-level edge로 바꾸지 않는다.
+예제는 상위에 `TB`, 그룹 안에 `LR`을 쓴다. 원문에 그룹 순서가 있으면 경계 간 관계로 나타낼 수 있다. 배치 때문에 특정 노드 간 인계를 그룹 간선으로 바꾸지 않는다.
 
 ### Subgraph Direction Limitation
 
-Mermaid Flowchart는 **subgraph 내부 node가 외부 node와 직접 연결되면 해당 subgraph의 local `direction`을 무시하고 parent direction을 상속할 수 있다.** 공식 renderer limitation이다.
+공식 renderer 제약상 **subgraph 안팎의 노드를 직접 이으면 내부 `direction`을 무시하고 상위 방향을 상속할 수 있다.**
 
-- local direction을 유지하려고 실제 node-level handoff를 subgraph-level edge로 바꾸지 않는다.
-- renderer limitation으로 composition이 깨지면 fixed size나 unreadable downscale보다 overview/detail split을 우선한다.
-- direction 차이는 presentation이므로 renderer가 재배치해도 semantic relationship이 읽혀야 한다.
+- 내부 방향을 지키려고 노드 간 인계를 subgraph 간선으로 바꾸지 않는다.
+- 배치가 깨지면 크기 고정이나 무리한 축소보다 개요·상세 분리를 우선한다.
+- 배치 방향이 달라져도 실제 관계를 읽을 수 있어야 한다.
 
 ## Subgraph Grouping
 
-`subgraph`는 visual grouping syntax다. **실제 stage·ownership·system boundary 의미는 source가 정한다.**
+`subgraph`는 그룹을 보여준다. 단계·책임·시스템 경계는 원문이 정한다.
 
-- Stage grouping: source model에 실제 process stage가 있을 때 사용한다.
-- Ownership grouping: node 책임 주체가 구분될 때 사용한다. Ownership handoff가 핵심이면 Swimlanes가 더 직접적인지 먼저 검토한다.
-- System grouping: source가 logical subsystem을 뒷받침할 때 사용한다. 단순 visual cluster에서 network/trust/deployment boundary를 추론하지 않는다.
-- Layout wrapper: readability만 위한 grouping이면 label이나 주변 prose가 semantic boundary처럼 읽히지 않게 한다.
-- 같은 hierarchy level에서 stage, team, status 등 서로 다른 partition criterion을 섞지 않는다.
+- Stage grouping — 원문에 실제 단계가 있을 때
+- Ownership grouping — 책임 주체가 다를 때. 인계가 핵심이면 Swimlanes가 더 적합한지 먼저 본다.
+- System grouping — 원문에 논리적 하위 시스템이 있을 때. 배치만으로 network/trust/deployment 경계를 추론하지 않는다.
+- Layout wrapper — 가독성만을 위한 그룹. label·설명으로 실제 경계를 암시하지 않는다.
+- 같은 계층에서 단계·팀·상태 등 분류 기준을 섞지 않는다.
 
 ### Grouping By Pipeline Stage
 
@@ -135,11 +135,11 @@ flowchart TB
     approve -->|Yes| complete[Complete]
 ```
 
-Ownership이 보조 정보일 때 적합하다. Lane 자체가 핵심이면 Swimlanes로 전환한다.
+책임이 부차적일 때 적합하다. lane이 핵심이면 Swimlanes를 쓴다.
 
 ## Splitting A Large Flowchart Package
 
-큰 flowchart는 pipeline을 임의로 반분하지 말고 source의 동급 책임 영역별로 overview/detail package를 구성한다.
+큰 flowchart는 임의로 반분하지 않고 원문의 동급 책임 영역별로 개요와 상세를 구성한다.
 
 ### Before: Four Equal Areas In One Diagram
 
@@ -176,15 +176,15 @@ flowchart LR
     quality -->|Pass| delivery[Delivery]
 ```
 
-Overview는 source의 실제 boundary와 주요 handoff를 aggregate할 수 있지만 원본에 없는 feedback path, branch, dependency를 추가하지 않는다. `quality -->|Pass| delivery`처럼 source decision이 conditional이면 abstraction에서도 condition을 보존한다.
+개요는 실제 경계와 주요 인계를 묶을 수 있다. 없는 피드백 경로·분기·의존성을 추가하지 않는다. 조건부 결정은 `quality -->|Pass| delivery`처럼 조건을 남긴다.
 
 ### After: Detail Diagrams
 
-각 area를 원본 내부 relationship을 보존하는 detail diagram으로 분리한다. Overview node와 detail title/term을 일치시키고 split 후 원래 cross-boundary edge의 endpoint와 direction이 유지되는지 확인한다.
+내부 관계를 보존해 영역별 상세도로 나눈다. 개요 노드와 상세 제목·용어를 맞춘다. 분할 후 경계를 넘는 간선의 양 끝점과 방향을 대조한다.
 
 ## Specialized Shapes
 
-Shape는 domain meaning이 reader에게 도움 될 때만 사용한다.
+도메인 이해에 도움이 될 때만 도형을 쓴다.
 
 ```mermaid
 flowchart LR
@@ -209,13 +209,13 @@ flowchart LR
     warehouse --> publish
 ```
 
-- shape 차이가 document/store/decision 같은 domain type을 뜻하면 source나 local notation convention이 뒷받침해야 한다.
-- general shape syntax 미지원 시 relationship을 유지하고 bracket/standard shape로 fallback한다.
-- shape만으로 trusted/untrusted, mutable/immutable, success/failure 같은 fact를 만들지 않는다.
+- 도형으로 document/store/decision 등을 구분하려면 원문이나 기존 표기 근거가 필요하다.
+- general shape 문법 미지원 시 관계를 보존해 bracket/standard shape로 바꾼다.
+- 도형만으로 신뢰·가변·성공 여부를 단정하지 않는다.
 
 ## Styling And Animation
 
-기본 theme을 유지하고 label, shape, border와 line으로 먼저 의미를 구분한다.
+기본 theme을 유지한다. label, shape, border, line으로 먼저 구분한다.
 
 ```mermaid
 flowchart LR
@@ -232,9 +232,9 @@ flowchart LR
     class ready success
 ```
 
-색상이 필수면 [Mermaid Diagram Style Policy](../style-policy.md)의 escalation 규칙에 따라 최소 범위에만 추가한다. 색상 없이도 label과 shape로 의미가 유지돼야 한다.
+색상이 필수면 [Mermaid Diagram Style Policy](../style-policy.md)의 escalation 규칙에 따라 최소한만 쓴다. 색상 없이도 label과 shape로 의미를 전달해야 한다.
 
-Edge ID/animation은 renderer가 지원하고 interaction value가 있을 때만 사용한다.
+Edge ID/animation은 renderer가 지원하고 상호작용에 유용할 때만 쓴다.
 
 ```mermaid
 flowchart LR
@@ -247,26 +247,26 @@ flowchart LR
     failure@{ animate: true, animation: slow }
 ```
 
-- animation은 emphasis다. 그 자체로 runtime activity, throughput, retry frequency 또는 liveness를 입증하지 않는다.
-- animation 없이도 edge existence, direction, condition과 focal path가 이해돼야 한다.
-- portable documentation에서는 animation 생략을 우선한다.
+- animation은 강조용이다. runtime activity, throughput, retry frequency, liveness의 증거가 아니다.
+- animation 없이도 간선의 존재·방향·조건과 핵심 경로가 보여야 한다.
+- 이식용 문서에서는 animation 생략을 우선한다.
 
 ## Renderer-Sensitive Review
 
-Flowchart syntax validity와 **relationship fidelity**를 따로 검증한다.
+문법과 관계 보존을 따로 검증한다.
 
-1. Flowchart가 process/branch/dependency 질문에 가장 직접적인 type인가.
-2. 주된 edge 의미가 일관되고 예외 relation은 label로 구분되는가.
-3. 모든 edge existence와 direction이 source-backed인가.
-4. Decision branch condition/outcome을 source 없이 binary나 generic Yes/No로 만들지 않았는가.
-5. Back edge가 layout closure용 가짜 relation이 아닌 실제 retry/loop인가.
-6. Node id가 stable identity를 보존하고 다른 entity를 같은 id로 합치지 않는가.
-7. Subgraph가 실제 stage/ownership/system boundary인지 단순 layout wrapper인지 구분되는가.
-8. Subgraph direction limitation 때문에 semantic endpoint를 바꾸지 않았는가.
-9. Specialized shape, style와 animation을 domain fact로 과해석하지 않았는가.
-10. Overview/detail split이 condition, direction, boundary와 cross-area handoff를 보존하는가.
-11. 너무 복잡하면 edge 삭제나 label 축약으로 숨기기보다 concern별 split을 검토했는가.
+1. 절차·분기·의존성 질문에 대한 Flowchart의 적합성
+2. 주된 간선 의미의 일관성과 예외 관계의 label 구분
+3. 모든 간선의 존재와 방향에 대한 근거
+4. 근거 없이 조건·결과를 이분법이나 Yes/No로 축약한 곳
+5. back edge가 실제 retry/loop인지 여부
+6. 노드 id의 안정성과 서로 다른 entity 구분
+7. 실제 단계·책임·시스템 경계와 layout wrapper 구분
+8. subgraph 방향 제약에 따른 끝점 변경 여부
+9. 도형·style·animation을 사실로 과대 해석한 곳
+10. 분할 후 조건·방향·경계·영역 간 인계 보존
+11. 과밀 시 간선 삭제·label 축약으로 숨기지 않고 관심사별 분할 검토
 
 ## Portable Fallback
 
-Target renderer가 해당 Flowchart feature를 지원하지 않으면 **node identity, relationship, direction, branch condition와 실제 grouping**을 보존하는 단순한 Flowchart syntax로 먼저 fallback한다. Diagram이 부적합하거나 relationship이 너무 많으면 ordered list, decision table 또는 dependency table을 사용한다.
+기능 미지원 시 **노드 식별·관계·방향·분기 조건·실제 그룹**을 보존한 단순 Flowchart 문법을 먼저 쓴다. 그림이 부적합하거나 관계가 너무 많으면 순서 목록·결정표·의존 관계표를 쓴다.

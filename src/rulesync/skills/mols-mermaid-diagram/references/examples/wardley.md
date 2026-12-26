@@ -2,7 +2,7 @@
 
 > `wardley-beta` 현재 syntax와 target renderer 지원은 Mermaid 공식 문서에서 확인한다. Wardley Mapping 의미는 Mermaid 문법보다 Wardley Mapping domain model을 우선한다.
 
-**누구의 어떤 need를 충족하고, value chain 내 capability가 어떻게 상호 의존하며, 각 capability가 evolution axis 어디에 있는가**를 함께 분석할 때 Wardley Map을 사용한다. Runtime architecture, generic dependency graph, project roadmap 또는 임의 2D positioning chart로 사용하지 않는다.
+누구의 어떤 요구를 충족하는지, value chain의 capability가 서로 어떻게 의존하고 evolution 축 어디에 있는지 함께 분석할 때 Wardley Map을 쓴다. runtime architecture, 일반 의존 그래프, 로드맵, 임의 2D 차트로 쓰지 않는다.
 
 ## Basic: Value Chain And Evolution
 
@@ -22,41 +22,41 @@ wardley-beta
     Transformation -> Compute
 ```
 
-예제는 Analyst를 anchor로 두고 아래 capability가 위 capability를 실현하는 dependency chain을 가진 source-backed strategic model을 전제한다. Edge를 runtime call, network connection 또는 execution order로 읽지 않는다.
+예제는 원문에 근거한 전략 모델을 전제한다. Analyst가 anchor이고 하위 capability가 상위 capability를 실현한다. 간선을 runtime call, 네트워크 연결, 실행 순서로 읽지 않는다.
 
 ## Coordinate Semantics
 
-Mermaid Wardley coordinate는 일반 `(x, y)`가 아닌 **`[visibility, evolution]`** 순서다.
+일반 `(x, y)`와 달리 Wardley 좌표는 **`[visibility, evolution]`** 순서다.
 
-- 첫 값 `visibility`: `0.0–1.0`, 위로 갈수록 user/value-chain에서 더 visible하다.
-- 둘째 값 `evolution`: `0.0–1.0`, 오른쪽으로 갈수록 더 evolved/industrialised하다.
-- `0.62`, `0.55` 등은 정밀 측정값처럼 보이므로 Wardley position이 judgment/model estimate라면 불확실성을 숨기지 않는다.
-- viewport 조정이나 label overlap 방지를 위해 component coordinate를 이동하지 않는다. Label offset이나 canvas composition을 먼저 조정한다.
-- vertical order를 조직 seniority, runtime layer, priority 또는 cost로 해석하지 않는다.
-- horizontal position을 delivery progress, calendar time 또는 product maturity percentage로 해석하지 않는다.
+- 첫 값 `visibility`(`0.0–1.0`) — 위로 갈수록 사용자·value chain에서 더 잘 보인다.
+- 둘째 값 `evolution`(`0.0–1.0`) — 오른쪽으로 갈수록 진화·산업화 수준이 높다.
+- `0.62`, `0.55` 등은 정밀 측정값처럼 보인다. 판단이나 추정에 따른 위치라면 불확실성을 밝힌다.
+- 화면 크기나 label 겹침 때문에 좌표를 옮기지 않는다. label offset이나 canvas 구성부터 조정한다.
+- 세로 순서로 직급·runtime layer·우선순위·비용을 판단하지 않는다.
+- 가로 위치로 진행률·날짜·제품 성숙도 백분율을 판단하지 않는다.
 
 ## Value-Chain Dependencies
 
-Wardley Map value chain은 user/need와 capability를 **dependency relationship**으로 연결한다.
+Value chain은 사용자·요구와 capability를 의존 관계로 잇는다.
 
-- 위 component가 아래 component에 의존해 user need를 실현한다는 model이 있을 때 link를 둔다.
-- architecture상 `A calls B`, `A deploys on B`, `A sends event to B`만으로 Wardley dependency를 자동 생성하지 않는다.
-- layout 미관을 위해 edge direction을 바꾸지 않는다. Dependency meaning이 불명확하면 source model을 먼저 정리한다.
-- 같은 component name을 다른 identity에 재사용하지 않는다. Mermaid internal builder가 name/id로 node를 resolve·merge하므로 stable unique identity를 유지한다.
-- 여러 map에서 capability 비교 시 이름만 같고 scope가 다른 entity를 같은 identity로 취급하지 않는다.
+- 상위 component가 하위 component에 의존해 요구를 충족하는 모델일 때 연결한다.
+- `A calls B`, `A deploys on B`, `A sends event to B`만으로 Wardley 의존성을 만들지 않는다.
+- 미관상 방향을 바꾸지 않는다. 의존성이 불분명하면 원본 모델부터 정리한다.
+- Mermaid builder는 name/id로 노드를 찾고 병합한다. component마다 고유한 이름과 안정적인 id를 유지한다.
+- map 간 비교에서 이름이 같아도 범위가 다르면 별개로 본다.
 
 ## Position Is A Strategic Model, Not A Fact Table
 
 Wardley Map은 landscape model이다.
 
-- visibility와 evolution 근거가 해석에 중요하면 interview, workshop judgment, market evidence 또는 explicit scenario 중 무엇인지 companion prose에 밝힌다.
-- 다른 시점이나 scenario의 좌표를 한 map에 현재 사실처럼 섞지 않는다.
-- disagreement가 중요한 경우 평균 좌표 하나로 숨기기보다 competing map/scenario 또는 annotation으로 드러낸다.
-- exact quantitative comparison이 필요하면 좌표를 metric처럼 쓰지 말고 source table/chart를 함께 둔다.
+- 해석에 중요하면 visibility와 evolution의 근거(인터뷰, 워크숍 판단, 시장 자료, 명시적 시나리오)를 본문에 밝힌다.
+- 다른 시점·시나리오의 좌표를 현재 사실처럼 섞지 않는다.
+- 중요한 이견은 평균 좌표로 감추지 않고 대안 map·시나리오·주석으로 드러낸다.
+- 정밀 비교에는 좌표를 지표로 쓰지 않고 원자료 표나 차트를 병기한다.
 
 ## Evolution And Strategic Decorators
 
-`evolve`, sourcing decorator와 `inertia`는 현재 topology보다 강한 strategic claim이다.
+`evolve`, sourcing decorator, `inertia`는 현재 topology보다 강한 전략적 주장이다.
 
 ```mermaid
 wardley-beta
@@ -80,57 +80,57 @@ wardley-beta
     note "Replace bespoke scheduling dependency" [0.42, 0.48]
 ```
 
-- `evolve Component N`은 component의 **target evolution position**을 나타내는 trend다. 완료일, delivery milestone 또는 확정 roadmap promise를 뜻하지 않는다.
-- `evolve`가 future hypothesis인지 approved strategic intent인지 source에 맞게 설명한다.
-- `(build)`, `(buy)`, `(outsource)`, `(market)`은 source-backed sourcing strategy에만 사용한다. 현재 procurement status와 future recommendation을 같은 표식으로 섞지 않는다.
-- `(inertia)`는 change resistance에 대한 strategic observation이다. 오래된 system이라는 이유만으로 부여하지 않는다.
-- note와 annotation은 reasoning을 보조하며 component position이나 relationship을 대신하지 않는다.
+- `evolve Component N`은 목표 evolution 위치로의 추세다. 완료일·milestone·확정 로드맵을 뜻하지 않는다.
+- `evolve`가 가설인지 승인된 전략 의도인지 원문에 맞게 밝힌다.
+- `(build)`, `(buy)`, `(outsource)`, `(market)`은 근거 있는 sourcing 전략에만 쓴다. 현재 조달 상태와 향후 권고에 같은 표식을 섞지 않는다.
+- `(inertia)`는 변화 저항에 관한 전략적 관찰이다. 노후화만으로 부여하지 않는다.
+- note와 주석은 판단을 보조한다. 위치나 관계를 대신하지 않는다.
 
 ## Pipelines And Evolution Stages
 
-Pipeline은 value-chain visibility가 같고 evolution position이 다른 related component 표현에 유용하다.
+Pipeline은 visibility가 같고 evolution이 다른 관련 component를 표현할 때 유용하다.
 
-- arbitrary peer group을 한 줄로 정렬하는 layout trick으로 사용하지 않는다.
-- pipeline child의 shared visibility가 strategic model에 맞는지 확인한다.
-- custom evolution stage label/boundary는 map 해석 기준을 바꾼다. 미관이나 viewport 때문에 canonical/current source axis를 바꾸지 않는다.
-- activity/practice/data/knowledge별 evolution vocabulary를 한 label set으로 통합하면 meaning이 손실되는지 확인한다.
+- 임의의 동급 요소를 정렬하는 데 쓰지 않는다.
+- 하위 요소의 공통 visibility가 전략 모델에 맞는지 확인한다.
+- 사용자 정의 단계명·경계는 해석 기준을 바꾼다. 미관·화면 때문에 원래 축을 바꾸지 않는다.
+- activity/practice/data/knowledge별 evolution 용어를 통일할 때 의미가 손실되는지 확인한다.
 
 ## Scenario Discipline
 
-Current landscape와 proposed move를 구분한다.
+현황과 제안을 구분한다.
 
-- 현재 위치, predicted movement와 sourcing decision을 하나의 확정 사실처럼 섞지 않는다.
-- as-is와 to-be가 모두 중요하면 별도 map 또는 명확한 scenario annotation을 사용한다.
-- `evolve` arrow만으로 evolution이 반드시 일어나거나 일정 내 완료된다고 주장하지 않는다.
-- accelerator/deaccelerator 등 advanced marker는 source strategic hypothesis가 있을 때만 사용한다.
+- 현재 위치·예측 이동·조달 결정을 모두 확정 사실처럼 섞지 않는다.
+- as-is와 to-be가 모두 중요하면 map을 나누거나 시나리오를 명시한다.
+- `evolve` 화살표만으로 진화나 기한 내 완료를 단정하지 않는다.
+- accelerator/deaccelerator 등은 원문에 전략 가설이 있을 때만 쓴다.
 
 ## Viewport And Labels
 
-Wardley Map은 2차원 position 자체가 핵심 정보이므로 portrait preference보다 coordinate fidelity를 우선한다.
+2차원 위치가 핵심이므로 세로 배치보다 좌표 보존을 우선한다.
 
-- canvas를 좁히려고 coordinate를 재배치하지 않는다.
-- label collision은 label offset, shorter display label, note 분리 또는 larger readable canvas로 해결한다.
-- custom `size`는 target artifact가 명시적 canvas를 요구하거나 readability가 개선될 때만 사용한다.
-- component가 많아 dependency와 position을 함께 읽기 어려우면 user need/scenario별 map split을 검토한다.
+- 폭을 줄이려고 좌표를 옮기지 않는다.
+- label이 겹치면 offset 조정, 표시명 단축, note 분리, canvas 확대를 활용한다.
+- 결과물에 canvas 명시가 필요하거나 가독성이 나아질 때만 `size`를 지정한다.
+- 요소가 많아 의존성과 위치를 함께 읽기 어려우면 사용자 요구·시나리오별 분할을 검토한다.
 
 ## Renderer-Sensitive Review
 
-Wardley Map은 syntax validity와 **landscape-model fidelity**를 따로 검증한다.
+문법과 landscape model 보존을 따로 검증한다.
 
-1. Map이 실제 user/need anchor와 capability value chain을 설명하는가.
-2. 모든 component identity가 stable·unique하고 link가 의도한 component를 resolve하는가.
-3. 모든 link가 runtime connectivity가 아닌 source-backed value-chain dependency인가.
-4. 모든 coordinate를 `[visibility, evolution]` 순서로 해석했는가.
-5. Visibility와 evolution position의 evidence/assumption이 충분히 드러나는가.
-6. `evolve`를 date, schedule 또는 guaranteed outcome으로 오해하지 않았는가.
-7. Sourcing decorator와 inertia가 실제 strategic observation/decision에 근거하는가.
-8. Pipeline의 shared visibility와 custom evolution stage가 model semantics를 보존하는가.
-9. Layout/viewport에 맞추려고 coordinate를 움직이지 않았는가.
-10. Current landscape와 future scenario가 구분되는가.
-11. 너무 복잡하면 dependency 삭제나 좌표 왜곡 대신 map scope를 좁혔는가.
+1. 실제 user/need anchor와 capability value chain
+2. component 식별자의 안정성·유일성과 link 대상 일치
+3. 각 link가 원문에 근거한 value-chain 의존성인지, 단순 runtime 연결인지 구분
+4. 전 좌표의 `[visibility, evolution]` 순서
+5. visibility·evolution 근거와 가정이 충분히 드러나는지 여부
+6. `evolve`와 날짜·일정·보장 결과 구분
+7. sourcing decorator·inertia의 전략적 관찰·결정 근거
+8. 공통 visibility와 사용자 정의 단계의 모델 의미 보존
+9. 배치·화면 조정 시 좌표 보존
+10. 현황과 미래 시나리오 구분
+11. 과밀 시 의존성·좌표를 보존하며 범위 축소
 
-문제가 있으면 좌표 미세 조정으로 그럴듯한 map을 만들지 않는다. User/need, dependency와 evolution reasoning을 먼저 고친다.
+문제가 있으면 좌표를 꾸미지 말고 user/need, 의존성, evolution 근거부터 고친다.
 
 ## Portable Fallback
 
-Target renderer가 Wardley를 지원하지 않으면 **anchor/user need, capability identity, value-chain dependency, visibility/evolution position, sourcing/inertia와 scenario status**를 보존하는 table을 사용한다. Positioning이 핵심이면 static map artifact 또는 Wardley-native tool을 검토하고, runtime topology가 핵심이면 Architecture/C4/Flowchart로 전환한다.
+대상이 Wardley를 지원하지 않으면 **anchor/user need, capability identity, value-chain dependency, visibility/evolution 위치, sourcing/inertia, 시나리오 상태**를 표로 보존한다. 위치가 핵심이면 정적 map이나 Wardley 전용 도구를 검토한다. runtime topology가 핵심이면 Architecture/C4/Flowchart로 바꾼다.

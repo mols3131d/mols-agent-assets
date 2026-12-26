@@ -2,13 +2,13 @@
 
 ## Structure and Boundaries
 
-[PRD](prd.md)의 설계·구현·검증은 같은 계약과 반례를 사용한다. [SKILL.md](../../../../src/rulesync/skills/mols-test-coding/SKILL.md)에서 요청 범위를 정하고, 구현과 검증에 같은 실행 제약을 적용한다.
+[PRD](prd.md)의 설계·구현·검증은 계약과 반례를 공유한다. [SKILL.md](../../../../src/rulesync/skills/mols-test-coding/SKILL.md)에서 요청 범위, 기대값 근거와 권한·안전 경계를 판단한다. 구현과 검증에는 같은 실행 제약을 적용한다.
 
-기대값의 근거와 권한·안전 경계는 본문에서 판단한다. 활동별 자료는 독립적으로 선택한다. 한 요청에 여러 판단이 필요하면 자료를 조합하고, 추가 판단이 생기기 전에는 다음 활동의 자료를 읽지 않는다.
+활동별 자료는 독립적으로 고른다. 여러 판단이 필요하면 자료를 조합한다. 추가 판단이 필요할 때까지 다음 활동의 자료는 읽지 않는다.
 
 ### Loading Examples
 
-각 행은 본문을 읽은 뒤 필요한 추가 자료만 표시한다.
+본문 외에 필요한 자료만 표시한다.
 
 | Request | Additional context |
 | --- | --- |
@@ -25,9 +25,9 @@
 
 ### Method Selection
 
-- [명세 기반 설계](https://www.effective-software-testing.com/it-is-not-about-following-a-recipe)로 입력을 나누는 기준을 정한다. 개별 출력보다 여러 실행 사이의 관계가 분명한 경우에는 [Metamorphic Testing](https://www.cs.hku.hk/data/techreps/document/TR-2017-04.pdf#page=4)을 활용한다.
-- [xUnit Test Patterns](https://www.informit.com/store/xunit-test-patterns-refactoring-test-code-9780131495050)의 테스트 구조와 대역 선택은 테스트 코드 자체에 적용한다. [TDD](https://newsletter.kentbeck.com/p/canon-tdd)는 제품 변경과 테스트를 함께 진행할 때 선택할 수 있다.
-- [RIPR](https://www.cs.cornell.edu/courses/cs5154/2021sp/resources/TestingConcepts-1.pdf#page=28)로 결함이 드러나지 않은 지점을 구분한다. [변이 테스트](https://pitest.org/quickstart/basic_concepts/)는 가설을 확인하는 선택적 실험이다.
+- [명세 기반 설계](https://www.effective-software-testing.com/it-is-not-about-following-a-recipe)로 입력 분할 기준을 정한다. 개별 출력보다 실행 간 관계가 분명하면 [Metamorphic Testing](https://www.cs.hku.hk/data/techreps/document/TR-2017-04.pdf#page=4)을 활용한다.
+- [xUnit Test Patterns](https://www.informit.com/store/xunit-test-patterns-refactoring-test-code-9780131495050)의 테스트 구조와 대역 선택은 테스트 코드 자체에 적용한다. [TDD](https://newsletter.kentbeck.com/p/canon-tdd)는 제품 변경과 테스트를 병행할 때 선택할 수 있다.
+- [RIPR](https://www.cs.cornell.edu/courses/cs5154/2021sp/resources/TestingConcepts-1.pdf#page=28)로 결함이 드러나지 않은 지점을 찾는다. [변이 테스트](https://pitest.org/quickstart/basic_concepts/)는 가설을 확인하는 선택적 실험이다.
 
 ### Responsibilities
 
@@ -74,6 +74,6 @@
 
 입력 `2`에서 기대 수수료 `4`를 검사하면 이 결함을 탐지한다.
 
-일반적인 탐지력 평가 도중 기존 근거가 부족해 변이 실험을 검토할 때도 실행 권한은 달라지지 않는다. 설계만 요청하면 실험 계획으로 끝낸다. 기준 실행이 불안정하면 변이와의 비교를 보류한다.
+탐지력 평가 중 근거가 부족해 변이 실험을 검토해도 실행 권한은 그대로다. 설계 요청만 받으면 실험 계획에서 멈춘다. 기준 실행이 불안정하면 변이와의 비교를 보류한다.
 
 금액을 원 단위 정수로 받는 무료 배송 사례에서 `금액 ≥ 50000`과 `금액 > 49999`는 동등하다. 후자를 실패시키기 위해 허용 범위 밖의 소수 입력을 추가하지 않는다.

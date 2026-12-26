@@ -1,10 +1,10 @@
 # Radar
 
-같은 dimension에서 여러 대상 profile 비교 시 `radar-beta` 사용한다. dimension 많거나 scale 다르면 사용하지 않는다.
+같은 차원의 profile 비교에는 `radar-beta`를 쓴다. 차원이 많거나 척도가 다르면 쓰지 않는다.
 
 ## Basic: Named Curves
 
-`curve`에 stable ID 먼저 쓰고 display label은 bracket으로 분리한다.
+`curve`는 고정 ID 뒤에 표시명을 대괄호로 감싼다.
 
 ```mermaid
 radar-beta
@@ -18,7 +18,7 @@ radar-beta
 
 ## Advanced: Comparable Baseline, Current And Target Profiles
 
-Advanced example은 stable axis ID, 사람이 읽는 label, 세 개의 비교 curve와 명시적 scale을 함께 사용한다. baseline→current→target의 gap을 같은 dimension에서 읽을 수 있다.
+고정 축 ID, 읽기 쉬운 label, 세 곡선과 명시적 척도로 차원별 baseline→current→target 차이를 보인다.
 
 ```mermaid
 radar-beta
@@ -34,10 +34,10 @@ radar-beta
     ticks 5
 ```
 
-curve 간 값은 같은 scoring rubric과 기준 시점 사용해야 한다. dimension별 가중치 다르면 radar에 숨기지 말고 별도 설명한다.
+곡선 간 채점 기준과 기준 시점을 통일한다. 차원별 가중치 차이는 따로 밝힌다.
 
 ## Improvement: Keep Dimensions Comparable
 
-- 모든 dimension은 같은 방향과 scale 사용한다.
-- curve마다 axis 수와 value 수 일치해야 한다.
-- 단위나 중요도 다르면 한 profile로 합치지 않는다.
+- 차원별 방향과 척도를 통일한다.
+- 곡선마다 축 수와 값 수를 맞춘다.
+- 단위나 중요도가 다르면 한 profile로 합치지 않는다.

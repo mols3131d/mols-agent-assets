@@ -2,9 +2,9 @@
 
 > `requirementDiagram`의 현재 syntax, styling, direction 지원은 target renderer와 Mermaid 공식 문서에서 확인한다.
 
-Requirement와 다른 requirement·documented element 간 **typed traceability**가 핵심이면 `requirementDiagram`을 사용한다. Mermaid requirement notation은 SysML 계열 requirement type과 relationship vocabulary를 쓰므로 edge 하나가 일반 dependency보다 강한 주장이다.
+요구사항 간 또는 요구사항과 문서화한 요소 간 **유형별 추적**에는 `requirementDiagram`을 쓴다. SysML 계열의 요구사항·관계 유형을 쓰므로 간선의 의미가 일반 의존성보다 강하다.
 
-Source가 “관련 있다”만 명시하면 시각적 완성도를 위해 `satisfies`, `verifies`, `derives`, `refines` 같은 관계를 추론하지 않는다. Typed traceability 근거가 없으면 Flowchart나 traceability table이 더 정확할 수 있다.
+원문에 “관련 있다”고만 쓰였으면 `satisfies`, `verifies`, `derives`, `refines` 등을 추론하지 않는다. 유형 근거가 없으면 Flowchart나 추적표가 더 정확할 수 있다.
 
 ## Basic: Requirement Satisfaction
 
@@ -25,23 +25,23 @@ requirementDiagram
     freshness_check - satisfies -> freshness_req
 ```
 
-예제는 source requirement model이 `freshness_check`가 `FR-01`을 **satisfies**한다고 명시한 전제다. Test 존재만으로 implementation이 requirement를 만족한다고 추론하지 않는다.
+원본 모델에 `freshness_check`가 `FR-01`을 충족한다는 **satisfies** 관계가 명시됐다고 가정한다. 테스트가 있다는 이유만으로 구현이 요구사항을 충족한다고 단정하지 않는다.
 
 ## Requirement Identity And Fields
 
-Diagram의 requirement **name**과 requirement body의 `id:`는 역할이 다르다.
+요구사항의 **name**과 본문의 `id:`를 구분한다.
 
-- Relationship endpoint는 requirement/element declaration의 **name**을 참조한다.
-- Declaration name은 diagram 내 unique하게 유지한다. 같은 name을 두 번 선언해도 독립 requirement 두 개가 생긴다고 가정하지 않는다.
-- 모든 relationship source/destination name이 실제 requirement 또는 element declaration으로 resolve되는지 확인한다. Parser의 relation text 수용만으로 endpoint integrity를 보장한다고 보지 않는다.
-- `id:`는 source 소유 requirement identifier다. 이름을 줄여도 displayed ID와 requirement text를 임의 변경하지 않는다.
-- Requirement type, `risk`, `verifymethod`는 source-backed metadata다. Source에 값이 없으면 `low`, `test` 같은 기본값을 발명하지 않는다.
-- User-defined value에 whitespace, punctuation 또는 Mermaid keyword가 있으면 quote로 parsing ambiguity를 줄인다.
-- 서로 다른 requirement의 displayed ID 중복이 source defect라면 diagram에서 조용히 정규화하지 않는다. 원 source를 고치거나 ambiguity를 보고한다.
+- 간선 양 끝은 요구사항·요소 선언의 **name**을 참조한다.
+- 선언 이름은 고유해야 한다. 중복 선언을 별도 요구사항으로 보지 않는다.
+- 파싱에 성공해도 모든 출발·도착 이름을 실제 요구사항·요소 선언과 대조한다.
+- `id:`는 원문의 요구사항 ID다. 이름을 줄여도 표시 ID와 요구 문구를 임의로 바꾸지 않는다.
+- 유형·`risk`·`verifymethod`는 원문을 따른다. 누락 시 `low`, `test` 같은 기본값을 만들지 않는다.
+- 공백·문장 부호·Mermaid 키워드가 든 사용자 값은 따옴표로 감싸 파싱의 모호성을 줄인다.
+- 원문의 표시 ID가 잘못 중복됐어도 그림에서 임의로 고치지 않는다. 원문을 수정하거나 모호성을 보고한다.
 
 ## Typed Traceability
 
-아래 관계는 **source trace model이 해당 type과 direction을 명시했다는 전제**다.
+**원본 추적 모델이 각 관계의 유형과 방향을 명시했다고 가정한다.**
 
 ```mermaid
 requirementDiagram
@@ -74,49 +74,49 @@ requirementDiagram
     export_req - traces -> latency_req
 ```
 
-`contains`, `copies`, `derives`, `satisfies`, `verifies`, `refines`, `traces`는 서로 대체할 수 없는 edge label이다. Source model의 relation vocabulary와 direction을 그대로 보존한다. 일반 architecture dependency나 call relation을 이 vocabulary로 번역하지 않는다.
+`contains`, `copies`, `derives`, `satisfies`, `verifies`, `refines`, `traces`는 서로 대체할 수 없다. 원본 모델의 관계명과 방향을 유지한다. 일반 아키텍처 의존성이나 호출에 이 관계를 쓰지 않는다.
 
 ## Direction Is Presentation
 
-`direction TB|BT|LR|RL`은 diagram layout을 바꾼다. Relationship의 source/destination 의미나 type을 뒤집지 않는다.
+`direction TB|BT|LR|RL`은 배치만 바꾼다. 출발·도착·유형은 그대로다.
 
-Portrait viewport에서 `LR`가 너무 넓어도 `A - satisfies -> B`를 다른 semantic edge로 바꾸지 않는다. Source/destination과 relation type을 유지하며 supported direction, split 또는 table fallback을 검토한다.
+세로 화면에서 `LR`이 너무 넓어도 `A - satisfies -> B`의 양 끝과 유형을 보존한다. 지원하는 방향·분할·표를 검토한다.
 
-Relationship direction은 핵심 정보이므로 실제 target renderer에서 arrowhead와 label이 source/destination을 의도대로 보여주는지 확인한다. Parser/DB의 relation 방향과 최종 SVG의 시각적 방향은 별도 acceptance 조건이다.
+파서/DB와 최종 SVG의 방향을 따로 검증한다. 대상 출력의 화살촉과 레이블로 출발·도착을 확인한다.
 
 ## Traceability Completeness
 
-Requirement diagram이 전체 trace matrix인지 질문에 필요한 subset인지 구분한다.
+전체 추적 행렬과 질문에 필요한 부분집합을 구분한다.
 
-- 일부 requirement/element만 보여주는 diagram을 complete coverage 증거로 사용하지 않는다.
-- `verifies` edge가 안 보여도 “검증되지 않았다”고 결론내리지 않는다. Diagram scope가 complete verification matrix인지 먼저 확인한다.
-- Source가 요구하는 safety-critical trace를 viewport 때문에 임의 생략하고 complete diagram처럼 제시하지 않는다.
-- Source에 parallel relationships가 있으면 시각적 복잡성만으로 generic edge 하나로 합치지 않는다.
+- 일부 요구사항·요소만으로 전체를 포괄한다고 주장하지 않는다.
+- `verifies`가 없다고 “검증되지 않았다”고 단정하지 않는다. 먼저 전체 검증 행렬인지 확인한다.
+- 화면에 맞춰 원문이 요구한 안전상 필수 추적을 빼고 전체로 제시하지 않는다.
+- 복잡하다는 이유로 병렬 관계를 일반 간선 하나로 합치지 않는다.
 
 ## Styling And Emphasis
 
-Style/class는 presentation layer다. Risk, verification status, pass/fail, ownership 같은 fact를 fill color에만 맡기지 않는다.
+스타일·클래스는 표시용이다. 위험·검증 상태·통과 여부·책임을 채우기 색만으로 전달하지 않는다.
 
-Risk나 verification method의 의미는 requirement body의 source-backed field가 담는다. Highlight는 해당 fact를 대체하지 않는 보조 표현으로만 사용한다.
+위험·검증 방법은 원문에 근거해 요구사항 본문 필드에 적는다. 강조는 보조용이다.
 
 ## Renderer-Sensitive Review
 
-Requirement Diagram의 syntax validity와 **traceability fidelity**를 따로 검증한다.
+문법과 **추적 관계의 정확성**을 따로 검증한다.
 
-1. Requirement/element declaration name이 unique하고 모든 relationship endpoint가 실제 declaration으로 resolve되는가.
-2. Requirement name, displayed `id:`, text가 source identity를 보존하는가.
-3. Requirement type, risk, verification method를 source 없이 추론하지 않았는가.
-4. 모든 relationship type과 source/destination이 source trace model에 존재하는가.
-5. Generic dependency를 `satisfies`·`verifies`·`derives`·`refines` 같은 강한 relation으로 승격하지 않았는가.
-6. Relationship endpoint가 displayed ID 대신 올바른 declaration name을 참조하는가.
-7. 실제 target render에서 arrowhead와 relationship label이 의도한 source/destination을 정확히 전달하는가.
-8. Diagram subset을 complete requirement/verification coverage로 해석하지 않았는가.
-9. Layout `direction`이나 styling을 semantic edge, risk 또는 status로 오해하지 않았는가.
-10. Quote가 필요한 user-defined text가 parser keyword와 충돌하지 않는가.
-11. Dense trace graph가 읽기 어려우면 relationship 삭제 대신 requirement concern별 split이나 trace table을 검토했는가.
+1. 요구사항·요소 선언 이름의 고유성과 간선 참조의 유효성
+2. 이름·표시 `id:`·문구의 원문 식별 정보 보존 여부
+3. 유형·위험·검증 방법의 원문 근거
+4. 모든 관계 유형·출발·도착의 원본 모델 일치 여부
+5. 단순 의존성을 `satisfies`·`verifies`·`derives`·`refines` 등으로 과장할 위험
+6. 양 끝의 선언 이름 참조와 표시 ID 오용 여부
+7. 대상 출력의 화살촉·레이블이 가리키는 출발·도착의 정확성
+8. 일부만 보고 전체 요구사항·검증을 포괄한다고 오인할 여지
+9. `direction`·스타일을 관계·위험·상태로 오인할 여지
+10. 따옴표가 필요한 문구와 파서 키워드의 충돌 여부
+11. 읽기 어려울 때 관계 삭제 대신 요구사항 주제별 분할·추적표 검토
 
-문제가 있어도 관계 type을 약한 의미로 재해석하지 않는다. Source의 trace semantics를 보존할 representation을 선택한다.
+관계의 의미를 약화하지 않는다. 원문의 추적 의미를 지킬 표현을 쓴다.
 
 ## Portable Fallback
 
-Target renderer가 Requirement Diagram을 안정적으로 지원하지 않으면 **requirement ID/text/type, element identity, typed relationship와 direction**을 보존하는 traceability table로 전환한다. Typed relation이 불필요하고 일반 dependency만 중요하면 Flowchart를 사용한다.
+Requirement Diagram 지원이 불안정하면 **요구사항 ID·문구·유형, 요소 식별 정보, 관계 유형·방향**을 담은 추적표를 쓴다. 유형 없이 의존성만 중요하면 Flowchart를 쓴다.

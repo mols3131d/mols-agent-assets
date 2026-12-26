@@ -2,13 +2,13 @@
 
 > `kanban` syntax와 version-specific feature 지원은 target renderer와 Mermaid 공식 문서에서 확인한다.
 
-workflow stage별 **현재 work-state snapshot**이 핵심이면 `kanban`을 사용한다. Kanban column은 현재 상태를 묶으며, column 간 transition·dependency·duration을 자동으로 뜻하지 않는다.
+단계별 **현재 작업 상태**에는 `kanban`을 쓴다. 열은 상태를 묶을 뿐 전이·의존성·기간을 뜻하지 않는다.
 
-Ordered process·handoff가 핵심이면 Flowchart/Swimlanes, duration·overlap·schedule dependency면 Gantt, nested work decomposition이면 hierarchy나 table을 우선 검토한다.
+절차·인계 순서는 Flowchart/Swimlanes, 기간·중첩·일정 의존성은 Gantt, 작업 계층은 계층도나 표를 우선 검토한다.
 
 ## Snapshot Scope And Completeness
 
-Mermaid source는 external board와 live synchronization을 제공하지 않는다. 별도 generation/sync pipeline의 최신성 보장 근거가 없으면 **as-of snapshot**으로 취급한다. 상태나 card 수 해석 시 시점, 포함 범위, filter를 source와 함께 확정한다.
+Mermaid는 외부 보드와 실시간 동기화하지 않는다. 별도 생성·동기화 절차가 최신성을 보장한다는 근거가 없으면 **특정 시점의 기록**으로 본다. 상태·카드 수 해석 전에 원문과 기준 시점·범위·필터를 확정한다.
 
 ```mermaid
 kanban
@@ -23,45 +23,45 @@ kanban
         inventory[Inventory sources]
 ```
 
-- 전체 board의 complete snapshot인지, 질문에 필요한 card만 뽑은 excerpt인지 구분한다.
-- Excerpt면 누락된 card가 있음을 주변 prose에 밝히고 column별 card 수를 concentration, bottleneck, queue size 근거로 쓰지 않는다.
-- Complete snapshot도 card count만으로 throughput, lead time, WIP limit 준수나 병목 원인을 추론하지 않는다. 해당 metric과 workflow policy의 별도 source가 필요하다.
-- Card count를 WIP라 부르려면 source가 started/finished boundary와 WIP 포함 states를 정의해야 한다. 아니면 visible card count로 다룬다.
-- 보기 좋게 card를 재배치해도 source의 실제 stage를 바꾸지 않는다.
+- 전체 보드와 질문에 필요한 카드만 담은 발췌본을 구분한다.
+- 발췌본이면 본문에 카드 생략을 밝힌다. 열별 카드 수로 집중도·병목·대기열 크기를 판단하지 않는다.
+- 전체 보드에서도 카드 수만으로 처리량·lead time·WIP 한도 준수·병목 원인을 추론하지 않는다. 지표·운영 정책에 별도 근거가 필요하다.
+- 원문이 시작·완료 기준과 WIP 포함 상태를 정의할 때만 카드 수를 WIP로 본다. 그 외에는 표시된 카드 수다.
+- 재배치해도 원문의 작업 단계는 유지한다.
 
 ## Board Is Not The Whole Kanban System
 
-Mermaid `kanban`은 column, card와 일부 metadata를 시각화하는 board notation이다. Kanban의 전체 **Definition of Workflow**를 자동 모델링하거나 검증하지 않는다.
+Mermaid `kanban`은 열·카드와 일부 메타데이터를 보여준다. Kanban의 **Definition of Workflow** 전체를 자동 모델링하거나 검증하지 않는다.
 
-Source에 WIP control, explicit movement policy, started/finished definition, service-level expectation 등 운영상 중요한 policy가 있으면 Mermaid card 배치만으로 암시하지 않는다. 필요한 policy·limit·metric은 companion prose/table이나 authoritative work system에 남기고, diagram에는 표현 가능한 work state만 둔다.
+원문의 WIP 제어, 명시적 이동 정책, 시작·완료 기준, 서비스 수준 기대치(SLE) 등은 카드 배치만으로 전달하지 않는다. 정책·한도·지표는 본문·표나 공식 업무 시스템에 남긴다. 보드에는 표현 가능한 작업 상태만 담는다.
 
 ## Flat Column And Card Model
 
-Mermaid Kanban 구조는 **column → card** 한 단계다. Subtask, epic → story → task, nested queue를 indentation으로 표현하지 않는다.
+**열 → 카드** 한 단계다. 들여쓰기로 하위 작업, epic → story → task, 중첩 큐를 표현하지 않는다.
 
-현재 parser는 깊은 indentation을 별도 hierarchy로 보존하지 않고 같은 section의 item으로 평탄화할 수 있다. Indentation depth를 parent-child relationship으로 해석하지 않는다.
+현재 파서는 깊이 들여쓴 항목도 같은 섹션의 동급 항목으로 볼 수 있다. 깊이로 부모·자식 관계를 판단하지 않는다.
 
-Nested work 관계가 필요하면 다음 중 하나를 사용한다.
+작업 계층이 필요하면 다음 중 하나를 쓴다.
 
-- Kanban에는 현재 stage를 대표하는 card만 두고 subtask는 ticket/source system에 남긴다.
-- Parent-child가 핵심이면 TreeView, Mindmap 또는 source-backed hierarchy table을 사용한다.
-- Work decomposition과 process transition을 함께 설명해야 하면 질문별로 diagram을 분리한다.
+- 보드에는 단계별 대표 카드만, 티켓·원본 시스템에는 하위 작업을 둔다.
+- 부모·자식 관계에는 TreeView, Mindmap이나 원문 기반 계층 표를 쓴다.
+- 작업 분해와 단계 전이를 함께 설명하면 질문별로 다이어그램을 나눈다.
 
-Column ID와 card ID는 diagram 내에서 unique하게 유지한다. Label이 같아도 다른 work item끼리 ID를 공유하지 않는다.
+열·카드마다 고유 ID를 쓴다. 동명 작업도 ID를 공유하지 않는다.
 
 ## Column And Card Order
 
-Declaration order는 renderer의 **visual order**에 영향을 주지만 새 workflow fact를 만들지 않는다.
+선언 순서는 **표시 순서**에 영향을 줄 뿐 업무 규칙을 만들지 않는다.
 
-- Source가 `Ready → In progress → Review → Done`처럼 ordered stages를 정의하면 column order로 보존할 수 있다.
-- Column이 인접해도 모든 card가 왼쪽에서 오른쪽으로 이동 가능하다는 transition rule을 만들지 않는다.
-- 같은 column에서 위에 있는 card를 위치만으로 높은 priority, 우선 처리 대상, 오래된 item으로 해석하지 않는다.
-- Source에 explicit rank/order가 있으면 순서를 보존하고, rank가 핵심이면 numbered field나 table도 검토한다.
-- `priority` metadata와 visual card order는 별개다. Renderer가 priority 기준으로 자동 정렬한다고 가정하지 않는다.
+- 원문의 `Ready → In progress → Review → Done` 같은 단계 순서를 열 순서로 보존할 수 있다.
+- 열이 인접해도 모든 카드에 좌→우 이동을 허용한다고 보지 않는다.
+- 같은 열에서 위에 있다는 이유만으로 우선순위가 높거나 먼저 처리해야 하거나 오래된 작업으로 보지 않는다.
+- 명시된 순위·순서를 지킨다. 순위가 핵심이면 번호 필드나 표도 검토한다.
+- `priority`와 표시 순서는 별개다. 우선순위별 자동 정렬을 가정하지 않는다.
 
 ## Source-Backed Metadata And Traceability
 
-`assigned`, `ticket`, `priority`는 board source가 제공하는 metadata를 옮길 때만 사용한다. Metadata 부재로 owner, urgency나 ticket identity를 추론하지 않는다.
+`assigned`, `ticket`, `priority`는 원본 보드에서만 옮긴다. 값이 없다고 책임자·긴급도·티켓 ID를 추정하지 않는다.
 
 ```mermaid
 ---
@@ -81,47 +81,47 @@ kanban
         inventory[Inventory sources]@{ ticket: DE-099, assigned: 'Data Engineering', priority: 'Low' }
 ```
 
-- `assigned`는 source의 assignment를 보존한다. Accountable owner, approver 또는 exclusive responsibility로 자동 승격하지 않는다.
-- `priority`는 현재 Mermaid Kanban 문서의 값과 target renderer 지원을 확인한다. 임의 enum을 만들거나 label 색상으로 urgency를 추론하지 않는다.
-- `ticket`과 `ticketBaseUrl`은 traceability가 필요할 때만 사용한다. Synthetic example 외 실제 문서에서 존재하지 않는 ticket이나 URL을 만들지 않는다.
-- Metadata를 card label에 중복 기재하지 않는다. Label은 work item을 식별하고 metadata는 보조 fact를 담는다.
+- `assigned`는 배정 정보다. 최종 책임자·승인자·단독 책임으로 단정하지 않는다.
+- `priority`는 최신 공식 문서의 값과 대상 렌더러 지원을 확인한다. 임의 enum을 만들거나 레이블 색으로 긴급도를 추정하지 않는다.
+- 추적에 필요할 때만 `ticket`과 `ticketBaseUrl`을 쓴다. 가상 예시 외에는 티켓·URL을 지어내지 않는다.
+- 작업 식별용 레이블에 보조 정보인 메타데이터를 반복하지 않는다.
 
-Column 이름이 process step처럼 보여도 `kanban`에는 card 간 dependency edge나 transition rule이 없다. WIP control, movement policy, SLE가 핵심이면 board와 companion prose/table 또는 authoritative work system을 함께 사용한다.
+열 이름이 단계여도 `kanban`에는 카드 간 의존성 간선이나 전이 규칙이 없다. WIP 제어·이동 정책·SLE가 핵심이면 본문·표나 공식 업무 시스템을 병행한다.
 
 ## Styling Safety
 
-다른 Mermaid type의 `style`, `classDef`나 decoration syntax가 Kanban에서도 동작한다고 가정하지 않는다. Unsupported styling input은 명확한 parse error 대신 **구조적인 column/card처럼 해석되거나 render 단계에서 유실될 수 있으므로**, 현재 공식 Kanban surface와 실제 target render에서 확인한 기능만 사용한다.
+다른 유형의 `style`, `classDef`나 장식 문법도 지원한다고 가정하지 않는다. 미지원 스타일은 파싱 오류 없이 **열·카드로 인식되거나 출력에서 사라질 수 있다**. 최신 Kanban 공식 문서와 대상 출력에서 확인한 기능만 쓴다.
 
-Styling으로 핵심 정보를 전달해야 하면 먼저 metadata, label 또는 별도 representation에 의미를 명시하고 색상·class에만 의존하지 않는다.
+핵심 정보는 색상·클래스에만 맡기지 않고 먼저 메타데이터·레이블이나 별도 표현에 명시한다.
 
 ## Viewport And Density
 
-Kanban renderer는 column을 수평 배치하고 각 column의 card를 세로로 쌓는다. Column 수에 따라 board 폭이 커져도 portrait viewport에 맞추려 card의 실제 stage를 바꾸거나 label을 읽기 어렵게 축소하지 않는다.
+열은 가로로, 카드는 열 안에 세로로 놓인다. 열이 많아도 세로 화면에 맞춰 단계를 바꾸거나 레이블을 읽기 어렵게 줄이지 않는다.
 
-- 상위 [Mermaid Diagram Reference](../mermaid-diagrams.md)의 Kanban readability budget에 도달하면 scope/filter/split을 재검토한다.
-- Split은 source-backed scope, team, product area, 명시된 filter 등 설명 가능한 기준으로 한다.
-- Filtered board면 제외 대상을 밝히고 complete board처럼 card 수를 해석하지 않는다.
-- Layout 편의를 위해 card를 다른 column으로 옮기지 않는다.
-- 긴 card label과 많은 metadata로 세로 밀도가 높아지면 essential identity만 label에 남기고 detail은 ticket/prose/table로 옮긴다.
+- [Mermaid Diagram Reference](../mermaid-diagrams.md)의 Kanban 가독성 기준에 이르면 범위·필터·분할을 재검토한다.
+- 원문에 근거한 범위·팀·제품 영역·명시된 필터 등 설명 가능한 기준으로 나눈다.
+- 필터로 제외한 항목을 밝힌다. 표시된 수를 전체 카드 수로 보지 않는다.
+- 배치 때문에 카드의 열을 바꾸지 않는다.
+- 긴 레이블·메타데이터로 세로 공간이 부족하면 레이블에는 식별 정보만 남긴다. 상세는 티켓·본문·표로 옮긴다.
 
 ## Renderer-Sensitive Review
 
-Kanban은 syntax validity와 **snapshot fidelity**를 따로 검증한다.
+문법과 **스냅샷의 정확성**을 따로 검증한다.
 
-1. Snapshot의 as-of 시점, scope와 filter가 해석에 충분히 명확한가.
-2. Complete snapshot과 excerpt를 구분하고 excerpt의 card count를 queue/WIP 근거로 쓰지 않았는가.
-3. WIP로 표시한 범위를 source의 started/finished boundary와 WIP definition이 뒷받침하는가.
-4. 모든 column/card ID가 unique하고 각 card가 source의 stage에 있는가.
-5. Deeper indentation을 nested work relationship으로 오용하지 않았는가.
-6. Column/card order를 source에 없는 transition, priority, FIFO 또는 chronology로 승격하지 않았는가.
-7. `assigned`, `ticket`, `priority`가 source-backed이며 metadata 의미를 owner/approval/urgency로 과장하지 않았는가.
-8. Kanban diagram이 표현하지 않는 dependency·transition·duration이나 workflow policy를 column proximity로 암시하지 않았는가.
-9. Wide board나 long-label density로 downscaling이 필요하면 scope/filter/split을 먼저 재검토했는가.
-10. Styling이나 decoration에 다른 Mermaid grammar의 syntax를 가져오지 않고 현재 공식 Kanban surface와 actual target render를 확인했는가.
-11. Ticket link와 target-specific metadata rendering을 실제 target에서 읽고 사용할 수 있는가.
+1. 기준 시점·범위·필터의 명확성
+2. 전체와 발췌본 구분, 발췌 카드 수로 대기열·WIP를 추정할 위험
+3. 원문의 시작·완료 기준 및 WIP 정의와 표시 범위 일치 여부
+4. 열·카드 ID의 고유성, 카드 단계의 원문 일치 여부
+5. 깊은 들여쓰기를 작업 계층으로 오인할 여지
+6. 열·카드 순서로 근거 없는 전이·우선순위·FIFO·시간 순서를 암시할 위험
+7. `assigned`, `ticket`, `priority`의 원문 근거와 책임·승인·긴급도 과장 여부
+8. 열 배치만으로 의존성·전이·기간·정책을 암시할 위험
+9. 넓은 보드·긴 레이블 축소 전 범위·필터·분할 재검토 여부
+10. 스타일·장식의 타 유형 문법 차용 여부와 공식 문서·실제 출력 대조
+11. 대상 환경의 티켓 링크·메타데이터 가독성과 사용성
 
-문제가 있으면 card를 임의로 재배치하거나 styling으로 숨기지 않는다. 먼저 snapshot scope, source facts와 representation choice를 고친다.
+카드를 임의로 옮기거나 스타일로 문제를 숨기지 않는다. 범위·원문 근거·표현부터 바로잡는다.
 
 ## Portable Fallback
 
-Target renderer가 Kanban을 안정적으로 지원하지 않거나 board scope가 너무 넓으면 **stage, card identity, assigned, ticket, priority, as-of와 filter**를 보존하는 table로 전환한다. Transition·dependency가 load-bearing information이면 Flowchart/Swimlanes/Gantt 등 그 관계를 직접 표현하는 representation을 사용한다.
+Kanban 지원이 불안정하거나 범위가 너무 넓으면 **단계, 카드 식별 정보, assigned, ticket, priority, 기준 시점과 필터**를 담은 표를 쓴다. 전이·의존성이 핵심이면 Flowchart/Swimlanes/Gantt 등으로 직접 표현한다.
