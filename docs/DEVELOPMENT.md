@@ -32,13 +32,15 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 | Path | Role |
 | --- | --- |
 | `src/` | 재사용 Agent Asset 작성 원본 |
-| `specs/` | 자산별 개발 문서(필요 시 `prd.md`, `spec.md` 순으로 추가) |
-| `tests/` | 자산 및 스크립트 검증 구현 |
+| `specs/` | 새 세션이 복구할 자산의 목적·주요 결정과 근거 |
+| `eval/` | 실행 환경 없이 읽을 수 있는 에이전트 행동 명세 |
+| `tests/` | Skill에 포함된 스크립트 등 코드의 동작과 회귀 검증 |
 | `docs/` | 저장소 전체의 개발·사용·운영 문서 |
 | `catalog/` | 재사용 템플릿 |
 
-- `tests/`와 `specs/`는 대응하는 `src/` 상대 경로를 미러링합니다.
-  - 과도한 중복이 발생하면 공통 경로로 통합할 수 있습니다.
+자산 개발은 [mols-agent-asset](../src/rulesync/skills/mols-agent-asset/SKILL.md)을 따릅니다. `specs/`, `eval/`, `tests/`는 대응하는 `src/` 상대 경로를 따릅니다. 패밀리 공통 자료는 공통 경로에 둡니다.
+
+LLM Eval은 기본 검사·Git 훅·CI·정기 작업에서 제외합니다.
 
 ## Agent Asset Naming
 
