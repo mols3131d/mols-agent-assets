@@ -6,8 +6,9 @@
 
 - Lefthook 2.3.2의 `run`은 기본적으로 훅을 찾기 전에 동기화를 시도한다. 설치 기록이 없거나 설정과 다르면 훅 파일을 설치할 수 있으므로 [기존 훅과 교체 승인 범위](installation.md#hook-registration)를 먼저 확인한다.
 - 병합된 훅의 공통 `setup`은 job 선택 전에 실행될 수 있다. `--no-auto-install`은 자동 동기화만 끄므로 `setup`과 선택한 job의 쓰기 여부를 별도로 확인한다.
-- 조회·리뷰·검증만 요청받고 쓰기 가능성을 배제할 수 없으면 `run`을 보류한다. 설정과 기존 로그로 확인한 범위만 보고한다.
-- 자동 수정이나 `stage_fixed`가 있으면 `git status --short`, `git diff`, `git diff --cached`로 기존 변경과 [재스테이징 대상](configuration.md#auto-fix)을 대조한다. 검사를 위해 파일을 임의로 stage하지 않는다. 부분 스테이징을 보존할 수 없으면 실행하지 않는다.
+- `pre-commit`은 job의 `stage_fixed` 설정과 무관하게 부분 스테이징한 파일의 나머지 변경을 job 시작 전에 숨기고 실행 후 복원을 시도한다. `--no-stage-fixed`를 쓰면 이 절차를 생략한다.
+- `pre-commit`이나 자동 수정 전에는 `git status --short`, `git diff`, `git diff --cached`로 기존 변경과 [재스테이징 대상](configuration.md#auto-fix)을 대조한다. 검사를 위해 파일을 임의로 stage하지 않는다. 부분 스테이징을 보존할 수 없으면 실행하지 않는다.
+- 조회·리뷰·검증만 요청받고 임시 변경을 포함한 쓰기 가능성을 배제할 수 없으면 `run`을 보류한다. 설정과 기존 로그로 확인한 범위만 보고한다.
 
 ## Native Commands
 
@@ -40,5 +41,6 @@
 
 - [run](https://lefthook.dev/usage/commands/run/), [validate](https://lefthook.dev/usage/commands/validate/), [dump](https://lefthook.dev/usage/commands/dump/)
 - [no_auto_install](https://lefthook.dev/configuration/no_auto_install/) · [setup](https://lefthook.dev/configuration/setup/)
+- [2.3.2 execution order](https://github.com/evilmartians/lefthook/blob/v2.3.2/internal/run/controller/controller.go) · [Partial staging](https://github.com/evilmartians/lefthook/blob/v2.3.2/internal/run/controller/guard.go)
 - [Run specific jobs](https://lefthook.dev/usage/commands/run/#run-specific-jobs) · [Specify files](https://lefthook.dev/usage/commands/run/#specify-files)
 - [Git arguments](https://lefthook.dev/configuration/run/#git-arguments) · [Output](https://lefthook.dev/configuration/output/)
