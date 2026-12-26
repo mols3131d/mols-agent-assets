@@ -10,7 +10,7 @@ const LIMITS = {
 
 const NON_PRINTABLE_ASCII_RE = /[^ -~]/;
 const CJK_RE =
-  /[\p{Script=Hangul}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303F\uFF01-\uFF60\uFFE0-\uFFE6]/u;
+  /[\p{Script=Hangul}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303F\u30FC\uFF01-\uFF60\uFFE0-\uFFE6]/u;
 
 let segmenter: Intl.Segmenter | undefined;
 
