@@ -1,5 +1,8 @@
 ---
-description: 저장소 Markdown 문서를 만들고 배치할 때 목적, 책임 범위, 정본, 신뢰성, 탐색성, 유지보수성을 판단합니다.
+description: >-
+  Use when writing Markdown documents in a repository or deciding where to
+  place them. Covers purpose, scope of responsibility, sources of truth,
+  reliability, discoverability, and maintainability.
 globs:
   - '*.md'
   - 'docs/**'
