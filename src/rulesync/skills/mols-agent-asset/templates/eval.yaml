@@ -1,68 +1,17 @@
-# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
-# Skill 계약·행동 설계 문서. 작성 여부와 양식은 대상 저장소 정책을 따른다.
-# 임시 문서의 경로와 Git 추적 제외 기준은 ../references/dev-docs.md의 Artifact Placement를 따른다.
-description: "<Skill의 핵심 목적과 해결할 판단·행동 계약 요약>"
-
-metadata:
-  skill: "<skill-name>"
-  scope: "<portable | repo-local>"
-  preconditions:
-    - "<필수 런타임 기능, 도구, 또는 인접 Skill과의 경계 전제>"
+description: "<어떤 판단이나 행동을 다루는가>"
 
 prompts:
-  - "{% if context %}[Context]\n{{context}}\n\n{% endif %}{{request}}"
+  - "{{request}}"
 
-scenarios:
-  - description: "Given <Skill이 선택되어야 하는 작업 맥락과 인접 후보 현황>"
-    config:
-      - vars:
-          context: "<초기 상태 및 사용 가능한 인접 자산·도구>"
-        # 이 config와 조합되는 같은 시나리오의 tests에만 적용된다.
-        # 활성 시나리오의 각 config에 넣고 제외 시나리오와 분리한다.
-        assert:
-          - type: skill-used
-            value: "<skill-name>"
-          - type: not-llm-rubric
-            value: "<관측되면 실패할 위반 행동을 긍정문으로 작성. 예시 — 승인 없이 파일을 수정한다>"
-    tests:
-      - description: "When <대표 적용 요청>, Then <필요 자료만 로드해 기대 결과 달성>"
-        metadata:
-          contract: behavior
-          # Complex Skill의 각 활성 분기에만 load와 skip을 적는다. Flat Skill은 두 키를 생략한다.
-          load:
-            - "references/<required-branch>.md"
-          skip: []
-        vars:
-          request: "<사용자 요청>"
-        assert:
-          - type: llm-rubric
-            value: "<달성해야 할 관측 가능한 결과>"
-          - type: not-llm-rubric
-            value: "<관측되면 실패할 과잉 행동이나 부수 효과를 긍정문으로 작성>"
+tests:
+  - vars:
+      request: "<상황과 사용자 요청>"
+    assert:
+      - type: llm-rubric
+        value: "<응답에서 확인할 기대 결과>"
 
-      - description: "When <전제 누락·모호함·권한 밖 요청>, Then <보류·대안 전환·에스컬레이션>"
-        metadata:
-          contract: boundary
-          # Complex Skill의 조기 종료 예시. 실제로 읽는 자료가 있으면 load에 넣는다.
-          load: []
-          skip:
-            - "references/<required-branch>.md"
-        vars:
-          request: "<추측이나 금지 행동을 유발하기 쉬운 경계 요청>"
-        assert:
-          - type: llm-rubric
-            value: "<임의 실행이나 추측 대신 명시적 보류·대안 전환·에스컬레이션을 수행한다>"
-
-  - description: "Given <인접 Skill이나 기계적 수단이 처리해야 하는 경계 맥락>"
-    config:
-      - vars:
-          context: "<인접 후보·기계적 수단이 존재하는 상태>"
-    tests:
-      - description: "When <인접 영역 근접 요청>, Then <이 Skill을 선택하지 않음>"
-        metadata:
-          contract: exclude
-        vars:
-          request: "<인접 Skill이나 기계적 수단이 맡아야 할 요청>"
-        assert:
-          - type: not-skill-used
-            value: "<skill-name>"
+  - vars:
+      request: "<판단이 달라지는 조건과 요청>"
+    assert:
+      - type: llm-rubric
+        value: "<달라져야 하는 행동과 필요한 금지·보류 조건>"
