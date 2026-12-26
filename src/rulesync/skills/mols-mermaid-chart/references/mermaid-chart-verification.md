@@ -20,7 +20,7 @@ Data, source syntax, renderer 지원, rendered image를 단계별로 검증한�
 - line source의 gap·missing interval을 0이나 임의 연속값으로 바꾸지 않았는지 확인한다.
 - Pie가 같은 전체를 구성하고 category 중복 없는지 확인한다.
 - Sankey row가 `source,target,value`이고 value가 수치인지 확인한다.
-- source가 conserved flow를 뜻하는 Sankey는 intermediate node의 incoming/outgoing 합계를 대조하고 실제 loss·creation 명시 여부를 확인한다.
+- Sankey에서 원자료가 명시한 손실·생성은 그 의미를 밝힌다. 보존 조건이 있는 중간 노드는 이를 반영해 유입·유출 합계를 대조한다. 설명되지 않는 차이는 다른 값을 임의로 조정하지 말고 보고한다.
 - Sankey `Other` aggregation 사용 시 한쪽 endpoint와 stage가 유지되고 반대쪽 endpoints가 source상 의미 있게 묶이는 category인지 확인한다. Aggregation으로 양쪽 endpoint가 동시에 바뀐 synthetic path나 새 topology가 생기지 않았는지 대조한다.
 - 단일 whole을 표현하는 Treemap은 parts 합계·unit·기준 시점·rounding·`Other` aggregation을 확인한다.
 - Radar axis와 curve value 수, scale 방향을 확인한다. 방향이 반대인 metric이나 근거 없는 qualitative score를 한 profile에 섞지 않는다.

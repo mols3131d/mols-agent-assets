@@ -36,9 +36,13 @@ xychart
     line "Target" [80, 80, 80, 85, 85, 90]
 ```
 
-series 많아 추적 어려우면 핵심 비교만 남기거나 chart 분리한다.
+이 예제의 선은 전 구간에서 위부터 `Target`, `Current`, `Previous` 순이다.
+
+계열명을 지정해도 대상 버전과 `showLegend` 설정에 따라 범례가 보이지 않을 수 있다. 실제 출력에서 색상 없이도 각 선을 식별할 수 있는지 확인한다. 구분하기 어려우면 축이나 다른 선과 겹치지 않는 지점에 이름을 표시하거나 차트를 분리한다.
 
 ## Advanced: Data Labels And Horizontal Orientation
+
+가로 막대 길이로 심각도별 규모를 비교하고 막대 끝 레이블로 정확한 건수를 확인할 수 있다.
 
 ```mermaid
 ---

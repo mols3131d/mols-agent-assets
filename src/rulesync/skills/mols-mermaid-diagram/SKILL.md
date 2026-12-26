@@ -1,12 +1,13 @@
 ---
 name: mols-mermaid-diagram
 description: >-
-  Create Mermaid diagrams for structure, relationships, processes, or event order.
-  Use for branching, handoffs, messages, lifecycles, dependencies, boundaries,
-  models, requirements, cardinality, unweighted hierarchies, and named
-  non-quantitative diagram types. Route numeric magnitudes, trends, proportions,
-  quantified flows, weighted hierarchies, profiles, and normalized positions
-  to mols-mermaid-chart. Excludes whole-dashboard design.
+  Create or edit Mermaid diagrams for structure, relationships, processes, or
+  event order. Use for branching, handoffs, messages, lifecycles, dependencies,
+  Wardley maps (including coordinate edits), boundaries, models, requirements,
+  cardinality, unweighted hierarchies, and named non-quantitative diagram types.
+  Route numeric magnitudes, trends, proportions, quantified flows, weighted
+  hierarchies, profiles, and normalized positions without dependencies to
+  mols-mermaid-chart. Excludes whole-dashboard design.
 targets:
   - claudecode
   - codexcli
@@ -29,7 +30,7 @@ Mermaid로 **관계·절차·책임·상태·시간·구조를 빠르고 쉽게 
 
 - diagram 생성 또는 type·구조 변경 시 [Mermaid Diagram Reference](references/mermaid-diagrams.md)를 읽는다.
 - theme, 강조, 기존 diagram의 visual language를 다룰 때만 [Style Policy](references/style-policy.md)를 읽는다.
-- 문법 예제 필요 시 [Examples](references/examples/README.md)에서 선택한 type 문서만 읽는다.
+- 문법을 확인하거나 Wardley 좌표·C4Dynamic 배치처럼 표기에 따라 의미가 달라지는 부분을 편집할 때는 [Examples](references/examples/README.md)에서 해당 유형 문서만 읽는다.
 - render, export, syntax error, compatibility, renderer trust boundary 확인 시 [Verification](references/mermaid-verification.md)을 읽는다.
 
 ## Workflow

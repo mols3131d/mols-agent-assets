@@ -11,9 +11,13 @@
 | Radar | [Radar](radar.md) | `radar-beta` | 비교 가능한 다차원 profile |
 | Treemap | [Treemap](treemap.md) | `treemap-beta` | 계층 구조와 값 formatting |
 
-## Using Examples
+## Difficulty Levels
 
-기본 예제(`Basic`)는 선언과 핵심 문법을, `Intermediate`는 개별 옵션이나 레이블을, `Advanced`는 여러 요소를 함께 적용하는 방법을 보여준다.
+- `Basic`은 최소 요소로 선언과 핵심 문법을 보여준다.
+- `Intermediate`는 옵션, 레이블 또는 표현 기능 하나를 추가한 예제다.
+- `Advanced`는 여러 요소를 함께 적용하는 방법을 보여준다.
+
+## Using Examples
 
 - 예제 값은 문법 설명용이다. 실제 값의 출처, 단위, 모집단과 기준 시점을 확인한다.
 - `-beta` 유형은 대상 렌더러의 지원 여부를 확인하고 표나 호환되는 차트를 대안으로 준비한다.
