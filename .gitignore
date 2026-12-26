@@ -2,6 +2,7 @@
 
 # Repository-local state
 .local
+/src/paseo/config.json
 *.local.*
 /_workspace/
 /.gemini/
