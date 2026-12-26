@@ -6,11 +6,15 @@ description: >-
   or when a separate owner, independent judgment, context isolation, or parallel or
   background execution would materially help. Use to check an uncertain delegation.
   Skip requests limited to subagent design.
-compatibility: Spawning requires authorized runtime delegation tools or independent session tools.
+compatibility: >-
+  Spawning requires authorized runtime delegation tools or independent session tools.
+  Delegation with a session checkpoint and checkpoint handoffs require mols-work-state.
 targets: ["*"]
 ---
 
 ## 1. Spawn Gate
+
+같은 범위의 이전 호출 상태가 불명확하면 [Request State](#request-state)를 먼저 따른다.
 
 아래 상황에서는 위임 가능 여부와 실행 방식을 확인한다. 그 외에는 직접 처리한다.
 
@@ -37,13 +41,15 @@ targets: ["*"]
 
 ## 4. Execute
 
-- 같은 범위의 이전 호출이 불명확하면 [Request State](#request-state)로 확인한 뒤 다음 행동을 정한다.
 - 독립 판단이 필요하거나 이전 결론이 새 판단을 편향시킬 수 있으면 이전 대화를 상속하지 않는 새 세션을 쓴다.
-- 그 외에는 이전 맥락이 필요하고 역할·범위·작업 공간·기능이 맞을 때만 기존 세션을 재사용한다. 재사용할 세션이 없으면 권한 범위에서 새 세션을 만든다.
+- 그 외에는 이전 맥락을 이어도 되는 기존 세션 중 역할·범위·작업 공간·필수 기능이 맞는 세션을 재사용한다. 재사용할 세션이 없으면 권한 범위에서 새 세션을 만든다.
 - 호출 방법은 선택한 런타임이나 ADE의 지침을 따른다.
 
 ### Request State
 
 1. 체크포인트를 쓰는 작업에서는 호출 전에 담당 범위, 위임 식별자와 미확인 상태를 `mols-work-state` 기록에 남긴다. 런타임이 조회 가능한 이름이나 메타데이터를 지원하면 호출에 같은 식별자를 붙인다.
 2. 응답을 확인하면 세션 식별자와 상태를 확보한다. 체크포인트가 있으면 갱신한다. 응답을 잃었거나 작업을 재개하면 런타임에서 기존 호출의 수락 여부와 세션 상태를 확인한다.
-3. 실행 중인 위임은 담당 세션에 유지한다. 호출이 반영되지 않았거나 담당 세션이 범위를 반환한 것으로 확인하면 남은 일을 직접 수행하거나 재위임할 수 있다. 수락 여부나 담당 상태가 끝내 불명확하면 그 범위의 변경·재위임·통합·완료 판정을 보류하고 요청자에게 알린다.
+3. 조회 결과에 따라 같은 범위의 작업을 처리한다.
+   - 실행 중인 위임은 담당 세션에 유지한다.
+   - 호출이 반영되지 않았거나 담당 세션이 범위를 반환했다고 확인하면 남은 일을 직접 수행하거나 재위임할 수 있다.
+   - 수락 여부나 담당 상태가 끝내 불명확하면 그 범위의 변경·재위임·통합·완료 판정을 보류하고 요청자에게 알린다. 같은 작업은 읽기 전용 조사라도 직접 수행하지 않는다.
