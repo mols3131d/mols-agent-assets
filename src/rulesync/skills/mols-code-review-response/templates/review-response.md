@@ -42,4 +42,4 @@
 | Resolution | < Resolved(해결 확인) · Unresolved(문제 지속 확인) · Unverified(해결 여부 미검증) > |
 | Severity | < Critical(복구 어려운 손실 또는 전면 중단) · High(우회 불가 주요 기능 실패) > |
 | | < Medium(우회 가능 기능 제한) · Low(경미한 영향) > |
-| Confidence | < High(핵심 전제·결과 확인) · Medium(근거 있으나 핵심 전제나 원인 불확실) · Low(추측이나 간접 단서 의존) > |
+| Confidence | < `Verify`에서 평가한 주장별 근거 강도 > |

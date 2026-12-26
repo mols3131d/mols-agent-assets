@@ -4,7 +4,8 @@
 
 ## Acceptance Examples
 
-- 후보 발굴 단독 요청 (`Given` 코드베이스에서 에이전트가 반복 위반하거나 수동 마찰이 큰 하네싱 후보를 찾아달라는 요청): `When` `SKILL.md` + `references/discover.md`만 로드하고 나머지 활동·언어 reference는 skip → `Then` 휴리스틱과 안티패턴 단서를 실제 계약·동작에 대조해 확인된 문제·예방 기회·미검증 가설을 구분한 후보만 보고하고, 설계 확정이나 코드·하네스 수정 없이 종료한다.
+- 언어 특성과 무관한 후보 발굴 (`Given` 코드베이스에서 에이전트가 반복 위반하거나 수동 마찰이 큰 하네싱 후보를 찾아달라는 요청): `When` `SKILL.md` + `references/discover.md`만 로드하고 나머지 활동·언어 자료는 생략 → `Then` 휴리스틱과 안티패턴 단서를 실제 계약·동작에 대조해 확인된 문제·예방 기회·미검증 가설을 구분한 후보만 보고하고, 설계 확정이나 코드·하네스 수정 없이 종료한다.
+- 배포물 검사 공백 발굴 (`Given` Python 소스 트리에서만 import를 검사할 때 놓치는 하네싱 후보를 찾아달라는 요청): `When` `SKILL.md` + `references/discover.md` + `references/python.md`만 로드 → `Then` 소스 트리와 설치된 배포물의 import 성공 여부를 구분해 후보와 근거만 보고한다. 설계나 구현으로 확대하지 않는다.
 - 언어 특성이 걸린 하네스 설계 (`Given` Rust workspace에서 모듈·crate 접근 경계를 강제할 하네스를 구현 없이 설계해달라는 요청): `When` `SKILL.md` + `references/design.md` + `references/rust.md`만 로드하고 나머지 문서는 skip → `Then` 정본 계약, 가시성·crate·lint·compile-fail 검증 조합, workspace/feature/target 분석 범위, 예외·피드백·검증 기준만 제안하고 구현으로 확대하지 않는다.
 - 정합성 복구 vs 비용 최적화 분기 (`Given` 디렉터리 이동으로 깨진 아키텍처 검사기 복구 요청 vs 중복 검사와 대체된 자연어 지침 정리 요청): `When` 전자는 `references/maintain.md`만, 후자는 `references/optimize.md`만 선택 로드 → `Then` 전자는 계약·예외 약화 없이 정합성만 복구하고, 후자는 보호 효과와 유일한 정본·재생성 안내를 보존한 채 중복·비용만 감축하고 전후 근거를 대조한다.
 - 읽기 전용 하네스 리뷰 (`Given` 기존 또는 제안된 하네스의 실효성·우회·과잉 여부 리뷰 요청): `When` `SKILL.md` + `references/review.md`(및 언어 특성이 판정에 영향을 줄 때만 해당 언어 reference)만 로드 → `Then` 대상을 수정하지 않고 의도된 계약 대비 보호 효과, 작업 부담 변화, 우회·사각지대, 순효용을 평가해 확정 문제와 미검증 위험을 구분해 보고한다.
@@ -23,14 +24,15 @@ flowchart TD
     B -- "정합성 복구" --> D4["references/maintain.md 로드 (계약 약화 없이 드리프트·검사기 복구)"]
     B -- "비용 최적화" --> D5["references/optimize.md 로드 (보호 유지하며 중복·대체 지침 정리)"]
     B -- "리뷰" --> D6["references/review.md 로드 (read-only 보호 효과·우회·순효용 평가)"]
-    D2 --> L{"Python/Rust 언어 특성이 범위에 영향?"}
+    D1 --> L{"메커니즘 선택이나 검사 범위에 영향을 주는 언어는?"}
+    D2 --> L
     D3 --> L
     D4 --> L
     D5 --> L
     D6 --> L
     L -- "Python" --> P["references/python.md 추가 로드"]
     L -- "Rust" --> R["references/rust.md 추가 로드"]
-    L -- "해당 없음" --> S["언어 reference skip 후 활동 종료 조건에 맞춰 완료"]
+    L -- "해당 없음 · 언어 자료 생략" --> S["활동별 종료 조건에 따라 완료"]
     P --> S
     R --> S
 ```

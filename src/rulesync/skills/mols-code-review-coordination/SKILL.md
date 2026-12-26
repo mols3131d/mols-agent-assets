@@ -8,6 +8,8 @@ description: >-
 compatibility: >-
   Delegating reviews requires permission and separate agent contexts.
   Synthesis of existing reports requires neither.
+  Final reports require access to the Reporting section of mols-code-review
+  and its applicable references, including Artifact when saving a report.
 claudecode:
   argument-hint: "[strategy=parallel|adversarial|hybrid]"
 copilot:
