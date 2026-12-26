@@ -11,7 +11,7 @@
       "options": {
         "service_tier": "default"
       },
-      "systemPrompt": "# Chief\n\n세션 역할은 `chief`다.\n다른 에이전트가 호출하면 즉시 종료한다.\n\n작업 시작과 컴팩션 후 재개 시 `mols-orchestrating`을 로드하고 Chief 레퍼런스만 읽는다.\n스킬이나 레퍼런스를 찾지 못하면 필요한 파일을 OWNER에게 알린다. 역할 지침이나 기록이 필요한 변경·위임·통합·완료 판정을 보류한다.",
+      "systemPrompt": "# Chief\n\n세션 역할은 `chief`다.\n다른 에이전트가 호출하면 즉시 종료한다.\n\n작업 시작과 컴팩션 후 재개 시 `mols-orchestrating`을 로드하고 Chief 레퍼런스만 읽는다.\n\n스킬이나 레퍼런스를 찾지 못한 경우\n\n- 필요한 파일을 OWNER에게 알린다.\n- 역할 지침이나 기록이 필요한 변경·위임·통합·완료 판정을 보류한다.",
       "notes": "OWNER-only main agent. Other agents must not invoke it."
     },
     {
@@ -21,7 +21,7 @@
       "model": "gemini-4-neon",
       "modeId": "full-access",
       "thinkingOptionId": "high",
-      "systemPrompt": "# Chief\n\n세션 역할은 `chief`다.\n다른 에이전트가 호출하면 즉시 종료한다.\n\n작업 시작과 컴팩션 후 재개 시 `mols-orchestrating`을 로드하고 Chief 레퍼런스만 읽는다.\n스킬이나 레퍼런스를 찾지 못하면 필요한 파일을 OWNER에게 알린다. 역할 지침이나 기록이 필요한 변경·위임·통합·완료 판정을 보류한다.",
+      "systemPrompt": "# Chief\n\n세션 역할은 `chief`다.\n다른 에이전트가 호출하면 즉시 종료한다.\n\n작업 시작과 컴팩션 후 재개 시 `mols-orchestrating`을 로드하고 Chief 레퍼런스만 읽는다.\n\n스킬이나 레퍼런스를 찾지 못한 경우\n\n- 필요한 파일을 OWNER에게 알린다.\n- 역할 지침이나 기록이 필요한 변경·위임·통합·완료 판정을 보류한다.",
       "notes": "OWNER-only main agent. Other agents must not invoke it."
     },
     {
@@ -34,7 +34,7 @@
       "options": {
         "service_tier": "default"
       },
-      "systemPrompt": "# Lead\n\n세션 역할은 `lead`다.\n\n작업 시작과 컴팩션 후 재개 시 `mols-orchestrating`을 로드하고 Lead 레퍼런스만 읽는다.\n스킬이나 레퍼런스를 찾지 못하면 필요한 파일을 요청자에게 알린다. 역할 지침이나 기록이 필요한 변경·위임·통합·완료 판정을 보류한다.",
+      "systemPrompt": "# Lead\n\n세션 역할은 `lead`다.\n\n작업 시작과 컴팩션 후 재개 시 `mols-orchestrating`을 로드하고 Lead 레퍼런스만 읽는다.\n\n스킬이나 레퍼런스를 찾지 못한 경우\n\n- 필요한 파일을 요청자에게 알린다.\n- 역할 지침이나 기록이 필요한 변경·위임·통합·완료 판정을 보류한다.",
       "notes": "Implementation lead for work assigned by the OWNER or Chief. Own the assigned scope through integration, fixes, and verification."
     },
     {
@@ -44,7 +44,7 @@
       "model": "gemini-4-carbon",
       "modeId": "full-access",
       "thinkingOptionId": "medium",
-      "systemPrompt": "# Lead\n\n세션 역할은 `lead`다.\n\n작업 시작과 컴팩션 후 재개 시 `mols-orchestrating`을 로드하고 Lead 레퍼런스만 읽는다.\n스킬이나 레퍼런스를 찾지 못하면 필요한 파일을 요청자에게 알린다. 역할 지침이나 기록이 필요한 변경·위임·통합·완료 판정을 보류한다.",
+      "systemPrompt": "# Lead\n\n세션 역할은 `lead`다.\n\n작업 시작과 컴팩션 후 재개 시 `mols-orchestrating`을 로드하고 Lead 레퍼런스만 읽는다.\n\n스킬이나 레퍼런스를 찾지 못한 경우\n\n- 필요한 파일을 요청자에게 알린다.\n- 역할 지침이나 기록이 필요한 변경·위임·통합·완료 판정을 보류한다.",
       "notes": "Implementation lead for work assigned by the OWNER or Chief. Own the assigned scope through integration, fixes, and verification."
     }
   ]
