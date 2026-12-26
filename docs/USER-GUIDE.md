@@ -7,7 +7,7 @@ description: 필요한 Agent Asset, 패턴과 템플릿을 찾아 사용하는 �
 ## Browse
 
 - Agent Assets: [Rules](../src/rulesync/rules/) · [Skills](../src/rulesync/skills/) · [Subagents](../src/rulesync/subagents/)
-- [Mols Akashic](../src/rulesync/skills/mols-akashic/SKILL.md) · [Templates](../catalog/templates/)
+- [Mols Akashic](../src/rulesync/skills/mols-akashic/README.md) · [Templates](../catalog/templates/)
 
 ## Direct Use
 
