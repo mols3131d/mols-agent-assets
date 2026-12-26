@@ -26,6 +26,12 @@ antigravity-ide:
     - manage_subagents
     - send_message
 copilot:
+  agents:
+    - mols-d-explorer
+    - mols-d-researcher
+    - mols-d-worker-low
+    - mols-d-worker-medium
+    - mols-d-worker-high
   user-invocable: true
   disable-model-invocation: false
   include-custom-instructions: true
