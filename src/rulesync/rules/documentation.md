@@ -4,11 +4,12 @@ description: >-
   place them. Covers purpose, scope of responsibility, sources of truth,
   reliability, discoverability, and maintainability.
 globs:
-  - '*.md'
-  - 'docs/**'
+  - '**/*.md'
 ---
 
 # Documentation Principles
+
+저장소 루트와 모든 하위 디렉터리의 `.md` 파일에만 적용합니다.
 
 ## Purpose
 
