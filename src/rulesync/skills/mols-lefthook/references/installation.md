@@ -9,10 +9,12 @@
 ## Hook Registration
 
 1. `git rev-parse --show-toplevel`, `git rev-parse --git-path hooks`, `git config --show-origin --get core.hooksPath`로 저장소와 hook 경로를 확인한다. Worktree는 `.git/hooks`가 작업 디렉터리에 직접 있다고 가정하지 않는다.
-2. `lefthook check-install`로 설치·동기화 상태를 검사한다. 현재 버전 미지원 시 버전별 공식 문서와 실제 hook 경로를 확인한다.
-3. 기존 설치 정책상 필요할 때만 `lefthook install`을 실행한다. Lefthook 부재 또는 hook 설치 필요 시 프로젝트 기존 setup 경로를 먼저 사용한다. 설치는 검증과 달리 hook 파일을 수정하고 설정 없으면 설정 파일을 생성한다.
-4. `core.hooksPath` 또는 다른 hook manager와 충돌 시 기존 소유자와 영향을 확인한다. 승인 없이 `--force`, `--reset-hooks-path`를 사용하거나 공유 hook을 덮어쓰지 않는다.
-5. 설치 후 `lefthook check-install`과 필요한 실제 실행 결과로 확인한다. 설치 확인만으로 job 성공을 판단하지 않는다.
+2. `lefthook check-install`로 설정과 설치 기록의 동기화 여부를 확인한다. 2.3.2에서는 설정 시각이나 체크섬이 기록과 일치하면 활성 훅 파일이 없어도 성공할 수 있다. 명령을 지원하지 않으면 해당 버전의 공식 문서를 확인한다.
+3. 명령 지원 여부나 결과와 관계없이 Git이 사용하는 경로에서 대상 훅 파일의 존재, 실행 권한과 관리 주체를 확인한다. 등록 상태만 조회하면 여기서 마친다.
+4. 프로젝트 setup, `lefthook install`, `run`의 자동 설치 전에 훅별로 교체 시 빠질 검사와 승인 범위를 확인한다. 기본 경로에서는 `--force` 없이도 다른 관리자의 훅이 `.old`로 옮겨져 교체될 수 있다. 별도 `core.hooksPath`나 기존 `.old` 때문에 교체가 거부되는 경우와 구분한다.
+5. 승인 없이 기존 훅을 교체하거나 `--force`, `--reset-hooks-path`를 사용하지 않는다.
+6. 설치가 필요하면 프로젝트의 기존 setup 절차를 우선한다. 설치 정책에 따라 `lefthook install`을 실행하면 훅 파일이 바뀐다. 설정이 없으면 설정 파일도 생성된다.
+7. 설치 후 동기화 기록과 활성 훅 파일을 다시 확인한다. job 성공은 허용된 범위에서 실제 실행 결과로 확인한다.
 
 등록된 hook은 실행 시 설정을 다시 읽으므로 명령 수정만으로 매번 재설치할 필요 없다. 새 hook 추가 또는 등록 상태 변경 시 등록 상태를 확인한다.
 
@@ -24,6 +26,7 @@
 ## Official References
 
 - [Install](https://lefthook.dev/usage/commands/install/), [check-install](https://lefthook.dev/usage/commands/check-install/)
+- [2.3.2 synchronization](https://github.com/evilmartians/lefthook/blob/v2.3.2/internal/command/install.go) · [Hook replacement](https://github.com/evilmartians/lefthook/blob/v2.3.2/internal/command/lefthook.go)
 - [Extends](https://lefthook.dev/configuration/extends/), [Remotes](https://lefthook.dev/configuration/remotes/), [Refetch frequency](https://lefthook.dev/configuration/refetch_frequency/)
 - [Config file name](https://lefthook.dev/configuration/#config-file-name) · [Installing specific hooks](https://lefthook.dev/usage/commands/install/#installing-specific-hooks)
 - [AI integration](https://lefthook.dev/configuration/ai/) · [Supported providers](https://lefthook.dev/configuration/ai/#supported-providers)

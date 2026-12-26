@@ -6,7 +6,8 @@
 - `jobs`로 실행 단위 정의하고 선별 재실행할 job에 고유 `name` 부여한다. 기존 `commands`·`scripts` 이유 없이 변환하지 않는다.
 - `run`에서 기존 프로젝트 명령 호출한다. native 설정으로 정확한 scope 표현 불가할 때만 별도 로직 추가한다.
 - 기본은 순차 실행. 독립 job은 `parallel: true`, 실패 시 후속 job 중단할 순차 흐름은 `piped: true` 사용한다. 같은 실행 그룹에 둘 다 지정 불가.
-- 실행 흐름이나 공통 필터 필요할 때만 그룹화한다. 그룹의 `root`, `glob`, `exclude`, `env`, `files`만 하위 job에 적용됨. 다른 옵션은 각 job에 설정한다.
+- 실행 흐름이나 공통 필터가 필요할 때만 그룹화한다. 그룹의 `root`, `glob`, `exclude`, `env`, `files`는 하위 job에도 적용된다.
+- Lefthook 2.3.2는 상위 그룹과 하위 job의 `tags`와 `file_types`를 누적한다. 상위 그룹의 태그만 일치해도 하위 job이 `--tag` 조건을 통과한다. 누적된 `file_types`로 하위 job의 입력 파일을 필터링한다.
 
 ## File Scope
 
@@ -28,13 +29,16 @@
 
 ## Auto-fix
 
-- `stage_fixed: true`는 `pre-commit`에서 job 실행 후 `git add` 호출. 명령 job에 `files` 있으면 해당 명령 결과, 없으면 staged 파일 목록 사용 후 필터 적용. `git add` 실패 시 훅도 실패.
+- `pre-commit`에서 `stage_fixed: true`인 job이 성공하면 Lefthook이 `git add` 대상을 모은다. `git add`가 실패하면 훅도 실패한다. `--no-stage-fixed`는 재스테이징을 끄지만 명령의 파일 수정은 막지 않는다.
+- Lefthook 2.3.2는 `run`의 파일 템플릿에 실제로 넣은 경로를 우선 사용한다. 필터를 거쳐 치환한 경로가 없을 때만 staged 파일 목록에 필터를 적용한다.
+- `{all_files}`, `--all-files`, `--file`로 대상이 넓어지면 명령이 수정하지 않은 파일의 기존 변경도 스테이징될 수 있다. 실행 전에 추가할 경로와 사용자가 선택한 범위를 대조한다.
 - formatter와 fixer가 승인된 파일만 수정하고 재스테이징 시 의도하지 않은 변경 포함되지 않는지 확인한다. 파일 전체 검사·수정 명령에 변경 파일 필터만 붙여 안전하다고 가정하지 않는다.
 - `fail_on_changes`는 추적 파일 수정 시 실패 정책. 읽기 전용 검증과 Auto-fix 필요한 실행 구분해 사용한다.
 
 ## Official References
 
-- [Jobs](https://lefthook.dev/configuration/jobs/), [parallel](https://lefthook.dev/configuration/parallel/), [piped](https://lefthook.dev/configuration/piped/)
+- [Jobs](https://lefthook.dev/configuration/jobs/), [file_types](https://lefthook.dev/configuration/file_types/), [parallel](https://lefthook.dev/configuration/parallel/), [piped](https://lefthook.dev/configuration/piped/)
+- [2.3.2 group scope](https://github.com/evilmartians/lefthook/blob/v2.3.2/internal/run/controller/scope.go) · [Job selection and restaging](https://github.com/evilmartians/lefthook/blob/v2.3.2/internal/run/controller/job.go)
 - [File templates](https://lefthook.dev/configuration/run/), [files](https://lefthook.dev/configuration/files/), [glob](https://lefthook.dev/configuration/glob/), [glob matcher](https://lefthook.dev/configuration/glob_matcher/), [root](https://lefthook.dev/configuration/root/), [exclude](https://lefthook.dev/configuration/exclude/)
 - [skip](https://lefthook.dev/configuration/skip/), [only](https://lefthook.dev/configuration/only/), [stage_fixed](https://lefthook.dev/configuration/stage_fixed/), [fail_on_changes](https://lefthook.dev/configuration/fail_on_changes/)
 - [Git arguments](https://lefthook.dev/configuration/run/#git-arguments) · [Quotes](https://lefthook.dev/configuration/run/#quotes) · [Scripts](https://lefthook.dev/configuration/run/#scripts)

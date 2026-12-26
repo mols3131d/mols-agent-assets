@@ -5,7 +5,7 @@ description: >-
   Use for lefthook.yml and to diagnose file selection, staging, skipped jobs,
   or slow hooks. Exclude general Git hook strategy and other hook managers.
 compatibility: >-
-  Local execution requires Git and Lefthook. This skill references Lefthook 2.3.
+  Local execution requires Git and Lefthook. This skill references Lefthook 2.3.2.
   Optionally uses mols-dev-automation for repository automation design.
 metadata:
   version: "2026.12.1"
@@ -35,7 +35,7 @@ Git 훅 검증 범위나 Git 훅·task·CI 역할 분담 설계 시 `mols-dev-au
 ## Boundaries
 
 - 조회·리뷰 시 설정, 훅 설치 상태, 작업 트리와 인덱스 변경하지 않는다.
-- 자동 수정 전후 작업 트리와 인덱스 diff 각각 확인한다. 사용자 선택 변경 보존 불가 시 재스테이징 중단한다.
+- 자동 수정·재스테이징 전후에 작업 트리와 인덱스 diff를 각각 확인한다. 사용자가 선택한 변경 범위를 보존할 수 없으면 실행을 보류한다.
 
 ## References
 
