@@ -1,6 +1,6 @@
 # ZenUML
 
-> ZenUML은 Mermaid core sequence grammar와 다른 external diagram implementation 사용. 현재 syntax, lazy-loading integration, renderer 지원은 Mermaid 공식 문서와 실제 target에서 확인한다.
+> ZenUML과 Mermaid `sequenceDiagram`은 문법이 다르다. 실제 대상의 ZenUML 지원 여부는 [배포본과 렌더링 결과](#actual-render-is-the-acceptance-gate)로 판단한다.
 
 **Code-like call nesting과 control flow를 interaction order와 함께 읽는 것**이 핵심이고 target이 ZenUML 지원할 때 `zenuml` 사용한다. 단순 sequence를 코드처럼 보이게 하려고 선택하지 않는다.
 
@@ -54,7 +54,7 @@ zenuml
     }
 ```
 
-예제에서 `Operator->API`와 `API->Operator`는 async message, `API.validate()`와 `Store.loadEvidence()`는 sync call/reply 구조다. Source가 message-kind 차이를 뒷받침해야 한다.
+예제에서 `Operator->API`와 `API->Operator`는 비동기 메시지다. 동기 호출 `API.validate()` 안에서 `Store.loadEvidence()`를 동기로 호출한다.
 
 - Nested block을 단순 visual indentation으로 사용하지 않는다. Source상 parent call 안에서 child interaction 일어날 때만 중첩한다.
 - Assignment-looking text나 method-call notation을 source code 사실로 확대 해석하지 않는다. Diagram은 interaction model이며 실행 가능한 program이 아니다.
@@ -66,7 +66,7 @@ zenuml
 
 문서 이식성 중요하거나 target ZenUML 지원 불확실하면 `sequenceDiagram` fallback 사용하되 **surface syntax가 아니라 interaction semantics**를 옮긴다.
 
-위 예제 fallback은 standard Sequence Diagram과 ZenUML의 sync/async 구별 방식이 다름을 전제한다.
+원문에 `API.validate()`의 발신자가 명시되지 않아 호출을 `Note`로 표시한다. 활성 구간은 검증 중에 일어나는 상호작용을 묶는다.
 
 ```mermaid
 sequenceDiagram
@@ -74,19 +74,20 @@ sequenceDiagram
     participant API
     participant Store
 
-    Operator->>API: Recovery request submitted
+    Operator-)API: Recovery request submitted (async)
+    Note over API: API.validate() (sync)
     activate API
-    API->>Store: Load evidence
+    API->>Store: loadEvidence() (sync)
     Store-->>API: Evidence
     alt Evidence complete
-        API-->>Operator: Recovery accepted
+        API-)Operator: Recovery accepted
     else Evidence incomplete
-        API-->>Operator: More evidence required
+        API-)Operator: More evidence required
     end
     deactivate API
 ```
 
-- Nested sync call은 activation/message order로 보존 가능하나 두 notation이 완전히 동일하다고 가정하지 않는다.
+- 활성 구간만으로 별도 호출을 구별하기 어려우면 메시지나 `Note`에 호출 이름과 종류를 밝힌다.
 - ZenUML async/creation/reply semantics가 fallback target에 정확히 대응되지 않으면 companion prose/table로 차이 드러낸다.
 - `try/catch/finally`를 `alt success/else failure`로 바꾸면 exception/finally semantics 달라질 수 있다. 정확한 exception flow가 핵심이면 기계적 fallback 만들지 말고 source semantics 별도 설명한다.
 - fallback에서 acknowledgement, success branch 또는 return 새로 만들지 않는다.
@@ -109,14 +110,9 @@ ZenUML의 `// comment`를 일반 source-code hidden comment처럼 취급하지 �
 
 ## Actual Render Is The Acceptance Gate
 
-현재 Mermaid ZenUML adapter의 core-side parser는 Mermaid API 충족용 **no-op parser**다. 실제 DSL parsing/rendering은 `@zenuml/core` renderer가 수행한다.
-
-따라서:
-
-- `mermaid.parse()` 성공만으로 ZenUML source 유효하다고 판정하지 않는다.
-- Syntax, nesting, comment, annotator와 control-flow가 핵심이면 actual target render를 acceptance evidence로 사용한다.
-- Target이 external diagram registration/lazy loading 미지원하면 `zenuml` declaration 맞아도 사용할 수 없다.
-- 현재 integration은 experimental lazy-loading/async rendering 사용하므로 renderer/version portability 별도 확인한다.
+- [Mermaid 13 표준 배포본](https://mermaid.js.org/config/migration)은 ZenUML을 내장한다. 외부 플러그인 등록이 필요 없다.
+- Mermaid 12.4.1처럼 외부 플러그인을 쓰는 배포본은 대상에서 `@mermaid-js/mermaid-zenuml`을 등록했는지 확인한다.
+- `mermaid.parse()`가 성공해도 실제 대상에서 렌더링한다. 제목과 메시지, 호출 중첩, 분기, 주석과 참여자 표기가 원문과 일치하는지 확인한다.
 
 ## Viewport And Density
 
