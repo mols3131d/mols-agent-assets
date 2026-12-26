@@ -2,7 +2,7 @@
 
 ## Agents
 
-- [Agent Classes](agents/agent-classes.md) — 서브에이전트 자산을 설계하거나 유지보수할 때 참고
+- [Agent Classes](agents/agent-classes.md) — 서브에이전트 자산 설계·유지보수
 - [GPPC](agents/gppc.md) — 지침의 목적·원칙·패턴·계약 구분
 
 ## Repository
@@ -13,5 +13,5 @@
 ## Workflow
 
 - [Inbox](workflow/inbox.md) — 작업 산출물의 위치와 묶음 기준
-- [Artifact](workflow/artifact.md) — 아티팩트 구성과 세션 재개에 필요한 기록
+- [Artifact](workflow/artifact.md) — 아티팩트 구성과 세션 재개용 기록
 - [Checkpoint Commits](workflow/checkpoint-commits.md) — 커밋 시점과 복구 기준
