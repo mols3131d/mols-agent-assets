@@ -14,48 +14,6 @@
         "rulesync"
       ],
       "skillsPath": "skills"
-    },
-    "mols3131d/mols-agent-assets": {
-      "requestedRef": "main",
-      "resolvedRef": "66f99e5d06fa9b7b2ee0424e0106a1ca4863f95b",
-      "resolvedAt": "2026-12-18T09:52:40.925Z",
-      "skills": {
-        "mols-agent-asset": {
-          "integrity": "sha256-f7626f45ea4021527a06940c4362643a95648789e8dd7851ad6fd721a01bdcf4"
-        },
-        "mols-blurb": {
-          "integrity": "sha256-26c6fe6295ee3cc37d915b488f64fe1bd181820a99c15a747971103d6f4e5b35"
-        },
-        "mols-code-review": {
-          "integrity": "sha256-9e6f7f39fd74a37246843134de2e14b451f331c2f9af8c9c681d035e6e123021"
-        },
-        "mols-code-review-multi-perspective": {
-          "integrity": "sha256-33895b6735ee97f12925cc95c00e0d27512ffdcc608dfffc7897578b6c49053b"
-        },
-        "mols-code-review-response": {
-          "integrity": "sha256-74a863c16a655a7a2ec4f2d81bf82202e4dc835fa9a4195f6a6efd55bdee8af8"
-        },
-        "mols-documentation": {
-          "integrity": "sha256-c42aea72b727cdcc285dd571ad8b903b6f79e82f658d6e34e44ce16dbea0d2a5"
-        },
-        "mols-documentation-template": {
-          "integrity": "sha256-3c8dbf7bcbf0a5a24677fb263cee174e215edc156a909cb60bc313b8d8de1f8a"
-        },
-        "mols-stl": {
-          "integrity": "sha256-60b3a6dacc3c6207f08e812a709bde3812d3bc3d83b1354188eca593452cd935"
-        }
-      },
-      "skillSelection": [
-        "mols-agent-asset",
-        "mols-blurb",
-        "mols-code-review",
-        "mols-code-review-multi-perspective",
-        "mols-code-review-response",
-        "mols-documentation",
-        "mols-documentation-template",
-        "mols-stl"
-      ],
-      "skillsPath": "src/rulesync/skills"
     }
   }
 }
