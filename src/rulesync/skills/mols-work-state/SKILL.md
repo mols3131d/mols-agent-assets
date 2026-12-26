@@ -2,9 +2,13 @@
 name: mols-work-state
 description: >-
   Record delegated work, save checkpoints, or resume work.
+  Use before starting multi-step changes yourself or making external changes
+  that are hard to undo or could be applied twice.
   Covers commits, session artifacts, handoffs, wrap-ups, and drafting, creating,
   or updating issues and tasks in shared or personal trackers, including
   metadata and relationships. Skip issue lookup or summaries alone.
+compatibility: >-
+  Checking the status of child delegations on resume requires mols-spawn-subagent.
 targets: ["*"]
 ---
 
@@ -13,6 +17,7 @@ targets: ["*"]
 - 저장소·도구 규칙·양식·관행 우선한다. 없을 때만 예시 참고한다.
 - 공동 작업은 팀이, 개인 작업은 개발자가 정한 곳에 기록한다. 기록 분산 시 정보별 정본 연결한다.
 - 요청·위임 범위 내에서만 변경한다. 결과와 확인용 리비전·경로·링크 짧게 전한다.
+- 위임, 여러 단계의 직접 변경, 중복될 수 있거나 되돌리기 어려운 외부 변경(작업 항목 등록 등)을 시작하기 전에 [Session Checkpoint](references/artifact.md#session-checkpoint)를 따른다.
 
 ## Visibility
 
