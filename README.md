@@ -14,5 +14,5 @@ Agent Asset을 관리하는 개인 저장소.
 | 경로 | 내용 |
 | --- | --- |
 | [`src/`](src/) | 재사용 Agent Asset의 작성 원본 |
-| [`mols-akashic`](src/rulesync/skills/mols-akashic/SKILL.md) | 에이전트와 공유하는 지식과 관행 |
+| [`mols-akashic`](src/rulesync/skills/mols-akashic/README.md) | 에이전트와 공유하는 지식과 관행 |
 | [`catalog/`](catalog/) | 재사용 템플릿 |
