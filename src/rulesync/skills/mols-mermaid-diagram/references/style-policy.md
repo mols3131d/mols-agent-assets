@@ -21,7 +21,7 @@ explicit user instruction → local source convention → document convention �
 - 요청 목적에 필요한 최소 범위만 수정한다.
 - 기존 direction, grouping, node order, naming, theme과 visual language를 불필요하게 바꾸지 않는다.
 - 정책 준수용 전면 재스타일링이나 정규화를 하지 않는다.
-- 판단 어려우면 기존 표현을 보존한다.
+- 판단이 어렵거나 의미를 유지하면서 강조를 바꿀 수 없으면 기존 표현을 보존한다.
 
 ## Theme
 
@@ -39,7 +39,7 @@ Intent는 Mermaid token이 아닌 skill-level instruction.
 | --- | --- | --- |
 | `primary` | 핵심 요소·경로 | 굵은 border 또는 line, 짧은 핵심 label |
 | `secondary` | 일반 요소 | active theme 기본 style |
-| `muted` | 보조·참고 | dashed border 또는 dotted edge |
+| `muted` | 보조·참고 | 의미가 바뀌지 않을 때만 점선 테두리나 점선 연결 |
 | `external` | 외부 actor·system | boundary 밖 배치 + dashed border |
 | `selected` | 현재 검토 대상 | 굵은 border + 명시적 label |
 | `success` | 완료 | terminal shape + 상태 label |
@@ -105,7 +105,7 @@ flowchart LR
 | Sequence | participant order, fragment, activation, notes | message마다 다른 color |
 | Class | relationship notation, visibility, namespace | class마다 임의 palette |
 | State | hierarchy, terminal state, guard label | 상태를 color에만 의존 |
-| ER | cardinality, key marker, entity grouping | entity마다 다른 fill |
+| ER | 양끝 cardinality, 식별(`--`)·비식별(`..`), key marker, entity grouping | 강조를 위한 실선·점선 교체, entity마다 다른 fill |
 | Architecture/C4 | boundary, dependency direction, external placement | vendor color를 필수 의미로 사용 |
 | Gantt/Timeline | chronology, milestone, section | 장식용 gradient |
 | Mindmap/TreeView | depth, indentation, concise labels | 깊이마다 고정 palette |

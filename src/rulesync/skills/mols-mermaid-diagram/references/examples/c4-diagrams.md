@@ -135,10 +135,10 @@ Zoom 변경 시 relationship endpoint는 더 구체적인 element로 바뀔 수 
 
 ## Mermaid-Specific Layout
 
-Mermaid C4는 fully automated layout을 사용하지 않으며 **statement order가 shape position에 영향을 줄 수 있다.** 이는 presentation layer 특성이다.
+Mermaid C4에서는 요소 선언 순서가 배치에 영향을 줄 수 있다.
 
-- statement order를 chronology, priority, ownership 또는 dependency semantics로 해석하지 않는다.
-- readability를 위해 statement order를 조정할 수 있으나 relationship meaning은 바꾸지 않는다.
+- 배치를 다듬을 때는 관계의 의미를 유지하면서 요소 선언 순서를 조정할 수 있다. 이 순서에서 시간 순서, 우선순위, 소유권이나 의존성을 추론하지 않는다.
+- [`C4Dynamic`](#dynamic-view)의 관계문 순서는 상호작용 순서다. 배치만 바꿀 때는 관계문 순서를 유지하고 출력 번호를 원문과 대조한다.
 - Mermaid 공식 C4 구현은 `Lay_U`, `Lay_D`, `Lay_L`, `Lay_R` 등 layout statement를 지원하지 않는다.
 - `UpdateLayoutConfig`는 row당 shape·boundary 수 조정에만 사용한다. 잘못된 scope나 과도한 element 수를 layout config로 숨기지 않는다.
 - renderer version별 wrapping behavior가 다를 수 있으므로 long label이 중요하면 실제 target에서 확인한다.
@@ -151,7 +151,6 @@ Mermaid C4는 fully automated layout을 사용하지 않으며 **statement order
 - 완전성을 위해 상위 view 전체를 반복하지 않되, 현재 view의 직접 relationship 이해에 필요한 supporting element는 유지한다.
 - view 변경 시 source에 없는 system, container, component, deployment node, environment 또는 interaction을 발명하지 않는다.
 - 같은 model element의 identity와 abstraction type을 view 간 임의로 바꾸지 않는다.
-- Mermaid C4의 statement order와 layout tuning은 presentation constraint이며 domain semantics가 아니다.
 - experimental syntax의 정확한 동작은 local example 대신 최신 Mermaid 공식 문서와 target renderer를 기준으로 판단한다.
 - 실제 render 미확인 시 C4 support나 visual result를 단정하지 않는다.
 

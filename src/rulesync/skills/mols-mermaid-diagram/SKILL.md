@@ -1,12 +1,13 @@
 ---
 name: mols-mermaid-diagram
 description: >-
-  Create Mermaid diagrams for structure, relationships, processes, or event order.
-  Use for branching, handoffs, messages, lifecycles, dependencies, boundaries,
-  models, requirements, cardinality, unweighted hierarchies, and named
-  non-quantitative diagram types. Route numeric magnitudes, trends, proportions,
-  quantified flows, weighted hierarchies, profiles, and normalized positions
-  to mols-mermaid-chart. Excludes whole-dashboard design.
+  Create or edit Mermaid diagrams for structure, relationships, processes, or
+  event order. Use for branching, handoffs, messages, lifecycles, dependencies,
+  Wardley maps (including coordinate edits), boundaries, models, requirements,
+  cardinality, unweighted hierarchies, and named non-quantitative diagram types.
+  Route numeric magnitudes, trends, proportions, quantified flows, weighted
+  hierarchies, profiles, and normalized positions without dependencies to
+  mols-mermaid-chart. Excludes whole-dashboard design.
 targets:
   - claudecode
   - codexcli
@@ -29,16 +30,16 @@ Mermaid로 **관계·절차·책임·상태·시간·구조를 빠르고 쉽게 
 
 - diagram 생성 또는 type·구조 변경 시 [Mermaid Diagram Reference](references/mermaid-diagrams.md)를 읽는다.
 - theme, 강조, 기존 diagram의 visual language를 다룰 때만 [Style Policy](references/style-policy.md)를 읽는다.
-- 문법 예제 필요 시 [Examples](references/examples/README.md)에서 선택한 type 문서만 읽는다.
+- 문법을 확인하거나 Wardley 좌표·C4Dynamic 배치처럼 표기에 따라 의미가 달라지는 부분을 편집할 때는 [Examples](references/examples/README.md)에서 해당 유형 문서만 읽는다.
 - render, export, syntax error, compatibility, renderer trust boundary 확인 시 [Verification](references/mermaid-verification.md)을 읽는다.
 
 ## Workflow
 
-1. 독자가 diagram으로 답할 질문을 한 문장으로 정의한다.
+1. 다이어그램마다 독자가 답할 핵심 질문 하나를 한 문장으로 정의한다.
 2. 중심 구조에 가장 직접적인 type을 고르고, portability나 최신 기능이 중요하면 target renderer 지원을 확인한다.
 3. source가 뒷받침하는 핵심 entity, participant, state, boundary, relationship만 먼저 작성한다.
 4. diagram 생성·구조 재설계 시 width:height 약 3:4인 portrait reading viewport를 기본으로 한다. Vertical scroll을 허용하고, peer group은 긴 수평 연결보다 세로 배치를 우선하되 내부 flow direction은 정보 구조에 맞게 유지한다.
-5. diagram당 핵심 질문 하나만 두고, 복잡하면 overview와 detail로 분리한다.
+5. 복잡하면 overview와 detail로 분리한다.
 6. inline Markdown, `.mmd`, rendered artifact 중 필요한 output만 만든다.
 7. 필요한 만큼 검증하고 renderer 제약, fallback, 미검증 부분을 보고한다.
 

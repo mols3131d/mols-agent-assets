@@ -13,12 +13,10 @@ Mermaid diagram은 **관계·절차·책임·상태·시간 순서·구조** 설
 
 ## Selection
 
-1. 독자가 답할 질문을 한 문장으로 정의한다.
-2. 중심 구조가 flow, ownership, message order, lifecycle, chronology, hierarchy, model, boundary 또는 specialized relationship인지 식별한다.
-3. source에 명시된 relationship, direction, order, boundary를 먼저 확정한다.
-4. 구조를 가장 직접 표현하는 type을 선택한다.
-5. 사용자 지정 type도 질문에 맞지 않거나 target이 미지원하면 의미를 보존하는 적절한 type 또는 text/table fallback을 사용한다.
-6. table이나 짧은 list가 더 명확하면 diagram을 쓰지 않는다.
+1. 중심 구조가 flow, ownership, message order, lifecycle, chronology, hierarchy, model, boundary 또는 specialized relationship인지 식별한다.
+2. source에 명시된 relationship, direction, order, boundary를 먼저 확정한다.
+3. 사용자 지정 type도 질문에 맞지 않거나 target이 미지원하면 의미를 보존하는 적절한 type 또는 text/table fallback을 사용한다.
+4. table이나 짧은 list가 더 명확하면 diagram을 쓰지 않는다.
 
 ## Type Families
 
