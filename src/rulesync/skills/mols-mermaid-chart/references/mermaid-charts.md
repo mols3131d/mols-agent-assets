@@ -1,14 +1,9 @@
 # Mermaid Chart Reference
 
-Mermaid chart는 **수치가 있는 비교·추세·구성·이동량·계층 규모·profile·positioning** 표현에 쓴다.
-
 ## Selection
 
-1. 독자의 수치 질문을 한 문장으로 정의한다.
-2. 비교·추세·구성·흐름·계층·profile·positioning 중 핵심을 식별한다.
-3. source, 단위, 기준 시점, 모집단, 순서, 누락값을 확인한다.
-4. 가장 직접적인 type을 고르고 target renderer 지원을 확인한다.
-5. 지원이 불확실하거나 chart가 설명보다 복잡하면 table이나 다른 chart 도구로 전환한다.
+1. 비교·추세·구성·흐름·계층·profile·positioning 중 핵심을 식별한다.
+2. 지원이 불확실하거나 차트가 설명보다 복잡하면 표나 다른 차트 도구로 전환한다.
 
 ## Compatibility
 
@@ -95,7 +90,6 @@ Mermaid chart는 **수치가 있는 비교·추세·구성·이동량·계층 �
 - y-axis를 잘라 차이를 강조하면 명시한다.
 - 색상만으로 series나 상태를 구분하지 말고 label이나 legend를 함께 쓴다.
 - category, series, hierarchy가 과밀하면 chart를 나누거나 table로 전환한다.
-- chart마다 핵심 수치 질문 하나만 둔다.
 
 Styling 필요 시 [Style Policy](style-policy.md)를 따른다.
 

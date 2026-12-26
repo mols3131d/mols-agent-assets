@@ -34,11 +34,11 @@ Mermaid로 **관계·절차·책임·상태·시간·구조를 빠르고 쉽게 
 
 ## Workflow
 
-1. 독자가 diagram으로 답할 질문을 한 문장으로 정의한다.
+1. 다이어그램마다 독자가 답할 핵심 질문 하나를 한 문장으로 정의한다.
 2. 중심 구조에 가장 직접적인 type을 고르고, portability나 최신 기능이 중요하면 target renderer 지원을 확인한다.
 3. source가 뒷받침하는 핵심 entity, participant, state, boundary, relationship만 먼저 작성한다.
 4. diagram 생성·구조 재설계 시 width:height 약 3:4인 portrait reading viewport를 기본으로 한다. Vertical scroll을 허용하고, peer group은 긴 수평 연결보다 세로 배치를 우선하되 내부 flow direction은 정보 구조에 맞게 유지한다.
-5. diagram당 핵심 질문 하나만 두고, 복잡하면 overview와 detail로 분리한다.
+5. 복잡하면 overview와 detail로 분리한다.
 6. inline Markdown, `.mmd`, rendered artifact 중 필요한 output만 만든다.
 7. 필요한 만큼 검증하고 renderer 제약, fallback, 미검증 부분을 보고한다.
 
