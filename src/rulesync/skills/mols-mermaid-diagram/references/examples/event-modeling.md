@@ -2,9 +2,9 @@
 
 > `eventmodeling`의 현재 DSL, renderer behavior와 feature 지원은 target renderer와 Mermaid 공식 문서에서 확인한다.
 
-**UI/automation → command/read model → event information flow**의 시간축 탐색이 핵심이면 `eventmodeling`을 사용한다. 단순 message sequence나 일반 process의 대체 syntax로 사용하지 않는다.
+**UI/automation → command/read model → event**의 정보 흐름을 시간순으로 볼 때 `eventmodeling`을 쓴다. 단순 메시지 순서나 일반 절차에는 쓰지 않는다.
 
-DSL은 일부 관계를 **자동 추론**한다. Declaration order, reset frame과 explicit source reference는 model semantics에 영향을 줄 수 있다.
+DSL은 일부 관계를 **자동 추론**한다. 선언 순서·reset frame·source 지정이 모델의 의미를 바꿀 수 있다.
 
 ## Basic: State Change
 
@@ -15,29 +15,29 @@ eventmodeling
     tf 03 evt IncidentCreated
 ```
 
-UI action → command → event 기록의 state-change slice 하나를 표현한다. Runtime call stack, latency 또는 transport protocol을 자동으로 뜻하지 않는다.
+UI 동작 → command → event 기록의 상태 변화다. call stack·latency·전송 프로토콜까지 뜻하지 않는다.
 
 ## Time Frame Identity Versus Order
 
-Time Frame number는 diagram 전체에서 frame 구분과 explicit reference에 쓰는 **unique identifier**다. 숫자 크기는 timeline sorting key가 아니다.
+Time Frame 번호는 구분과 참조를 위한 **다이어그램 내 고유 ID**다. 시간순을 정하지 않는다.
 
-- `tf 10`을 `tf 20`보다 먼저 선언할 수 있다. Declaration sequence가 timeline과 inference context를 만든다.
-- 번호순으로 frame declaration을 옮기면 inferred relation이 바뀔 수 있으므로 formatting edit로 취급하지 않는다.
-- 번호 변경 시 `->>` reference도 검증한다.
-- 같은 entity identifier는 여러 시점에 반복될 수 있다. 이름만 보고 여러 frame occurrence를 합치지 않는다.
+- `tf 10`을 `tf 20`보다 먼저 선언해도 된다. 선언 순서로 시간축과 추론 맥락이 정해진다.
+- 번호순 재배치는 추론 결과를 바꿀 수 있어 단순 서식 변경으로 보지 않는다.
+- 번호 변경 시 `->>` 참조도 검증한다.
+- 같은 entity ID가 여러 시점에 나타나도 이름만 보고 프레임을 합치지 않는다.
 
 ## Inferred Relations Need Evidence
 
-Explicit source reference 없는 일반 frame은 주변 declaration과 swimlane context로 relation을 추론할 수 있다. Source가 relation을 뒷받침하는지 별도 확인한다.
+일반 프레임에 source 참조가 없으면 주변 선언과 swimlane으로 관계를 추론할 수 있다. 원문 근거는 따로 확인한다.
 
-- `UI → Command → Event` 패턴이 source-backed일 때 compact inference를 활용한다.
-- 인접 declaration이 실제 information flow 없이 나열만 됐다면 inference에 맡기지 않는다.
-- Frame 이동이나 entity type/namespace 변경은 inferred source를 바꿀 수 있으므로 semantic change로 review한다.
-- 자동 connector를 causality proof, synchronous call 또는 guaranteed processing order로 해석하지 않는다.
+- `UI → Command → Event`에 원문 근거가 있으면 추론을 활용한다.
+- 인접한 선언에 실제 정보 흐름이 없으면 추론에 맡기지 않는다.
+- 프레임 이동이나 entity type·namespace 변경은 추론한 source를 바꿀 수 있어 의미 변경으로 검토한다.
+- 자동 연결을 인과의 증거·동기 호출·확정된 처리 순서로 해석하지 않는다.
 
 ## Reset Frames And Explicit Sources
 
-`rf` / `resetframe`은 자동 inference를 끊는 **semantic break**다. 시각적 여백에 사용하지 않는다.
+`rf`/`resetframe`은 **자동 추론을 끊는다**. 여백용으로 쓰지 않는다.
 
 ```mermaid
 eventmodeling
@@ -50,66 +50,66 @@ eventmodeling
     tf 06 ui IncidentUI ->> 05
 ```
 
-`RecoveryRecorded`를 이전 inferred chain에서 분리하고 read model의 source로 `IncidentCreated`와 `RecoveryRecorded`를 명시한다. 마지막 UI relation도 explicit source로 고정해 주변 declaration의 자동 inference에 의존하지 않는다.
+`RecoveryRecorded`를 앞선 추론에서 분리한다. read model의 source로 `IncidentCreated`와 `RecoveryRecorded`를 명시한다. 마지막 UI도 source를 지정해 자동 추론을 피한다.
 
-- `rf` 뒤 새 flow를 시작할 근거가 source model에 있어야 한다.
-- `->>`는 referenced Time Frame identity를 정확히 보존한다. 없거나 잘못 renumber된 frame을 가리키지 않는지 확인한다.
-- Explicit source도 DSL이 허용하는 entity-type flow를 따라야 한다. Notation에 맞추려고 source model의 command/event/read-model/UI/processor 역할을 임의로 바꾸지 않는다.
-- Multiple source relation은 “모두 필요”, “OR”, “AND” 같은 논리 조건을 자동 정의하지 않는다. 중요한 rule은 주변 prose나 별도 rule representation으로 설명한다.
+- `rf` 뒤 새 흐름은 원본 모델에 근거해야 한다.
+- `->>`가 의도한 Time Frame ID를 가리키는지 확인한다. 누락·번호 변경 오류에 유의한다.
+- 직접 지정한 source도 DSL의 entity type별 흐름을 따른다. 표기에 맞춰 원문의 command/event/read-model/UI/processor 역할을 바꾸지 않는다.
+- 복수 source는 “모두 필요”, “OR”, “AND” 등을 자동으로 뜻하지 않는다. 중요한 조건은 글이나 별도 규칙으로 밝힌다.
 
 ## Entity Types And Namespaces
 
-`ui`, `pcr`/`processor`, `cmd`/`command`, `rmo`/`readmodel`, `evt`/`event`는 역할이 다른 entity type이다. 색상처럼 바꾸지 않는다.
+`ui`, `pcr`/`processor`, `cmd`/`command`, `rmo`/`readmodel`, `evt`/`event`는 역할이 다른 유형이다. 장식용으로 바꾸지 않는다.
 
-- Command와 Event, Read Model과 UI를 source 없이 교환하지 않는다.
-- Namespace는 swimlane grouping에 영향을 주는 model identifier다. Layout용 가짜 namespace를 만들지 않는다.
-- Namespace가 반복되거나 여러 type과 결합되면 target renderer에서 실제 lane grouping을 확인한다. Namespace/lane behavior는 version에 따라 달라질 수 있다.
-- Swimlane의 vertical order나 spacing을 bounded context priority, ownership rank 또는 temporal duration으로 해석하지 않는다.
+- 근거 없이 Command와 Event, Read Model과 UI를 맞바꾸지 않는다.
+- namespace는 swimlane 그룹에 영향을 주는 모델 ID다. 배치용으로 만들지 않는다.
+- namespace·lane 동작은 버전에 따라 다르다. namespace가 반복되거나 여러 유형과 결합되면 대상 렌더러에서 그룹을 확인한다.
+- swimlane의 세로 순서·간격은 bounded context 우선순위·소유권 서열·기간과 무관하다.
 
 ## Data Examples Are Not Schema Contracts
 
-Inline data와 `data` block은 frame에 예시 정보를 붙인다.
+인라인 데이터와 `data` 블록은 프레임에 예시를 붙인다.
 
-- Example value와 schema/type declaration을 혼동하지 않는다.
-- Data type marker가 있어도 renderer가 type semantics를 검증한다고 가정하지 않는다.
-- Source에 없는 field를 완성된 payload처럼 채우지 않는다.
-- Data detail이 timeline을 압도하면 핵심 information-flow field만 남기고 나머지는 schema/spec으로 분리한다.
-- Data rendering은 version-sensitive하게 취급한다. Data example이 핵심이면 실제 target render에서 truncation, wrapping과 reference resolution을 확인한다.
+- 예시 값과 schema·type 선언을 구분한다.
+- 타입 표기가 있어도 렌더러의 타입 검증을 전제하지 않는다.
+- 원문에 없는 필드로 payload를 채우지 않는다.
+- 시간축이 가려지면 핵심 흐름의 필드만 남기고 나머지는 schema·spec으로 분리한다.
+- 데이터 표시는 버전에 따라 다르다. 예시가 핵심이면 대상 렌더러에서 잘림·줄바꿈·참조 해석을 확인한다.
 
 ## Choosing Event Modeling
 
-Event Modeling은 일시적 구현 세부사항보다 **information change와 user-visible/read-model flow** 설명에 적합하다.
+Event Modeling은 일시적인 구현 세부 사항보다 **정보 변화, 사용자에게 보이는 흐름, read model 흐름**을 설명하기에 적합하다.
 
-- Exact message/call order가 핵심이면 Sequence Diagram을 사용한다.
-- 일반 procedure, decision, retry와 handoff가 핵심이면 Flowchart/Swimlanes를 검토한다.
-- Event stream, command, read model과 automation의 관계가 핵심이면 Event Modeling을 유지한다.
+- 정확한 메시지·호출 순서에는 Sequence Diagram을 쓴다.
+- 일반 절차·의사결정·retry·handoff에는 Flowchart/Swimlanes를 검토한다.
+- event stream·command·read model·automation의 관계에는 Event Modeling을 유지한다.
 
 ## Viewport And Density
 
-Event Modeling은 timeline이 길고 namespace/swimlane이 많을수록 넓어진다.
+시간축이 길고 namespace·swimlane이 많을수록 폭이 커진다.
 
-- 하나의 diagram에 모든 bounded context와 scenario를 넣기보다 state-change/state-view/translation 같은 질문별 slice로 나눈다.
-- Width를 줄이려고 frame declaration order를 바꾸거나 inferred connector를 삭제하지 않는다.
-- Inline data는 줄여도 model entity, explicit source frame과 reset boundary는 표시 공간 절약용으로 제거하지 않는다.
+- 모든 bounded context·시나리오를 담기보다 state-change/state-view/translation 등 질문별로 나눈다.
+- 폭을 줄이려고 선언 순서를 바꾸거나 추론한 연결을 지우지 않는다.
+- 공간이 좁아도 모델 entity·명시한 source frame·reset 경계는 남긴다. 인라인 데이터는 줄여도 된다.
 
 ## Renderer-Sensitive Review
 
-Event Modeling의 syntax validity와 **inference fidelity**를 따로 검증한다.
+문법과 **추론의 정확성**을 따로 검증한다.
 
-1. Diagram이 단순 process가 아닌 Event Modeling의 information-flow 질문에 맞는가.
-2. 모든 Time Frame number가 unique하고 explicit reference가 올바른 frame을 가리키는가.
-3. Declaration order와 숫자 순서를 혼동하지 않았는가.
-4. Inferred relation이 source-backed이며 재배치로 의도치 않게 바뀌지 않았는가.
-5. Inference를 끊을 곳에 `rf`가 있고 spacing용으로 남용하지 않았는가.
-6. Explicit/multiple source `->>`가 source model의 실제 relation과 DSL의 entity-type flow를 모두 보존하는가.
-7. UI, processor, command, read model과 event type을 역할에 맞게 사용했는가.
-8. Namespace가 실제 model grouping이며 renderer의 현재 swimlane behavior를 확인했는가.
-9. Inline/data block을 authoritative schema나 validated payload로 과해석하지 않았는가.
-10. Connector와 timeline 위치를 synchronous call, latency 또는 causal proof로 해석하지 않았는가.
-11. Diagram이 너무 넓으면 semantic order 변경 대신 scenario/pattern별 split을 검토했는가.
+1. 단순 절차와 Event Modeling의 정보 흐름 질문 구분
+2. Time Frame 번호의 유일성과 명시적 참조 대상의 정확성
+3. 선언 순서와 번호순 구분
+4. 추론한 관계의 원문 근거와 재배치로 인한 의도치 않은 변화
+5. 추론을 끊을 위치의 `rf`와 여백용 오용 여부
+6. 단일·복수 source `->>`의 원본 관계 및 DSL의 entity type별 흐름 준수
+7. UI, processor, command, read model, event별 역할 일치 여부
+8. namespace와 모델 그룹의 일치 여부, 렌더러의 현재 swimlane 동작
+9. 예시 데이터와 공식 schema·검증된 payload의 구분
+10. 연결·시간축 위치를 동기 호출·latency·인과로 오해할 여지
+11. 너무 넓을 때 의미상 순서를 유지할 시나리오·패턴별 분리 검토
 
-문제 있는 relation을 inference에 맡겨 숨기지 않는다. Reset, explicit source 또는 더 직접적인 representation으로 source semantics를 드러낸다.
+잘못된 관계를 추론으로 숨기지 않는다. reset·source 지정이나 더 직접적인 표기로 원문을 표현한다.
 
 ## Portable Fallback
 
-Target renderer가 Event Modeling을 안정적으로 지원하지 않으면 **timeframe order, entity type, event/command/read-model identity, reset boundary와 explicit source relation**을 보존하는 table 또는 Flowchart로 전환한다. Exact message sequence가 핵심이면 Sequence Diagram을 사용한다.
+Event Modeling 지원이 불안정하면 표나 Flowchart에 **프레임 순서, entity type, event/command/read-model ID, reset 경계, 명시한 source 관계**를 남긴다. 정확한 메시지 순서에는 Sequence Diagram을 쓴다.

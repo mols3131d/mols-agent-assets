@@ -2,9 +2,9 @@
 
 > `treeView-beta` syntax와 version별 feature 지원은 target renderer와 Mermaid 공식 문서에서 확인한다.
 
-repository path, file/directory 구조처럼 **source-backed literal hierarchy를 compact tree로 읽는 것**이 핵심이면 TreeView를 쓴다. Tree connector는 parent-child containment를 나타내며 dependency, execution order, ownership, process transition을 자동으로 뜻하지 않는다.
+경로·파일 구조처럼 **원문의 실제 계층**을 간결하게 보려면 TreeView를 쓴다. 연결선은 포함 관계다. 의존성·실행 순서·소유권·절차 전이로 해석하지 않는다.
 
-Conceptual taxonomy나 중심 개념 분해엔 Mindmap, import/call/generation 같은 cross-tree 관계가 핵심이면 Flowchart나 관계 table을 우선 검토한다.
+개념 분류·분해는 Mindmap을, import/call/generation 등 트리를 가로지르는 관계는 Flowchart나 관계표를 우선 검토한다.
 
 ## Basic: Literal Hierarchy
 
@@ -21,32 +21,32 @@ treeView-beta
     pyproject.toml
 ```
 
-TreeView renderer는 입력 node 위에 virtual `/` root를 둘 수 있다. 이 `/`는 renderer의 tree scaffold이며 실제 filesystem root, repository root, domain owner를 보장하지 않는다.
+renderer는 입력 위에 가상 루트 `/`를 둘 수 있다. `/`로 파일 시스템·저장소 루트나 도메인 소유자를 단정하지 않는다.
 
 ## Scope And Completeness
 
-TreeView는 complete filesystem dump나 질문에 필요한 path만 고른 excerpt일 수 있다. 구분 없으면 숨은 sibling이나 상위 path가 없다고 오해할 수 있다.
+전체 트리와 경로 발췌를 혼동하면 숨은 형제·상위 경로가 없다고 오해할 수 있다.
 
-- 해석에 필요하면 주변 prose에 complete tree인지 selected-path excerpt인지 명시한다.
-- Excerpt를 complete inventory로 간주해 “다른 파일이 없다”, “이 directory에는 이 child만 있다”고 결론짓지 않는다.
-- 누락 표시용으로 source에 없는 `...`, `others/` 같은 가짜 file/directory node를 추가하지 않는다. 필요하면 diagram 밖에 생략 범위를 설명한다.
-- 여러 top-level entry는 virtual root 아래 forest로 표현할 수 있다. 공통 visual root를 source에 없는 실제 공통 parent로 승격하지 않는다.
-- Visible `/` 때문에 fragment를 실제 root로 오해할 수 있으면 target의 current root behavior를 확인한다. 모호함이 남으면 plain tree/outline/table fallback을 우선한다.
+- 해석에 필요하면 본문에 전체인지 발췌인지 밝힌다.
+- 발췌만 보고 “다른 파일이 없다”, “이 directory에는 이 child만 있다”고 단정하지 않는다.
+- 생략을 나타내려고 원문에 없는 `...`, `others/` 같은 노드를 넣지 않는다. 필요하면 그림 밖에 생략 범위를 밝힌다.
+- 여러 최상위 항목은 가상 루트 아래 forest로 나타낼 수 있다. 가상 루트를 실제 공통 부모로 간주하지 않는다.
+- `/` 때문에 일부 경로가 실제 루트로 보이면 대상의 루트 처리 방식을 확인한다. 여전히 모호하면 plain tree, outline, 표를 우선한다.
 
 ## File And Directory Identity
 
-Trailing `/`는 directory를 나타내는 **semantic type signal**이다. Bold label이나 folder-like appearance만 얻으려 쓰지 않는다.
+끝의 `/`는 디렉터리 표식이다. 굵게 보이거나 폴더를 흉내 내려고 쓰지 않는다.
 
-- 실제 directory에만 trailing `/`를 붙이고 file에는 붙이지 않는다.
-- Parser가 허용해도 filesystem-like tree에서 file 아래에 child를 중첩하지 않는다. Parent가 children을 포함하면 source도 directory/container 관계를 뒷받침해야 한다.
-- 다른 directory의 같은 filename은 path별 별도 occurrence다. Label이 같다고 shared entity로 합치지 않는다.
-- Generic concept hierarchy를 folder/file처럼 보이게 하려 임의로 trailing `/`를 쓰지 않는다. Mindmap이나 outline이 더 직접적일 수 있다.
+- 실제 디렉터리 끝에만 `/`를 붙인다.
+- 파서가 허용해도 파일 아래에 자식을 두지 않는다. 포함 관계에는 원문의 directory/container 근거가 필요하다.
+- 같은 파일명도 경로가 다르면 별개다. 이름만 보고 합치지 않는다.
+- 개념 계층에 폴더 모양을 내려고 `/`를 붙이지 않는다. Mindmap이나 outline이 더 적합할 수 있다.
 
 ## Structural Input Is Semantic
 
-Indentation이나 box-drawing branch 위치가 TreeView hierarchy를 결정한다. Structural spacing을 단순 formatting으로 취급하지 않는다.
+들여쓰기와 box-drawing 분기 위치는 계층을 정하므로 단순 서식으로 보지 않는다.
 
-Indentation input은 depth별 indentation을 일관되게 유지한다.
+깊이별 들여쓰기를 통일한다.
 
 ```mermaid
 treeView-beta
@@ -57,7 +57,7 @@ treeView-beta
             runbook.md
 ```
 
-Source tree를 그대로 읽기 좋으면 box-drawing input을 쓴다.
+원래 모양이 읽기 좋으면 box-drawing을 쓴다.
 
 ```mermaid
 treeView-beta
@@ -68,17 +68,17 @@ docs/
     └── runbook.md
 ```
 
-- 한 diagram의 **child hierarchy**에는 indentation이나 box-drawing 중 하나만 쓴다. Box-drawing tree의 unprefixed root/top-level line은 허용된다.
-- Box-drawing branch column이 depth 계산에 쓰일 수 있으므로 미관상 branch 문자를 임의 이동하지 않는다.
-- Box-drawing mode에서 일부 child만 ordinary indentation으로 바꾸는 혼합에 의존하지 않는다.
-- Source의 indentation이나 branch column 변경 전 parent-child가 바뀌는 semantic edit인지 확인한다.
-- 두 입력 형식이 같은 tree를 표현해야 하면 label, node type, parent-child가 일치하는지 비교한다. 시각적 유사성만 확인하지 않는다.
+- 자식 계층은 들여쓰기나 box-drawing으로 통일한다. 후자는 루트·최상위 줄에 접두사가 없어도 된다.
+- 분기 열이 깊이 계산에 쓰일 수 있으므로 미관상 분기 문자를 옮기지 않는다.
+- box-drawing에서 일부 자식만 일반 들여쓰기로 바꾸지 않는다.
+- 들여쓰기·분기 열 수정 전 부모가 바뀌는지 확인한다.
+- 두 형식으로 같은 트리를 그릴 때는 모양만 보지 않고 label·노드 유형·부모·자식을 대조한다.
 
 ## Source-Backed Annotations
 
-`##` description, highlight, icon은 hierarchy 보조용 presentation/annotation layer다. Source에 있는 purpose, generated status, 운영 note를 짧게 설명할 수 있지만 새 관계를 만들진 않는다.
+`##` 설명, highlight, icon은 보조용이다. 원문의 용도·생성 상태·운영 메모를 요약할 수 있다. 새 관계는 만들지 않는다.
 
-아래 예시는 annotation text도 source-backed라고 가정한다.
+예제는 주석도 원문에 근거한다고 가정한다.
 
 ```mermaid
 treeView-beta
@@ -97,49 +97,49 @@ treeView-beta
 └── pyproject.toml ## project/tool configuration
 ```
 
-- `:::highlight`는 **해당 row를 강조**할 뿐 subtree boundary, ownership scope, security zone, critical path를 만들지 않는다.
-- `##` description엔 source-backed fact만 적는다. Filename이나 directory 이름만으로 purpose, owner, generated status를 추론하지 않는다.
-- Ownership coverage나 policy boundary가 핵심이면 description/highlight에만 의존하지 말고 companion table이나 적절한 diagram으로 직접 설명한다.
-- Description에 `uses X`, `generated from Y`를 써도 connector가 생기지 않는다. 관계가 핵심이면 Flowchart나 companion table로 직접 표현한다.
-- External icon pack이나 icon mapping은 embedding host가 지원·등록한 경우에만 쓴다. Icon 없이도 file/directory identity와 hierarchy가 읽혀야 한다.
-- Color, icon, highlight 하나에 ownership, risk, state 같은 domain semantics를 맡기지 않는다.
+- `:::highlight`는 해당 행만 강조한다. subtree 경계, 소유 범위, 보안 영역, critical path를 만들지 않는다.
+- `##`에는 원문 사실만 쓴다. 이름만으로 용도·소유자·생성 여부를 추론하지 않는다.
+- 책임 범위나 정책 경계가 핵심이면 설명·강조 외에 표나 적합한 그림에 명시한다.
+- `uses X`, `generated from Y`라고 써도 연결선은 생기지 않는다. 관계가 핵심이면 Flowchart나 표로 나타낸다.
+- 외부 icon pack·mapping은 호스트가 지원·등록할 때만 쓴다. icon 없이도 파일·디렉터리와 계층을 구분해야 한다.
+- 색상·아이콘·강조만으로 소유권·위험·상태를 나타내지 않는다.
 
 ## Order Is Not Dependency
 
-Renderer는 선언된 tree traversal 순서로 row를 배치할 수 있지만 vertical order는 dependency나 execution sequence를 뜻하지 않는다.
+선언된 순회 순서로 행이 배치돼도 의존성이나 실행 순서를 뜻하지 않는다.
 
-- Source의 directory listing order는 필요시 보존하되 위/아래 위치를 priority, chronology, import order, runtime call order로 해석하지 않는다.
-- Hierarchy를 바꾸지 않는 presentation edit면 sibling reorder가 가능하나 source가 명시한 순서는 보존한다.
-- Arbitrary dependency, backlink, cross-branch 관계가 핵심이면 TreeView connector로 흉내 내지 않는다.
+- 필요하면 원래 목록 순서를 유지한다. 행 위치로 우선순위·시간·import·런타임 호출 순서를 추론하지 않는다.
+- 계층이 같고 원문이 순서를 지정하지 않았으면 형제 순서를 바꿀 수 있다.
+- 의존성·backlink·분기 간 관계가 핵심이면 TreeView 연결선으로 흉내 내지 않는다.
 
 ## Viewport And Density
 
-TreeView는 깊을수록 indentation으로 폭이 커진다. `##` description은 긴/deep label 뒤 공통 description column 때문에 폭을 더 키울 수 있다.
+들여쓰기가 깊을수록 폭이 커진다. `##` 설명은 길거나 깊은 label 뒤 공통 열에 놓여 폭이 더 커질 수 있다.
 
-- 상위 [Mermaid Diagram Reference](../mermaid-diagrams.md)의 hierarchy readability budget에 도달하면 subtree split을 재검토한다.
-- 긴 description을 여러 row에 반복하기보다 label에는 path identity를 남기고 상세 purpose·policy는 companion prose/table로 이동한다.
-- Width를 줄이려 실제 intermediate directory를 삭제하거나 child를 다른 parent로 옮기지 않는다.
-- Complete tree가 너무 크면 source-backed subtree나 질문별 selected paths로 나누고 excerpt임을 밝힌다.
-- Icon과 highlight를 늘려 density 문제를 해결하려 하지 않는다. 먼저 scope, label, annotation 양을 줄인다.
+- [Mermaid Diagram Reference](../mermaid-diagrams.md)의 계층 가독성 기준에 이르면 subtree 분할을 재검토한다.
+- 긴 설명을 반복하지 않는다. label에는 경로를, 본문·표에는 용도와 정책을 담는다.
+- 폭을 줄이려고 중간 디렉터리를 빼거나 부모를 바꾸지 않는다.
+- 전체가 너무 크면 원문의 subtree나 질문별 경로로 나눈다. 발췌임을 밝힌다.
+- 과밀하면 아이콘·강조를 늘리지 말고 범위·label·주석부터 줄인다.
 
 ## Renderer-Sensitive Review
 
-TreeView는 syntax validity와 **literal hierarchy fidelity**를 따로 검증한다.
+문법과 실제 계층 보존을 따로 검증한다.
 
-1. 질문이 conceptual taxonomy 대신 TreeView에 맞는 path-like/literal hierarchy를 다루는가.
-2. Virtual `/`를 실제 source root나 common owner로 오해하지 않았는가.
-3. Complete tree와 excerpt 범위를 구분했는가.
-4. 모든 parent-child가 source-backed containment이며 file/directory type이 trailing `/`와 일치하는가.
-5. File 아래 child처럼 parser가 허용해도 source model과 모순되는 구조가 없는가.
-6. Indentation이나 box-drawing column만으로 intended depth가 명확한가.
-7. Child hierarchy의 structural input style을 섞어 parent 계산을 renderer 보정이나 우연한 parsing에 맡기지 않았는가.
-8. Row order를 dependency, chronology, priority, runtime order로 승격하지 않았는가.
-9. Highlight, description, icon이 hierarchy보다 강한 boundary·ownership·state를 암시하지 않았는가.
-10. Long/deep labels와 description column 때문에 horizontal downscaling이 필요하면 scope/split을 먼저 재검토했는가.
-11. Beta syntax, annotations, icon integration, root behavior가 실제 target에서 의도대로 읽히는가.
+1. 개념 분류와 경로형 계층의 구분
+2. 가상 `/`와 실제 루트·공통 소유자의 구분
+3. 전체와 발췌의 범위
+4. 모든 포함 관계의 원문 근거와 파일·디렉터리 유형별 끝 `/` 일치
+5. 파일 아래 자식처럼 파싱돼도 원문과 모순되는 구조
+6. 들여쓰기 또는 분기 열만으로 깊이 식별 가능
+7. 형식 혼용이나 renderer 보정 없이 부모 식별 가능
+8. 행 순서를 의존성·시간·우선순위·실행 순서로 오해할 여지
+9. 강조·설명·아이콘이 암시하는 과도한 경계·소유권·상태
+10. 길거나 깊은 label과 설명 열 때문에 가로 축소가 필요할 때 범위·분할 우선 검토
+11. 실제 대상의 베타 문법·주석·아이콘 연동·루트 처리 결과
 
-문제가 있으면 미관상 path, type, containment를 발명하지 않는다. 먼저 source scope와 representation 선택을 고친다.
+경로·유형·포함 관계를 꾸며내지 않는다. 원문 범위와 표현부터 고친다.
 
 ## Portable Fallback
 
-Target renderer가 TreeView를 안정적으로 지원하지 않으면 **path, file/directory identity, parent-child와 필요한 annotation**을 보존하는 plain-text box tree, indented outline 또는 table로 전환한다. Dependency나 cross-link가 load-bearing information이면 Flowchart 등 해당 관계를 직접 표현하는 representation을 사용한다.
+TreeView 지원이 불안정하면 **경로, 파일·디렉터리 식별, 부모·자식, 필수 주석**을 plain-text box tree, 들여쓴 outline, 표로 보존한다. 의존성·교차 연결이 핵심이면 Flowchart 등으로 직접 나타낸다.

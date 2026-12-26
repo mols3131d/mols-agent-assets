@@ -2,7 +2,7 @@
 
 > `stateDiagram-v2` 현재 syntax와 renderer behavior는 target renderer와 Mermaid 공식 문서에서 확인한다.
 
-한 entity/system의 **현재 finite state와 다른 state로 전환하는 event/condition**이 핵심이면 State Diagram을 사용한다. 단순 procedure step이나 task 순서를 state로 바꾸지 않는다.
+한 개체·시스템의 **현재 유한 상태와 전이 사건·조건**이 핵심이면 State Diagram을 쓴다. 절차·작업 순서를 상태로 바꾸지 않는다.
 
 ```mermaid
 stateDiagram-v2
@@ -14,31 +14,31 @@ stateDiagram-v2
     Resolved --> [*]
 ```
 
-State는 순간적 action보다 지속되는 condition/mode를 나타낸다. `Investigating`이 lifecycle state가 아닌 단순 “조사한다” 작업 단계라면 Flowchart/Swimlanes가 더 정확할 수 있다.
+상태는 지속되는 조건·모드다. `Investigating`이 단순히 “조사한다”는 작업이면 Flowchart/Swimlanes가 더 정확할 수 있다.
 
 ## State Identity And Transition Evidence
 
-State ID와 display description을 구분하고 같은 lifecycle state는 하나의 stable identity로 유지한다.
+ID와 표시 설명을 구분한다. 같은 상태는 한 ID를 쓴다.
 
-- Transition은 source가 허용하거나 관찰한 state change만 표현한다.
-- Lifecycle을 보기 좋게 만들려고 source에 없는 shortcut, retry, recovery 또는 terminal transition을 추가하지 않는다.
-- Transition label은 event, guard, outcome 등 source가 명시한 의미만 담는다. Mermaid label은 formal event/guard/action grammar를 검증하지 않는다.
-- 다른 scope에 같은 label의 state가 있으면 identity를 명확히 한다. Display text가 같다고 state를 합치지 않는다.
-- State declaration/render position은 lifecycle order, frequency, severity를 뜻하지 않는다. Transition graph가 허용된 movement를 정의한다.
+- 원문에서 허용하거나 관찰한 전이만 그린다.
+- 미관을 위해 지름길·재시도·복구·종료 전이를 추가하지 않는다.
+- 전이 레이블은 원문의 사건·guard·결과 등만 담는다. Mermaid는 event/guard/action 형식을 검증하지 않는다.
+- 범위가 다른 동명 상태는 합치지 말고 구분한다.
+- 전이 그래프가 허용된 이동을 정한다. 선언·표시 위치는 순서·빈도·심각도를 뜻하지 않는다.
 
 ## Initial And Final Pseudostates Are Semantic
 
-`[*]`는 layout marker가 아닌 start/final pseudostate다.
+`[*]`는 시작·종료 의사 상태다. 배치용이 아니다.
 
-- Top-level `[*] --> State`는 모델링한 lifecycle의 initial entry를 주장한다.
-- `State --> [*]`는 해당 lifecycle의 final termination을 주장한다.
-- Composite 내부 `[*]`는 **해당 composite scope의 local entry/final**이다. Global system start/end와 자동으로 일치하지 않는다.
-- Source가 시작·종료 상태를 확정하지 않았다면 diagram 완성용으로 `[*]`를 추가하지 않는다.
-- Valid entry/exit가 여럿이고 notation이 질문을 흐리면 explicit state/transition table을 병행한다.
+- 최상위 `[*] --> State`는 생명주기의 첫 진입이다.
+- `State --> [*]`는 해당 생명주기의 종료다.
+- 복합 상태 안의 `[*]`는 **해당 범위의 진입·종료**다. 시스템 전체와 다를 수 있다.
+- 원문에서 시작·종료가 불확실하면 `[*]`를 넣지 않는다.
+- 진입·이탈이 여럿이라 표기가 모호하면 상태 전이 표를 병행한다.
 
 ## Choice, Fork And Join Are Strong Claims
 
-Choice, fork/join과 concurrency는 visual decoration이 아닌 state-machine behavior다.
+Choice·fork/join·동시성은 상태 머신 동작이다. 장식용이 아니다.
 
 ```mermaid
 stateDiagram-v2
@@ -64,17 +64,17 @@ stateDiagram-v2
     Approved --> [*]
 ```
 
-`BackfillActive`와 `AuditActive`는 source가 concurrent lifecycle state를 정의한다는 전제다. 두 작업의 병렬 실행 절차만 있다면 Flowchart/Sequence가 더 정확할 수 있다.
+원문이 `BackfillActive`와 `AuditActive`를 동시 상태로 정의했다고 가정한다. 병렬 작업 절차만 있다면 Flowchart/Sequence가 더 정확할 수 있다.
 
-- `<<choice>>`는 condition에 따라 alternative transition을 선택하는 decision point다. Source에 guard가 없으면 branch label을 발명하지 않는다.
-- `<<fork>>`는 한 flow가 concurrent paths로 갈라짐을 주장한다. 단순 unordered work를 concurrency로 확정하지 않는다.
-- `<<join>>`은 concurrent paths의 synchronization을 나타낸다. 여러 edge를 모으는 layout node로 사용하지 않는다.
-- Composite 내부 `--` concurrency separator는 orthogonal concurrent region을 뜻하므로 section divider로 사용하지 않는다.
-- Choice/fork/join pseudostate를 duration, ownership 또는 persistence가 있는 business state로 해석하지 않는다.
+- `<<choice>>`는 조건별 전이를 고른다. 원문에 guard가 없으면 분기 레이블을 만들지 않는다.
+- `<<fork>>`는 한 흐름을 동시 경로로 나눈다. 순서 미지정은 동시성을 뜻하지 않는다.
+- `<<join>>`은 동시 경로를 동기화한다. 배치용 노드로 간선을 모으지 않는다.
+- 복합 상태의 `--`는 직교 동시 영역을 나눈다. 섹션 구분용이 아니다.
+- Choice/fork/join에 업무 상태의 기간·책임·지속성을 부여하지 않는다.
 
 ## Composite State Scope Must Be Preserved
 
-Composite state는 실제 nested lifecycle/state scope가 있을 때 사용한다.
+생명주기나 상태 범위가 실제로 중첩되면 복합 상태를 쓴다.
 
 ```mermaid
 stateDiagram-v2
@@ -98,18 +98,18 @@ stateDiagram-v2
     Archived --> [*]
 ```
 
-예제는 `Intake`와 `Processing`이 source-backed composite state이고 parent-level transition도 실제 model에 있다는 전제다.
+원본 모델에 복합 상태 `Intake`와 `Processing`, 상위 전이가 모두 있다고 가정한다.
 
-- 다른 composite state의 **internal child state끼리 직접 cross-transition을 만들지 않는다.** Mermaid 공식 State Diagram도 이런 cross-composite internal transition을 지원하지 않는다.
-- Internal state 이동을 parent-level transition으로 임의 승격하지 않는다. Parent transition에는 별도 source fact가 필요하다.
-- Layout grouping용 composite를 추가해 nested lifecycle이 있는 것처럼 만들지 않는다.
-- Local final state 도달과 parent composite 이탈 transition을 같은 사건으로 자동 합치지 않는다.
+- 서로 다른 복합 상태의 **하위 상태 간 직접 전이는 금한다.** Mermaid도 지원하지 않는다.
+- 임의로 하위 전이를 상위 전이로 바꾸지 않는다. 상위 전이는 별도 근거가 필요하다.
+- 배치용 복합 상태로 중첩 생명주기를 암시하지 않는다.
+- 내부 종료와 상위 복합 상태 이탈을 같은 사건으로 단정하지 않는다.
 
 ## Splitting Overview And Detail
 
-State와 transition이 많아지면 **composite state 또는 lifecycle concern** 기준으로 overview/detail을 나눈다.
+상태·전이가 많으면 **복합 상태나 생명주기 주제**별로 개요와 상세를 나눈다.
 
-Overview에는 source가 정의한 composite state와 parent-level transition만 사용한다.
+개요에는 원문의 복합 상태와 상위 전이만 담는다.
 
 ```mermaid
 stateDiagram-v2
@@ -128,47 +128,47 @@ stateDiagram-v2
     Completed --> [*]
 ```
 
-- Child transition을 생략했다고 parent 간 새 macro transition을 발명하지 않는다.
-- Detail의 local `[*]`는 composite entry/final을 나타낸다. 전체 lifecycle의 global start/end로 확대하지 않는다.
-- Overview와 detail에서 같은 state 이름을 써도 zoom level과 scope를 명확히 한다.
-- Split 후 recovery/terminal path가 사라져 lifecycle 해석이 강해지지 않았는지 확인한다.
-- transition 수가 state 수의 약 2배를 크게 넘는다는 상위 readability trigger는 split 검토 신호일 뿐 validity limit가 아니다.
+- 하위 전이를 빼도 상위 전이를 지어내지 않는다.
+- 상세의 `[*]`는 복합 상태의 진입·종료다. 전체로 확대하지 않는다.
+- 이름이 같아도 개요·상세별 수준과 범위를 밝힌다.
+- 분할로 복구·종료 경로가 빠져 해석이 과해지지 않았는지 확인한다.
+- 전이가 상태 수의 약 2배를 크게 넘으면 분할을 검토한다. 유효성 한도는 아니다.
 
 ## State Versus Process
 
-- **State Diagram**: entity의 현재 state와 가능한 transition이 핵심.
-- **Flowchart/Swimlanes**: action, procedure, decision, handoff 순서가 핵심.
-- **Sequence Diagram**: participant 간 message의 temporal order가 핵심.
-- **Timeline**: state machine보다 timestamped event chronology가 핵심.
+- **State Diagram**: 개체의 현재 상태와 가능한 전이
+- **Flowchart/Swimlanes**: 행동·절차·결정·인계 순서
+- **Sequence Diagram**: 참여자 간 메시지의 시간 순서
+- **Timeline**: 시점이 명시된 사건 순서
 
-Action 이름을 box에 넣을 수 있다고 모든 workflow를 state machine으로 만들지 않는다.
+작업명을 상자에 넣을 수 있어도 모든 절차를 상태 머신으로 만들지 않는다.
 
 ## Layout And Renderer Review
 
-Direction과 layout engine은 presentation이다.
+방향·레이아웃 엔진은 표시용이다.
 
-- `LR`/`TB`를 lifecycle direction이나 causal strength로 해석하지 않는다.
-- Viewport 때문에 composite nesting, transition topology와 concurrency semantics를 바꾸지 않는다.
-- State layout은 renderer/host마다 크게 달라질 수 있으므로 exact geometry를 contract로 사용하지 않는다.
-- Note 위치나 styling이 핵심 정보를 담으면 target renderer에서 결과를 확인하거나 semantic text/table로 옮긴다.
+- `LR`/`TB`는 생명주기 방향이나 인과 강도를 뜻하지 않는다.
+- 화면에 맞춰 중첩·전이 구조·동시성을 바꾸지 않는다.
+- 렌더러·호스트별로 달라질 수 있는 세부 배치에 의존하지 않는다.
+- 주석 위치·스타일이 핵심이면 대상 출력을 확인하거나 글·표로 명시한다.
 
 ## Renderer-Sensitive Review
 
-State Diagram의 syntax validity와 **state-machine fidelity**를 따로 검증한다.
+문법과 **상태 머신의 정확성**을 따로 검증한다.
 
-1. 각 node가 단순 action/process step이 아닌 실제 state인가.
-2. 모든 transition이 source-backed이며 source에 없는 shortcut/retry/terminal path를 만들지 않았는가.
-3. Transition label을 formal guard/action semantics보다 강하게 해석하지 않았는가.
-4. Top-level과 composite-local `[*]`의 scope가 올바른가.
-5. Choice/fork/join/concurrent region이 decoration이 아닌 실제 behavior를 나타내는가.
-6. Composite가 layout grouping용으로 발명한 것이 아닌 실제 nested lifecycle인가.
-7. 다른 composite의 internal child끼리 unsupported cross-transition을 만들지 않았는가.
-8. Overview/detail split이 parent transition, entry/final scope와 recovery path를 왜곡하지 않는가.
-9. Render position과 direction을 chronology·frequency·severity로 해석하지 않았는가.
-10. Exact procedure가 핵심인데 State Diagram이 Flowchart 역할을 대신하지 않는가.
+1. 노드별 실제 상태와 단순 작업 구분
+2. 전이별 원문 근거와 임의 지름길·재시도·종료 경로 유무
+3. 전이 레이블을 형식적 guard/action보다 강하게 해석할 위험
+4. 최상위·복합 상태별 `[*]` 범위
+5. Choice/fork/join·동시 영역과 실제 동작 일치 여부
+6. 복합 상태의 중첩 생명주기 근거
+7. 서로 다른 복합 상태의 하위 상태 간 직접 전이 유무
+8. 분할 후 상위 전이·진입과 종료 범위·복구 경로 보존 여부
+9. 위치·방향을 시간 순서·빈도·심각도로 오인할 여지
+10. 절차가 핵심일 때 Flowchart 대신 State Diagram을 쓰는 오류
 
-문제가 있으면 state나 transition을 추가해 machine을 완성하지 않는다. Source lifecycle을 먼저 좁히거나 process/table representation으로 전환한다.
+완성도를 위해 상태·전이를 만들지 않는다. 생명주기 범위부터 좁히거나 절차도·표로 바꾼다.
 
 ## Portable Fallback
 
-Target renderer가 State Diagram을 안정적으로 지원하지 않으면 **state identity, allowed transition, trigger/condition, initial/final scope와 composite membership**을 보존하는 state-transition table을 사용한다. Action sequence가 핵심이면 Flowchart/Swimlanes로 전환한다.
+State Diagram 지원이 불안정하면 **상태 ID·허용 전이·trigger/조건·시작과 종료 범위·복합 상태 소속**을 담은 상태 전이 표를 쓴다. 행동 순서가 핵심이면 Flowchart/Swimlanes를 쓴다.

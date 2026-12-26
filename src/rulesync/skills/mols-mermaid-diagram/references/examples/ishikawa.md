@@ -2,7 +2,7 @@
 
 > `ishikawa-beta`는 새롭고 version-sensitive한 Mermaid syntax다. 현재 문법과 renderer 지원은 Mermaid 공식 문서와 target renderer에서 확인한다.
 
-하나의 **effect/problem**에 대한 가능한 cause를 category와 sub-cause로 구조화해 investigation space를 파악하려면 Ishikawa diagram을 사용한다. 입증된 causal model, 시간 순서, dependency graph 표현에는 사용하지 않는다.
+**한 결과나 문제**의 원인 후보를 범주·하위 원인으로 나눠 조사할 때 Ishikawa를 쓴다. 입증된 인과 모델, 시간 순서, 의존 그래프에는 쓰지 않는다.
 
 ## Basic: Cause Categories
 
@@ -20,11 +20,11 @@ ishikawa-beta
         Queue saturated
 ```
 
-첫 node는 effect/problem, 이후 node는 cause hierarchy다. `Process`, `Data`, `Platform`은 source나 investigation framing에서 실제 사용하는 category로 가정한다. Fishbone 외관을 위해 흔한 category set을 자동으로 채우지 않는다.
+첫 노드는 결과·문제, 나머지는 원인 계층이다. `Process`, `Data`, `Platform`은 원문이나 조사에서 쓰는 범주로 가정한다. 모양을 갖추려고 흔한 범주를 채우지 않는다.
 
 ## Indentation Owns Cause Hierarchy
 
-Mermaid Ishikawa는 indentation으로 parent/child cause를 만든다. 첫 cause의 indentation이 이후 relative depth 기준이므로 indentation edit를 단순 formatting으로 취급하지 않는다.
+첫 원인의 들여쓰기가 상대 깊이의 기준이다. 들여쓰기가 상하 관계를 정하므로 단순 서식으로 보지 않는다.
 
 ```mermaid
 ishikawa-beta
@@ -47,74 +47,74 @@ ishikawa-beta
         Dashboard not refreshed
 ```
 
-- sibling cause는 같은 decomposition level을 사용한다.
-- child cause는 parent를 구체적으로 분해한다는 근거가 있을 때만 한 단계 아래에 둔다.
-- indentation depth를 원인 중요도, 발생 확률, 증거 강도, 시간 순서로 해석하지 않는다.
-- parser는 raw whitespace depth로 구조를 읽으므로 같은 hierarchy에 일관된 spaces를 사용하고 tabs/spaces 혼용이나 formatter 자동 reindent를 피한다.
-- root/effect line이 더 들여쓰기 돼도 first cause 기준으로 relative hierarchy가 계산될 수 있으므로 화면상 column만으로 parent relation을 추론하지 않는다.
-- 여러 category에 같은 문구가 반복돼도 Mermaid는 하나의 shared cause node로 연결하지 않는다. 공통 cause가 여러 effect/category와 실제 관계를 가지면 Flowchart나 table처럼 관계를 직접 표현하는 방식을 검토한다.
+- 동급 원인은 같은 깊이에 둔다.
+- 상위 원인을 구체화한다는 근거가 있을 때만 한 단계 아래에 둔다.
+- 깊이는 중요도·발생 확률·증거 강도·시간 순서와 무관하다.
+- 파서는 실제 공백 수로 계층을 읽는다. 깊이별 공백 수를 맞춘다. 탭 혼용과 자동 재들여쓰기를 피한다.
+- 결과 행이 더 깊어도 첫 원인이 기준일 수 있다. 화면의 열만으로 상하 관계를 추론하지 않는다.
+- 범주마다 같은 문구를 써도 노드는 공유되지 않는다. 실제 공통 원인이 여러 결과·범주와 연결되면 관계를 직접 보여주는 Flowchart나 표를 검토한다.
 
 ## Hypothesis Versus Evidence
 
-Ishikawa는 **cause-oriented sensemaking surface**이지 causal proof가 아니다.
+Ishikawa는 **원인을 탐색하는 도구**다. 인과관계를 입증할 수 없다.
 
-- 관찰된 fact, 확인된 contributing factor와 미검증 hypothesis를 같은 확정 어조로 섞지 않는다.
-- hypothesis가 핵심이면 label이나 companion prose에서 `hypothesis`, `suspected`, `observed` 등으로 evidence status를 구분한다.
-- correlation, temporal proximity, team intuition만으로 nested branch를 확정 causal chain처럼 만들지 않는다.
-- root cause 미확정 시 diagram 제목이나 설명에 `root cause` 대신 `possible causes`, `investigation` 등 정확한 표현을 사용한다.
-- 원인과 mitigation/action item을 같은 branch에 섞지 않는다. 해결책은 별도 action list, Flowchart 또는 follow-up artifact로 분리한다.
+- 관찰 사실·확인된 기여 요인·미검증 가설의 확실성을 구분한다.
+- 가설이 핵심이면 레이블·설명에 `hypothesis`, `suspected`, `observed` 등 근거 수준을 적는다.
+- 상관관계·시간적 근접성·팀의 직감만으로 하위 가지를 확인된 인과관계처럼 그리지 않는다.
+- 근본 원인이 미확정이면 제목·설명에 `root cause` 대신 `possible causes`, `investigation` 등을 쓴다.
+- 원인 가지에 완화책·조치를 섞지 않는다. 해결책은 별도 조치 목록·Flowchart·후속 자료로 분리한다.
 
 ## One Effect Per Diagram
 
-Fishbone head는 하나의 effect/problem을 나타낸다.
+Fishbone 머리는 결과나 문제 하나를 나타낸다.
 
-- 다른 symptom이나 outcome을 한 root label로 합쳐 공통 cause가 있는 것처럼 보이게 하지 않는다.
-- 여러 effect를 독립적으로 조사해야 하면 diagram을 나눈다.
-- 하나의 upstream factor가 여러 effect에 미치는 영향 관계가 핵심이면 multi-edge 관계를 직접 표현하는 Flowchart/table을 사용한다.
+- 다른 증상·결과를 한 레이블에 묶어 공통 원인을 암시하지 않는다.
+- 결과별 조사가 독립적이면 다이어그램을 나눈다.
+- 한 선행 요인이 여러 결과에 미치는 영향이 핵심이면 관계별로 연결한 Flowchart나 표를 쓴다.
 
 ## Category Discipline
 
-Category는 cause 탐색용 **decomposition lens**다.
+범주는 원인을 나누는 기준이다.
 
-- 한 diagram의 top-level category는 가급적 같은 분류 기준을 사용한다.
-- `People`, `Process`, `Technology` 같은 generic template을 source evidence 없이 의무적으로 채우지 않는다.
-- category 이름이 조직 ownership처럼 보여도 cause ownership을 자동으로 뜻하지 않는다.
-- 빈 category를 “원인이 없다”는 증거로 해석하지 않는다. 조사 scope가 불완전할 수 있다.
+- 한 다이어그램의 최상위 범주는 가급적 같은 기준으로 나눈다.
+- `People`, `Process`, `Technology` 등을 근거 없이 채우지 않는다.
+- 범주명이 조직의 소관을 나타내도 원인의 책임 소재를 단정하지 않는다.
+- 조사가 불완전할 수 있다. 빈 범주를 “원인이 없다”는 증거로 보지 않는다.
 
 ## Layout Versus Semantics
 
-Fishbone spine, 위·아래 branch 배치와 길이는 renderer가 정하는 presentation이다.
+중심선과 가지의 상하 배치·길이는 렌더러가 정한다.
 
-- head에 가깝거나 긴 branch를 더 강한 cause로 해석하지 않는다.
-- 위쪽/아래쪽 배치를 positive/negative, internal/external 또는 priority axis로 사용하지 않는다.
-- declaration order를 chronology나 ranked importance로 승격하지 않는다.
-- nested hierarchy와 text identity를 보존하고 renderer가 물리적 위치를 바꿔도 의미를 유지한다.
+- 머리에 가깝거나 긴 가지를 더 강한 원인으로 보지 않는다.
+- 상하 위치를 긍정·부정, 내·외부, 우선순위 축으로 쓰지 않는다.
+- 선언 순서는 시간순·중요도순과 구분한다.
+- 배치가 바뀌어도 계층·문구·의미는 유지한다.
 
 ## Viewport And Density
 
-Ishikawa는 category 수와 depth가 늘수록 horizontal density가 급증한다.
+범주 수와 깊이가 늘면 가로 밀도가 급증한다.
 
-- label을 과도하게 축약하거나 diagram 전체를 읽기 어렵게 downscale하지 않는다.
-- 한 category가 너무 깊으면 해당 branch를 별도 investigation tree/table로 분리한다.
-- 전체 cause inventory 중 excerpt만 보여주면 complete root-cause analysis처럼 표현하지 않는다.
-- portrait viewport 선호보다 cause hierarchy fidelity를 우선하고 필요하면 여러 diagram으로 나눈다.
+- 레이블을 과도하게 줄이거나 다이어그램을 읽기 힘들게 축소하지 않는다.
+- 너무 깊은 가지는 별도 조사 트리나 표로 분리한다.
+- 원인 일부를 전체 근본 원인 분석처럼 제시하지 않는다.
+- 세로 화면보다 원인 계층 보존을 우선한다. 필요하면 다이어그램을 나눈다.
 
 ## Renderer-Sensitive Review
 
-Ishikawa Diagram은 syntax validity와 **cause-model fidelity**를 따로 검증한다.
+문법과 **원인 모델의 정확성**을 따로 검증한다.
 
-1. 첫 node가 조사 대상인 단일 effect/problem인가.
-2. 모든 top-level category가 같은 decomposition lens를 사용하고 source/investigation framing에 근거하는가.
-3. Indentation이 의도한 parent/child cause hierarchy와 정확히 일치하는가.
-4. Spaces/tabs 혼용이나 formatting으로 raw indentation depth가 바뀌어 cause parent가 변경되지 않았는가.
-5. Observation, confirmed factor와 hypothesis를 causal proof처럼 섞지 않았는가.
-6. Nested depth, branch order와 rendered position을 importance·probability·chronology로 과해석하지 않았는가.
-7. Solution/mitigation을 cause branch에 섞지 않았는가.
-8. Tree hierarchy에서 중요한 shared cause identity나 multi-effect relationship이 손실되지 않는가.
-9. 너무 넓거나 깊으면 hierarchy 왜곡 대신 branch split이나 table fallback을 검토했는가.
+1. 첫 노드가 나타내는 단일 조사 대상
+2. 최상위 범주별 분류 기준의 일관성과 원문·조사 근거
+3. 들여쓰기와 의도한 원인 계층의 일치 여부
+4. 탭·공백 혼용이나 서식 변경에 따른 깊이·상위 원인 변화
+5. 관찰·확인된 요인·가설과 인과 입증의 구분
+6. 깊이·가지 순서·위치와 중요도·확률·시간순의 구분
+7. 원인 가지에 섞인 해결책·완화책
+8. 공통 원인의 식별 정보와 여러 결과에 대한 관계 보존
+9. 너무 넓거나 깊을 때 계층 보존을 위한 가지 분리·표 전환 검토
 
-문제가 있어도 fishbone을 채우려고 cause나 category를 발명하지 않는다. Investigation evidence와 decomposition을 먼저 고치거나 관계를 더 직접적으로 표현하는 방식으로 전환한다.
+빈 곳을 채우려고 원인·범주를 만들지 않는다. 조사 근거와 분류부터 고치거나 관계를 직접 나타내는 표기로 바꾼다.
 
 ## Portable Fallback
 
-Target renderer가 Ishikawa를 지원하지 않으면 **effect, category, cause/sub-cause hierarchy와 evidence status**를 보존하는 nested list나 cause table로 전환한다. Proven dependency나 causal chain이 핵심이면 Flowchart 등 관계를 직접 표현하는 type을 사용한다.
+Ishikawa 미지원 시 **결과·범주·원인 계층·근거 수준**을 중첩 목록이나 원인 표에 남긴다. 입증된 의존성·인과가 핵심이면 Flowchart 등 직접적인 표기를 쓴다.

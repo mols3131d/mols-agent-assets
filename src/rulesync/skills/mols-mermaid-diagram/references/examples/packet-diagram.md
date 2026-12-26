@@ -2,9 +2,9 @@
 
 > `packet` 현재 syntax와 feature 지원은 target renderer와 Mermaid 공식 문서에서 확인한다.
 
-Network packet, binary header 등 **fixed contiguous bit layout**의 field boundary 설명에 `packet`을 사용한다. Bit index와 width는 protocol fact이므로 source보다 정밀하게 만들거나 미관상 재배치하지 않는다.
+패킷·이진 헤더 등 **고정·연속 비트 구조**의 필드 경계는 `packet`으로 표시한다. 프로토콜의 비트 위치·폭을 임의로 옮기거나 원문보다 정밀하게 쓰지 않는다.
 
-Variable-length structure, conditional field presence, recursive payload, arbitrary offset dependency가 핵심이면 Packet diagram 하나로 억지로 평탄화하지 않는다. Table, state/flow 설명, protocol spec excerpt가 더 정확할 수 있다.
+가변 길이·조건부 필드·재귀 payload·임의 offset 의존성이 핵심이면 Packet 하나로 단순화하지 않는다. 표·상태 및 흐름 설명·명세 발췌가 더 정확할 수 있다.
 
 ## Basic: Explicit Bit Ranges
 
@@ -19,23 +19,23 @@ packet
     16-31: "Payload Length (bytes)"
 ```
 
-Range 시작·끝은 inclusive bit position이다. `0-3`은 4 bits다. Unit이 bytes, words, seconds 등 별도 의미를 가지면 field label이나 주변 prose에 source unit을 보존한다.
+양 끝을 포함하므로 `0-3`은 4비트다. bytes, words, seconds 등 의미 있는 단위는 레이블이나 본문에 보존한다.
 
 ## Contiguity Is Part Of The Model
 
-현재 Packet grammar는 bit stream을 처음부터 **연속된 field**로 구성한다. Gap이나 overlap을 layout 여백으로 두지 않는다.
+현재 문법은 처음부터 **연속된 필드**를 요구한다. 배치용 공백·중복은 두지 않는다.
 
-- Explicit range 사용 시 다음 field가 이전 field 직후 bit에서 시작하는지 계산한다.
-- `+N`은 이전 field 끝 다음 bit에서 N bits를 연속 배치하는 shorthand다. Width가 source-backed일 때만 사용한다.
-- Source가 gap을 reserved/unused bits로 정의할 때만 `Reserved` 같은 explicit field로 표현한다.
-- Source excerpt가 bit 64부터 시작해도 실제 offset을 `0`으로 renumber하지 않는다. Relative-offset diagram으로 재정의하면 scope를 명시하고 absolute protocol offset으로 오해되지 않게 한다.
-- Source gap 의미가 불명확하면 parser 때문에 reserved field를 발명하지 않는다. Table/spec excerpt fallback을 사용한다.
+- 명시한 범위가 다음 필드 첫 비트와 바로 이어지는지 계산한다.
+- `+N`은 앞 필드 직후의 연속 N비트다. 원문에 폭의 근거가 있을 때만 쓴다.
+- 원문이 예약·미사용으로 지정한 공백만 `Reserved` 등으로 표시한다.
+- bit 64부터 발췌해도 실제 offset을 `0`으로 바꾸지 않는다. 상대 offset은 절대 offset과 구별되도록 범위를 밝힌다.
+- 공백의 뜻이 불분명하면 예약 필드를 만들지 않는다. 표나 명세 발췌를 쓴다.
 
-Mermaid parser는 contiguity, decreasing range, zero-width count 등 일부 오류를 잡아도 source spec과의 일치까지 검증하지 않는다.
+파서는 불연속·역순 범위·폭이 없는 필드 등을 감지해도 원문 명세와 대조하지 않는다.
 
 ## Advanced: Fixed Header, Variable Payload Boundary
 
-아래 예제는 source protocol이 128-bit fixed header를 정의하고 `112–119`를 reserved bits로 명시한다고 가정한다.
+프로토콜이 128-bit 고정 헤더를 정의하고 `112–119`를 예약 비트로 명시했다고 가정한다.
 
 ```mermaid
 packet
@@ -51,48 +51,48 @@ packet
     +8: "Header Checksum"
 ```
 
-Payload가 bit 128 이후 시작해도 length가 runtime value면 임의로 고정 width field처럼 그리지 않는다. `Payload Length`가 variable payload 실제 size를 결정하고 diagram은 fixed header boundary까지만 보여준다고 설명한다.
+bit 128 이후라도 실행 중 길이가 정해지는 payload는 폭을 고정하지 않는다. `Payload Length`가 실제 크기를 정하며 그림은 고정 헤더까지만 다룬다고 밝힌다.
 
 ## Row Wrapping Is Presentation
 
-Renderer는 긴 field를 여러 visual row로 나눌 수 있다. Row boundary를 넘어 분할돼 보여도 protocol field는 하나다.
+긴 필드가 여러 줄에 걸쳐 보여도 한 필드다.
 
-- Visual row break를 byte, word, checksum, protocol layer boundary로 해석하지 않는다.
-- Width 축소를 위해 field range를 임의 분할하거나 label을 다른 field처럼 복제하지 않는다.
-- Protocol에 32-bit word grouping 등 별도 구조가 있으면 의미를 주변 prose나 별도 representation에 명시하고 renderer row wrap에 맡기지 않는다.
+- 줄바꿈을 byte·word·checksum·프로토콜 계층 경계로 보지 않는다.
+- 폭을 줄이려고 범위를 나누거나 다른 필드처럼 레이블을 복제하지 않는다.
+- 32-bit word 묶음 등 별도 구조는 줄바꿈에 맡기지 않고 본문 등에 명시한다.
 
 ## Bit Numbering And Byte Order
 
-Packet syntax의 bit position만으로 wire-level bit order, byte order, MSB/LSB convention을 완전히 설명할 수 있다고 가정하지 않는다.
+비트 위치만으로 전송 비트 순서·byte order·MSB/LSB 규칙을 단정하지 않는다.
 
-- Endianness, bit numbering convention, serialization order가 핵심이면 diagram 밖 protocol note/table에 명시한다.
-- `bit 0`이 최초 전송 bit인지, most-significant bit인지 source 없이 추론하지 않는다.
-- Multi-byte field의 byte order를 rectangle 좌우 위치만으로 설명하지 않는다.
+- Endianness·비트 번호 규칙·직렬화 순서가 핵심이면 별도 설명·표에 명시한다.
+- 원문 근거 없이 `bit 0`을 첫 전송 비트나 최상위 비트로 보지 않는다.
+- Multi-byte 필드의 byte order를 좌우 위치만으로 설명하지 않는다.
 
 ## Fixed Versus Variable Structure
 
-Packet diagram은 fixed range를 강하게 암시한다.
+Packet은 고정 범위로 읽히기 쉽다.
 
-- Variable-length payload, optional extension, TLV 반복, alignment/padding rule 등으로 runtime에 offset이 변하면 단일 fixed range로 고정하지 않는다.
-- 일부 bytes만 예시로 보여주면 `Payload Preview` 같은 label이 실제 field 정의로 오해되지 않도록 주변 prose에 sample/excerpt임을 명시한다.
-- Conditional field를 항상 존재하는 block처럼 그리지 않는다. Condition이 핵심이면 table/Flowchart 등으로 presence rule도 설명한다.
+- 가변 payload·선택적 확장·TLV 반복·정렬/패딩으로 실행 중 offset이 바뀌면 범위를 고정하지 않는다.
+- 일부 바이트만 보이면 `Payload Preview` 등을 필드 정의로 오해하지 않게 본문에 발췌임을 밝힌다.
+- 조건부 필드를 항상 있는 것처럼 그리지 않는다. 조건이 핵심이면 표·Flowchart 등으로 포함 규칙도 설명한다.
 
 ## Renderer-Sensitive Review
 
-Packet Diagram의 syntax validity와 **bit-layout integrity**를 따로 검증한다.
+문법과 **비트 배치의 정확성**을 따로 검증한다.
 
-1. 첫 field부터 마지막 fixed field까지 bit range가 source와 정확히 일치하는가.
-2. 모든 range를 inclusive로 보고 width를 재계산했는가.
-3. Explicit range와 `+N` 혼용 시 다음 start bit를 독립적으로 재계산했는가.
-4. Gap, overlap, reserved bits, padding을 source 없이 발명하지 않았는가.
-5. Variable-length field를 fixed-size rectangle로 오해시키지 않았는가.
-6. Unit, endianness, bit-numbering convention 등 syntax가 표현하지 않는 protocol fact를 별도 보존했는가.
-7. Renderer의 visual row wrap을 실제 protocol boundary로 오해시키지 않았는가.
-8. Excerpt를 renumber하거나 preview range를 full packet layout처럼 제시하지 않았는가.
-9. 긴 packet을 읽기 어려우면 field semantics 변경 대신 header/substructure별 split이나 table을 검토했는가.
+1. 첫 필드부터 마지막 고정 필드까지 원문과 비트 범위 일치 여부
+2. 양 끝을 포함한 각 범위의 폭 재계산
+3. 명시적 범위와 `+N` 혼용 시 다음 시작 비트의 별도 재계산
+4. 공백·중복·예약 비트·패딩의 원문 근거
+5. 가변 길이 필드를 고정 폭으로 오인할 여지
+6. 문법으로 드러나지 않는 단위·endianness·비트 번호 규칙의 보존 여부
+7. 줄바꿈을 프로토콜 경계로 오인할 여지
+8. 발췌 구간 번호 변경 여부와 미리 보기를 전체로 오인할 여지
+9. 긴 패킷이 읽기 어려울 때 필드 의미를 유지할 헤더·하위 구조별 분할이나 표 검토
 
-문제가 있어도 parser 통과를 위해 protocol fact를 추가하지 않는다. Source layout을 보존하는 representation으로 전환한다.
+파싱을 위해 명세에 없는 정보를 넣지 않는다. 원문 구조를 보존할 표현을 쓴다.
 
 ## Portable Fallback
 
-Target renderer가 Packet diagram을 지원하지 않으면 **absolute bit range, width, field name, unit과 fixed/variable 여부**를 보존하는 table로 전환한다. Bit numbering이나 byte order가 중요하면 fallback table에 해당 convention도 적는다.
+Packet 미지원 시 **절대 비트 범위·폭·필드명·단위·고정/가변 여부**를 담은 표를 쓴다. 비트 번호나 byte order가 중요하면 해당 규칙도 적는다.
