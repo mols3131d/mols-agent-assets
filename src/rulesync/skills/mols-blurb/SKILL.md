@@ -1,6 +1,8 @@
 ---
 name: mols-blurb
-description: Write concise blurbs for discovery, selection, and routing.
+description: >-
+  Write or revise concise blurbs for discovery, selection, and routing.
+  Also use for length-only checks of blurbs such as Skill descriptions.
 targets: ["*"]
 ---
 
@@ -14,7 +16,10 @@ targets: ["*"]
 
 ## Length Checks
 
-길이 제한 있으면 계약 단위로 최종 문구 검사한다. 해당 단위 지원하는 프로젝트 도구 우선한다. 가중 길이 도구는 가중 방식이 계약과 일치할 때만 쓴다. 기준 벗어나면 수정 후 재검사한다.
+계약에서 정한 단위로 길이를 잰다. 해당 단위를 지원하는 프로젝트 도구를 우선한다. 가중 길이 도구는 가중 방식이 계약과 일치할 때만 쓴다.
+
+- 검사만 요청받으면 원문을 바꾸지 않고 길이와 판정만 반환한다.
+- 작성·수정 시 길이 제한이 있으면 최종 문구를 검사한다. 기준을 벗어나면 수정 후 다시 검사한다.
 
 ## Scripts
 
