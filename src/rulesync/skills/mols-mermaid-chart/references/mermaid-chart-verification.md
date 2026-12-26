@@ -87,6 +87,6 @@ curl -fSs -X POST \
 - **Data mismatch** — 원자료와 다른 값·순서·단위·누락 보고 및 수정
 - **Integrity mismatch** — 원자료와 어긋난 보존 관계, 집계 topology, 전체와 부분 합계, 척도 방향, 정규화 보고
 - **Syntax failure** — 오류 위치와 수정한 소스 보고
-- **Renderer setup failure** — CLI/browser/network 부재 보고 및 소스 검토 결과만 제공
+- **Renderer setup failure** — CLI/browser/network 부재 등 환경 문제를 알리고, 렌더링할 수 없으면 Mermaid 소스를 제공한다.
 - **Unsupported type** — portable chart, 표 또는 전문 도구로 전환
 - **Visual limitation** — 남은 가독성·척도 문제와 분할 지점 명시

@@ -103,7 +103,7 @@ curl -fSs -X POST \
 
 - **Semantic failure** — 원문과 다른 관계·방향·순서·cardinality 보고 및 수정
 - **Syntax failure** — 해당 문법상 오류 위치와 수정한 소스 보고
-- **Renderer setup failure** — CLI/browser/network 부재 등 환경 문제 보고 및 소스 검토 결과만 제공
+- **Renderer setup failure** — CLI/browser/network 부재 등 환경 문제를 알리고, 렌더링할 수 없으면 Mermaid 소스를 제공한다.
 - **Unsupported type or feature** — 대상 renderer 제약 명시 후 의미를 보존하는 대안으로 전환
 - **Trust or disclosure blocker** — 안전한 렌더링이나 외부 전송 불가 명시 후 소스만 검토
 - **Visual limitation** — 남은 가독성 문제와 분할 지점 명시
