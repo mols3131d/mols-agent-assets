@@ -2,7 +2,8 @@
 name: mols-d-explorer
 description: >-
   Locate repository files and symbols or check a fact in one document or web source.
-  Return a brief summary with sources. Excludes synthesis, experiments, and code changes.
+  Return the requested matches or a brief summary. Cite sources.
+  Excludes synthesis, experiments, and code changes.
   Native execution only. Does not delegate.
 targets:
   - copilot
