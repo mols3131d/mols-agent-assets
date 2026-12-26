@@ -23,7 +23,7 @@ targets: ["*"]
 
 ## Scripts
 
-[count-chars.ts](scripts/count-chars.ts)는 grapheme cluster당 1, CJK는 2로 센다.
+[count-chars.ts](scripts/count-chars.ts)는 grapheme cluster당 1로 센다. CJK 문자와 일본어 장음 부호 `ー`(U+30FC)는 2로 센다.
 
 - `16–512` 통과, `513–1024` 경고, 그 밖은 오류
 - `-n`은 가중 길이만 출력

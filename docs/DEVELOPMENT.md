@@ -13,8 +13,19 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 | `mise run sync` | 도구 설치·Lockfile 기반 의존성 및 루트 소비 자산 동기화 |
 | `mise run format` | 전체 포맷팅·안전한 Auto-fix |
 | `mise run check` | 설정·Python Lockfile·자산 검증 |
+| `mise exec -- node --test` | Node.js 스크립트 회귀 테스트 |
 
 커밋 시 `lefthook.yml`이 staged 파일의 포맷팅·Auto-fix·재스테이징을 처리합니다.
+
+## Local Skills
+
+루트 `rulesync.jsonc`의 `sources`에서는 `dyoshikawa/rulesync`의 `rulesync` 스킬만 설치합니다. 이 저장소의 `mols-*` 스킬은 전역 설치본을 사용합니다. 배포할 원본은 `src/rulesync/skills/`에서 관리합니다.
+
+이전 설치본이 있으면 `mise run sync` 후에도 프로젝트의 스킬이 남아 전역 설치본보다 먼저 선택될 수 있습니다.
+
+1. `.rulesync/skills/.curated/`와 각 호스트의 프로젝트 스킬 경로에서 이전에 이 저장소로부터 설치한 `mols-*` 사본을 확인합니다.
+2. 로컬 변경을 보관한 뒤 확인한 사본만 프로젝트 밖으로 옮깁니다.
+3. `mise run sync` 후 프로젝트에 중복 사본이 없는지 확인합니다.
 
 ## Repository Layout
 
