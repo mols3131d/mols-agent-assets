@@ -40,7 +40,9 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 
 자산 개발은 [mols-agent-asset](../src/rulesync/skills/mols-agent-asset/SKILL.md)을 따릅니다. `specs/`, `eval/`, `tests/`는 대응하는 `src/` 상대 경로를 따릅니다. 패밀리 공통 자료는 공통 경로에 둡니다.
 
-LLM Eval은 기본 검사·Git 훅·CI·정기 작업에서 제외합니다.
+## LLM Eval
+
+저장소 오너가 실행을 명시적으로 요청한 범위에서만 LLM Eval을 실행합니다. 기본 검사·Git 훅·CI·정기 작업에서 제외합니다.
 
 ## Agent Asset Naming
 
