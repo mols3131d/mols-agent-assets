@@ -48,6 +48,7 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 
 - `mise run eval <skill> [start:end]`에서 범위를 생략하면 해당 Skill의 `eval.yaml` 전체를 실행합니다.
 - `mise run eval mols-rpi 0:1`은 [첫 사례](../eval/rulesync/skills/mols-rpi/eval.yaml)만 실행합니다. 번호는 0부터 시작하며 끝 번호는 제외합니다.
+- 지정한 범위에 사례가 없어도 정상 종료할 수 있으므로 `Results`의 실행 건수를 요청 범위와 대조합니다.
 
 [Promptfoo 설정](../eval/openai.yaml)에 따라 Codex SDK의 `gpt-6-luna`가 임시 작업 공간에서 저장소의 Skill을 선택해 응답합니다. `gpt-6.2-sol`은 `llm-rubric`으로 응답을 채점합니다.
 
