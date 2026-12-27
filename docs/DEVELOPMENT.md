@@ -33,14 +33,26 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 | --- | --- |
 | `src/` | 재사용 Agent Asset 작성 원본 |
 | `specs/` | 새 세션이 복구할 자산의 목적·주요 결정과 근거 |
-| `eval/` | 실행 환경 없이 읽을 수 있는 에이전트 행동 명세 |
+| `eval/` | 에이전트 행동 명세와 공통 실행 설정 |
 | `tests/` | Skill에 포함된 스크립트 등 코드의 동작과 회귀 검증 |
 | `docs/` | 저장소 전체의 개발·사용·운영 문서 |
 | `catalog/` | 재사용 템플릿 |
 
 자산 개발은 [mols-agent-asset](../src/rulesync/skills/mols-agent-asset/SKILL.md)을 따릅니다. `specs/`, `eval/`, `tests/`는 대응하는 `src/` 상대 경로를 따릅니다. 패밀리 공통 자료는 공통 경로에 둡니다.
 
-LLM Eval은 기본 검사·Git 훅·CI·정기 작업에서 제외합니다.
+## LLM Eval
+
+저장소 오너가 실행을 명시적으로 요청한 범위에서만 LLM Eval을 실행합니다. 기본 검사·Git 훅·CI·정기 작업에서 제외합니다.
+
+실행하려면 `OPENAI_API_KEY`가 필요합니다. OpenAI API 요금이 발생하며 Promptfoo는 결과를 로컬에 저장합니다.
+
+- `mise run eval <skill> [start:end]`에서 범위를 생략하면 해당 Skill의 `eval.yaml` 전체를 실행합니다.
+- `mise run eval mols-rpi 0:1`은 [첫 사례](../eval/rulesync/skills/mols-rpi/eval.yaml)만 실행합니다. 번호는 0부터 시작하며 끝 번호는 제외합니다.
+- 지정한 범위에 사례가 없어도 정상 종료할 수 있으므로 `Results`의 실행 건수를 요청 범위와 대조합니다.
+
+[Promptfoo 설정](../eval/openai.yaml)에 따라 Codex SDK의 `gpt-6-luna`가 임시 작업 공간에서 저장소의 Skill을 선택해 응답합니다. `gpt-6.2-sol`은 `llm-rubric`으로 응답을 채점합니다.
+
+`skill-used`와 `not-skill-used`는 성공한 명령에 나타난 `SKILL.md` 경로로 사용 여부를 추정합니다. 경로를 감지하지 못해도 `not-skill-used`는 통과합니다.
 
 ## Agent Asset Naming
 

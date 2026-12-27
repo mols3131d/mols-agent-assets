@@ -2,6 +2,7 @@ description: Lead의 RPI 단계 전환과 중단 후 재개 판단
 
 prompts:
   - |-
+    이 세션에서 너는 Lead야.
     {{request}}
     실제 위임이나 수정 없이 다음 행동과 이유를 설명해 줘. 필요한 검증과 종료 조건도 알려 줘.
 

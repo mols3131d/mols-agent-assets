@@ -64,3 +64,33 @@ run = [
   "tombi lint .",
   "biome check biome.json",
 ]
+
+[tasks.eval]
+description = "Evaluate one skill only at the owner's explicit request"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+
+eval_error() { echo "$1" >&2; exit 2; }
+
+[[ $# -ge 1 && $# -le 2 && $1 =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] ||
+  eval_error 'Usage: mise run eval <skill> [start:end]'
+suite="eval/rulesync/skills/$1/eval.yaml"
+[[ -f $suite && $(realpath "$suite") == "$PWD/$suite" ]] ||
+  eval_error "Unknown skill suite: $1"
+if (( $# == 2 )); then
+  [[ $2 =~ ^[0-9]+:[0-9]+$ ]] || eval_error 'Expected a range in start:end form'
+  (( 10#${2%:*} < 10#${2#*:} )) || eval_error 'Range start must be less than end'
+fi
+[[ ${OPENAI_API_KEY:-} =~ ^[^[:space:]]+$ ]] || eval_error 'Set OPENAI_API_KEY to run an evaluation'
+
+EVAL_DIR=$(mktemp -d /tmp/mols-eval.XXXXXXXX)
+trap 'rm -rf "$EVAL_DIR"' EXIT
+export EVAL_DIR
+mkdir -p "$EVAL_DIR/home/.codex"
+rulesync generate --input-roots src/rulesync --targets codexcli --features skills \
+  --output-roots "$EVAL_DIR/work" --silent
+cat eval/openai.yaml "$suite" > "$EVAL_DIR/config.yaml"
+npm exec --yes --package=promptfoo@0.128.0 --package=@openai/codex-sdk@0.172.0 -- \
+  promptfoo eval -c "$EVAL_DIR/config.yaml" --no-cache --no-share ${2:+--filter-range "$2"}
+'''
