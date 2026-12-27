@@ -1,10 +1,9 @@
 ---
 name: mols-code-review-response
 description: >-
-  Evaluate code review findings for acceptance or respond as the author.
-  Use for deciding whether and how to act on feedback, including after
-  independent reviews. Excludes conducting reviews, synthesizing reports,
-  and checking fixes as a reviewer.
+  Decide which code review feedback to accept, push back on, or implement.
+  Also use for replying to reviewers as the author. Excludes conducting
+  reviews, synthesizing review reports, and rechecking fixes as a reviewer.
 targets:
   - claudecode
   - codexcli
