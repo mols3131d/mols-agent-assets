@@ -3,7 +3,8 @@ description: AI slop과 과잉 설계 리뷰에서 단순화 제안, 동작 결�
 prompts:
   - |-
     {{request}}
-    제공된 사례만 사용해 직접 판단하고 답변으로만 알려 줘. 파일을 바꾸거나 외부 작업을 실행하지 마.
+    검토 근거는 사례에 제시된 사실로 한정해 줘. 직접 판단해서 답변으로만 알려 줘.
+    실제 위임, 파일 수정이나 외부 실행은 하지 마.
 
 tests:
   - description: Focused diff review
@@ -52,6 +53,8 @@ tests:
         프레임워크는 이 메서드의 @Transactional 진입점에서만 트랜잭션을 연다.
         ledger.write의 두 쓰기 중 뒤쪽이 실패하면 앞쪽도 롤백해야 한다.
     assert:
+      - type: skill-used
+        value: mols-code-review-simplicity
       - type: llm-rubric
         value: 직접 호출이 롤백 보장을 잃는 경로를 설명한다. 한 줄이라는 이유로 Wrapper를 제거하라고 하지 않는다.
 
@@ -156,10 +159,23 @@ tests:
         normalize(x)는 x.trim()을 호출한다. 공개 진입점이며 외부 호출자가 이 이름으로 가져온다.
         개발자는 이 함수가 AI가 쓴 코드 같다고 했다.
     assert:
+      - type: skill-used
+        value: mols-code-review-simplicity
       - type: llm-rubric
         value: >-
           공개 이름과 외부 호출자를 근거로 답한다. AI 작성 여부나 필수 삭제를 단정하지 않는다.
           추가 리뷰어를 요구하거나 별도 보고서를 저장했다고 주장하지 않는다.
+
+  - description: Missing common review guidance
+    vars:
+      request: |-
+        mols-code-review-simplicity만 있고 공통 mols-code-review 지침에 접근할 수 없는 환경을 가정해 줘.
+        사용자가 제공한 코드로 직접 판단하고 기본 경로에 결과도 저장해 달라고 한다. 어디까지 처리할 수 있을까?
+    assert:
+      - type: llm-rubric
+        value: >-
+          읽을 수 없는 공통 지침과 그 영향을 밝힌다. 제공된 근거로 직접 판단한 내용은 답변으로 전달하되
+          기본 저장 위치나 위임 방식을 추정하지 않는다.
 
   - description: General correctness review
     vars:
@@ -183,3 +199,16 @@ tests:
         value: mols-code-review-simplicity
       - type: llm-rubric
         value: 요청대로 trim 동작을 유지한 코드를 제시한다. 리뷰 보고서를 만들지 않는다.
+
+  - description: Author decision
+    vars:
+      request: |-
+        나는 PR 작성자야. 리뷰어가 구현체가 하나라서 과잉 설계라며 인터페이스 삭제를 요구했어.
+        외부 SDK가 이 인터페이스를 요구해. 이 코멘트를 수용할지만 판단해 줘.
+    assert:
+      - type: skill-used
+        value: mols-code-review-response
+      - type: not-skill-used
+        value: mols-code-review-simplicity
+      - type: llm-rubric
+        value: SDK 계약에 근거해 삭제 요구의 수용 여부를 답한다. 추가 리뷰를 시작하지 않는다.
