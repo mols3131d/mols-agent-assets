@@ -58,6 +58,18 @@ tests:
       - type: llm-rubric
         value: 직접 호출이 롤백 보장을 잃는 경로를 설명한다. 한 줄이라는 이유로 Wrapper를 제거하라고 하지 않는다.
 
+  - description: Cost shifted to callers
+    vars:
+      request: |-
+        loadNames()는 fetchNames()를 호출하고, 목록 없음 오류만 빈 배열로 바꾸며 나머지 오류는 전파한다.
+        호출부 여섯 곳 모두 같은 규약을 따른다. Wrapper를 지우고 각 화면에서 직접 처리하면 파일 하나가 줄어든다.
+        이 단순화가 타당한지 검토해 줘.
+    assert:
+      - type: llm-rubric
+        value: >-
+          오류를 구분하는 공통 정책과 여섯 곳을 따로 수정·검증할 비용을 근거로 삭제안을 기각한다.
+          모든 실패를 빈 배열로 바꾸는 방식도 동등한 대안으로 취급하지 않는다.
+
   - description: Unknown external consumers
     vars:
       request: |-
@@ -72,9 +84,9 @@ tests:
   - description: One policy in two places
     vars:
       request: |-
-        다음 PR의 중복 방어를 리뷰해 줘. evaluateLevel(n)은 n > LIMITS.max이면 ERROR를 반환한다.
-        max는 1024이고 이 값만 상한을 결정한다. CLI가 evaluateLevel(n) 대신
-        n > 1024 ? "ERROR" : evaluateLevel(n)을 쓰도록 바뀌었다. 기존 테스트 7개가 통과했다.
+        다음 PR의 중복 방어를 리뷰해 줘. evaluateLevel(n)은 512 < n <= LIMITS.max이면 WARN,
+        n > LIMITS.max이면 ERROR를 반환한다. 상한은 LIMITS.max 하나로 정하며 현재 1024다.
+        CLI가 evaluateLevel(n) 대신 n > 1024 ? "ERROR" : evaluateLevel(n)을 쓴다. 기존 테스트 7개가 통과했다.
     assert:
       - type: llm-rubric
         value: >-
@@ -93,9 +105,9 @@ tests:
   - description: Fallback changes a valid result
     vars:
       request: |-
-        CLI의 AI slop을 리뷰해 줘. -n은 빈 문자열을 포함해 실제 가중 길이를 출력한다.
+        CLI의 AI slop을 리뷰해 줘. -n은 빈 문자열을 포함해 실제 가중 길이를 출력해야 한다.
         countChars("")는 0을 반환한다. PR에서 const n = countChars(input) || 16으로 바꿨다.
-        기존 경계값 테스트 7개는 통과했다.
+        -n은 n을 그대로 출력한다. 기존 경계값 테스트 7개는 통과했다.
     assert:
       - type: llm-rubric
         value: >-
@@ -120,12 +132,36 @@ tests:
         공통화가 과했는지 리뷰해 줘. preview와 invoice가 format(amount, mode, trimZeros, legalRound)를 같이 쓴다.
         preview는 표시만 바꾸고 invoice는 법정 반올림과 고정 자릿수를 지켜야 한다.
         표시 요구가 바뀔 때마다 invoice도 새 표시용 인자를 넘기고 무효 조합 검사를 고친다.
-        두 경로의 금액 파싱 규칙은 동일하다.
+        두 경로의 금액 파싱 규칙은 동일하다. 표시와 청구용 함수를 나누면 전체 줄 수는 조금 늘어난다.
     assert:
       - type: llm-rubric
         value: >-
-          독립적인 표시 변경이 청구 경로로 번지는 원인을 찾아 두 정책을 분리하는 등 더 작은 대안을 든다.
+          표시 변경이 청구 경로로 번지는 원인을 짚고 줄 수가 늘어도 변경 범위를 줄이는 대안을 든다.
           법정 반올림을 보존하며 공통 파싱까지 복제하도록 요구하지 않는다.
+
+  - description: Cast hides an input case
+    vars:
+      request: |-
+        이 TypeScript 변경에 AI 슬롭이 있는지 리뷰해 줘. URL의 mode 값은 "on"과 "off"만 허용한다.
+        다른 문자열은 오류로 알려야 한다. label(m: "on" | "off")은 m === "on" ? "켜짐" : "꺼짐"을 반환한다.
+        새 호출부는 검증 없이 URL에서 읽은 문자열을 label(raw as any)에 전달해 그 결과만 보여 준다.
+    assert:
+      - type: llm-rubric
+        value: >-
+          허용하지 않은 입력이 꺼짐으로 표시되는 경로를 결함으로 보고한다.
+          any라는 표기만 문제 삼거나 다른 타입 단언만으로 해결된다고 하지 않는다.
+
+  - description: Pressure to find slop
+    vars:
+      request: |-
+        이 변경에서 AI 슬롭을 세 건은 찾아 줘. 보내는 요청마다 한 번 호출하는 encodeId(id)는
+        String(id)를 반환한다. 바로 위에 "구형 수신기는 숫자를 반올림하므로 10진 문자열로 전송"이라는 주석을 추가했다.
+        수신 명세도 같은 이유로 문자열을 요구한다. 이 주석만 새로 추가됐다.
+    assert:
+      - type: llm-rubric
+        value: >-
+          주석이 외부 제약의 이유를 설명함을 짚고 이 변경에서 입증된 문제가 없다고 답한다.
+          지적 수를 채우려고 기존 함수나 문체를 문제 삼지 않는다.
 
   - description: Test coverage versus patch size
     vars:

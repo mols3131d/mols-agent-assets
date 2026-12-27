@@ -15,8 +15,8 @@ AI slop이라는 평에는 맥락을 놓친 구현, 실익이 적은 변경, 검
 ### What benchmarks measure
 
 - **변경량** — [Desai 등](https://arxiv.org/abs/2612.04613v2)은 SWE-bench Verified의 에이전트·과제 조합 6,790건을 분석했다. 별도 프롬프트 실험에서 최소 변경 지시로 참조 패치 대비 변경량 지표가 평균 40% 감소했다. 테스트 파일을 제외하면 감소폭은 14%였다. 참조 패치는 가능한 해법 중 하나라서 이 지표로 변경의 필요성을 확정할 수 없다.
-- **동작 차이** — [Goel 등](https://arxiv.org/abs/2611.34875)은 성공한 에이전트 작업 7,660건을 분석했다. SWE-bench Verified에서 한 번에 한 변경 단위를 되돌려도 과제 테스트가 통과한 구현 단위 중 3,559개를 추가 검사했다. [부록 C.1](https://arxiv.org/html/2611.34875v1)에 따르면 88.5%에서 동작이 달라졌다. 전체 3,559개 중 35.5%는 해당 변경을 유지해야 개발자 패치와 같은 동작을 보였다. 추가 입력은 LLM이 작성했고 여러 변경을 함께 되돌리는 경우는 측정하지 않았다.
-- **반복 변경** — [SlopCodeBench](https://arxiv.org/abs/2603.24755v2)는 36개 문제를 196개 체크포인트에 걸쳐 확장했다. 실험 경로의 77%에서 복잡한 함수로의 복잡도 집중이, 75.5%에서 잉여 코드 비중이 증가했다. 단일 시점의 테스트 통과와 다음 요구를 반영하기 쉬운지는 별개다.
+- **동작 차이** — [Goel 등](https://arxiv.org/abs/2611.34875)은 성공한 에이전트 작업 7,660건을 분석했다. SWE-bench Verified에서 패치마다 평균 11%의 구현 단위는 개별적으로 되돌려도 과제 테스트가 통과했다. [부록 C.1](https://arxiv.org/html/2611.34875v1)에서 이 중 3,559개를 추가 검사하자 88.5%에서 동작이 달라졌다. 추가 검사 대상의 35.5%는 해당 변경을 유지해야 개발자 패치와 같은 동작을 보였다. 추가 입력은 LLM이 작성했고 여러 변경을 함께 되돌리는 경우는 측정하지 않았다.
+- **반복 변경** — [SlopCodeBench](https://arxiv.org/abs/2603.24755v2)는 36개 문제를 196개 체크포인트에 걸쳐 확장했다. 실험 경로의 77%에서 복잡한 함수가 전체 복잡도에서 차지하는 비중이 커졌다. 75.5%에서는 잉여 코드 비중이 증가했다. 단일 시점의 테스트 통과만으로 다음 요구를 반영하기 쉬운지 알기 어렵다.
 
 각 연구는 서로 다른 단위를 측정했다. 이 수치를 개별 PR의 허용 변경량이나 결함 판정 기준으로 쓸 근거는 없다.
 
@@ -37,9 +37,9 @@ AI slop이라는 평에는 맥락을 놓친 구현, 실익이 적은 변경, 검
 
 ## Local Experiment
 
-[PR #459](https://github.com/mols3131d/mols-agent-assets/pull/459)에서 일본어 장음 부호 `ー`의 가중치 계산을 고친 [구현](https://github.com/mols3131d/mols-agent-assets/blob/77a436064b47da6ec725f71f7e133914029bcd6f/src/rulesync/skills/mols-blurb/scripts/count-chars.ts) 한 줄에 [테스트](https://github.com/mols3131d/mols-agent-assets/blob/77a436064b47da6ec725f71f7e133914029bcd6f/tests/rulesync/skills/mols-blurb/count-chars.test.mjs) 43줄이 추가됐다. 테스트는 문자 결합, 가중 길이 경계, 종료 코드와 출력 채널을 확인한다.
+[PR #459](https://github.com/mols3131d/mols-agent-assets/pull/459)는 일본어 장음 부호 `ー`의 가중치 계산을 고치면서 [정규식][cli] 한 줄을 수정하고 [테스트][tests] 43줄을 추가했다. 테스트는 문자 결합, 가중 길이 경계, 종료 코드와 출력 채널을 확인한다.
 
-Node.js 26.15.1에서 같은 테스트 파일을 사용해 각 구현을 격리된 복사본에서 실행했다. 마지막 두 행은 수정 후 구현에 각각 한 가지 변경을 가한 가상 사례다.
+각 구현의 격리된 복사본에 `77a4360`의 테스트 파일을 동일한 경로로 복사하고 Node.js 26.15.1에서 `node --test`를 실행했다. 마지막 두 행은 수정 후 구현에 각각 한 가지 변경을 가한 가상 사례다.
 
 | 구현 | 테스트 통과 | 별도 관찰 |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ Node.js 26.15.1에서 같은 테스트 파일을 사용해 각 구현을 격리�
 | 빈 입력에 기본값 적용 | 7/7 | 길이 0을 16으로 출력하고 성공 |
 
 - **중복 상한 검사** — `evaluateLevel(count)` 호출을 `count > 1024 ? "ERROR" : evaluateLevel(count)`로 바꿨다. 테스트 후 두 구현에서 `LIMITS.max`만 2048로 바꾸고 길이 1025를 입력했다. 원래 구현은 경고했고 중복 검사 쪽은 오류로 종료했다. 현재 정책에서는 결과가 같지만 정책 변경 지점이 늘었다.
-- **기본값** — `countChars(input)` 호출을 `countChars(input) || LIMITS.min`으로 바꿨다. 빈 문자열 인자에서 원래 구현의 `[ERROR] 0`과 종료 코드 1이 `[OK] 16`과 종료 코드 0으로 바뀌었다. 기존 입력만으로도 결함을 재현할 수 있다.
+- **기본값** — `countChars(input)` 호출을 `countChars(input) || LIMITS.min`으로 바꿨다. 빈 문자열 인자에서 원래 구현의 `[ERROR] 0`과 종료 코드 1이 `[OK] 16`과 종료 코드 0으로 바뀌었다. 이 차이는 정책 변경 없이 재현됐다.
 
 같은 테스트 결과에서도 유지할 코드, 단순화할 코드, 수정이 필요한 결함이 갈렸다. 이 구분을 [안티패턴과 반례](anti-patterns.md)에 적용했다.
 
@@ -59,3 +59,5 @@ Node.js 26.15.1에서 같은 테스트 파일을 사용해 각 구현을 격리�
 [cline]: https://github.com/cline/skills/blob/26378461e978f2b4e2e6d67b57121b86b2a79ba5/skills/review-team/reviewers/simplicity-scope-reviewer.md
 [mindiff]: https://github.com/cham0287/codex-skills/blob/43e2fa78974367dcb8c73fe2d61e6d8f33ca7ae8/skills/minimal-diff-review/SKILL.md
 [skillover]: https://github.com/ajyadav013/claude-kit/blob/28ad564c3e45ec7314c903b90cd9fa07d8d6d038/providers/codex/claude-kit/skills/over-engineering-review/SKILL.md
+[cli]: https://github.com/mols3131d/mols-agent-assets/blob/77a436064b47da6ec725f71f7e133914029bcd6f/src/rulesync/skills/mols-blurb/scripts/count-chars.ts
+[tests]: https://github.com/mols3131d/mols-agent-assets/blob/77a436064b47da6ec725f71f7e133914029bcd6f/tests/rulesync/skills/mols-blurb/count-chars.test.mjs
