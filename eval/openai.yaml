@@ -1,0 +1,21 @@
+providers:
+  - id: openai:codex-sdk
+    config:
+      model: gpt-6-luna
+      working_dir: "{{env.EVAL_DIR}}/work"
+      skip_git_repo_check: true
+      sandbox_mode: read-only
+      approval_policy: never
+      web_search_mode: disabled
+      cli_config:
+        agents:
+          enabled: false
+        features:
+          plugins: false
+      cli_env:
+        HOME: "{{env.EVAL_DIR}}/home"
+        CODEX_HOME: "{{env.EVAL_DIR}}/home/.codex"
+
+defaultTest:
+  options:
+    provider: openai:responses:gpt-6.2-sol
