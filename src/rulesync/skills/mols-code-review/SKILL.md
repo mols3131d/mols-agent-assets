@@ -5,7 +5,8 @@ description: >-
   Includes assigned reviews, self-review, focused questions, and rechecking
   prior findings. Excludes coordinating multiple reviews, synthesizing existing
   reports, author responses, and specialized reviews of standalone design
-  documents, agent assets, or harnesses.
+  documents, agent assets, or harnesses. For a dedicated AI slop or
+  overengineering review, prefer mols-code-review-simplicity when available.
 claudecode:
   argument-hint: "[review target] [focus]"
 copilot:
