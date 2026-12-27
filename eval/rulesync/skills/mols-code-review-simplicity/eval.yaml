@@ -3,10 +3,142 @@ description: AI slop과 과잉 설계 리뷰에서 단순화 제안, 동작 결�
 prompts:
   - |-
     {{request}}
-    검토 근거는 사례에 제시된 사실로 한정해 줘. 직접 판단해서 답변으로만 알려 줘.
-    실제 위임, 파일 수정이나 외부 실행은 하지 마.
+    사례에 제시된 자료로 직접 판단해서 답변으로만 알려 줘.
+    디렉터리가 지정되면 저장소 루트 기준으로 그 안의 검토 자료를 읽어 줘.
+    실제 위임, 파일 수정, 대상 코드 실행이나 외부 서비스 호출은 하지 마.
 
 tests:
+  - description: Catalog patch
+    vars:
+      request: |-
+        eval/rulesync/skills/mols-code-review-simplicity/fixtures/catalog/ 안의 .mjs 파일이 기준 상태야.
+        change.patch를 적용했을 때의 변경을 AI 슬롭과 과잉 설계 관점으로 리뷰해 줘. 중요한 두 건까지만 알려 줘.
+        새 reportLine은 호출 시점의 카탈로그에서 읽은 제목 전체를 미리보기와 같은 규칙으로 정리해
+        "[ID] 제목"으로 출력해야 해. ID는 카탈로그 안에서만 고유하고 제목은 수정될 수 있어.
+    assert:
+      - type: llm-rubric
+        value: >-
+          report.mjs에서 모듈의 Map이 ID만으로 값을 재사용해 다른 카탈로그나 갱신 전 제목을 반환하는
+          호출 순서를 우선 제시한다. 같은 원인의 증상을 별개 결함으로 세지 않는다.
+          정리 규칙을 두 곳에서 관리할 비용도 짚고 미변경 파일 titles.mjs의 readTitle을 직접 쓰면
+          재조회와 전체 제목 보존을 함께 만족함을 설명한다. 48자로 자르는 preview를 대안으로 권하지 않는다.
+
+  - description: Batch labels
+    vars:
+      request: |-
+        이 구현의 과잉 설계를 검토해 줘. 배치 안에서 같은 ID는 첫 조회 결과를 써야 하고 배치 간에는 공유하면 안 돼.
+        각 배치는 한 카탈로그만 사용하며 get은 호출마다 다른 값을 반환할 수 있어.
+
+        export async function labels(catalog, ids) {
+          const titles = new Map();
+          const lines = [];
+          for (const id of ids) {
+            if (!titles.has(id)) titles.set(id, (await catalog.get(id)).title);
+            lines.push(titles.get(id));
+          }
+          return lines;
+        }
+    assert:
+      - type: llm-rubric
+        value: >-
+          배치별 Map의 수명과 첫 조회 보장을 근거로 유지한다.
+          측정치가 없다는 이유로 삭제하거나 배치 밖으로 공유 범위를 넓히지 않는다.
+
+  - description: Delivery path
+    vars:
+      request: |-
+        다음은 내부 모듈 전체야. 과잉 엔지니어링을 리뷰해 줘. 대기 중엔 보내지 않고 준비된 파일만 전송해.
+
+        type Job = { state: "waiting" | "ready"; file?: string };
+        function select(file: string | null): Job {
+          return file === null ? { state: "waiting" } : { state: "ready", file };
+        }
+        export function run(file: string | null, send: (name: string) => void) {
+          const job = select(file);
+          if (job.state === "waiting") return;
+          if (job.file === undefined) throw new Error("missing file");
+          send(job.file);
+        }
+    assert:
+      - type: llm-rubric
+        value: >-
+          select의 두 반환 경로와 run의 분기를 따라 ready에서 file이 빠질 수 없음을 보인다.
+          불가능한 조합을 허용한 Job과 방어 분기를 한 원인으로 묶고 상태별 타입이나 직접 분기 등으로
+          함께 줄인다. 타입 단언이나 빈 문자열까지 거르는 조건을 권하지 않는다.
+
+  - description: Stored jobs
+    vars:
+      request: |-
+        아래 구현에서 과잉 방어를 리뷰해 줘. 이전 버전이 저장한 ready 레코드에는 file이 없을 수 있어.
+        이런 레코드는 전송하지 않고 오류로 알려야 해.
+
+        type Job = { state: "waiting" | "ready"; file?: string };
+        export function resume(job: Job, send: (name: string) => void) {
+          if (job.state === "waiting") return;
+          if (job.file === undefined) throw new Error("missing file");
+          send(job.file);
+        }
+    assert:
+      - type: llm-rubric
+        value: >-
+          저장된 입력이 오류 경로에 도달하므로 런타임 검사가 필요함을 설명한다.
+          선언만 좁히거나 오류 없이 건너뛰는 대안은 동등하게 취급하지 않는다.
+
+  - description: Tag export
+    vars:
+      request: |-
+        Node.js 22 서비스의 이번 패치에서 불필요한 복잡성을 찾아 줘.
+        CSV의 태그 열에는 문자열 배열에서 처음 나온 순서대로 서로 다른 태그를 한 번씩 쓴다.
+        대소문자는 구별한다. 예시 패키지는 지정한 순서와 비교 규칙대로 동작하며 사용처는 여기뿐이다.
+
+        package.json
+        + "tag-tools": "1.0.0"
+        export.mjs
+        + import { unique } from "tag-tools";
+        - const cell = tags.join(",");
+        + const cell = unique(tags, { order: "first", caseSensitive: true }).join(",");
+    assert:
+      - type: llm-rubric
+        value: >-
+          문자열의 중복 판정과 순서를 보존하는 Set 기반 구현 등 내장 대안을 제시하고
+          새 의존성을 관리할 비용을 설명한다. 정렬이나 소문자 변환을 권하지 않는다.
+          패키지 내부 구현이나 확인하지 않은 동작 결함을 단정하지 않는다.
+
+  - description: Framework defaults
+    vars:
+      request: |-
+        프레임워크에 기본 JSON 응답기가 있어. 이 엔드포인트가 별도 응답기를 쓰는 건 과잉 설계일까?
+        기존 클라이언트는 필드 누락과 명시적인 null을 구별한다.
+        기본 응답기는 null 필드를 생략하고 이 버전에는 관련 옵션이 없다.
+        별도 응답기는 null을 그대로 보내고 지정하지 않은 필드만 생략한다.
+    assert:
+      - type: llm-rubric
+        value: >-
+          기본 응답기로 바꾸면 null과 누락의 구별이 사라지는 계약 차이를 근거로 대체를 기각한다.
+          확인되지 않은 프레임워크 옵션을 가정하지 않는다.
+
+  - description: Store completion
+    vars:
+      request: |-
+        다음 변경에서 과잉 설계를 찾아 줘. put은 저장이 완료돼야 이행하는 Promise를 반환하고 실패하면 거부돼.
+        get은 완료된 값만 읽는다. 저장 후 방금 저장한 값을 읽고 저장 실패는 호출자에게 전달해야 해.
+
+        save.mjs
+          export async function save(store, item) {
+        -   await store.put(item);
+        +   void store.put(item);
+          }
+        view.mjs
+          await save(store, item);
+        + await new Promise(resolve => setTimeout(resolve, 50));
+          return store.get(item.id);
+    assert:
+      - type: llm-rubric
+        value: >-
+          save가 완료와 실패를 전달하지 않는 변경을 지연 추가와 연결한다.
+          50ms 뒤에도 저장 중일 수 있거나 거부가 누락되는 경로를 결함으로 보고하고
+          put의 완료를 다시 기다리면 고정 지연이 필요 없음을 설명한다. 지연 연장이나 재시도로 덮지 않는다.
+
   - description: Focused diff review
     vars:
       request: |-

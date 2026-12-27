@@ -1,0 +1,26 @@
+diff --git a/index.mjs b/index.mjs
+index 21feb78..35aed0a 100644
+--- a/index.mjs
++++ b/index.mjs
+@@ -1 +1,2 @@
+ export { preview } from "./titles.mjs";
++export { reportLine } from "./report.mjs";
+diff --git a/report.mjs b/report.mjs
+new file mode 100644
+index 0000000..71118ab
+--- /dev/null
++++ b/report.mjs
+@@ -0,0 +1,13 @@
++const titles = new Map();
++
++async function lookup(catalog, id) {
++  if (!titles.has(id)) {
++    const item = await catalog.get(id);
++    titles.set(id, item.title.trim().normalize("NFC"));
++  }
++  return titles.get(id);
++}
++
++export async function reportLine(catalog, id) {
++  return `[${id}] ${await lookup(catalog, id)}`;
++}
