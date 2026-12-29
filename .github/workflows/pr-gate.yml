@@ -17,30 +17,71 @@ jobs:
     name: PR Gate
     runs-on: ubuntu-slim
     timeout-minutes: 10
+    env:
+      MISE_AUTO_INSTALL: "false"
 
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 2
+
+      - name: Select checks for the merged PR
+        id: changes
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          shopt -s extglob
+          scope=full
+          diff="$RUNNER_TEMP/pr.diff"
+          if [[ $(git log -1 --format=%P) == "$BASE $HEAD_SHA" ]] &&
+             git diff --raw -z --no-renames HEAD^1 HEAD > "$diff" && [[ -s $diff ]]; then
+            scope=docs
+            while read -r -d '' meta && IFS= read -r -d '' path; do
+              # Only regular, non-executable files qualify for reduced checks.
+              case "$meta" in
+                ":100644 100644 "*|":000000 100644 "*|":100644 000000 "*) ;;
+                *) scope=full; break ;;
+              esac
+              case "$path" in
+                */AGENTS.md) scope=full; break ;;
+                README.md|specs/*.md|.github/pull_request_template.md) ;;
+                docs/*/*|.github/*_TEMPLATE/*/*) scope=full; break ;;
+                docs/*.md|.github/@(ISSUE|DISCUSSION)_TEMPLATE/*.@(md|yml|yaml)) ;;
+                src/rulesync/*.md) scope=assets ;;
+                *) scope=full; break ;;
+              esac
+            done < "$diff"
+          fi
+          echo "PR checks: $scope"
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
 
       - uses: jdx/mise-action@v5
+        if: steps.changes.outputs.scope != 'docs'
         with:
           auto_update: true
           minimum_release_age: 0s
-          install_args: "uv node lefthook tombi arbitre npm:@biomejs/biome npm:rulesync"
+          install_args: >-
+            ${{ steps.changes.outputs.scope == 'assets' && 'node npm:rulesync' ||
+            'uv node lefthook tombi arbitre shellcheck npm:@biomejs/biome npm:rulesync' }}
 
       - name: Install root Rulesync sources
+        if: steps.changes.outputs.scope == 'full'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: mise exec -- rulesync install --frozen
 
       - name: Generate root assets and validate repository
+        if: steps.changes.outputs.scope == 'full'
         run: |
           mise exec -- rulesync generate
           git diff --exit-code HEAD
           mise run check
 
       - name: Validate reusable Rulesync projections
+        if: steps.changes.outputs.scope != 'docs'
         working-directory: src/rulesync
         run: |
           mise exec -- rulesync generate --input-roots . \
