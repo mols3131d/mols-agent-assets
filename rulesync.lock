@@ -14,6 +14,24 @@
         "rulesync"
       ],
       "skillsPath": "skills"
+    },
+    "promptfoo/promptfoo": {
+      "requestedRef": "0.128.0",
+      "resolvedRef": "b6605ddad940b7768fcfae9a18258ca550fbaf2a",
+      "resolvedAt": "2026-12-29T14:40:29.339Z",
+      "skills": {
+        "promptfoo-evals": {
+          "integrity": "sha256-32d7c0d6a70c09e1da691a3d68b1b17576b5779b38223736b57ff3d8ef64f44f"
+        },
+        "promptfoo-provider-setup": {
+          "integrity": "sha256-4ac94375a79e5ba742f4720f8bc99b94c100f5c2c9f995e32f00684bc40e6ce4"
+        }
+      },
+      "skillSelection": [
+        "promptfoo-evals",
+        "promptfoo-provider-setup"
+      ],
+      "skillsPath": "plugins/promptfoo/skills"
     }
   }
 }

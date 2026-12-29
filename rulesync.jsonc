@@ -20,6 +20,13 @@
       "transport": "github",
       "ref": "main",
       "path": "skills"
+    },
+    {
+      "source": "promptfoo/promptfoo",
+      "skills": ["promptfoo-evals", "promptfoo-provider-setup"],
+      "transport": "github",
+      "ref": "0.128.0",
+      "path": "plugins/promptfoo/skills"
     }
   ]
 }
