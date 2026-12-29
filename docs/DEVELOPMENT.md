@@ -17,6 +17,14 @@ description: 저장소의 개발 환경 설정, 검증 및 유지보수 방법�
 
 커밋 시 `lefthook.yml`이 staged 파일의 포맷팅·Auto-fix·재스테이징을 처리합니다.
 
+## PR Gate
+
+`main` 대상 PR은 Draft 여부와 관계없이 PR 전체의 변경 경로로 검사 범위를 정합니다.
+
+- 루트 `README.md`, `docs/` 직속 또는 `specs/` 아래 Markdown, GitHub PR·Issue·Discussion 템플릿만 변경하면 도구 설치와 검사를 생략합니다.
+- `src/rulesync/` 아래 Markdown만 변경하거나 위 문서와 함께 변경하면 Node와 Rulesync를 설치하고 두 가지 자산 생성 dry-run을 실행합니다.
+- 그 외에는 루트 자산 생성, 변경 여부 확인, `mise run check`와 두 dry-run을 모두 실행합니다. `AGENTS.md`, 실행 권한 변경, 심볼릭 링크 또는 변경 범위를 확인할 수 없는 경우도 여기에 포함됩니다.
+
 ## Local Skills
 
 루트 `rulesync.jsonc`의 `sources`에서는 `dyoshikawa/rulesync`의 `rulesync` 스킬만 설치합니다. 이 저장소의 `mols-*` 스킬은 전역 설치본을 사용합니다. 배포할 원본은 `src/rulesync/skills/`에서 관리합니다.
