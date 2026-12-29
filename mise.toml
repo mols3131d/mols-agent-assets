@@ -75,22 +75,37 @@ eval_error() { echo "$1" >&2; exit 2; }
 
 [[ $# -ge 1 && $# -le 2 && $1 =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] ||
   eval_error 'Usage: mise run eval <skill> [start:end]'
-suite="eval/rulesync/skills/$1/eval.yaml"
-[[ -f $suite && $(realpath "$suite") == "$PWD/$suite" ]] ||
-  eval_error "Unknown skill suite: $1"
+export EVAL_SKILL="$1"
+suite="evals/rulesync/skills/$EVAL_SKILL"
+for file in "$suite/prompt.txt" "$suite/tests.yaml"; do
+  [[ -f $file && $(realpath "$file") == "$PWD/$file" ]] ||
+    eval_error "Missing or invalid suite file: $file"
+done
 if (( $# == 2 )); then
   [[ $2 =~ ^[0-9]+:[0-9]+$ ]] || eval_error 'Expected a range in start:end form'
   (( 10#${2%:*} < 10#${2#*:} )) || eval_error 'Range start must be less than end'
 fi
-[[ ${OPENAI_API_KEY:-} =~ ^[^[:space:]]+$ ]] || eval_error 'Set OPENAI_API_KEY to run an evaluation'
 
 EVAL_DIR=$(mktemp -d /tmp/mols-eval.XXXXXXXX)
 trap 'rm -rf "$EVAL_DIR"' EXIT
 export EVAL_DIR
-mkdir -p "$EVAL_DIR/home/.codex"
+mkdir -p "$EVAL_DIR/home/.codex" "$EVAL_DIR/grader"
+
+# Reuse only the file-backed login, without loading user skills or configuration.
+ln -s "${CODEX_HOME:-$HOME/.codex}/auth.json" "$EVAL_DIR/home/.codex/auth.json"
+unset OPENAI_API_KEY CODEX_API_KEY
+export DOTENV_PATH=/dev/null
+command -v codex >/dev/null || eval_error 'Codex CLI is required on PATH'
+HOME="$EVAL_DIR/home" CODEX_HOME="$EVAL_DIR/home/.codex" codex login status 2>&1 |
+  grep -E '^Logged in (using|with) ChatGPT([[:space:]]|$)' >/dev/null ||
+  eval_error 'Sign in with ChatGPT using codex login (file storage required)'
+
 rulesync generate --input-roots src/rulesync --targets codexcli --features skills \
   --output-roots "$EVAL_DIR/work" --silent
-cat eval/openai.yaml "$suite" > "$EVAL_DIR/config.yaml"
+if [[ -d $suite/fixtures ]]; then
+  mkdir -p "$EVAL_DIR/work/$suite"
+  cp -R "$suite/fixtures" "$EVAL_DIR/work/$suite/"
+fi
 npm exec --yes --package=promptfoo@0.128.0 --package=@openai/codex-sdk@0.172.0 -- \
-  promptfoo eval -c "$EVAL_DIR/config.yaml" --no-cache --no-share ${2:+--filter-range "$2"}
+  promptfoo eval -c evals/promptfooconfig.yaml ${2:+--filter-range "$2"}
 '''

@@ -1,6 +1,6 @@
 # Mols Agent Asset
 
-세션이 바뀌어도 Rule·Skill·Subagent의 설계 의도와 [행동 계약](../../../../eval/rulesync/skills/mols-agent-asset/eval.yaml)을 복구할 수 있어야 한다.
+세션이 바뀌어도 Rule·Skill·Subagent의 설계 의도와 [행동 계약](../../../../evals/rulesync/skills/mols-agent-asset/tests.yaml)을 복구할 수 있어야 한다.
 
 - 실행 환경이 이미 처리하는 요구는 지침에 반복하지 않는다. 적용 시점과 권한·맥락 격리 필요성에 따라 유형을 고른다.
 - 적용 사례와 반례에서 지침을 도출한다. 특정 사례에 과적합하지 않도록 배포 본문과 검증 사례를 분리한다.

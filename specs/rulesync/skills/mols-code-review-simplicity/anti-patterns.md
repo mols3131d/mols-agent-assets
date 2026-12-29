@@ -1,6 +1,6 @@
 # Code Simplicity Anti-Patterns
 
-[조사 결과](research.md)를 바탕으로 구현 비용이 커지는 원인과 비슷해 보이지만 유지할 사례를 짝지었다. [Eval](../../../../eval/rulesync/skills/mols-code-review-simplicity/eval.yaml)은 두 경우를 구별할 수 있는지 다룬다.
+[조사 결과](research.md)를 바탕으로 구현 비용이 커지는 원인과 비슷해 보이지만 유지할 사례를 짝지었다. [Eval](../../../../evals/rulesync/skills/mols-code-review-simplicity/tests.yaml)은 두 경우를 구별할 수 있는지 다룬다.
 
 ## Implementation
 
