@@ -1,8 +1,0 @@
-body:
-  - type: textarea
-    id: discussion
-    attributes:
-      label: Architecture
-      description: "논의할 구조·책임 경계와 결정이 필요한 사항, 실질적인 대안 및 근거를 설명합니다."
-    validations:
-      required: true

@@ -1,8 +1,0 @@
-body:
-  - type: textarea
-    id: proposal
-    attributes:
-      label: Proposal
-      description: "제안과 그 이유, 기대 효과를 설명합니다. 제안과 확정된 결정을 구분합니다."
-    validations:
-      required: true
