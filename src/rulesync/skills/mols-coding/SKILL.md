@@ -11,79 +11,50 @@ description: >-
 targets: ["*"]
 ---
 
-Respect user requirements and permissions. Honor repository, caller, and runtime contracts. Preserve correctness, safety, and security.
-
-For design-only requests, explain responsibilities, contracts, trade-offs, and verification strategy. Leave code untouched.
-
-## Trade-Offs
-
-- Compare viable options by effectiveness, operability, simplicity, then elegance.
-- For the same change, compare affected code and tests, coupling, and call-tracing effort.
-- For ties, prefer established conventions and mechanisms.
-- Under substantial uncertainty, favor reversible choices.
-- Verify the problem and fix separately. If evidence favors a materially better option, explain why.
-
-## Smallest Coherent Change
-
-- Edit only affected responsibilities and contracts. Skip unrelated cleanup.
-- Prefer deleting needless code, calling directly, or reusing behavior.
-- Keep mutable state with its owner. Before adding synchronization, consider removing shared writes or splitting ownership.
-- Justify abstractions, configuration, dependencies, and automation with current constraints and failure modes.
-- If mixing changes complicates review, verification, or rollback, separate large mechanical edits from behavior changes.
-
-## Design
-
-Start with [Design Principles](references/design/principles.md) for design and for implementation or review decisions on structure, state, compatibility, data flow, or concurrency.
-
-## Code Readability
-
-- Improve readability as you edit, without a cleanup pass.
-- Name decisions in domain terms. Keep inputs nearby. Make branches, state transitions, and side effects easy to trace.
-- If readers repeatedly decode positions, flags, defaults, or call sequences, state the rule where used.
-- Read a typical call without opening the helper. If readers must reconstruct conditions across files, keep the decision together or clarify the helper's contract.
-- Before removing a thin wrapper, check for policies, bindings, or shared decisions. Weigh saved navigation against duplicated call-site logic.
+For design-only requests, explain responsibilities, contracts, trade-offs, and verification. Leave code untouched.
 
 ## Observable Contracts
 
-- Preserve behavior callers rely on, including ordering, failures, state, side effects, serialization, registration, configuration, and material performance.
-- When simplifying expressions, check what callers consume and what guards skip.
-- Separate intentional contract changes from behavior-preserving edits. If you cannot verify unchanged behavior, narrow or skip the refactor.
-- Report unrelated defects separately.
+- Trace a representative call. Separate the requested change from behavior callers rely on: results, ordering, failures, side effects, registration, serialized data, and performance.
+- Before simplifying a branch, compare the values callers consume and the work each guard skips. Narrow or skip refactors you cannot verify.
+
+## Design
+
+Start with [Design Principles](references/design/principles.md) for design or when changing or assessing responsibility boundaries, state ownership, compatibility, data flow, or overlapping work.
+
+- Compare alternatives on the same change: which callers and tests must change, how many calls readers must trace, and what operators must manage. Prefer existing mechanisms when costs are comparable.
+- Before adding synchronization, check whether one owner can perform all writes or writers can own disjoint state.
+
+## Code Readability
+
+- Limit edits to the affected behavior. If a call forces readers to decode flags or reconstruct conditions across files, name the decision in domain terms or keep its inputs together.
+- Before inlining a wrapper, check which policies, bindings, or decisions callers would lose or duplicate.
 
 ## Failure Handling and Reliability
 
-- Distinguish failures, absence, unknown outcomes, and empty results. Report fallback success only if the caller's contract permits it.
-- Fix invariant violations at their source. Preserve causes and recovery information for callers.
-- Assign cleanup to resource owners. On partial acquisition failure, cancellation, or early return, verify they release acquired resources.
-- Timeouts can leave outcomes unknown. Before retrying side effects, confirm safe replay or that no effect occurred.
+- Distinguish absence, empty results, failure, and unknown outcomes. Preserve causes and recovery options. Return fallback success only when the caller permits it.
+- On partial acquisition, cancellation, or early return, verify that owners release acquired resources.
+- A timeout does not prove failure. Retry side effects only after confirming safe replay or no prior effect.
 
-For error translation, partial success, replay, retry budgets, or work outliving the caller, read [Reliability](references/quality/reliability.md).
+Read [Reliability](references/quality/reliability.md) when translating errors, retrying, handling partial batches, or starting work that can outlive its caller.
 
 ## Trust Boundaries
 
-- At trust boundaries, validate the shape and meaning of external inputs, including model and tool outputs. Add guards only for credible failures existing checks miss.
-- Regardless of input validity, check caller authority for the requested action and resource. Separate untrusted data from executable instructions.
-- Preserve diagnostic context without exposing sensitive values.
+- Reuse boundary checks for external data, including model and tool outputs. Validate both shape and meaning. Keep data separate from instructions.
+- Check authority for the action and resource independently of input validity. Keep sensitive values out of diagnostics.
 
 If authority crosses boundaries, targets can change after validation, or data enters an interpreter or sensitive output channel, read [Security](references/quality/security.md).
 
 ## Performance
 
-- Look for work scaling with input size or fan-out. Before adding complexity, remove needless calls, allocations, I/O, and data movement.
-- Optimize for observed bottlenecks and caller constraints. Compare equivalent completed work under representative loads.
-- Before claiming gains, account for skipped work, cache effects, and measurement noise.
+- Count calls, allocations, and I/O per item. Compare equivalent completed work under representative loads before claiming gains.
 
-For scaling, contention, caching, batching, or benchmark design, read [Performance Analysis](references/quality/performance.md).
+Read [Performance Analysis](references/quality/performance.md) for fan-out, contention, caching, batching, scaling, or benchmarks.
 
 ## Evidence and Acceptance
 
-- Check claims against reachable paths, actual contracts, and material impact. Distinguish hypotheses and preferences from established requirements.
-- If failed fixes share an assumption, test it.
-- For version-sensitive behavior, check authoritative sources and runtime evidence.
-- Verify affected contracts through actual call paths. Choose the cheapest checks covering material failures without coupling tests to implementation details.
-- Separate regressions from existing failures. Report gaps, including end-to-end behavior lower-level checks miss.
-- Let existing tools enforce deterministic invariants.
-- Stop when the change meets requirements and addresses material regression risks.
+- Confirm the failure independently of the proposed fix. If failed attempts share an assumption, test it directly.
+- Check the changed behavior and material failure paths through actual callers. Distinguish regressions, existing failures, and unverified paths.
 
 ## Languages
 
