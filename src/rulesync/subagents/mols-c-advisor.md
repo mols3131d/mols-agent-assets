@@ -42,7 +42,7 @@ copilot:
     - web
     - agent
   model:
-    - GPT 6.3 Astra (universal-chat-provider)
+    - GPT-6.3-Astra (openai-oauth-copilot-chat)
   reasoning-effort: high
 ---
 

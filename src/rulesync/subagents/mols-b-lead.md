@@ -40,7 +40,7 @@ copilot:
     - agent
     - todo
   model:
-    - GPT 6.2 Sol (universal-chat-provider)
+    - GPT-6.2-Sol (openai-oauth-copilot-chat)
   reasoning-effort: high
 ---
 
