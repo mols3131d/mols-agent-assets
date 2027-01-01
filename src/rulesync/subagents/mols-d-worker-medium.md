@@ -34,7 +34,7 @@ copilot:
     - edit
     - execute
   model:
-    - GPT 6.1 Terra (universal-chat-provider)
+    - GPT-6.1-Terra (openai-oauth-copilot-chat)
   reasoning-effort: medium
 ---
 

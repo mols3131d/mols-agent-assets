@@ -37,7 +37,7 @@ copilot:
     - web
     - edit
   model:
-    - GPT 6.0 Luna (universal-chat-provider)
+    - GPT-6.0-Luna (openai-oauth-copilot-chat)
   reasoning-effort: medium
 ---
 
