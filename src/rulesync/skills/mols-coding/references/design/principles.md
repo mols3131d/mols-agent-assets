@@ -15,14 +15,14 @@
 
 ## Specialized References
 
-설계 쟁점에 맞는 자료를 함께 읽는다.
+변경이나 검토에 해당하는 자료만 읽는다.
 
 - [Modeling](modeling.md) — 상태 표현·전이와 파생 값
 - [Contracts and Compatibility](contracts.md) — 동작 보존·공개 API·데이터 호환성
-- [OOP](oop.md)
-- [AOP](aop.md)
-- [FP](fp.md) — Functional Core, Imperative Shell · Algebraic Effects
-- [DDD](ddd.md) — 도메인 의미·일관성 경계
-- [Data-Oriented Design](dod.md) — 데이터 배치·ECS
-- [Dataflow](dataflow.md) — 증분 계산·Reactive Programming
-- [Concurrency](concurrency.md) — Structured Concurrency · Actor Model
+- [OOP](oop.md) — 객체와 함수 중 선택, 객체 복사·공유, 구현체 교체
+- [AOP](aop.md) — 여러 호출에 같은 정책 적용, 미들웨어 순서·우회 경로 변경
+- [FP](fp.md) — 판단과 외부 효과 분리, 파이프라인 평가 순서·중단 조건 변경
+- [DDD](ddd.md) — 모델마다 다른 용어의 의미, 함께 커밋해야 하는 변경
+- [Data-Oriented Design](dod.md) — 순회 패턴에 따른 데이터 배치·저장 위치 변경
+- [Dataflow](dataflow.md) — 여러 입력 결합, 재계산 조건·구독 수명 변경
+- [Concurrency](concurrency.md) — 병렬 실행, 대기 중 상태 변경, 취소 후 남는 작업
